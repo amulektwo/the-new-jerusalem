@@ -719,6 +719,32 @@
   color: var(--g);
   margin: 0 7px;
 }
+@media (min-width: 761px) and (max-width: 1180px) {
+  #titleblock header {
+    gap: 16px;
+  }
+  #titleblock .brand {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  #titleblock .brand svg {
+    width: 40px;
+  }
+  #titleblock .brand span {
+    font-size: clamp(14px, 1.55vw, 20px);
+    letter-spacing: 2.5px;
+    white-space: nowrap;
+  }
+  #titleblock .brand small {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+  }
+  #titleblock nav {
+    position: static;
+    transform: none;
+    gap: clamp(14px, 2.2vw, 28px);
+  }
+}
 @media (max-width: 900px) {
   #titleblock nav {
     gap: 18px;
@@ -1210,7 +1236,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'e569537aa92a981988b9bf73b91f9027651818af064d6bf2b2307c8d52c80106';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'22e0c500c1fbc760f15f22c52475181e088b6202af6060d1f79f134ba41e34f6';
 
 try {
 
@@ -14581,7 +14607,7 @@ addEventListener('mouseup', e=>{
 const DATA_VERSION = '2026-12-13-nj-v1';
 const HARVEST = { status: 'LOADING', index: null };
 const vaultGroups  = [];   /* the scroll stations: 12 gate vaults + 4 lecterns */
-let readerOpen = false, readerScrollId = null;
+let readerOpen = false, readerScrollId = null, readerCloseTimer = null;
 const PREFERS_STATIC = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const readerEl    = document.getElementById('reader');
@@ -15734,6 +15760,7 @@ if (readerTransEl){
 
 async function openScroll(id, fromPos){
   if (readerOpen) return;
+  if (readerCloseTimer){ clearTimeout(readerCloseTimer); readerCloseTimer = null; }
   readerOpen = true; readerScrollId = id;
   if (document.pointerLockElement) document.exitPointerLock();
   glide.fromYaw = player.yaw; glide.fromPitch = player.pitch;
@@ -15801,15 +15828,21 @@ async function openScroll(id, fromPos){
   }
 }
 function closeReader(){
+  if (readerCloseTimer){ clearTimeout(readerCloseTimer); readerCloseTimer = null; }
   if (!readerOpen) return;
   readerOpen = false; readerScrollId = null; readerDoc = null;
   readerThread.classList.remove('on');
-  const finish = ()=>{ readerEl.hidden = true; readerPanel.classList.remove('animate-refurl'); };
+  const finish = ()=>{
+    readerCloseTimer = null;
+    if (readerOpen) return;
+    readerEl.hidden = true;
+    readerPanel.classList.remove('animate-refurl');
+  };
   if (!PREFERS_STATIC){
     readerPanel.classList.remove('animate-unfurl');
     void readerPanel.offsetWidth;
     readerPanel.classList.add('animate-refurl');
-    setTimeout(finish, 520);
+    readerCloseTimer = setTimeout(finish, 520);
     if (glide.didGlide){
       glide.active = true; glide.returning = true; glide.t0 = clock.elapsedTime;
     } else {
@@ -16386,37 +16419,6 @@ function gateSortKey(label){
   if (!m) return 99;
   return m[1] === '00' ? -0.5 : (parseFloat(m[1]) || 0);
 }
-/* ORB BALANCER: presentation lists only — index data untouched.
-   Native scrolls stay first in their home vault (supreme/sealed retained
-   first when a vault overflows); overflow round-robins to sparse vaults
-   so every gate spiral is full and balanced. Lecterns keep native rosters. */
-function balanceGateGroups(groups, labels){
-  const total = labels.reduce((n,l)=>n+(groups.get(l)||[]).length,0);
-  const base = Math.floor(total/labels.length), rem = total - base*labels.length;
-  const targets = new Map(labels.map((l,i)=>[l, base + (i<rem?1:0)]));
-  const kept = new Map(), overflowByDonor = [];
-  for (const l of labels){
-    const list = groups.get(l)||[], target = targets.get(l);
-    if (list.length <= target){ kept.set(l, list.slice()); continue; }
-    const ranked = list.map((e,i)=>({e,i}))
-      .sort((a,b)=>((b.e.supreme?1:0)-(a.e.supreme?1:0)) || ((b.e.sealed?1:0)-(a.e.sealed?1:0)) || (a.i-b.i));
-    const keepIdx = new Set(ranked.slice(0,target).map(r=>r.i));
-    kept.set(l, list.filter((e,i)=>keepIdx.has(i)));
-    overflowByDonor.push(list.filter((e,i)=>!keepIdx.has(i)));
-  }
-  /* round-robin pool interleaving donors */
-  const pool = [];
-  for (let i=0, more=true; more; i++){
-    more = false;
-    for (const d of overflowByDonor) if (i < d.length){ pool.push(d[i]); more = true; }
-  }
-  let p = 0;
-  for (const l of labels){
-    const list = kept.get(l);
-    while (list.length < targets.get(l) && p < pool.length) list.push(pool[p++]);
-  }
-  return kept;
-}
 function resolveGateLabel(raw){
   if (!raw) return GATES12[0];
   const s = String(raw).trim();
@@ -16442,7 +16444,6 @@ function buildGateVaults(index){
     groups.get(e.gate).push(e);
   }
   const labels = GATES12.slice();
-  const balanced = balanceGateGroups(groups, labels);
   const pointGeo = new THREE.SphereGeometry(.14, 10, 8);
   const pointMat = new THREE.MeshStandardMaterial({
     color:0xfff6e0, emissive:0xffe9b8, emissiveIntensity:2.6, roughness:.35 });
@@ -16713,7 +16714,7 @@ function buildGateVaults(index){
         const ring_i = Math.floor(i/12);
         const aa = (i%12)/12*TAU + ring_i*.26;
         const rr2 = 1.05 + ring_i*.42;
-        const wx = st.px + Math.sin(aa)*rr2, wy = 1.7 + (i%12)*.24 + ring_i*.1, wz = st.pz + Math.cos(aa)*rr2;
+        const wx = st.px + Math.sin(aa)*rr2, wy = 1.7 + (i%12)*.22 + ring_i*.1, wz = st.pz + Math.cos(aa)*rr2;
         d.position.set(wx, wy, wz); d.updateMatrix();
         pts.setMatrixAt(i, d.matrix);
         st.records.push({ id: e.id, title: e.title, pos: new THREE.Vector3(wx, wy, wz), group: st.group });
@@ -16789,7 +16790,7 @@ function buildGateVaults(index){
     const px = Math.sin(a)*(WALL_R-8) + Math.cos(a)*offset;
     const pz = Math.cos(a)*(WALL_R-8) - Math.sin(a)*offset;
     const label = labels[k] || null;
-    const station = buildStation(px, pz, label, label ? balanced.get(label) : [], 'vault', a);
+    const station = buildStation(px, pz, label, label ? groups.get(label) : [], 'vault', a);
     // Approach through the open north face instead of the district wall.
     if (k===9) station.approach = {x:px, z:pz-4.6};
   }
