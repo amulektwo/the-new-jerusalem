@@ -1,1 +1,14 @@
-{"id":"psalms-117","title":"Psalms 117","book":"Psalms","chapter":117,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"O praise the LORD , all ye nations: praise him, all ye people."},{"verse":2,"text":"For his merciful kindness is great toward us: and the truth of the LORD endureth for ever. Praise ye the LORD ."}],"web":[{"verse":1,"text":"Praise Yahweh, all you nations! Extol him, all you peoples!"},{"verse":2,"text":"For his loving kindness is great toward us. Yahweh’s faithfulness endures forever. Praise Yah!"}]}
+{
+  "id": "psalms-117",
+  "title": "Psalms 117",
+  "book": "Psalms",
+  "chapter": 117,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "O praise the LORD, all ye nations: praise him, all ye people",
+  "kjv": "1 O praise the LORD, all ye nations: praise him, all ye people.\n2 For his merciful kindness is great toward us: and the truth of the LORD endureth for ever. Praise ye the LORD.",
+  "web": "1 Praise Yahweh, all you nations! Extol him, all you peoples!\n2 For his loving kindness is great toward us. Yahweh’s faithfulness endures forever. Praise Yah!"
+}

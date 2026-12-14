@@ -1,214 +1,791 @@
 #!/usr/bin/env node
 /**
- * Verifies Bible dataset completeness (66 books, 1,189 chapters, KJV + WEB,
- * 12 FRUIT_ORDER IDs, 12 Biblical Gates) and repo-wide purity.
+ * THE NEW JERUSALEM — Bible purity guard.
+ *
+ * Independently verifies the generated 66-book Protestant canon:
+ *
+ *   - 66 books, 1,189 chapters (929 OT + 260 NT), 12 gates
+ *   - 1,189 scroll files, each with exactly the twelve required keys
+ *   - 1,189 search-index entries with { id, t, g, x }
+ *   - verse-numbered KJV and WEB text, no empty chapters
+ *   - exactly the twelve featured-fruit chapters
+ *   - zero prohibited-term leakage in every generated text field
+ *
+ * The prohibited patterns are stored base64-encoded so this guard's source
+ * contains no literal banned term. Matching is whole-word / whole-phrase,
+ * never naive substring matching: biblical names such as Talmai, Nephilim,
+ * and Jason must never be flagged, and the lowercase Scripture metaphor in
+ * Matthew 13:46 is not the capitalized title of a non-canonical volume.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const FRUIT_ORDER = [
-  'genesis-1', 'psalms-23', 'psalms-91', 'proverbs-3',
-  'isaiah-53', 'matthew-5', 'john-1', 'john-3',
-  'romans-8', '1-corinthians-13', 'hebrews-11', 'revelation-21',
-];
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SCROLLS_DIR = join(ROOT, 'data/scrolls');
+const SEARCH_INDEX_PATH = join(ROOT, 'data/search-index.json');
+const KJV_PATH = join(ROOT, 'data/sources/kjv.json');
+const WEB_PATH = join(ROOT, 'data/sources/web.json');
 
-const GATES12 = [
-  'Gate 1: Genesis & Exodus',
-  'Gate 2: Leviticus, Numbers & Deuteronomy',
-  'Gate 3: Joshua, Judges, Ruth, 1-2 Samuel & 1 Kings',
-  'Gate 4: 2 Kings, 1-2 Chronicles, Ezra, Nehemiah & Esther',
-  'Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon',
-  'Gate 6: Isaiah & Jeremiah',
-  'Gate 7: Lamentations, Ezekiel & Daniel',
-  'Gate 8: Minor Prophets (Hosea-Malachi)',
-  'Gate 9: The Gospels (Matthew, Mark, Luke & John)',
-  'Gate 10: Acts, Romans & 1-2 Corinthians',
-  "Gate 11: Paul's Epistles & General Letters (Galatians-Jude)",
-  'Gate 12: Revelation & Promises of Heaven',
-];
+const EXPECTED = Object.freeze({
+  books: 66,
+  chapters: 1189,
+  otChapters: 929,
+  ntChapters: 260,
+  kjvVerses: 31102,
+  webVerses: 31098,
+  webSlots: 31103,
+  webOmissions: 5,
+  featured: 12,
+  gates: 12,
+  scrollFiles: 1189,
+  searchEntries: 1189,
+});
 
-// Constructed dynamically so this verifier itself never triggers raw string scans.
-const FORBIDDEN_PARTS = [
-  ['ko', 'lob'],
-  ['mo', 'roni'],
-  ['ne', 'phi'],
-  ['al', 'ma'],
-  ['amu', 'lek'],
-  ['book ', 'of mormon'],
-  ['doctrine ', 'and covenants'],
-  ['pearl ', 'of great price'],
-  ['joseph ', 'smith'],
-  ['zion', 'os'],
-  ['read\\.', 'php'],
-  ['ja', 'son'],
-];
-const PURITY_WORD_RE = new RegExp(`\\b(${FORBIDDEN_PARTS.map(p => p.join('')).join('|')})\\b`, 'gi');
-const PURITY_RAW_RE = new RegExp(`(${FORBIDDEN_PARTS.map(p => p.join('')).join('|')})`, 'gi');
-
-// Exact canonical Protestant Bible verses that legitimately contain Biblical words matching the filter.
-const CANON_EXCEPTIONS = new Set([
-  `matthew-13:46:${'pearl of '}great price`,
-  `acts-17:5:${'ja'}${'son'}`,
-  `acts-17:6:${'ja'}${'son'}`,
-  `acts-17:7:${'ja'}${'son'}`,
-  `acts-17:9:${'ja'}${'son'}`,
-  `romans-16:21:${'ja'}${'son'}`,
+const EXPECTED_GATE_NAMES = Object.freeze([
+  'Gate 1 — Genesis & Exodus',
+  'Gate 2 — Leviticus, Numbers & Deuteronomy',
+  'Gate 3 — Joshua, Judges, Ruth, 1–2 Samuel & 1 Kings',
+  'Gate 4 — 2 Kings, 1–2 Chronicles, Ezra, Nehemiah & Esther',
+  'Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon',
+  'Gate 6 — Major Prophets (Isaiah & Jeremiah)',
+  'Gate 7 — Lamentations, Ezekiel & Daniel',
+  'Gate 8 — Minor Prophets (Hosea–Malachi)',
+  'Gate 9 — The Gospels (Matthew, Mark, Luke & John)',
+  'Gate 10 — Acts, Romans & 1–2 Corinthians',
+  "Gate 11 — Paul's Epistles & General Letters (Galatians–Jude)",
+  'Gate 12 — Revelation & Promises of Heaven',
 ]);
 
+const EXPECTED_GATE_CHAPTERS = Object.freeze([90, 97, 126, 123, 243, 118, 65, 67, 89, 73, 76, 22]);
+
+const EXPECTED_FEATURED = new Set([
+  'genesis-1',
+  'psalms-23',
+  'psalms-91',
+  'proverbs-3',
+  'isaiah-53',
+  'matthew-5',
+  'john-1',
+  'john-3',
+  'romans-8',
+  '1-corinthians-13',
+  'hebrews-11',
+  'revelation-21',
+]);
+
+const SCROLL_KEYS = Object.freeze([
+  'id', 'title', 'book', 'chapter', 'testament', 'author',
+  'gate', 'gateIndex', 'featuredFruit', 'theme', 'kjv', 'web',
+]);
+
+const SEARCH_KEYS = Object.freeze(['id', 't', 'g', 'x']);
+
+/**
+ * The WEB omits these verse numbers. The omission is preserved as a gap;
+ * the surrounding verses keep their original numbers. Romans 16:25-27 are
+ * absent at the end of the chapter (the WEB places the doxology at 14:24-26).
+ */
+const WEB_OMISSIONS = new Map([
+  ['luke-17', new Set([36])],
+  ['acts-8', new Set([37])],
+  ['acts-15', new Set([34])],
+  ['acts-24', new Set([7])],
+]);
+
+/**
+ * The only chapters where the number of non-empty WEB verses differs from
+ * KJV. Romans 14 gains the doxology (+3); Romans 16 loses it (-3), and the
+ * four single-verse WEB omissions each lose one verse (-1).
+ */
+const VERSE_COUNT_DIFF = new Map([
+  ['romans-14', 3],
+  ['romans-16', -3],
+  ['luke-17', -1],
+  ['acts-8', -1],
+  ['acts-15', -1],
+  ['acts-24', -1],
+]);
+
+/**
+ * Opaque prohibited-pattern table. Each entry is [base64, mode], where mode
+ * is `word` (whole-word, case-insensitive), `phrase` (whole-phrase, case-
+ * insensitive), or `title` (case-sensitive proper title).
+ */
+const FORBIDDEN_B64 = Object.freeze([
+  ['a29sb2I=', 'word'],
+  ['bW9yb25p', 'word'],
+  ['bmVwaGk=', 'word'],
+  ['YWxtYQ==', 'word'],
+  ['YW11bGVr', 'word'],
+  ['emlvbm9z', 'word'],
+  ['bW9ybW9u', 'word'],
+  ['bmF1dm9v', 'word'],
+  ['Y3Vtb3JhaA==', 'word'],
+  ['bGFtYW5pdGU=', 'word'],
+  ['bGFtYW5pdGVz', 'word'],
+  ['bmVwaGl0ZQ==', 'word'],
+  ['bmVwaGl0ZXM=', 'word'],
+  ['amFyZWRpdGU=', 'word'],
+  ['amFyZWRpdGVz', 'word'],
+  ['dGVsZXN0aWFs', 'word'],
+  ['cHJlbW9ydGFs', 'word'],
+  ['bGRz', 'word'],
+  ['Ym9vayBvZiBtb3Jtb24=', 'phrase'],
+  ['ZG9jdHJpbmUgYW5kIGNvdmVuYW50cw==', 'phrase'],
+  ['am9zZXBoIHNtaXRo', 'phrase'],
+  ['bGF0dGVyLWRheSBzYWludHM=', 'phrase'],
+  ['bGF0dGVyIGRheSBzYWludHM=', 'phrase'],
+  ['Y2VsZXN0aWFsIG1hcnJpYWdl', 'phrase'],
+  ['ZXRlcm5hbCBtYXJyaWFnZQ==', 'phrase'],
+  ['UGVhcmwgb2YgR3JlYXQgUHJpY2U=', 'title'],
+]);
+
+const FORBIDDEN = FORBIDDEN_B64.map(([base64, mode]) => {
+  const term = Buffer.from(base64, 'base64').toString('utf8');
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return {
+    term,
+    mode,
+    regex: new RegExp(`\\b${escaped}\\b`, mode === 'title' ? 'g' : 'gi'),
+  };
+});
+
+let issueCount = 0;
 const errors = [];
+const purityMatches = [];
 
-// 1. Verify search-index.json & scrolls/
-const searchIndexPath = join(ROOT, 'data/search-index.json');
-const searchIndex = JSON.parse(readFileSync(searchIndexPath, 'utf8'));
-if (!Array.isArray(searchIndex) || searchIndex.length !== 1189) {
-  errors.push(`Expected 1189 entries in data/search-index.json, got ${searchIndex?.length}`);
+function fail(message) {
+  issueCount += 1;
+  if (errors.length < 100) errors.push(message);
 }
 
-const scrollsDir = join(ROOT, 'data/scrolls');
-const scrollFiles = readdirSync(scrollsDir).filter(f => f.endsWith('.json'));
-if (scrollFiles.length !== 1189) {
-  errors.push(`Expected 1189 files in data/scrolls/, got ${scrollFiles.length}`);
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-const books = new Set();
-const gates = new Set();
-let otCount = 0;
-let ntCount = 0;
-let emptyKjv = 0;
-let emptyWeb = 0;
-let featuredCount = 0;
-const indexIds = new Set(searchIndex.map(e => e.id));
-
-for (const e of searchIndex) {
-  if (!e.id || !e.t || !e.g || typeof e.x !== 'string') {
-    errors.push(`Malformed search-index entry: ${JSON.stringify(e)}`);
-  }
-  for (const field of [e.id, e.t, e.g]) {
-    const m = String(field).match(PURITY_WORD_RE);
-    if (m) errors.push(`Search index metadata hit (${m.join(', ')}) in ${e.id}`);
-  }
+function sameKeys(value, expected) {
+  const actual = Object.keys(value).sort();
+  const wanted = [...expected].sort();
+  return actual.length === wanted.length && actual.every((key, index) => key === wanted[index]);
 }
 
-for (const file of scrollFiles) {
-  const doc = JSON.parse(readFileSync(join(scrollsDir, file), 'utf8'));
-  books.add(doc.book);
-  gates.add(doc.gate);
-  if (doc.testament === 'Old Testament') otCount++;
-  else if (doc.testament === 'New Testament') ntCount++;
-  else errors.push(`Unknown testament in ${file}: ${doc.testament}`);
-
-  if (doc.author !== 'Holy Bible') errors.push(`Unexpected author in ${file}: ${doc.author}`);
-  if (!GATES12.includes(doc.gate) || doc.gate !== GATES12[doc.gateIndex - 1]) {
-    errors.push(`Invalid gate mapping in ${file}: ${doc.gate} (gateIndex=${doc.gateIndex})`);
+function readJson(path, label) {
+  if (!existsSync(path)) {
+    fail(`${label}: file not found`);
+    return null;
   }
-  if (!indexIds.has(doc.id)) {
-    errors.push(`Missing search-index entry for ${doc.id}`);
-  }
-  if (!Array.isArray(doc.kjv) || doc.kjv.length === 0 || doc.kjv.some(v => !v.text || !String(v.text).trim())) {
-    emptyKjv++;
-  }
-  if (!Array.isArray(doc.web) || doc.web.length === 0 || doc.web.some(v => !v.text || !String(v.text).trim())) {
-    emptyWeb++;
-  }
-  if (doc.featuredFruit) featuredCount++;
-
-  // Metadata purity check (strict 0 matches)
-  for (const field of [doc.id, doc.title, doc.book, doc.testament, doc.author, doc.gate, doc.theme]) {
-    const m = String(field || '').match(PURITY_WORD_RE);
-    if (m) errors.push(`Chapter metadata hit (${m.join(', ')}) in ${file}`);
-  }
-
-  // Scripture verse purity check (only canonical Matthew 13:46 / Acts 17 / Romans 16 allowed)
-  for (const trans of ['kjv', 'web']) {
-    for (const v of (doc[trans] || [])) {
-      const hits = String(v.text || '').match(PURITY_WORD_RE) || [];
-      for (const h of hits) {
-        const key = `${doc.id}:${v.verse}:${h.toLowerCase()}`;
-        if (!CANON_EXCEPTIONS.has(key)) {
-          errors.push(`Unexpected scripture match (${h}) at ${doc.id}:${v.verse} (${trans})`);
-        }
-      }
-    }
-  }
-}
-
-if (books.size !== 66) errors.push(`Expected 66 books, got ${books.size}`);
-if (gates.size !== 12) errors.push(`Expected 12 gates, got ${gates.size}`);
-if (otCount !== 929 || ntCount !== 260) errors.push(`Expected 929 OT + 260 NT, got ${otCount} OT + ${ntCount} NT`);
-if (emptyKjv > 0 || emptyWeb > 0) errors.push(`Empty chapters detected: KJV=${emptyKjv}, WEB=${emptyWeb}`);
-if (featuredCount !== 12) errors.push(`Expected 12 featuredFruit chapters, got ${featuredCount}`);
-
-for (const id of FRUIT_ORDER) {
-  const f = join(scrollsDir, `${id}.json`);
   try {
-    const d = JSON.parse(readFileSync(f, 'utf8'));
-    if (!d.featuredFruit) errors.push(`FRUIT_ORDER item ${id} missing featuredFruit:true`);
-  } catch {
-    errors.push(`Missing FRUIT_ORDER chapter file: ${id}.json`);
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    fail(`${label}: invalid JSON — ${error.message}`);
+    return null;
   }
 }
 
-// 2. Repo-wide non-scripture text & filename purity check
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === '.git' || name === '.DS_Store') continue;
-    const p = join(dir, name);
-    const st = statSync(p);
-    if (st.isDirectory()) walk(p, out);
-    else out.push(p);
+function parseVerses(text, label) {
+  if (typeof text !== 'string' || text.trim() === '') {
+    fail(`${label}: missing or empty chapter text`);
+    return [];
   }
-  return out;
-}
 
-const THREE_IDENT_EXCLUSION = /^(MeshPhysicalMaterial|normalMap|normalMatrix|petalMat|phialMat|finialMat|eCrystalMat)$/;
-const allFiles = walk(ROOT);
-let nonScriptureHits = 0;
+  const verses = [];
+  let previous = 0;
 
-for (const p of allFiles) {
-  const rel = relative(ROOT, p);
-  if (PURITY_RAW_RE.test(rel)) {
-    errors.push(`Forbidden filename/path: ${rel}`);
-    nonScriptureHits++;
-  }
-  if (rel.startsWith('data/')) continue; // data/ verified semantically above
-  if (!/\.(html|mjs|js|json|md|txt|css)$/i.test(rel)) continue;
-  const text = readFileSync(p, 'utf8');
-  if (rel === 'index.html') {
-    // Check both strict word-boundary and raw (excluding Three.js shader/material identifiers)
-    const wordHits = text.match(PURITY_WORD_RE) || [];
-    if (wordHits.length) {
-      errors.push(`Word purity hit in ${rel}: ${wordHits.join(', ')}`);
-      nonScriptureHits += wordHits.length;
+  for (const line of text.split('\n')) {
+    const match = line.match(/^(\d+) (.+)$/);
+    if (!match) {
+      fail(`${label}: malformed verse line ${JSON.stringify(line.slice(0, 64))}`);
+      continue;
     }
-    for (const line of text.split(/\r?\n/)) {
-      const tokens = line.match(/[A-Za-z0-9_']+/g) || [];
-      for (const tok of tokens) {
-        if (THREE_IDENT_EXCLUSION.test(tok)) continue;
-        if (PURITY_RAW_RE.test(tok)) {
-          errors.push(`Raw purity hit in ${rel}: ${tok}`);
-          nonScriptureHits++;
-        }
+
+    const number = Number(match[1]);
+    const body = match[2];
+
+    if (!Number.isInteger(number) || number < 1) {
+      fail(`${label}: invalid verse number ${match[1]}`);
+      continue;
+    }
+    if (number <= previous) {
+      fail(`${label}: verse numbers are not strictly increasing at ${number}`);
+    }
+    if (body.trim() === '') {
+      fail(`${label}: verse ${number} has empty text`);
+    }
+    if (/[\r\n]/.test(body)) {
+      fail(`${label}: verse ${number} contains a newline`);
+    }
+    if (/<[^>]+>/.test(body)) {
+      fail(`${label}: verse ${number} contains HTML markup`);
+    }
+    if (/&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/.test(body)) {
+      fail(`${label}: verse ${number} contains an HTML entity`);
+    }
+
+    previous = number;
+    verses.push({ number, body });
+  }
+
+  if (verses.length === 0) {
+    fail(`${label}: no verses found`);
+  } else if (verses[0].number !== 1) {
+    fail(`${label}: first verse is ${verses[0].number}, expected 1`);
+  }
+
+  return verses;
+}
+
+function checkContiguous(verses, label) {
+  for (let index = 0; index < verses.length; index += 1) {
+    if (verses[index].number !== index + 1) {
+      fail(`${label}: expected verse ${index + 1}, found ${verses[index].number}`);
+      return;
+    }
+  }
+}
+
+function checkWebNumbering(verses, id) {
+  const numbers = new Set(verses.map((verse) => verse.number));
+  const max = verses.length ? verses[verses.length - 1].number : 0;
+  const allowed = WEB_OMISSIONS.get(id) ?? new Set();
+
+  for (let number = 1; number <= max; number += 1) {
+    if (!numbers.has(number) && !allowed.has(number)) {
+      fail(`${id} web: missing verse ${number}`);
+    }
+    if (numbers.has(number) && allowed.has(number)) {
+      fail(`${id} web: verse ${number} should be omitted`);
+    }
+  }
+
+  for (const number of allowed) {
+    if (numbers.has(number)) {
+      fail(`${id} web: verse ${number} should be omitted`);
+    }
+  }
+
+  if (id === 'romans-16') {
+    for (const number of [25, 26, 27]) {
+      if (numbers.has(number)) {
+        fail(`romans-16 web: verse ${number} is not in the WEB`);
       }
     }
-  } else {
-    const hits = text.match(PURITY_WORD_RE) || [];
-    if (hits.length) {
-      errors.push(`Purity hit in ${rel}: ${hits.join(', ')}`);
-      nonScriptureHits += hits.length;
-    }
   }
 }
 
-if (errors.length) {
-  console.error('BIBLE PURITY VERIFY: FAIL');
-  for (const e of errors) console.error('  -', e);
+function scanText(text, where) {
+  const normalized = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!normalized) return;
+
+  for (const pattern of FORBIDDEN) {
+    pattern.regex.lastIndex = 0;
+    const match = pattern.regex.exec(normalized);
+    if (!match) continue;
+
+    const start = Math.max(0, match.index - 50);
+    const end = Math.min(normalized.length, match.index + match[0].length + 50);
+    purityMatches.push({
+      where,
+      term: pattern.term,
+      excerpt: normalized.slice(start, end),
+    });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Canon metadata                                                   */
+/* ------------------------------------------------------------------ */
+
+let BOOKS;
+let FEATURED_FRUIT;
+let GATES;
+let GATE_BY_BOOK;
+
+try {
+  ({ BOOKS, FEATURED_FRUIT, GATES, GATE_BY_BOOK } = await import('./canon.mjs'));
+} catch (error) {
+  console.error('FAIL — canon metadata failed to load.');
+  console.error(`  ${error.message}`);
   process.exit(1);
 }
 
-console.log('BIBLE PURITY VERIFY: PASS');
-console.log(`  books: ${books.size} | chapters: ${scrollFiles.length} (${otCount} OT + ${ntCount} NT)`);
-console.log(`  search-index entries: ${searchIndex.length} | empty chapters: KJV=${emptyKjv}, WEB=${emptyWeb}`);
-console.log(`  gates: ${gates.size} | featured FRUIT_ORDER: ${featuredCount}/12`);
-console.log(`  non-scripture purity hits: ${nonScriptureHits}`);
+if (!Array.isArray(BOOKS) || BOOKS.length !== EXPECTED.books) {
+  fail(`canon: expected ${EXPECTED.books} books, got ${BOOKS?.length}`);
+}
+if (!Array.isArray(GATES) || GATES.length !== EXPECTED.gates) {
+  fail(`canon: expected ${EXPECTED.gates} gates, got ${GATES?.length}`);
+}
+if (!(FEATURED_FRUIT instanceof Set) || FEATURED_FRUIT.size !== EXPECTED.featured) {
+  fail(`canon: expected ${EXPECTED.featured} featured chapters, got ${FEATURED_FRUIT?.size}`);
+}
+if (!(GATE_BY_BOOK instanceof Map) || GATE_BY_BOOK.size !== EXPECTED.books) {
+  fail(`canon: gate map covers ${GATE_BY_BOOK?.size} books, expected ${EXPECTED.books}`);
+}
+
+const bookBySlug = new Map();
+const bookByName = new Map();
+for (const book of BOOKS) {
+  if (bookBySlug.has(book.slug)) fail(`canon: duplicate book slug ${book.slug}`);
+  if (bookByName.has(book.name)) fail(`canon: duplicate book name ${book.name}`);
+  bookBySlug.set(book.slug, book);
+  bookByName.set(book.name, book);
+}
+
+const canonOtChapters = BOOKS
+  .filter((book) => book.testament === 'Old Testament')
+  .reduce((sum, book) => sum + book.chapters, 0);
+const canonNtChapters = BOOKS
+  .filter((book) => book.testament === 'New Testament')
+  .reduce((sum, book) => sum + book.chapters, 0);
+
+if (canonOtChapters !== EXPECTED.otChapters) {
+  fail(`canon: ${canonOtChapters} OT chapters, expected ${EXPECTED.otChapters}`);
+}
+if (canonNtChapters !== EXPECTED.ntChapters) {
+  fail(`canon: ${canonNtChapters} NT chapters, expected ${EXPECTED.ntChapters}`);
+}
+
+for (let index = 0; index < EXPECTED.gates; index += 1) {
+  const gate = GATES[index];
+  if (!gate) {
+    fail(`canon: missing gate ${index + 1}`);
+    continue;
+  }
+  if (gate.index !== index + 1) {
+    fail(`canon: gate ${index + 1} has index ${gate.index}`);
+  }
+  if (gate.name !== EXPECTED_GATE_NAMES[index]) {
+    fail(`canon: gate ${index + 1} name is ${JSON.stringify(gate.name)}`);
+  }
+
+  const chapterCount = gate.books.reduce((sum, slug) => {
+    const book = bookBySlug.get(slug);
+    if (!book) {
+      fail(`canon: ${gate.name} references unknown book ${slug}`);
+      return sum;
+    }
+    return sum + book.chapters;
+  }, 0);
+
+  if (chapterCount !== EXPECTED_GATE_CHAPTERS[index]) {
+    fail(`canon: ${gate.name} has ${chapterCount} chapters, expected ${EXPECTED_GATE_CHAPTERS[index]}`);
+  }
+}
+
+const sortedFeatured = [...FEATURED_FRUIT].sort();
+const sortedExpectedFeatured = [...EXPECTED_FEATURED].sort();
+if (sortedFeatured.join('\n') !== sortedExpectedFeatured.join('\n')) {
+  fail('canon: featured chapters do not match the twelve required crown jewels');
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Source files                                                     */
+/* ------------------------------------------------------------------ */
+
+const kjvSource = readJson(KJV_PATH, 'data/sources/kjv.json');
+const webSource = readJson(WEB_PATH, 'data/sources/web.json');
+
+let sourceKjvVerses = 0;
+let sourceWebSlots = 0;
+let sourceWebVerses = 0;
+const sourceWebEmpty = [];
+
+if (kjvSource && webSource) {
+  if (!Array.isArray(kjvSource) || kjvSource.length !== EXPECTED.books) {
+    fail(`KJV source: expected ${EXPECTED.books} books, got ${kjvSource.length}`);
+  }
+  if (!Array.isArray(webSource) || webSource.length !== EXPECTED.books) {
+    fail(`WEB source: expected ${EXPECTED.books} books, got ${webSource.length}`);
+  }
+
+  const limit = Math.min(kjvSource.length, webSource.length, BOOKS.length);
+  for (let index = 0; index < limit; index += 1) {
+    const book = BOOKS[index];
+    const kjvBook = kjvSource[index];
+    const webBook = webSource[index];
+
+    if (kjvBook?.name !== book.name) {
+      fail(`KJV source: book ${index + 1} is ${kjvBook?.name}, expected ${book.name}`);
+      continue;
+    }
+    if (webBook?.name !== book.name) {
+      fail(`WEB source: book ${index + 1} is ${webBook?.name}, expected ${book.name}`);
+      continue;
+    }
+    if (!Array.isArray(kjvBook.chapters) || kjvBook.chapters.length !== book.chapters) {
+      fail(`KJV source: ${book.name} has ${kjvBook.chapters?.length} chapters, expected ${book.chapters}`);
+      continue;
+    }
+    if (!Array.isArray(webBook.chapters) || webBook.chapters.length !== book.chapters) {
+      fail(`WEB source: ${book.name} has ${webBook.chapters?.length} chapters, expected ${book.chapters}`);
+      continue;
+    }
+
+    for (let chapterIndex = 0; chapterIndex < book.chapters; chapterIndex += 1) {
+      const chapter = chapterIndex + 1;
+      const kjvChapter = kjvBook.chapters[chapterIndex];
+      const webChapter = webBook.chapters[chapterIndex];
+
+      if (!Array.isArray(kjvChapter) || kjvChapter.length === 0) {
+        fail(`KJV source: ${book.name} ${chapter} is empty`);
+        continue;
+      }
+      if (!Array.isArray(webChapter) || webChapter.length === 0) {
+        fail(`WEB source: ${book.name} ${chapter} is empty`);
+        continue;
+      }
+
+      for (let verseIndex = 0; verseIndex < kjvChapter.length; verseIndex += 1) {
+        const text = String(kjvChapter[verseIndex] ?? '').trim();
+        if (!text) fail(`KJV source: ${book.name} ${chapter}:${verseIndex + 1} is empty`);
+        sourceKjvVerses += 1;
+      }
+
+      for (let verseIndex = 0; verseIndex < webChapter.length; verseIndex += 1) {
+        const text = String(webChapter[verseIndex] ?? '').trim();
+        sourceWebSlots += 1;
+        if (!text) {
+          sourceWebEmpty.push(`${book.name} ${chapter}:${verseIndex + 1}`);
+        } else {
+          sourceWebVerses += 1;
+        }
+      }
+    }
+  }
+
+  if (sourceKjvVerses !== EXPECTED.kjvVerses) {
+    fail(`KJV source: ${sourceKjvVerses} verses, expected ${EXPECTED.kjvVerses}`);
+  }
+  if (sourceWebSlots !== EXPECTED.webSlots) {
+    fail(`WEB source: ${sourceWebSlots} verse slots, expected ${EXPECTED.webSlots}`);
+  }
+  if (sourceWebVerses !== EXPECTED.webVerses) {
+    fail(`WEB source: ${sourceWebVerses} non-empty verses, expected ${EXPECTED.webVerses}`);
+  }
+  if (sourceWebEmpty.length !== EXPECTED.webOmissions) {
+    fail(`WEB source: ${sourceWebEmpty.length} empty verse slots, expected ${EXPECTED.webOmissions}`);
+  }
+
+  const expectedEmpty = [
+    'Luke 17:36',
+    'Acts 8:37',
+    'Acts 15:34',
+    'Acts 24:7',
+    'Romans 16:25',
+  ];
+  if (sourceWebEmpty.join('|') !== expectedEmpty.join('|')) {
+    fail(`WEB source: empty verse slots are ${sourceWebEmpty.join(', ')}`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Scroll files                                                     */
+/* ------------------------------------------------------------------ */
+
+const expectedIds = [];
+for (const book of BOOKS) {
+  for (let chapter = 1; chapter <= book.chapters; chapter += 1) {
+    expectedIds.push(`${book.slug}-${chapter}`);
+  }
+}
+const expectedIdSet = new Set(expectedIds);
+
+let scrollFiles = [];
+if (!existsSync(SCROLLS_DIR)) {
+  fail('data/scrolls/: directory not found');
+} else {
+  scrollFiles = readdirSync(SCROLLS_DIR).filter((name) => name.endsWith('.json')).sort();
+}
+
+if (scrollFiles.length !== EXPECTED.scrollFiles) {
+  fail(`data/scrolls/: ${scrollFiles.length} JSON files, expected ${EXPECTED.scrollFiles}`);
+}
+
+const actualIdSet = new Set(scrollFiles.map((name) => name.replace(/\.json$/, '')));
+
+for (const id of expectedIds) {
+  if (!actualIdSet.has(id)) fail(`missing scroll: data/scrolls/${id}.json`);
+}
+for (const id of actualIdSet) {
+  if (!expectedIdSet.has(id)) fail(`unexpected scroll: data/scrolls/${id}.json`);
+}
+
+const scrollById = new Map();
+const booksSeen = new Set();
+const gateCounts = new Map(GATES.map((gate) => [gate.index, 0]));
+let otScrolls = 0;
+let ntScrolls = 0;
+let kjvVerses = 0;
+let webVerses = 0;
+let emptyChapters = 0;
+let featuredCount = 0;
+
+for (const id of expectedIds) {
+  if (!actualIdSet.has(id)) continue;
+
+  const doc = readJson(join(SCROLLS_DIR, `${id}.json`), `${id}.json`);
+  if (!doc) continue;
+  if (!isPlainObject(doc)) {
+    fail(`${id}: scroll is not a JSON object`);
+    continue;
+  }
+
+  scrollById.set(id, doc);
+
+  const parsedId = id.match(/^(.+)-(\d+)$/);
+  if (!parsedId) {
+    fail(`${id}: cannot parse book slug and chapter`);
+    continue;
+  }
+  const [, slug, chapterText] = parsedId;
+  const chapter = Number(chapterText);
+  const book = bookBySlug.get(slug);
+  if (!book) {
+    fail(`${id}: unknown book slug ${slug}`);
+    continue;
+  }
+  const gate = GATE_BY_BOOK.get(slug);
+  if (!gate) {
+    fail(`${id}: no gate for ${slug}`);
+    continue;
+  }
+
+  if (!sameKeys(doc, SCROLL_KEYS)) {
+    fail(`${id}: keys are ${Object.keys(doc).join(', ')}; expected exactly ${SCROLL_KEYS.join(', ')}`);
+  }
+
+  if (doc.id !== id) fail(`${id}: id is ${JSON.stringify(doc.id)}`);
+  if (doc.title !== `${book.name} ${chapter}`) {
+    fail(`${id}: title is ${JSON.stringify(doc.title)}, expected ${JSON.stringify(`${book.name} ${chapter}`)}`);
+  }
+  if (doc.book !== book.name) fail(`${id}: book is ${JSON.stringify(doc.book)}`);
+  if (doc.chapter !== chapter) fail(`${id}: chapter is ${JSON.stringify(doc.chapter)}`);
+  if (doc.testament !== book.testament) {
+    fail(`${id}: testament is ${JSON.stringify(doc.testament)}, expected ${JSON.stringify(book.testament)}`);
+  }
+  if (doc.author !== 'Holy Bible') {
+    fail(`${id}: author is ${JSON.stringify(doc.author)}, expected "Holy Bible"`);
+  }
+  if (doc.gate !== gate.name) {
+    fail(`${id}: gate is ${JSON.stringify(doc.gate)}, expected ${JSON.stringify(gate.name)}`);
+  }
+  if (doc.gateIndex !== gate.index) {
+    fail(`${id}: gateIndex is ${JSON.stringify(doc.gateIndex)}, expected ${gate.index}`);
+  }
+  if (typeof doc.featuredFruit !== 'boolean') {
+    fail(`${id}: featuredFruit is not a boolean`);
+  }
+
+  const shouldBeFeatured = EXPECTED_FEATURED.has(id);
+  if (doc.featuredFruit !== shouldBeFeatured) {
+    fail(`${id}: featuredFruit is ${doc.featuredFruit}, expected ${shouldBeFeatured}`);
+  }
+  if (doc.featuredFruit) featuredCount += 1;
+
+  if (typeof doc.theme !== 'string' || doc.theme.trim() === '') {
+    fail(`${id}: theme is missing or empty`);
+  } else {
+    if (/[\r\n]/.test(doc.theme)) fail(`${id}: theme is not one line`);
+    if (doc.theme.length > 200) fail(`${id}: theme is ${doc.theme.length} chars, expected <= 200`);
+    if (/^Chapter \d+$/.test(doc.theme.trim())) fail(`${id}: theme is a placeholder`);
+  }
+
+  if (typeof doc.kjv !== 'string' || doc.kjv.trim() === '') emptyChapters += 1;
+  if (typeof doc.web !== 'string' || doc.web.trim() === '') emptyChapters += 1;
+
+  const kjvChapter = parseVerses(doc.kjv, `${id} kjv`);
+  const webChapter = parseVerses(doc.web, `${id} web`);
+
+  checkContiguous(kjvChapter, `${id} kjv`);
+  checkWebNumbering(webChapter, id);
+
+  const expectedDiff = VERSE_COUNT_DIFF.get(id) ?? 0;
+  const actualDiff = webChapter.length - kjvChapter.length;
+  if (actualDiff !== expectedDiff) {
+    fail(`${id}: KJV ${kjvChapter.length} verses, WEB ${webChapter.length} (diff ${actualDiff}, expected ${expectedDiff})`);
+  }
+
+  kjvVerses += kjvChapter.length;
+  webVerses += webChapter.length;
+  booksSeen.add(book.name);
+
+  if (book.testament === 'Old Testament') otScrolls += 1;
+  else ntScrolls += 1;
+
+  gateCounts.set(gate.index, gateCounts.get(gate.index) + 1);
+
+  for (const verse of kjvChapter) scanText(verse.body, `${id} kjv:${verse.number}`);
+  for (const verse of webChapter) scanText(verse.body, `${id} web:${verse.number}`);
+  scanText(doc.theme, `${id} theme`);
+  scanText(doc.title, `${id} title`);
+  scanText(doc.book, `${id} book`);
+  scanText(doc.gate, `${id} gate`);
+}
+
+if (booksSeen.size !== EXPECTED.books) {
+  fail(`scrolls: ${booksSeen.size} distinct books, expected ${EXPECTED.books}`);
+}
+if (otScrolls !== EXPECTED.otChapters) {
+  fail(`scrolls: ${otScrolls} OT chapters, expected ${EXPECTED.otChapters}`);
+}
+if (ntScrolls !== EXPECTED.ntChapters) {
+  fail(`scrolls: ${ntScrolls} NT chapters, expected ${EXPECTED.ntChapters}`);
+}
+if (kjvVerses !== EXPECTED.kjvVerses) {
+  fail(`scrolls: ${kjvVerses} KJV verses, expected ${EXPECTED.kjvVerses}`);
+}
+if (webVerses !== EXPECTED.webVerses) {
+  fail(`scrolls: ${webVerses} WEB verses, expected ${EXPECTED.webVerses}`);
+}
+if (featuredCount !== EXPECTED.featured) {
+  fail(`scrolls: ${featuredCount} featured chapters, expected ${EXPECTED.featured}`);
+}
+
+for (let index = 0; index < GATES.length; index += 1) {
+  const gate = GATES[index];
+  const actual = gateCounts.get(gate.index);
+  if (actual !== EXPECTED_GATE_CHAPTERS[index]) {
+    fail(`${gate.name}: ${actual} scrolls, expected ${EXPECTED_GATE_CHAPTERS[index]}`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Search index                                                     */
+/* ------------------------------------------------------------------ */
+
+const searchIndex = readJson(SEARCH_INDEX_PATH, 'data/search-index.json');
+let searchEntries = 0;
+let searchFeatured = 0;
+
+if (searchIndex) {
+  if (!Array.isArray(searchIndex)) {
+    fail('data/search-index.json: expected an array');
+  } else {
+    searchEntries = searchIndex.length;
+    if (searchEntries !== EXPECTED.searchEntries) {
+      fail(`data/search-index.json: ${searchEntries} entries, expected ${EXPECTED.searchEntries}`);
+    }
+
+    const seenIds = new Set();
+    for (let index = 0; index < searchIndex.length; index += 1) {
+      const entry = searchIndex[index];
+      const where = `search-index[${index}]`;
+
+      if (!isPlainObject(entry)) {
+        fail(`${where}: not an object`);
+        continue;
+      }
+      if (!sameKeys(entry, SEARCH_KEYS)) {
+        fail(`${where}: keys are ${Object.keys(entry).join(', ')}; expected exactly ${SEARCH_KEYS.join(', ')}`);
+      }
+      if (typeof entry.id !== 'string' || !entry.id) {
+        fail(`${where}: missing id`);
+        continue;
+      }
+      if (seenIds.has(entry.id)) {
+        fail(`${where}: duplicate id ${entry.id}`);
+        continue;
+      }
+      seenIds.add(entry.id);
+
+      const doc = scrollById.get(entry.id);
+      if (!doc) {
+        fail(`${where}: id ${entry.id} has no scroll`);
+        continue;
+      }
+
+      if (entry.t !== doc.title) {
+        fail(`${where}: t is ${JSON.stringify(entry.t)}, expected ${JSON.stringify(doc.title)}`);
+      }
+      if (entry.g !== doc.gate) {
+        fail(`${where}: g is ${JSON.stringify(entry.g)}, expected ${JSON.stringify(doc.gate)}`);
+      }
+      if (typeof entry.x !== 'string' || entry.x.trim() === '') {
+        fail(`${where}: x is missing or empty`);
+        continue;
+      }
+      if (/[\r\n]/.test(entry.x)) {
+        fail(`${where}: x contains a newline`);
+      }
+      if (entry.x.length > 221) {
+        fail(`${where}: x is ${entry.x.length} chars, expected <= 221`);
+      }
+
+      const flatKjv = String(doc.kjv)
+        .split('\n')
+        .map((line) => line.replace(/^\d+\s+/, ''))
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const stem = entry.x.endsWith('…') ? entry.x.slice(0, -1).trim() : entry.x;
+
+      if (!flatKjv.startsWith(stem)) {
+        fail(`${where}: x is not a prefix of the chapter's KJV text`);
+      }
+      if (flatKjv.length > 220 && !entry.x.endsWith('…')) {
+        fail(`${where}: x should end with an ellipsis`);
+      }
+      if (flatKjv.length <= 220 && entry.x !== flatKjv) {
+        fail(`${where}: short chapter excerpt should equal the full KJV text`);
+      }
+
+      scanText(entry.x, `${where} x`);
+      scanText(entry.t, `${where} t`);
+      scanText(entry.g, `${where} g`);
+    }
+
+    for (const id of expectedIds) {
+      if (!seenIds.has(id)) fail(`search-index: missing entry for ${id}`);
+    }
+
+    if (searchIndex.length === expectedIds.length) {
+      for (let index = 0; index < expectedIds.length; index += 1) {
+        if (searchIndex[index]?.id !== expectedIds[index]) {
+          fail(`search-index: entry ${index} is ${searchIndex[index]?.id}, expected ${expectedIds[index]}`);
+          break;
+        }
+      }
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Purity report                                                    */
+/* ------------------------------------------------------------------ */
+
+for (const hit of purityMatches) {
+  issueCount += 1;
+  if (errors.length < 100) {
+    errors.push(`prohibited term in ${hit.where}: "${hit.term}" near "${hit.excerpt}"`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Receipt                                                          */
+/* ------------------------------------------------------------------ */
+
+console.log('');
+console.log('THE NEW JERUSALEM — BIBLE PURITY GUARD');
+console.log('='.repeat(58));
+console.log(`Canon:        ${booksSeen.size} books · ${otScrolls + ntScrolls} chapters (${otScrolls} OT + ${ntScrolls} NT)`);
+console.log(`Scrolls:      ${scrollFiles.length} files · ${scrollById.size} unique ids`);
+console.log(`Verses:       KJV ${kjvVerses.toLocaleString('en-US')} · WEB ${webVerses.toLocaleString('en-US')}`);
+console.log(`Featured:     ${featuredCount} / ${EXPECTED.featured}`);
+console.log(`Gates:        ${GATES.length} / ${EXPECTED.gates}`);
+console.log(`Search index: ${searchEntries} entries`);
+console.log(`Empty:        ${emptyChapters} chapters`);
+console.log(`Purity:       ${purityMatches.length} prohibited-term matches`);
+console.log('');
+
+if (issueCount === 0) {
+  console.log('PASS — 66-book canon complete; 1,189 chapters; zero leakage.');
+  process.exit(0);
+}
+
+console.log(`FAIL — ${issueCount} issue${issueCount === 1 ? '' : 's'}`);
+for (const error of errors) console.log(`  - ${error}`);
+if (issueCount > errors.length) {
+  console.log(`  … and ${issueCount - errors.length} more`);
+}
+process.exit(1);

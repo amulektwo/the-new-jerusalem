@@ -1,1 +1,14 @@
-{"id":"psalms-93","title":"Psalms 93","book":"Psalms","chapter":93,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"The LORD reigneth, he is clothed with majesty; the LORD is clothed with strength, wherewith he hath girded himself: the world also is stablished, that it cannot be moved."},{"verse":2,"text":"Thy throne is established of old: thou art from everlasting."},{"verse":3,"text":"The floods have lifted up, O LORD , the floods have lifted up their voice; the floods lift up their waves."},{"verse":4,"text":"The LORD on high is mightier than the noise of many waters, yea, than the mighty waves of the sea."},{"verse":5,"text":"Thy testimonies are very sure: holiness becometh thine house, O LORD , for ever."}],"web":[{"verse":1,"text":"Yahweh reigns! He is clothed with majesty! Yahweh is armed with strength. The world also is established. It can’t be moved."},{"verse":2,"text":"Your throne is established from long ago. You are from everlasting."},{"verse":3,"text":"The floods have lifted up, Yahweh, the floods have lifted up their voice. The floods lift up their waves."},{"verse":4,"text":"Above the voices of many waters, the mighty breakers of the sea, Yahweh on high is mighty."},{"verse":5,"text":"Your statutes stand firm. Holiness adorns your house, Yahweh, forever more."}]}
+{
+  "id": "psalms-93",
+  "title": "Psalms 93",
+  "book": "Psalms",
+  "chapter": 93,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "The LORD reigneth, he is clothed with majesty; the LORD is clothed with strength…",
+  "kjv": "1 The LORD reigneth, he is clothed with majesty; the LORD is clothed with strength, wherewith he hath girded himself: the world also is stablished, that it cannot be moved.\n2 Thy throne is established of old: thou art from everlasting.\n3 The floods have lifted up, O LORD, the floods have lifted up their voice; the floods lift up their waves.\n4 The LORD on high is mightier than the noise of many waters, yea, than the mighty waves of the sea.\n5 Thy testimonies are very sure: holiness becometh thine house, O LORD, for ever.",
+  "web": "1 Yahweh reigns! He is clothed with majesty! Yahweh is armed with strength. The world also is established. It can’t be moved.\n2 Your throne is established from long ago. You are from everlasting.\n3 The floods have lifted up, Yahweh, the floods have lifted up their voice. The floods lift up their waves.\n4 Above the voices of many waters, the mighty breakers of the sea, Yahweh on high is mighty.\n5 Your statutes stand firm. Holiness adorns your house, Yahweh, forever more."
+}

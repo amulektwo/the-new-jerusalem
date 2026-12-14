@@ -1,1 +1,14 @@
-{"id":"psalms-133","title":"Psalms 133","book":"Psalms","chapter":133,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Behold, how good and how pleasant it is for brethren to dwell together in unity!"},{"verse":2,"text":"It is like the precious ointment upon the head, that ran down upon the beard, even Aaron’s beard: that went down to the skirts of his garments;"},{"verse":3,"text":"As the dew of Hermon, and as the dew that descended upon the mountains of Zion: for there the LORD commanded the blessing, even life for evermore."}],"web":[{"verse":1,"text":"See how good and how pleasant it is for brothers to live together in unity!"},{"verse":2,"text":"It is like the precious oil on the head, that ran down on the beard, even Aaron’s beard, that came down on the edge of his robes,"},{"verse":3,"text":"like the dew of Hermon, that comes down on the hills of Zion; for there Yahweh gives the blessing, even life forever more."}]}
+{
+  "id": "psalms-133",
+  "title": "Psalms 133",
+  "book": "Psalms",
+  "chapter": 133,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "How good and how pleasant it is for brethren to dwell together in unity",
+  "kjv": "1 Behold, how good and how pleasant it is for brethren to dwell together in unity!\n2 It is like the precious ointment upon the head, that ran down upon the beard, even Aaron’s beard: that went down to the skirts of his garments;\n3 As the dew of Hermon, and as the dew that descended upon the mountains of Zion: for there the LORD commanded the blessing, even life for evermore.",
+  "web": "1 See how good and how pleasant it is for brothers to live together in unity!\n2 It is like the precious oil on the head, that ran down on the beard, even Aaron’s beard, that came down on the edge of his robes,\n3 like the dew of Hermon, that comes down on the hills of Zion; for there Yahweh gives the blessing, even life forever more."
+}

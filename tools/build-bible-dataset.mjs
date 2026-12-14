@@ -1,125 +1,313 @@
 #!/usr/bin/env node
 /**
- * Builds the 66-book, 1,189-chapter static Bible dataset (KJV + WEB)
- * for The New Jerusalem 3D Bible Experience.
+ * THE NEW JERUSALEM — Bible dataset builder.
+ *
+ * Reads the public-domain KJV and WEB sources in data/sources/ and writes:
+ *
+ *   data/scrolls/<book-slug>-<chapter>.json   (1,189 files)
+ *   data/search-index.json                    (1,189 entries)
+ *
+ * Scroll schema — exactly these twelve keys:
+ *
+ *   id, title, book, chapter, testament, author, gate, gateIndex,
+ *   featuredFruit, theme, kjv, web
+ *
+ * `kjv` and `web` are verse-numbered chapter text:
+ *
+ *   1 In the beginning...
+ *   2 And the earth...
+ *
+ * WEB verse numbers are preserved from the source. Where the WEB omits a
+ * verse (Luke 17:36; Acts 8:37; Acts 15:34; Acts 24:7; Romans 16:25-27),
+ * the line is omitted without renumbering the verses around it.
+ *
+ * The build is deterministic: no timestamps, no network, no random values.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  BOOKS,
+  FEATURED_FRUIT,
+  GATES,
+  GATE_BY_BOOK,
+} from './canon.mjs';
+import { makeTheme } from './themes.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const KJV_PATH = join(ROOT, 'data/sources/kjv.json');
 const WEB_PATH = join(ROOT, 'data/sources/web.json');
 const SCROLLS_DIR = join(ROOT, 'data/scrolls');
 const SEARCH_INDEX_PATH = join(ROOT, 'data/search-index.json');
 
-const GATES = [
-  { index: 1, label: 'Gate 1: Genesis & Exodus', books: ['Genesis', 'Exodus'] },
-  { index: 2, label: 'Gate 2: Leviticus, Numbers & Deuteronomy', books: ['Leviticus', 'Numbers', 'Deuteronomy'] },
-  { index: 3, label: 'Gate 3: Joshua, Judges, Ruth, 1-2 Samuel & 1 Kings', books: ['Joshua', 'Judges', 'Ruth', '1 Samuel', '2 Samuel', '1 Kings'] },
-  { index: 4, label: 'Gate 4: 2 Kings, 1-2 Chronicles, Ezra, Nehemiah & Esther', books: ['2 Kings', '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther'] },
-  { index: 5, label: 'Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon', books: ['Job', 'Psalms', 'Proverbs', 'Ecclesiastes', 'Song of Solomon'] },
-  { index: 6, label: 'Gate 6: Isaiah & Jeremiah', books: ['Isaiah', 'Jeremiah'] },
-  { index: 7, label: 'Gate 7: Lamentations, Ezekiel & Daniel', books: ['Lamentations', 'Ezekiel', 'Daniel'] },
-  { index: 8, label: 'Gate 8: Minor Prophets (Hosea-Malachi)', books: ['Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi'] },
-  { index: 9, label: 'Gate 9: The Gospels (Matthew, Mark, Luke & John)', books: ['Matthew', 'Mark', 'Luke', 'John'] },
-  { index: 10, label: 'Gate 10: Acts, Romans & 1-2 Corinthians', books: ['Acts', 'Romans', '1 Corinthians', '2 Corinthians'] },
-  { index: 11, label: "Gate 11: Paul's Epistles & General Letters (Galatians-Jude)", books: ['Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon', 'Hebrews', 'James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John', 'Jude'] },
-  { index: 12, label: 'Gate 12: Revelation & Promises of Heaven', books: ['Revelation'] },
-];
-
-const BOOK_TO_GATE = new Map();
-for (const g of GATES) {
-  for (const b of g.books) BOOK_TO_GATE.set(b, g);
-}
-
-const FEATURED_THEMES = {
-  'genesis-1': 'In the Beginning: The Creation of Heaven and Earth',
-  'psalms-23': 'The Lord Is My Shepherd',
-  'psalms-91': 'Dwelling in the Secret Place of the Most High',
-  'proverbs-3': 'Trust in the Lord with All Thine Heart',
-  'isaiah-53': 'The Suffering Servant Who Bore Our Griefs',
-  'matthew-5': 'The Sermon on the Mount & The Beatitudes',
-  'john-1': 'The Word Made Flesh',
-  'john-3': "Born Again & God's Love for the World",
-  'romans-8': 'More Than Conquerors Through Christ',
-  '1-corinthians-13': 'The More Excellent Way of Love',
-  'hebrews-11': 'By Faith: The Cloud of Witnesses',
-  'revelation-21': 'The New Heaven, New Earth & New Jerusalem',
+const EXPECTED = {
+  books: 66,
+  chapters: 1189,
+  otChapters: 929,
+  ntChapters: 260,
+  kjvVerses: 31102,
+  webVerses: 31098,
+  featured: 12,
+  gates: 12,
 };
 
-const kjvBooks = JSON.parse(readFileSync(KJV_PATH, 'utf8'));
-const webBooks = JSON.parse(readFileSync(WEB_PATH, 'utf8'));
+const GATE_CHAPTER_COUNTS = new Map([
+  [1, 90],
+  [2, 97],
+  [3, 126],
+  [4, 123],
+  [5, 243],
+  [6, 118],
+  [7, 65],
+  [8, 67],
+  [9, 89],
+  [10, 73],
+  [11, 76],
+  [12, 22],
+]);
 
-if (kjvBooks.length !== 66 || webBooks.length !== 66) {
-  throw new Error(`Expected 66 books; got KJV=${kjvBooks.length}, WEB=${webBooks.length}`);
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
 }
+
+/**
+ * Both public-domain source files carry occasional whitespace artifacts
+ * (most visibly the KJV's space before commas and full stops). This only
+ * normalizes spacing; it never changes a word of Scripture.
+ */
+function normalizeText(value) {
+  return String(value ?? '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s+\)/g, ')')
+    .replace(/\(\s+/g, '(');
+}
+
+/**
+ * The WEB HTML source additionally uses curly quotation marks. Remove a
+ * stray space inside those marks, while leaving every word untouched.
+ */
+function normalizeWebText(value) {
+  return normalizeText(value)
+    .replace(/\s+([”’])/g, '$1')
+    .replace(/([“‘])\s+/g, '$1');
+}
+
+function assertCleanVerse(text, where) {
+  assert(text.length > 0, `${where}: empty verse text`);
+  assert(!/[\r\n]/.test(text), `${where}: embedded newline`);
+  assert(!/<[^>]+>/.test(text), `${where}: HTML markup leaked into verse`);
+  assert(
+    !/&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/.test(text),
+    `${where}: HTML entity leaked into verse`,
+  );
+}
+
+/**
+ * Turn a source chapter array into verse-numbered text. The array index is
+ * the verse number; an empty string means that verse is absent in this
+ * translation and is skipped without shifting the following verses.
+ */
+function verseText(verses, { web = false, where = '' } = {}) {
+  const lines = [];
+  for (let index = 0; index < verses.length; index += 1) {
+    const verse = index + 1;
+    const raw = verses[index];
+    if (raw == null || raw === '') continue;
+    const text = web ? normalizeWebText(raw) : normalizeText(raw);
+    assertCleanVerse(text, `${where} ${verse}`);
+    lines.push(`${verse} ${text}`);
+  }
+  assert(lines.length > 0, `${where}: chapter has no verses`);
+  return lines.join('\n');
+}
+
+const EXCERPT_LIMIT = 220;
+
+/**
+ * First ~220 characters of the chapter's KJV text, cut on a word boundary.
+ * The ellipsis appears only when the text was actually shortened.
+ */
+function makeExcerpt(kjvText) {
+  const plain = kjvText
+    .split('\n')
+    .map((line) => line.replace(/^\d+\s+/, ''))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  assert(plain.length > 0, 'search excerpt: empty chapter');
+  if (plain.length <= EXCERPT_LIMIT) return plain;
+
+  let cut = plain.slice(0, EXCERPT_LIMIT);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace >= 120) cut = cut.slice(0, lastSpace);
+  cut = cut.replace(/[\s,;:.!?–—-]+$/u, '');
+  assert(cut.length > 0, 'search excerpt: empty cut');
+  return `${cut}…`;
+}
+
+/**
+ * macOS/iCloud can restore an older generated scroll as "<id> 2.json" while
+ * a rebuild is syncing. This directory is fully generated, so remove only
+ * conflict copies whose base name is one of this build's canonical ids.
+ */
+function removeConflictCopies(directory, canonicalIds) {
+  let removed = 0;
+  for (const name of readdirSync(directory)) {
+    if (!name.endsWith('.json')) continue;
+    const id = name.slice(0, -5);
+    if (canonicalIds.has(id)) continue;
+    const base = id.replace(/(?: \d+)+$/, '');
+    if (!canonicalIds.has(base)) continue;
+    rmSync(join(directory, name), { force: true });
+    removed += 1;
+  }
+  return removed;
+}
+
+const kjv = JSON.parse(readFileSync(KJV_PATH, 'utf8'));
+const web = JSON.parse(readFileSync(WEB_PATH, 'utf8'));
+
+assert(Array.isArray(kjv), 'KJV source must be an array');
+assert(Array.isArray(web), 'WEB source must be an array');
+assert(kjv.length === EXPECTED.books, `KJV source has ${kjv.length} books, expected ${EXPECTED.books}`);
+assert(web.length === EXPECTED.books, `WEB source has ${web.length} books, expected ${EXPECTED.books}`);
+
+for (let index = 0; index < BOOKS.length; index += 1) {
+  const book = BOOKS[index];
+  const kjvBook = kjv[index];
+  const webBook = web[index];
+
+  assert(kjvBook && kjvBook.name === book.name, `KJV book ${index + 1} is not ${book.name}`);
+  assert(webBook && webBook.name === book.name, `WEB book ${index + 1} is not ${book.name}`);
+  assert(
+    Array.isArray(kjvBook.chapters) && kjvBook.chapters.length === book.chapters,
+    `${book.name}: KJV has ${kjvBook.chapters?.length} chapters, expected ${book.chapters}`,
+  );
+  assert(
+    Array.isArray(webBook.chapters) && webBook.chapters.length === book.chapters,
+    `${book.name}: WEB has ${webBook.chapters?.length} chapters, expected ${book.chapters}`,
+  );
+}
+
+assert(GATES.length === EXPECTED.gates, `Canon has ${GATES.length} gates, expected ${EXPECTED.gates}`);
+assert(FEATURED_FRUIT.size === EXPECTED.featured, `Canon has ${FEATURED_FRUIT.size} featured chapters, expected ${EXPECTED.featured}`);
 
 rmSync(SCROLLS_DIR, { recursive: true, force: true });
 mkdirSync(SCROLLS_DIR, { recursive: true });
 
 const searchIndex = [];
-let otCount = 0;
-let ntCount = 0;
+const gateCounts = new Map(GATES.map((gate) => [gate.index, 0]));
+const featuredIds = [];
+let kjvVerseTotal = 0;
+let webVerseTotal = 0;
+let otChapters = 0;
+let ntChapters = 0;
 
-for (let bi = 0; bi < 66; bi++) {
-  const kb = kjvBooks[bi];
-  const wb = webBooks[bi];
-  if (kb.name !== wb.name || kb.chapters.length !== wb.chapters.length) {
-    throw new Error(`Book mismatch at index ${bi}: ${kb.name} (${kb.chapters.length}) vs ${wb.name} (${wb.chapters.length})`);
-  }
-  const book = kb.name;
-  const testament = bi < 39 ? 'Old Testament' : 'New Testament';
-  const gateInfo = BOOK_TO_GATE.get(book);
-  if (!gateInfo) throw new Error(`No gate mapping for book: ${book}`);
-  const gateShort = gateInfo.label.replace(/^Gate \d+:\s*/, '');
-  const slugBase = book.toLowerCase().replace(/\s+/g, '-');
+for (let bookIndex = 0; bookIndex < BOOKS.length; bookIndex += 1) {
+  const book = BOOKS[bookIndex];
+  const kjvBook = kjv[bookIndex];
+  const webBook = web[bookIndex];
+  const gate = GATE_BY_BOOK.get(book.slug);
 
-  for (let ci = 0; ci < kb.chapters.length; ci++) {
-    const chapter = ci + 1;
-    const id = `${slugBase}-${chapter}`;
-    const kjvVerses = kb.chapters[ci]
-      .map((t, vi) => ({ verse: vi + 1, text: String(t || '').trim() }))
-      .filter(v => v.text.length > 0);
-    const webVerses = wb.chapters[ci]
-      .map((t, vi) => ({ verse: vi + 1, text: String(t || '').trim() }))
-      .filter(v => v.text.length > 0);
+  assert(gate, `${book.name}: no gate assigned`);
 
-    if (!kjvVerses.length || !webVerses.length) {
-      throw new Error(`Empty chapter detected: ${id}`);
-    }
+  for (let chapterIndex = 0; chapterIndex < book.chapters; chapterIndex += 1) {
+    const chapter = chapterIndex + 1;
+    const id = `${book.slug}-${chapter}`;
+    const kjvVerses = kjvBook.chapters[chapterIndex];
+    const webVerses = webBook.chapters[chapterIndex];
 
-    const featuredFruit = Object.prototype.hasOwnProperty.call(FEATURED_THEMES, id);
-    const theme = FEATURED_THEMES[id] || `${testament} · ${gateShort}`;
+    assert(Array.isArray(kjvVerses), `${id}: missing KJV chapter`);
+    assert(Array.isArray(webVerses), `${id}: missing WEB chapter`);
+
+    const kjvText = verseText(kjvVerses, { where: `${id} KJV` });
+    const webText = verseText(webVerses, { web: true, where: `${id} WEB` });
+    const theme = makeTheme(book.slug, chapter, normalizeText(kjvVerses[0]));
+
+    assert(theme.length > 0, `${id}: empty theme`);
+    assert(!/[\r\n]/.test(theme), `${id}: theme is not one line`);
+    assert(theme.length <= 200, `${id}: theme is too long (${theme.length} chars)`);
+
+    const featuredFruit = FEATURED_FRUIT.has(id);
     const doc = {
       id,
-      title: `${book} ${chapter}`,
-      book,
+      title: `${book.name} ${chapter}`,
+      book: book.name,
       chapter,
-      testament,
+      testament: book.testament,
       author: 'Holy Bible',
-      gate: gateInfo.label,
-      gateIndex: gateInfo.index,
+      gate: gate.name,
+      gateIndex: gate.index,
       featuredFruit,
       theme,
-      kjv: kjvVerses,
-      web: webVerses,
+      kjv: kjvText,
+      web: webText,
     };
 
-    writeFileSync(join(SCROLLS_DIR, `${id}.json`), JSON.stringify(doc));
+    writeFileSync(
+      join(SCROLLS_DIR, `${id}.json`),
+      `${JSON.stringify(doc, null, 2)}\n`,
+      'utf8',
+    );
 
-    const opener = kjvVerses[0].text;
-    const excerpt = opener.length > 160 ? opener.slice(0, 157).trimEnd() + '…' : opener;
     searchIndex.push({
       id,
-      t: `${book} ${chapter}`,
-      g: gateInfo.label,
-      x: excerpt,
+      t: doc.title,
+      g: doc.gate,
+      x: makeExcerpt(kjvText),
     });
 
-    if (bi < 39) otCount++;
-    else ntCount++;
+    if (featuredFruit) featuredIds.push(id);
+    gateCounts.set(gate.index, gateCounts.get(gate.index) + 1);
+
+    if (book.testament === 'Old Testament') otChapters += 1;
+    else ntChapters += 1;
+
+    kjvVerseTotal += kjvText.split('\n').length;
+    webVerseTotal += webText.split('\n').length;
   }
 }
 
-writeFileSync(SEARCH_INDEX_PATH, JSON.stringify(searchIndex));
-console.log(`Built ${searchIndex.length} chapters (${otCount} OT + ${ntCount} NT) across 66 books and 12 gates.`);
+assert(searchIndex.length === EXPECTED.chapters, `Built ${searchIndex.length} chapters, expected ${EXPECTED.chapters}`);
+assert(otChapters === EXPECTED.otChapters, `Built ${otChapters} OT chapters, expected ${EXPECTED.otChapters}`);
+assert(ntChapters === EXPECTED.ntChapters, `Built ${ntChapters} NT chapters, expected ${EXPECTED.ntChapters}`);
+assert(kjvVerseTotal === EXPECTED.kjvVerses, `Built ${kjvVerseTotal} KJV verses, expected ${EXPECTED.kjvVerses}`);
+assert(webVerseTotal === EXPECTED.webVerses, `Built ${webVerseTotal} WEB verses, expected ${EXPECTED.webVerses}`);
+assert(featuredIds.length === EXPECTED.featured, `Built ${featuredIds.length} featured chapters, expected ${EXPECTED.featured}`);
+
+for (const gate of GATES) {
+  const actual = gateCounts.get(gate.index);
+  const expected = GATE_CHAPTER_COUNTS.get(gate.index);
+  assert(actual === expected, `${gate.name}: built ${actual} chapters, expected ${expected}`);
+}
+
+writeFileSync(
+  SEARCH_INDEX_PATH,
+  `${JSON.stringify(searchIndex, null, 2)}\n`,
+  'utf8',
+);
+
+const removedConflicts = removeConflictCopies(
+  SCROLLS_DIR,
+  new Set(searchIndex.map((entry) => entry.id)),
+);
+if (removedConflicts > 0) {
+  console.log(`Removed ${removedConflicts} generated conflict copies.`);
+}
+
+console.log('THE NEW JERUSALEM — BIBLE DATASET');
+console.log(`Books:    ${BOOKS.length}`);
+console.log(`Chapters: ${searchIndex.length} (${otChapters} OT + ${ntChapters} NT)`);
+console.log(`Verses:   KJV ${kjvVerseTotal.toLocaleString('en-US')} · WEB ${webVerseTotal.toLocaleString('en-US')}`);
+console.log(`Featured: ${featuredIds.length}`);
+console.log('Gates:');
+for (const gate of GATES) {
+  console.log(`  ${gate.name} — ${gateCounts.get(gate.index)} chapters`);
+}
+console.log('Wrote data/scrolls/ (1,189 files) and data/search-index.json (1,189 entries).');

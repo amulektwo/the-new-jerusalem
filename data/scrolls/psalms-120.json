@@ -1,1 +1,14 @@
-{"id":"psalms-120","title":"Psalms 120","book":"Psalms","chapter":120,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"In my distress I cried unto the LORD , and he heard me."},{"verse":2,"text":"Deliver my soul, O LORD , from lying lips, and from a deceitful tongue."},{"verse":3,"text":"What shall be given unto thee? or what shall be done unto thee, thou false tongue?"},{"verse":4,"text":"Sharp arrows of the mighty, with coals of juniper."},{"verse":5,"text":"Woe is me, that I sojourn in Mesech, that I dwell in the tents of Kedar!"},{"verse":6,"text":"My soul hath long dwelt with him that hateth peace."},{"verse":7,"text":"I am for peace: but when I speak, they are for war."}],"web":[{"verse":1,"text":"In my distress, I cried to Yahweh. He answered me."},{"verse":2,"text":"Deliver my soul, Yahweh, from lying lips, from a deceitful tongue."},{"verse":3,"text":"What will be given to you, and what will be done more to you, you deceitful tongue?"},{"verse":4,"text":"Sharp arrows of the mighty, with coals of juniper."},{"verse":5,"text":"Woe is me, that I live in Meshech, that I dwell among the tents of Kedar!"},{"verse":6,"text":"My soul has had her dwelling too long with him who hates peace."},{"verse":7,"text":"I am for peace, but when I speak, they are for war."}]}
+{
+  "id": "psalms-120",
+  "title": "Psalms 120",
+  "book": "Psalms",
+  "chapter": 120,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "In my distress I cried unto the LORD, and he heard me",
+  "kjv": "1 In my distress I cried unto the LORD, and he heard me.\n2 Deliver my soul, O LORD, from lying lips, and from a deceitful tongue.\n3 What shall be given unto thee? or what shall be done unto thee, thou false tongue?\n4 Sharp arrows of the mighty, with coals of juniper.\n5 Woe is me, that I sojourn in Mesech, that I dwell in the tents of Kedar!\n6 My soul hath long dwelt with him that hateth peace.\n7 I am for peace: but when I speak, they are for war.",
+  "web": "1 In my distress, I cried to Yahweh. He answered me.\n2 Deliver my soul, Yahweh, from lying lips, from a deceitful tongue.\n3 What will be given to you, and what will be done more to you, you deceitful tongue?\n4 Sharp arrows of the mighty, with coals of juniper.\n5 Woe is me, that I live in Meshech, that I dwell among the tents of Kedar!\n6 My soul has had her dwelling too long with him who hates peace.\n7 I am for peace, but when I speak, they are for war."
+}

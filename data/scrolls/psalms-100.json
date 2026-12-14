@@ -1,1 +1,14 @@
-{"id":"psalms-100","title":"Psalms 100","book":"Psalms","chapter":100,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Make a joyful noise unto the LORD , all ye lands."},{"verse":2,"text":"Serve the LORD with gladness: come before his presence with singing."},{"verse":3,"text":"Know ye that the LORD he is God: it is he that hath made us, and not we ourselves; we are his people, and the sheep of his pasture."},{"verse":4,"text":"Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."},{"verse":5,"text":"For the LORD is good; his mercy is everlasting; and his truth endureth to all generations."}],"web":[{"verse":1,"text":"Shout for joy to Yahweh, all you lands!"},{"verse":2,"text":"Serve Yahweh with gladness. Come before his presence with singing."},{"verse":3,"text":"Know that Yahweh, he is God. It is he who has made us, and we are his. We are his people, and the sheep of his pasture."},{"verse":4,"text":"Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name."},{"verse":5,"text":"For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations."}]}
+{
+  "id": "psalms-100",
+  "title": "Psalms 100",
+  "book": "Psalms",
+  "chapter": 100,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Enter His gates with thanksgiving",
+  "kjv": "1 Make a joyful noise unto the LORD, all ye lands.\n2 Serve the LORD with gladness: come before his presence with singing.\n3 Know ye that the LORD he is God: it is he that hath made us, and not we ourselves; we are his people, and the sheep of his pasture.\n4 Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.\n5 For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.",
+  "web": "1 Shout for joy to Yahweh, all you lands!\n2 Serve Yahweh with gladness. Come before his presence with singing.\n3 Know that Yahweh, he is God. It is he who has made us, and we are his. We are his people, and the sheep of his pasture.\n4 Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name.\n5 For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations."
+}

@@ -1,1 +1,14 @@
-{"id":"psalms-150","title":"Psalms 150","book":"Psalms","chapter":150,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Praise ye the LORD . Praise God in his sanctuary: praise him in the firmament of his power."},{"verse":2,"text":"Praise him for his mighty acts: praise him according to his excellent greatness."},{"verse":3,"text":"Praise him with the sound of the trumpet: praise him with the psaltery and harp."},{"verse":4,"text":"Praise him with the timbrel and dance: praise him with stringed instruments and organs."},{"verse":5,"text":"Praise him upon the loud cymbals: praise him upon the high sounding cymbals."},{"verse":6,"text":"Let every thing that hath breath praise the LORD . Praise ye the LORD ."}],"web":[{"verse":1,"text":"Praise Yah! Praise God in his sanctuary! Praise him in his heavens for his acts of power!"},{"verse":2,"text":"Praise him for his mighty acts! Praise him according to his excellent greatness!"},{"verse":3,"text":"Praise him with the sounding of the trumpet! Praise him with harp and lyre!"},{"verse":4,"text":"Praise him with tambourine and dancing! Praise him with stringed instruments and flute!"},{"verse":5,"text":"Praise him with loud cymbals! Praise him with resounding cymbals!"},{"verse":6,"text":"Let everything that has breath praise Yah! Praise Yah!"}]}
+{
+  "id": "psalms-150",
+  "title": "Psalms 150",
+  "book": "Psalms",
+  "chapter": 150,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Let everything that has breath praise the LORD",
+  "kjv": "1 Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power.\n2 Praise him for his mighty acts: praise him according to his excellent greatness.\n3 Praise him with the sound of the trumpet: praise him with the psaltery and harp.\n4 Praise him with the timbrel and dance: praise him with stringed instruments and organs.\n5 Praise him upon the loud cymbals: praise him upon the high sounding cymbals.\n6 Let every thing that hath breath praise the LORD. Praise ye the LORD.",
+  "web": "1 Praise Yah! Praise God in his sanctuary! Praise him in his heavens for his acts of power!\n2 Praise him for his mighty acts! Praise him according to his excellent greatness!\n3 Praise him with the sounding of the trumpet! Praise him with harp and lyre!\n4 Praise him with tambourine and dancing! Praise him with stringed instruments and flute!\n5 Praise him with loud cymbals! Praise him with resounding cymbals!\n6 Let everything that has breath praise Yah! Praise Yah!"
+}

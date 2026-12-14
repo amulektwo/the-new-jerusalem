@@ -1,1 +1,14 @@
-{"id":"psalms-128","title":"Psalms 128","book":"Psalms","chapter":128,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Blessed is every one that feareth the LORD ; that walketh in his ways."},{"verse":2,"text":"For thou shalt eat the labour of thine hands: happy shalt thou be , and it shall be well with thee."},{"verse":3,"text":"Thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table."},{"verse":4,"text":"Behold, that thus shall the man be blessed that feareth the LORD ."},{"verse":5,"text":"The LORD shall bless thee out of Zion: and thou shalt see the good of Jerusalem all the days of thy life."},{"verse":6,"text":"Yea, thou shalt see thy children’s children, and peace upon Israel."}],"web":[{"verse":1,"text":"Blessed is everyone who fears Yahweh, who walks in his ways."},{"verse":2,"text":"For you will eat the labor of your hands. You will be happy, and it will be well with you."},{"verse":3,"text":"Your wife will be as a fruitful vine in the innermost parts of your house, your children like olive shoots around your table."},{"verse":4,"text":"Behold, this is how the man who fears Yahweh is blessed."},{"verse":5,"text":"May Yahweh bless you out of Zion, and may you see the good of Jerusalem all the days of your life."},{"verse":6,"text":"Yes, may you see your children’s children. Peace be upon Israel."}]}
+{
+  "id": "psalms-128",
+  "title": "Psalms 128",
+  "book": "Psalms",
+  "chapter": 128,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Blessed is every one that feareth the LORD; that walketh in his ways",
+  "kjv": "1 Blessed is every one that feareth the LORD; that walketh in his ways.\n2 For thou shalt eat the labour of thine hands: happy shalt thou be, and it shall be well with thee.\n3 Thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table.\n4 Behold, that thus shall the man be blessed that feareth the LORD.\n5 The LORD shall bless thee out of Zion: and thou shalt see the good of Jerusalem all the days of thy life.\n6 Yea, thou shalt see thy children’s children, and peace upon Israel.",
+  "web": "1 Blessed is everyone who fears Yahweh, who walks in his ways.\n2 For you will eat the labor of your hands. You will be happy, and it will be well with you.\n3 Your wife will be as a fruitful vine in the innermost parts of your house, your children like olive shoots around your table.\n4 Behold, this is how the man who fears Yahweh is blessed.\n5 May Yahweh bless you out of Zion, and may you see the good of Jerusalem all the days of your life.\n6 Yes, may you see your children’s children. Peace be upon Israel."
+}

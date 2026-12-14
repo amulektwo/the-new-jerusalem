@@ -1,1 +1,14 @@
-{"id":"psalms-126","title":"Psalms 126","book":"Psalms","chapter":126,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"When the LORD turned again the captivity of Zion, we were like them that dream."},{"verse":2,"text":"Then was our mouth filled with laughter, and our tongue with singing: then said they among the heathen, The LORD hath done great things for them."},{"verse":3,"text":"The LORD hath done great things for us; whereof we are glad."},{"verse":4,"text":"Turn again our captivity, O LORD , as the streams in the south."},{"verse":5,"text":"They that sow in tears shall reap in joy."},{"verse":6,"text":"He that goeth forth and weepeth, bearing precious seed, shall doubtless come again with rejoicing, bringing his sheaves with him ."}],"web":[{"verse":1,"text":"When Yahweh brought back those who returned to Zion, we were like those who dream."},{"verse":2,"text":"Then our mouth was filled with laughter, and our tongue with singing. Then they said among the nations, “Yahweh has done great things for them.”"},{"verse":3,"text":"Yahweh has done great things for us, and we are glad."},{"verse":4,"text":"Restore our fortunes again, Yahweh, like the streams in the Negev."},{"verse":5,"text":"Those who sow in tears will reap in joy."},{"verse":6,"text":"He who goes out weeping, carrying seed for sowing, will certainly come again with joy, carrying his sheaves."}]}
+{
+  "id": "psalms-126",
+  "title": "Psalms 126",
+  "book": "Psalms",
+  "chapter": 126,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "When the LORD turned again the captivity of Zion, we were like them that dream",
+  "kjv": "1 When the LORD turned again the captivity of Zion, we were like them that dream.\n2 Then was our mouth filled with laughter, and our tongue with singing: then said they among the heathen, The LORD hath done great things for them.\n3 The LORD hath done great things for us; whereof we are glad.\n4 Turn again our captivity, O LORD, as the streams in the south.\n5 They that sow in tears shall reap in joy.\n6 He that goeth forth and weepeth, bearing precious seed, shall doubtless come again with rejoicing, bringing his sheaves with him.",
+  "web": "1 When Yahweh brought back those who returned to Zion, we were like those who dream.\n2 Then our mouth was filled with laughter, and our tongue with singing. Then they said among the nations, “Yahweh has done great things for them.”\n3 Yahweh has done great things for us, and we are glad.\n4 Restore our fortunes again, Yahweh, like the streams in the Negev.\n5 Those who sow in tears will reap in joy.\n6 He who goes out weeping, carrying seed for sowing, will certainly come again with joy, carrying his sheaves."
+}

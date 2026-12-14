@@ -1,1 +1,14 @@
-{"id":"psalms-127","title":"Psalms 127","book":"Psalms","chapter":127,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Except the LORD build the house, they labour in vain that build it: except the LORD keep the city, the watchman waketh but in vain."},{"verse":2,"text":"It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep."},{"verse":3,"text":"Lo, children are an heritage of the LORD : and the fruit of the womb is his reward."},{"verse":4,"text":"As arrows are in the hand of a mighty man; so are children of the youth."},{"verse":5,"text":"Happy is the man that hath his quiver full of them: they shall not be ashamed, but they shall speak with the enemies in the gate."}],"web":[{"verse":1,"text":"Unless Yahweh builds the house, they who build it labor in vain. Unless Yahweh watches over the city, the watchman guards it in vain."},{"verse":2,"text":"It is vain for you to rise up early, to stay up late, eating the bread of toil, for he gives sleep to his loved ones."},{"verse":3,"text":"Behold, children are a heritage of Yahweh. The fruit of the womb is his reward."},{"verse":4,"text":"As arrows in the hand of a mighty man, so are the children of youth."},{"verse":5,"text":"Happy is the man who has his quiver full of them. They won’t be disappointed when they speak with their enemies in the gate."}]}
+{
+  "id": "psalms-127",
+  "title": "Psalms 127",
+  "book": "Psalms",
+  "chapter": 127,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Unless the LORD builds the house",
+  "kjv": "1 Except the LORD build the house, they labour in vain that build it: except the LORD keep the city, the watchman waketh but in vain.\n2 It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.\n3 Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.\n4 As arrows are in the hand of a mighty man; so are children of the youth.\n5 Happy is the man that hath his quiver full of them: they shall not be ashamed, but they shall speak with the enemies in the gate.",
+  "web": "1 Unless Yahweh builds the house, they who build it labor in vain. Unless Yahweh watches over the city, the watchman guards it in vain.\n2 It is vain for you to rise up early, to stay up late, eating the bread of toil, for he gives sleep to his loved ones.\n3 Behold, children are a heritage of Yahweh. The fruit of the womb is his reward.\n4 As arrows in the hand of a mighty man, so are the children of youth.\n5 Happy is the man who has his quiver full of them. They won’t be disappointed when they speak with their enemies in the gate."
+}

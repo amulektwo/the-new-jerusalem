@@ -1,1 +1,14 @@
-{"id":"job-25","title":"Job 25","book":"Job","chapter":25,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Then answered Bildad the Shuhite, and said,"},{"verse":2,"text":"Dominion and fear are with him, he maketh peace in his high places."},{"verse":3,"text":"Is there any number of his armies? and upon whom doth not his light arise?"},{"verse":4,"text":"How then can man be justified with God? or how can he be clean that is born of a woman?"},{"verse":5,"text":"Behold even to the moon, and it shineth not; yea, the stars are not pure in his sight."},{"verse":6,"text":"How much less man, that is a worm? and the son of man, which is a worm?"}],"web":[{"verse":1,"text":"Then Bildad the Shuhite answered,"},{"verse":2,"text":"“Dominion and fear are with him. He makes peace in his high places."},{"verse":3,"text":"Can his armies be counted? On whom does his light not arise?"},{"verse":4,"text":"How then can man be just with God? Or how can he who is born of a woman be clean?"},{"verse":5,"text":"Behold, even the moon has no brightness, and the stars are not pure in his sight;"},{"verse":6,"text":"How much less man, who is a worm, and the son of man, who is a worm!”"}]}
+{
+  "id": "job-25",
+  "title": "Job 25",
+  "book": "Job",
+  "chapter": 25,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Answered Bildad the Shuhite, and said",
+  "kjv": "1 Then answered Bildad the Shuhite, and said,\n2 Dominion and fear are with him, he maketh peace in his high places.\n3 Is there any number of his armies? and upon whom doth not his light arise?\n4 How then can man be justified with God? or how can he be clean that is born of a woman?\n5 Behold even to the moon, and it shineth not; yea, the stars are not pure in his sight.\n6 How much less man, that is a worm? and the son of man, which is a worm?",
+  "web": "1 Then Bildad the Shuhite answered,\n2 “Dominion and fear are with him. He makes peace in his high places.\n3 Can his armies be counted? On whom does his light not arise?\n4 How then can man be just with God? Or how can he who is born of a woman be clean?\n5 Behold, even the moon has no brightness, and the stars are not pure in his sight;\n6 How much less man, who is a worm, and the son of man, who is a worm!”"
+}

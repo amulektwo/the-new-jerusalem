@@ -1,1 +1,33 @@
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (the project has no dependencies, but keep the ignore ready)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python local server / caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Generated scroll conflict copies (macOS/iCloud, older builders)
+# The real dataset has exactly 1,189 files named <book-slug>-<chapter>.json.
+data/scrolls/* [0-9].json
+data/scrolls/* [0-9][0-9].json

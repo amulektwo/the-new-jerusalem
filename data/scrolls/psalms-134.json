@@ -1,1 +1,14 @@
-{"id":"psalms-134","title":"Psalms 134","book":"Psalms","chapter":134,"testament":"Old Testament","author":"Holy Bible","gate":"Gate 5: Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","gateIndex":5,"featuredFruit":false,"theme":"Old Testament · Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon","kjv":[{"verse":1,"text":"Behold, bless ye the LORD , all ye servants of the LORD , which by night stand in the house of the LORD ."},{"verse":2,"text":"Lift up your hands in the sanctuary, and bless the LORD ."},{"verse":3,"text":"The LORD that made heaven and earth bless thee out of Zion."}],"web":[{"verse":1,"text":"Look! Praise Yahweh, all you servants of Yahweh, who stand by night in Yahweh’s house!"},{"verse":2,"text":"Lift up your hands in the sanctuary. Praise Yahweh!"},{"verse":3,"text":"May Yahweh bless you from Zion, even he who made heaven and earth."}]}
+{
+  "id": "psalms-134",
+  "title": "Psalms 134",
+  "book": "Psalms",
+  "chapter": 134,
+  "testament": "Old Testament",
+  "author": "Holy Bible",
+  "gate": "Gate 5 — Job, Psalms, Proverbs, Ecclesiastes & Song of Solomon",
+  "gateIndex": 5,
+  "featuredFruit": false,
+  "theme": "Bless ye the LORD, all ye servants of the LORD…",
+  "kjv": "1 Behold, bless ye the LORD, all ye servants of the LORD, which by night stand in the house of the LORD.\n2 Lift up your hands in the sanctuary, and bless the LORD.\n3 The LORD that made heaven and earth bless thee out of Zion.",
+  "web": "1 Look! Praise Yahweh, all you servants of Yahweh, who stand by night in Yahweh’s house!\n2 Lift up your hands in the sanctuary. Praise Yahweh!\n3 May Yahweh bless you from Zion, even he who made heaven and earth."
+}
