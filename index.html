@@ -1178,6 +1178,9 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
 #radianceToggle button.on { background:linear-gradient(135deg,#f3d689,#d4a648); color:#221606;
   border-color:rgba(180,136,48,.55); box-shadow:0 2px 12px rgba(196,150,52,.35), inset 0 1px 0 rgba(255,252,240,.7); }
 #radianceToggle button.on::before, #radianceToggle button.on + button::before { opacity:0; }
+@media (max-width: 1290px){
+  #radianceToggle { top:134px; left:16px; transform:none; }
+}
 @media (pointer: coarse), (max-width: 780px){
   #radianceToggle { top:50%; left:12px; transform:translateY(-50%); flex-direction:column;
     padding:3px; gap:1px; }
@@ -1442,7 +1445,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'e037c28adf5f44a33a4c0746c88991c4beed5561acc8243625b4468beec6ef77';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'1a96f39dd2877aa0fa3cd520b4c375a7a8c9cc8b8be02046835c3b229fd02f07';
 
 try {
 
@@ -1836,6 +1839,7 @@ const PROVING = qs.get('proving') !== null || qs.get('bench') !== null;
               reduced, particles at 40%, fog pulled in
 ================================================================ */
 const TR = { instanced: [], shafts: [] };   /* tier-scalable registries */
+const LIGHT = { cathedralShafts: null, sanctuaryCaustics: null };
 let emergency = false;
 
 /* ASCENT PASS 8 — ONE FLESH: every soul in the city shares one sculpted
@@ -10697,7 +10701,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
       }`
   });
   scene.add(new THREE.Mesh(mergeGeometries(shaftParts), shaftMat));
-  shaftMat.userData.baseOp = .12; TR.shafts.push(shaftMat);
+  shaftMat.userData.baseOp = .065; TR.shafts.push(shaftMat);
 
   /* ========== LOOP S-2 — THE SANCTUARY WITHIN (light made visible) ==========
      The clerestory light FALLS: broad columns of glory descend the nave
@@ -10719,7 +10723,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     }
     const gloryMat = new THREE.ShaderMaterial({
       transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide,
-      uniforms:{ uOp:{value:.14}, uTime:{value:0} },
+      uniforms:{ uOp:{value:.075}, uTime:{value:0} },
       vertexShader:`varying vec2 vUv; varying float vY;
         void main(){ vUv=uv; vY=position.y;
           gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
@@ -10735,9 +10739,9 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     const glory = new THREE.Mesh(mergeGeometries(gloryParts), gloryMat);
     glory.frustumCulled = false;
     scene.add(glory);
-    gloryMat.userData.baseOp = .14; TR.shafts.push(gloryMat);
+    gloryMat.userData.baseOp = .075; TR.shafts.push(gloryMat);
     tickers.push(t=>{ gloryMat.uniforms.uTime.value = t;
-      gloryMat.uniforms.uOp.value = .14 * (1 + .5*(1 - HOUR.h) + .4*HOUR.v); });   /* the glory swells at dawn & vespers */
+      gloryMat.uniforms.uOp.value = .075 * (1 + .5*(1 - HOUR.h) + .4*HOUR.v); });   /* the glory swells at dawn & vespers */
 
     /* THE PAVEMENT OF LIGHT — where each column lands, a warm pool on the
        marble; at vespers they lengthen and deepen. Additive discs read
@@ -10762,7 +10766,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     const pavement = new THREE.Mesh(mergeGeometries(paveParts), paveMat);
     pavement.frustumCulled = false;
     scene.add(pavement);
-    tickers.push(t=>{ paveMat.opacity = .33 * (1 + .24*(1 - HOUR.h) + .34*HOUR.v)
+    tickers.push(t=>{ paveMat.opacity = .24 * (1 + .24*(1 - HOUR.h) + .34*HOUR.v)
       * (0.92 + 0.08*Math.sin(t*.6)); });
 
     /* THE LECTERN IN A COLUMN — the sanctuary reading-station (nave axis,
@@ -10870,6 +10874,171 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
       choirMesh.name = 'SANC_CHOIR.gildedTrim';
       SANC_CRAFT.add(choirMesh);
     }
+  }
+
+  /* ==============================================================
+     CATHEDRAL OF LIVING LIGHT — seven gossamer daylight ribbons,
+     ONE merged draw / 252 triangles. North-clerestory anchors use the
+     actual inner wall (z=-20.82); the three courtyard ribbons descend
+     around, never through, the Tree's trunk. No closed cone surfaces.
+     ============================================================== */
+  {
+    const positions = [], normals = [], uvs = [], beamData = [], indices = [];
+    const axis = new THREE.Vector3(), bu = new THREE.Vector3(), bv = new THREE.Vector3(),
+          lateral = new THREE.Vector3(), normal = new THREE.Vector3(), center = new THREE.Vector3(),
+          top = new THREE.Vector3(), bottom = new THREE.Vector3(), zRef = new THREE.Vector3(0, 0, 1);
+    const addShaft = (a, b, wTop, wBottom, seed, strength) => {
+      top.set(...a); bottom.set(...b); axis.subVectors(bottom, top).normalize();
+      bu.crossVectors(axis, zRef).normalize(); bv.crossVectors(axis, bu).normalize();
+      const rows = 6;
+      for (let plane = 0; plane < 3; plane++){
+        const angle = plane * PI / 3;
+        lateral.copy(bu).multiplyScalar(Math.cos(angle)).addScaledVector(bv, Math.sin(angle));
+        normal.crossVectors(lateral, axis).normalize();
+        const base = positions.length / 3;
+        for (let row = 0; row <= rows; row++){
+          const t = row / rows, width = wTop + (wBottom - wTop) * t;
+          center.lerpVectors(top, bottom, t);
+          for (let col = 0; col < 2; col++){
+            const side = col === 0 ? -.5 : .5;
+            positions.push(center.x + lateral.x * width * side,
+                           center.y + lateral.y * width * side,
+                           center.z + lateral.z * width * side);
+            normals.push(normal.x, normal.y, normal.z);
+            uvs.push(col, t); beamData.push(seed, strength);
+          }
+        }
+        for (let row = 0; row < rows; row++){
+          const v = base + row * 2;
+          indices.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
+        }
+      }
+    };
+    /* Four clerestory-to-pavement shafts: windows x=48/58/68/78,
+       y=13.55, z=-20.82; landings x=55/63/71/79, z=-4.8. */
+    for (let k = 0; k < 4; k++)
+      addShaft([48 + k * 10, 13.55, -20.82], [55 + k * 8, .48, -4.8],
+               .72, 2.35, 1.7 + k * 2.31, .20);
+    /* Wider upper-sky veils around the Tree of Life Courtyard. */
+    addShaft([-20, 58, -14], [-9, 7, -5], 2.8, 5.4, 11.2, .115);
+    addShaft([ 12, 64, -20], [ 7, 9, -6], 3.2, 5.8, 14.6, .10);
+    addShaft([ 21, 56,  10], [10, 8,  5], 2.6, 5.0, 18.4, .108);
+
+    const shaftGeo = new THREE.BufferGeometry();
+    shaftGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    shaftGeo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    shaftGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    shaftGeo.setAttribute('aBeam', new THREE.Float32BufferAttribute(beamData, 2));
+    shaftGeo.setIndex(indices); shaftGeo.computeBoundingSphere();
+    const shaftMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      forceSinglePass: true, uniforms: { uTime: NACRE.t, uOp: { value: 1 } },
+      vertexShader: `
+        attribute vec2 aBeam;
+        varying vec2 vUv, vBeam;
+        varying vec3 vNormal, vViewDir;
+        void main(){
+          vUv = uv; vBeam = aBeam;
+          vNormal = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vViewDir = -mv.xyz;
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime, uOp;
+        varying vec2 vUv, vBeam;
+        varying vec3 vNormal, vViewDir;
+        float cHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+        float cNoise(vec2 p){
+          vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+          return mix(mix(cHash(i), cHash(i + vec2(1.0, 0.0)), u.x),
+                     mix(cHash(i + vec2(0.0, 1.0)), cHash(i + vec2(1.0, 1.0)), u.x), u.y);
+        }
+        void main(){
+          float dist = length(vViewDir);
+          float fresnel = pow(abs(dot(normalize(vNormal), normalize(vViewDir))), 2.2);
+          float radial = pow(max(0.0, 1.0 - abs(vUv.x * 2.0 - 1.0)), 1.65);
+          float vertical = smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.68, 1.0, vUv.y));
+          float proximity = smoothstep(0.65, 5.2, dist);
+          float farFade = 1.0 - smoothstep(340.0, 650.0, dist);
+          float dust = cNoise(vec2(vUv.x * 2.7 + vBeam.x, vUv.y * 7.0 - uTime * 0.055));
+          float wisp = 0.78 + 0.38 * dust + 0.08 * sin(vUv.y * 19.0 + vBeam.x - uTime * 0.17);
+          float alpha = uOp * vBeam.y * fresnel * radial * vertical * proximity * farFade * wisp;
+          vec3 gold = vec3(1.0, 0.90, 0.66), ivory = vec3(1.0, 0.985, 0.90);
+          vec3 col = mix(gold, ivory, clamp(radial * 0.82 + 0.12, 0.0, 1.0));
+          gl_FragColor = vec4(col, min(alpha, 0.16));
+        }`
+    });
+    const cathedralShafts = new THREE.Mesh(shaftGeo, shaftMat);
+    cathedralShafts.name = 'LIGHT.cathedralShafts';
+    cathedralShafts.frustumCulled = false;
+    cathedralShafts.renderOrder = 1;
+    cathedralShafts.userData.triangles = 252;
+    shaftMat.userData.baseOp = 1; TR.shafts.push(shaftMat);
+    LIGHT.cathedralShafts = cathedralShafts; scene.add(cathedralShafts);
+
+    /* Rose-glass caustics on the true nave floor: four softly linked
+       mandalas beneath the four landings. ONE draw / two triangles. */
+    const causticMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending, side: THREE.DoubleSide,
+      forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+      uniforms: { uTime: NACRE.t },
+      vertexShader: `
+        varying vec2 vUv; varying vec3 vWorld;
+        void main(){
+          vUv = uv; vWorld = (modelMatrix * vec4(position, 1.0)).xyz;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        varying vec2 vUv; varying vec3 vWorld;
+        float rHash(vec2 p){ return fract(sin(dot(p, vec2(269.5, 183.3))) * 43758.5453123); }
+        float rNoise(vec2 p){
+          vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+          return mix(mix(rHash(i), rHash(i + vec2(1.0, 0.0)), u.x),
+                     mix(rHash(i + vec2(0.0, 1.0)), rHash(i + vec2(1.0, 1.0)), u.x), u.y);
+        }
+        void main(){
+          vec3 col = vec3(1.0, 0.985, 0.92); float alpha = 0.0;
+          for (int k = 0; k < 4; k++){
+            vec2 p = (vWorld.xz - vec2(55.0 + float(k) * 8.0, -6.0)) / 4.35;
+            p += 0.018 * vec2(rNoise(p * 3.0 + uTime * 0.035),
+                              rNoise(p * 3.0 + 7.3 - uTime * 0.028));
+            float r = length(p), a = atan(p.y, p.x + 0.00001);
+            float mask = 1.0 - smoothstep(0.70, 1.0, r);
+            float petals = pow(max(0.0, 0.5 + 0.5 * cos(a * 12.0 + 0.22 * sin(r * 9.0 - uTime * 0.11))), 5.0);
+            petals *= smoothstep(0.12, 0.28, r) * (1.0 - smoothstep(0.68, 0.94, r));
+            float rings = (1.0 - smoothstep(0.012, 0.035, abs(r - 0.27)))
+                        + 0.75 * (1.0 - smoothstep(0.010, 0.032, abs(r - 0.58)))
+                        + 0.45 * (1.0 - smoothstep(0.010, 0.030, abs(r - 0.82)));
+            float spokes = pow(max(0.0, 0.5 + 0.5 * cos(a * 24.0)), 14.0)
+                         * smoothstep(0.18, 0.36, r) * (1.0 - smoothstep(0.70, 0.94, r));
+            float heart = 1.0 - smoothstep(0.02, 0.19, r);
+            float caustic = rNoise(p * 5.0 + vec2(uTime * 0.045, -uTime * 0.038));
+            float panels = pow(max(0.0, 0.5 + 0.5 * cos(a * 12.0 + 0.12 * sin(r * 7.0 - uTime * 0.08))), 1.35)
+                         * smoothstep(0.16, 0.30, r) * (1.0 - smoothstep(0.64, 0.88, r));
+            float rose = (panels * 0.90 + petals * 0.68 + rings * 0.52 + spokes * 0.36 + heart * 0.72)
+                       * (0.80 + 0.30 * caustic) * mask;
+            vec3 sapphire = vec3(0.30, 0.50, 0.82), gold = vec3(0.98, 0.78, 0.40);
+            vec3 alabaster = vec3(1.0, 0.985, 0.92), pearl = vec3(1.0, 0.995, 0.965);
+            vec3 glass = mix(sapphire, gold, 0.5 + 0.5 * sin(a * 6.0 + r * 4.0));
+            glass = mix(glass, alabaster, clamp(rings * 0.45 + heart, 0.0, 0.90));
+            glass = mix(glass, pearl, petals * 0.24);
+            float aOut = min(rose * 0.78, 0.68);
+            if (aOut > alpha){ alpha = aOut; col = glass; }
+          }
+          float border = smoothstep(0.0, 0.055, vUv.x) * (1.0 - smoothstep(0.945, 1.0, vUv.x))
+                       * smoothstep(0.0, 0.08, vUv.y) * (1.0 - smoothstep(0.92, 1.0, vUv.y));
+          gl_FragColor = vec4(col, alpha * border);
+        }`
+    });
+    const sanctuaryCaustics = new THREE.Mesh(
+      new THREE.PlaneGeometry(31.5, 12.4).rotateX(-PI / 2), causticMat);
+    sanctuaryCaustics.name = 'LIGHT.sanctuaryCaustics';
+    sanctuaryCaustics.position.set(63, .452, CZ);
+    sanctuaryCaustics.renderOrder = 2;
+    sanctuaryCaustics.userData.triangles = 2;
+    LIGHT.sanctuaryCaustics = sanctuaryCaustics; scene.add(sanctuaryCaustics);
   }
 }
 
