@@ -4,9 +4,12 @@ A standalone 3D Christian Bible experience and a complete, public-domain
 66-book Protestant Bible dataset. The city is the interface; every gate opens
 onto Scripture.
 
-The repository is self-contained: no package manager, no build step, no
-network calls at runtime. The 3D app is a single `index.html`; the Bible is
-plain JSON fetched on demand.
+The repository has no package manager and no build step. The 3D app is a
+single `index.html`; all Bible data (`data/`), cinema videos, posters, 3D
+models, textures, and audio (`assets/`) are self-hosted in this repository
+with zero external media hosting dependencies (runtime external loads
+are limited to Google Fonts and Three.js via jsDelivr). The Bible is plain
+JSON fetched on demand.
 
 ---
 
@@ -182,9 +185,10 @@ python3 -m http.server 8080
 
 Then open <http://localhost:8080/>.
 
-The app is a single self-contained `index.html` with local assets under
-`assets/`. It includes a reader with KJV/WEB switching, keyword search, the
-twelve gate vaults, the Tree of Life, and the city walk.
+The app is a single `index.html` backed by self-hosted `data/` and `assets/`
+(only Google Fonts and Three.js via jsDelivr are loaded externally). It
+includes a reader with KJV/WEB switching, keyword search, the twelve gate
+vaults, the Tree of Life, and the city walk.
 
 If you edit `index.html`, restamp its build witness and verify it:
 

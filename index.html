@@ -238,7 +238,7 @@
     -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; }
   #readerBody::-webkit-scrollbar { width:6px; }
   #readerBody::-webkit-scrollbar-thumb { background:rgba(138,109,47,.4); border-radius:3px; }
-  /* THE READER REFORGED (Seer's Ruling R1) — plate above, scripture below.
+  /* THE READER REFORGED (Design R1) — plate above, scripture below.
      The DATA is never altered: raw verbatim is one toggle away. */
   #readerBody .plate { margin:.2rem auto 1rem; max-width:560px;
     border:1px solid rgba(138,109,47,.35); border-radius:3px;
@@ -1236,7 +1236,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'22e0c500c1fbc760f15f22c52475181e088b6202af6060d1f79f134ba41e34f6';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'4571c1ad4c3aeba854f8c78992c9d0f2ae13f58359114fb60d363433750acf5b';
 
 try {
 
@@ -1604,7 +1604,7 @@ function riverMat(flowX, flowZ, alpha, perVertexFlow){
 }
 /* PASS C: the fixed phase now spans [−1,1] — negative is vespers depth */
 /* GOAL 7 — THE PROVING ON GLASS: ?proving turns the city into its own
-   test bench for the Seer's real devices (see section near the end) */
+   test bench for real devices (see section near the end) */
 const PROVING = qs.get('proving') !== null || qs.get('bench') !== null;
 {
   const hq = qs.get('hour');
@@ -1968,7 +1968,7 @@ const roseTex = canvasTex(512, (g,w,h)=>{
   g.beginPath(); g.arc(cx,cy,R*.24,0,TAU); g.stroke();
 });
 
-/* THE PURGE (Seer's order, 2026-07-08): no cone souls, no lollipop
+/* THE PURGE (2026-07-08): no cone souls, no lollipop
    ball-trees, no red fabric — dignified GLB citizens come later. */
 const THE_PURGE = true;
 
@@ -3142,6 +3142,9 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
   function coastMap(name){
     const tex=loader.load('assets/horizon/'+name+'.webp');
     tex.colorSpace=THREE.SRGBColorSpace;
+    tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
+    tex.minFilter=tex.magFilter=THREE.LinearFilter;
+    tex.generateMipmaps=false;
     return {value:tex};
   }
   // Band-limited wave noise. Mip levels keep the surface quiet at orbit height.
@@ -3168,8 +3171,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
      sky while every painted peak and terrace stays fully opaque.
 
      The bytes travel inside this document instead of as PNG requests:
-     Hostinger's CDN smart-image optimisation caps images at 1600 px and
-     re-encodes them to WebP for browsers, which would shift and quantise
+     external image CDNs can resize or re-encode PNGs and quantise
      the 16-bit crest. Base64 of the exact RGBA rows ships byte-for-byte
      with the HTML, so the matte cannot drift. Generated from
      assets/horizon/skyline.png and skyline-lo.png; keep those in sync. */
@@ -3179,13 +3181,13 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     const t=new THREE.DataTexture(px,w,1,THREE.RGBAFormat);
     t.colorSpace=THREE.NoColorSpace;
     t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
-    t.minFilter=t.magFilter=THREE.LinearFilter;
+    t.minFilter=t.magFilter=THREE.NearestFilter;
     t.generateMipmaps=false;
     t.needsUpdate=true;
     return t;
   };
-  const SKYLINE_HI='mm6W/5pulv+acJb/mnCW/5pwlv+acJb/mnCW/5twlv+bcJb/m3OW/5tzlv+bc5b/m3SW/5t1lv+bdpb/m32W/5t9lv+bfZb/m32W/5t9lv+bfZb/m32W/5t9lv+bfZb/m32W/5t7lv+ce5X/nHuV/5x8lf+cfJX/nHyV/5x8lf+cf5X/nH+V/5x/lf+cf5X/nH2X/5x8l/+cfJf/nHyY/5x8mv+dfJr/nXya/518mv+dfJr/nXyV/519lf+dfZX/nX2V/519lf+dfZX/nX2V/519lf+dfZT/nX2U/51+lP+dfpT/nYCU/52BlP+dhJT/nYSU/52ElP+dhJT/noSU/56ElP+egZT/noCV/56Alv+egJr/nn+k/55/pP+efqT/nn6k/55+pP+efqT/nn6k/55+lP+efpT/nn6U/55+k/+efpP/nn6T/56Ck/+egpP/n4iT/5+Lk/+fi5P/n4uT/5+Llv+fipb/n4eW/5+Hlv+fhJb/n3qT/596k/+fepP/n3qT/596k/+gepP/oHeT/6B3k/+gd5P/oHeT/6B5k/+geZP/oHmT/6B5k/+heZP/oXmT/6GClP+hg5X/oYOV/6GDlv+hhJb/ooyW/6KNlv+ijZf/oo2X/6KNl/+ijZf/ooyX/6OMl/+jjJf/o4yY/6OLof+ji6H/o4qi/6R9ov+kfaP/pH2j/6R9o/+kfaP/pH2X/6R9l/+lfJf/pXyX/6V8l/+lfJf/pXyX/6V+l/+mf5f/poCW/6aClv+mgpb/poOW/6aJof+niab/p4mm/6eJpv+niab/p4Om/6iDpv+ogqb/qIGm/6iBpv+ogKb/qYCn/6mAqv+pgK7/qYCz/6mAs/+ph7P/qoyz/6qSsf+qk6z/qpWo/6uXpf+rl6X/q5el/6uXpP+slqT/rJWk/6ySpP+skaP/rIej/62Fo/+tgaP/rYCj/62Aov+ugKL/roCi/66Aof+ugJr/roCU/659j/+vfY//r32P/699j/+vfY//r3+P/69/j/+wf4//sH+P/7B/j/+wf4//sIGP/7CBj/+xgY//sYGP/7GBj/+xf47/sX+O/7F/jv+xf47/sX+O/7F/jv+xfo7/sX6O/7F9jv+xeY7/sXiO/7F4jv+yeI7/sniO/7J4jv+yeI7/sniY/7J4mP+yeJj/sniZ/7J4mf+yeJn/snWZ/7F1nP+xdZz/sXWc/7F1nf+xdp//sHai/7B3p/+weKr/sHiq/7B4qv+weKr/r3ip/695o/+veZ//r3ma/695mv+ueJr/rnaa/651mf+udJn/rnSZ/610mP+tdJD/rXWQ/613kP+sd5D/rHeR/6x3kf+sc5H/rHOR/6tzjP+rc4z/q3OM/6tzjP+qc4z/qnOM/6pzjP+qc4z/qXOM/6lzjP+pcYz/qXGM/6lxjP+ocYz/qG+M/6hvjP+ob4z/qG+M/6d8jP+nf4z/p4CM/6eCjP+ng4z/poOM/6aDjP+mg4v/pn2L/6Z5i/+leIv/pXaL/6V2i/+lbYv/pWyL/6Rsi/+kbIv/pGyL/6Rri/+kaYv/o2iL/6Noi/+jaIv/o2iL/6Nqi/+ia4v/om2L/6Jti/+ibYv/oW2L/6Fpi/+hZ4v/oWaL/6Fmiv+hZor/oGWK/6Bkiv+gZIr/oGSK/6Bkiv+fZYr/n2aK/59miv+faIr/n2+K/59wiv+ecIr/nnCK/55wiv+ebIr/nmiK/55oiv+daIr/nWiK/51oiv+daIr/nWiK/51niv+cZYr/nGWK/5xlif+cZIn/nGSJ/5xkif+bZIn/m2GJ/5thif+bYYn/m2GJ/5thif+bYYn/mmKJ/5piif+aY4n/mmOJ/5pjif+aY4n/mmSJ/5pkif+aZon/mWaJ/5lmif+ZZon/mWWJ/5lkif+ZY4n/mWOI/5ljiP+YY4j/mGKI/5hhiP+YYYj/mF+I/5hdiP+YXYj/mF2I/5ddiP+XXYj/l1yI/5dbiP+XW4j/l1uI/5dbiP+WXIj/ll6I/5ZgiP+WYoj/lmKI/5ZiiP+WYoj/lV6I/5VbiP+VW4j/lVuI/5RbiP+UW4j/lFuI/5NjiP+TY4j/k2iI/5NwiP+ScYj/knGI/5JxiP+ScYj/kW+J/5Fuif+RZon/kF6J/5Bdif+QW4n/kFmJ/5BZif+QWYn/kVmJ/5FZif+RWYn/kVmJ/5FZif+RWYn/kVqJ/5Faif+RWon/kVqJ/5Faif+RWIn/kVaJ/5FWif+RVon/kVaJ/5Fdif+RXYn/kV2J/5Fdif+RXIn/kFSJ/5BUif+QU4n/kE+J/49Pif+PT4n/j0+J/49Pif+PT4n/jk+J/45Piv+OT4r/jlSK/45Viv+NVYr/jVWK/41Viv+NT4r/jE+K/4xPiv+MT4r/jE+K/4tPiv+LT4r/i1GK/4tSiv+KUor/ilKK/4pSiv+KUYr/iVCK/4lQiv+JUIr/iVCK/4hQiv+IUIr/iFCK/4hQiv+IUIr/h1CK/4dSiv+HU4r/h1SK/4ZUiv+GVYr/hlWK/4ZWiv+FV4r/hVeK/4VXiv+FV4v/hVWL/4RVi/+EVYv/hFWL/4RUi/+EVIv/hFOL/4RTi/+EUIv/hFCL/4RQi/+FUIv/hVCL/4VQi/+FUov/hVKL/4VSi/+FUov/hVKL/4VSi/+FUov/hVKL/4ZZi/+GYYv/hmSL/4Zki/+GZIv/hmSL/4Zji/+GXov/hlqL/4ZZi/+GVov/hlaL/4ZRi/+GUYz/h1GM/4dPjP+HT4z/h06M/4dOjP+HToz/h06M/4dOjP+HT4z/h0+M/4ZPjP+GT4z/hk+M/4ZPjP+GT4z/hk+M/4VOjP+FTYz/hUuM/4VLjP+FSoz/hEqM/4RKjP+ESoz/hEuM/4ROjP+EU4z/g1mM/4NZjP+DWYz/g1mM/4NYjf+DVI3/g1SN/4JKjf+CSY3/gkeN/4JHjf+CR43/gkeN/4JHjf+BSY3/gUmN/4FJjf+BSY3/gUmN/4FHjf+BRo3/gUaN/4BGjf+ARY3/gEWN/4BFjf+ARY3/gEWN/4BFjf+ARY3/gEWN/4BEjf+ARI3/f0SN/38/jf9/P43/fz+N/38/jf9/P43/fz+N/38/jf9/P43/fz+N/38/jf9+P43/fj+N/349jf9+PI3/fjyN/348jf9+PI3/fjyN/347jv9+O47/fjmO/303jv99No7/fTaO/301jv99NY7/fTWO/300jv99NI7/fTSO/300jv99NI7/fTSO/300jv99NI7/fTWO/301jv9+NY7/fjWO/341jv9+NY7/fl+O/35gjv9+YI7/fmCO/35gjv9+YI7/fmCO/35gjv9+YI7/fmCP/35fj/9+X4//fl+P/35ej/9+Xo//fl6P/35ej/9+Xo//f16P/39ej/9/Xo//f16P/39ej/9/Xo//f16P/39ej/9/Xo//f16P/39ej/9/Xo//f16P/39ej/9/Xo//f1mP/39Zj/+AWY//gFmP/4BZj/+AWY//gFmP/4BYj/+AWJD/gFiQ/4BYkP+AV5D/gFeQ/4A0kP+ANJD/gDSQ/4E0kP+BNJD/gTSQ/4FYkP+BWJD/gViQ/4FZkP+BYJD/gWCQ/4FgkP+BYJD/gliQ/4JYkP+CWJD/gliQ/4JZkP+CWZD/glmQ/4JZkP+CWZD/gkyQ/4JMkP+CTJD/g0yQ/4NMkf+DTJH/g0yR/4NKkf+DSpH/g0qR/4NKkf+DY5H/g2OR/4Njkf+DY5H/g2OR/4Njkf+DY5H/hGOR/4Rjkf+EY5H/hGKR/4Rikf+EYZH/hGGR/4Rhkf+EYZH/hGCR/4RWkf+EVpH/hFWR/4RVkf+EVZH/hVWR/4VVkf+FVZH/hUWS/4VFkv+FRZL/hEWS/4RFkv+ERZL/hEWS/4RFkv+ERZL/hEWS/4RFkv+ERZL/g0WS/4NFkv+DRJL/g0SS/4NEkv+DRJL/g0SS/4NEkv+CQ5L/gkOS/4Iykv+CMpL/gjKS/4Iykv+CMpL/glyS/4Fckv+BXJL/gVyS/4Fckv+BXJL/gVyS/4Fbkv+AW5L/gFuS/4Bakv+AWpL/gFqS/4BZkv+AWZL/f1mS/39Zkv9/MpL/fzKS/38ykv9/MpL/fzKT/38yk/9+MpP/fjKT/34yk/9+MpP/fjKT/35Yk/9+WJP/fViT/31Yk/99V5P/fVeT/1hXk/9PV5P/T1eT/09Wk/9PVpP/T1aT/09Wk/9PV5P/UFeT/1ZXk/9WV5P/VleT/1ZXk/9WV5P/YleT/2JXk/9jV5P/aVeT/2lXk/9qV5T/a1eU/3FXlP94V5T/eFeU/3hXlP94V5T/cFeU/21XlP9qMpT/aDKU/2IylP9iMpT/YjKU/2IylP9iMpT/ZDKU/2VVlP90VZT/dFWU/3RVlP90VZT/dFWU/3RVlP90VJT/dVSU/3VUlP9/VJT/glSU/4JUlP+CVJT/glSU/4NUlf+HVJX/iDKV/4sylf+OMpX/kTKV/5Eylf+RMpX/kTKV/4lUlf+IVZX/h1WV/4FVlf+BVZX/gVWV/4FVlf9/VZX/dFWV/25Vlf9uVZX/alSV/2pUlf9oVJX/aFSV/2VVlf9lVZX/ZVWV/2VVlf9lVZX/ZVWV/2VWlf9tVpb/blaW/3RWlv90Vpb/dFaW/3VWlv94Vpb/eFaW/3hWlv94Vpb/dFaW/3RWlv90Vpb/dFaW/3JWlv9yVpb/claW/3JWlv9tVpb/alaW/2VXlv9hV5b/XleW/11Xlv9bV5b/WFiW/1hYlv9YWJb/V1iW/1ZYlv9VWJb/VViW/1VYl/9VWJf/VVmX/1ZZl/9WWZf/VlmX/1ZZl/9VMpf/VTKX/1Uyl/9VMpf/VTKX/1Uyl/9VMpf/VTKX/1cyl/9XMpf/WTKX/1kyl/9ZMpf/WTKX/1kyl/9XMpf/VjKX/1Yyl/9VMpf/VTKX/1Uyl/9VMpf/VDKX/1RXl/9UV5f/VFeX/1NXl/9TV5f/U1eX/1Myl/9TMpf/bzKX/28yl/9vMpf/bzKX/3Eyl/9yMpf/cjKX/3Iyl/9yVZf/cVaX/3FWmP9xVpj/cVaY/2UymP9eMpj/XTKY/1QymP9RMpj/UTKY/04ymP9NMpj/TTKY/00ymP9NMpj/TTKY/04ymP9UMpj/VDKY/1QymP9UMpj/VFKY/1JSmP9RUpj/UFKY/01RmP9NUZj/TFGY/0xRmP9LUZj/RFGY/0NRmP9DUZj/Q1GZ/0NRmf9DUZn/R1CZ/0dQmf9HUJn/R1CZ/z0ymf89Mpn/PDKZ/zwymf88Mpn/PDKZ/0Iymf9DMpn/QzKZ/0kymf9RMpn/UTKZ/1E/mf9RTpn/UE+Z/01Pmf9LT5n/Sk+Z/0pPmf9KT5n/Sk+Z/z9Pmf8+Tpn/Ok6Z/zpOmf86Tpn/Ok6Z/zpPmf86T5n/Ok+a/zpPmv87T5r/O1Ka/ztSmv87Upr/PFKa/zxSmv88Upr/PFOa/z1Tmv9IU5r/SFOa/0hTmv9IU5r/SFOa/0hTmv9HU5r/RzKa/0cymv8+Mpr/PDKa/zxMmv87TZr/Ok2a/zpNmv86TZr/Ok2a/z1hmv9SYZr/UmGa/1Jhmv9SYZr/UmGa/1JPmv9ST5r/UU+a/1FPmv9RT5r/QE+a/0BPm/9AT5v/QE+b/0BPm/9AT5v/QE+b/0BNm/9BTZv/QU2b/0Eym/9BMpv/QTKb/0Eym/9BT5v/QU+b/0FPm/9ET5v/S0+b/01Qm/9NUJv/TVCb/01Qm/9HUJv/Q1Cb/0NQm/9CUJv/QDKb/0Aym/9AMpv/PzKb/z4ym/8+Mpv/PjKb/z4ym/8+Mpv/PjKb/z4ym/8+Mpv/PjKb/z4ym/8+Mpz/PjKc/z4ynP8+Mpz/PjKc/z4ynP8+Mpz/PjKc/z0ynP89Mpz/PTKc/z0ynP9HMpz/SDKc/0gynP9JMpz/STKc/0kynP9JMpz/STKc/0lUnP9JVZz/SVWc/0pVnP9LVZz/S1Wc/0tVnP9LVZz/S1Wc/0xVnP9MVZz/TFWc/00ynP9NMpz/TjKc/04ynP9OMpz/TjKc/04ynP9OMpz/TjKc/08ynP9PVJz/UFSc/1BUm/9QVJv/UFSb/1BUm/9RVZv/UVWb/1FVm/9RVZv/UlWb/1JVm/9TVZv/U1Wb/1NVm/9UVZv/VFab/1RWm/9VVpv/VVeb/1ZXm/9XWJv/V1ib/1dYm/9YWJv/WVib/1lYm/9ZWJv/WVmb/1lZmv9ZWZr/WVma/1lZmv9ZMpr/WTKa/1kymv9ZMpr/WVma/1lZmv9ZWZr/WVma/1lZmv9ZWZr/WVma/1pZmv9aWZr/Wlma/1pZmv9aWZr/Wlma/1tZmv9bWZr/W1ma/1xZmv9cWZr/XFma/1xZmf9dWZn/XVmZ/15Zmf9eWZn/XlmZ/15Zmf9eWZn/XlmZ/19Zmf9fWpn/X1qZ/19amf9gWpn/YFqZ/2BWmf9gVpn/YFaZ/2BWmf9gV5n/YVuZ/2Fbmf9hW5n/YVuZ/2Fbmf9gWpn/X1qY/19amP9fWpj/X1qY/19bmP9fW5j/XluY/15bmP9eW5j/XluY/15bmP9eWpj/XlqY/15QmP9eUJj/XlCY/15QmP9dUJj/XVGY/11RmP9dUZj/XVGY/11RmP9dUZj/XVGY/1xRmP9cMpj/XDKX/1wyl/9cMpf/XDKX/1wyl/9cMpf/XDKX/1syl/9bMpf/W1yX/1pcl/9aXJf/WVyX/1lcl/9ZXJf/WVyX/1lVl/9ZVZf/WVWX/1lVl/9ZVZf/WVWX/1lWl/9ZVpf/WFuW/1dblv9UW5b/VFuW/1Rblv9UVpb/VFaW/1RWlv9UVpb/VFaW/1RWlv9VVpb/VVmW/1VZlv9VWZb/VVmW/1VZlf9VWpX/VVqV/1Valf9VWpX/VVqV/1Valf9eW5X/XlyV/15elf9eX5X/Xl+V/15flf9eYJX/VGCV/1Rglf9UYJT/VGCU/1RclP9UXJT/VFyU/1RblP9VSZT/YEmU/2BJlP9gSZT/YDeU/2A3lP9fN5T/XzaU/182lP9UNpT/VDaT/1Q3k/9UN5P/VDeT/1Q3k/9UN5P/VDeT/1Q3k/9UN5P/YzeT/2M3k/9jN5P/YzeT/2M3k/9jN5P/YzeT/2M3kv9jN5L/Y1mS/2JZkv9iWZL/YlmS/2JZkv9iWpL/YlqS/2Fakv9WWpL/VlmS/1ZZkv9WOJL/VjaS/1Y2kv9VNpL/VTaS/1U2kv9VWpL/VVqS/1Vakv9VWpL/VVqS/1Rbkf9KW5H/SlyR/0Rckf9EXJH/RFyR/0Rdkf9KXZH/S12R/1Jdkf9SXZH/Ul2R/1JRkf9SUJH/UlCR/1JQkf9SUJD/UVCQ/1FQkP9RUZD/UFGQ/1BRkP9QUZD/UFGQ/09RkP9PUZD/QGCQ/0BgkP9AYZD/QGGQ/0BhkP9AYZD/P2GP/z9hj/8/YY//P2GP/z9hj/9MYY//TGGP/0xij/9MYo//TGKP/0xij/9MOo//QDqP/z06j/89OY//PTmP/z05jv89OY7/PTyO/z08jv89PI7/PTyO/z08jv88PI7/O1+O/ztfjv87X47/O1+O/ztfjv87X47/O1+O/ztfjv9eXo3/Xl2N/15djf9eV43/XlaN/15Wjf9eVo3/X1aN/19Cjf9fQo3/X0KN/19Cjf9fQo3/X0KN/2BCjf9gQo3/YEON/2BDjf9gRI3/YESN/2FEjf9hRI3/YUSN/2FEjf9hRoz/YUaM/2FZjP9hWYz/YVmM/0ZZjP9GSYz/OUmM/zlJjP85SYz/OUmM/zlJjP85SYz/OUiM/zlIjP85SIz/OUiL/zlKi/85Sov/OUqL/zlKi/85Sov/OVuL/zlbi/85W4v/OluL/zpbi/86W4v/Ok+L/zpPi/86T4v/Ok+L/zpciv86XIr/QlyK/0Jciv9CXIr/Ql6K/0Jfiv9CX4r/Ql+K/0Jfiv9CX4r/Ol+K/zpgiv86YIr/OmCK/zpgif86YIn/OmCJ/zpgif9EYIn/RWCJ/0Vgif9FYIn/RWCJ/zxgif88YIn/PGCJ/zxgif88Uon/PFKJ/zxSif88Uon/PFWJ/zxVif88VYn/PFWI/zxUiP88VIj/OlSI/zpRiP86UYj/OlCI/0NQiP9EUIj/RFCI/0RQiP9EUIj/RE+I/z1OiP89Toj/OU6I/zlOiP85Uoj/OVKI/0xSiP9MUoj/TFOI/0xTiP9MU4j/P1OI/z9PiP8/T4j/P0+I/z9PiP9AUIj/QFKH/0BSh/9AUof/QFKH/0BSh/9AUof/QFKH/0FSh/9BUof/SFKH/0hSh/9IUof/SFKH/0hTh/9IU4f/SFOH/1FTh/9RW4f/UVuH/15bh/9eW4b/XlSG/15Thv9FU4b/RVOG/0VThv9FU4b/YVOG/2FThv9hT4b/YU+G/2BPhv9eT4b/Xk+G/15Phv9eVIb/XlSG/15Vhv9eVYb/XlaG/15Whf9eVoX/VViF/1VYhf9VWIX/VViF/1VYhf9VWIX/VViF/1VYhf9VWIX/VliF/1ZYhf9WWIX/VliF/1ZYhf9WWIX/VliF/1ZYhf9WWYX/VlmE/1ZZhP9WWYT/VlmE/1dahP9XWoT/V1qE/1hahP9ZW4T/WVuE/1lbhP9ZW4T/WVuE/1lbhP9ZW4T/WVuE/1pchP9aXIT/WlyE/1pchP9aXIT/WlyE/2VchP9lXIT/bFyE/21cg/9uXIP/blyD/25bg/9uW4P/bVuD/2xbg/9sW4P/bFuD/2xbg/9pWoP/aVqD/2lag/9pWoP/aVqD/2lag/9pWoP/aVqD/2lag/9pWoP/aVqD/2hag/9nWoP/Z1uD/2dbg/9mW4P/ZlyD/2Zcg/9mXIP/ZlyD/2Zcg/9mXYP/Zl6D/2Zeg/9mXoP/ZV6D/2Reg/9kXoP/ZF6D/2Rfg/9kX4L/YV+C/2Bfgv9gX4L/YF+C/2Bfgv9gX4L/YF+C/2Bfgv9hX4L/YV6C/2Fegv9hXoL/YV6C/2Fegv9gXoL/YF6C/2Begv9gXoL/YF6C/2Begv9gXoL/YF2C/2Bdgv9gXYL/YF2C/2Bdgv9gXIL/YFyC/2Bcgv9gXIL/YFyC/2Bcgv9gXIL/X1yC/19cgv9fW4L/X1uC/15bgv9eWoL/XlqC/15agv9eWoL/XlqC/15agv9eWoL/TVqC/01agv9NWoL/TVqC/01Xgv9NV4L/TleC/05Xgv9OToL/Tk6C/1BOgv9QToL/UE6C/1BRgv9QUYH/UFKB/1BSgf9QUoH/UFKB/1BSgf9QUoH/UVKB/1FRgf9RT4H/Uk+B/1JPgf9ST4H/Uk+B/1tPgf9bUIH/W1CB/1tQgf9bUIL/XVSC/11Ugv9dVYL/XVWC/11Vgv9dVoL/XVaC/11Wgv9dVoL/XVaC/11Xgv9eV4L/XlmC/15Zgv9eWYP/XlmD/15Zg/9UV4P/VFaD/1RWg/9UVYP/VFWD/1RVg/9UVIP/VFSE/1RUhP9UVIT/VFSE/1RUhP9UU4T/VFOE/1dThP9ZU4T/WVOE/1pThf9bU4X/W1KF/1tShf9bUoX/W1KF/1tThf9bU4X/W1WF/11Vhv9eV4b/YFeG/2FYhv9hWIb/YViG/2FYhv9fWIb/XVaG/11Whv9dVof/XFaH/1xWh/9cUof/XFKH/1xSh/9bUof/W1WH/1pVh/9aVof/WVqI/1laiP9ZW4j/WV+I/2dfiP9oX4j/aF+I/2hfiP9oX4j/aV+I/2lYiP9pVoj/aVOI/2lSiP9qUoj/alCJ/2tPif9rT4n/a0+J/2tPif9rT4n/bF6J/2xeif9sXon/bF6J/29eiv9wXor/cF6K/3Jfiv94X4r/eF+K/3hfi/94X4v/eF6L/3Nai/9xVov/bVaM/2tWjP9rVoz/a1aM/2tVjP9rVIz/alSN/2pUjf9qVI3/W1SN/1tUjf9bVI3/W2GT/1tik/9bY5P/W2aT/1trk/9bbJP/W2yT/1xskv9fbI//X2yP/19sj/9fbI//X2GP/11hkP9dXZD/XF2W/1pdlv9aXZb/Wl2W/1pdlv9aXZb/Wl2W/1pdlv9TXZb/U2KX/1Nimf9TZJn/U2Sa/1Nrnv9fbp//X26f/19un/9fbp//X26e/2BvmP9gb5j/YW+V/2FvlP9hb5T/YXqU/2F7lP9he5T/YXyU/2F8lf9ifZX/Yn2b/2N9m/9jfZv/Y36b/2N+mf9jfpj/Y3+Y/2N/mP9jf5f/Y3+X/19/l/9ff5f/X4CX/1+Aov9fgqT/X4Kk/1+CpP9fg7T/X4O0/1+Ftf9ehrX/Xoa1/16Gtf9eibX/Xom1/1yJtf9ck7X/XJa1/1yWtP9clqP/Xpej/16Xo/9exqD/Xsaf/1nGnf9ZyZv/Wcqb/1nKm/9Zy5v/Wcub/1nLnP9ay5z/Wsuc/1vLnP9by5z/X8uc/1/LnP9fy53/X8uf/1/Ln/9ey5//Xsug/17Lof9eyqb/Xsqm/17Kpv9eyab/Xomk/16IoP9eiKD/Xoif/16In/9eiJ//Xomf/16Jn/9eiZ//Xomf/153oP9ed6D/Xneg/153oP9ed6D/Xn2h/19/ov9fgKL/X4Cj/1+Ao/9fgKP/YHCk/2BwpP9hb6b/Ymio/2JoqP9iZ6j/Ymao/2JlqP9iZaX/Y2Wk/2NlpP9jZqT/Y2ek/2SZpP9kmqT/ZJuk/2SbpP9km6T/Y5uk/2OcpP9jnKT/Y5yk/2Ocpf9jnKX/Y5ul/2Sbpf9km6X/ZJul/2Sbpv9lm6b/Zpum/2abpv9mmqb/Zpqm/2eapv9nmqb/Z5qm/2eap/9nmqf/Z5qn/2eZp/9nmaf/cJmo/3KZqP9ymaj/cpmo/3KaqP9xmqj/cZuo/3GbqP9xm6j/apuo/2ibqP9om6j/aJyp/2icqf9onKn/aJyp/2idqf9pnqn/aZ63/2meuf9pnrn/aZ65/2meuf9pnqr/ap+q/2qfqv9qoKr/aqGq/2qiqv9qoqr/aqKq/2uiqv9roqv/a6Kr/2uiq/9rpKv/a6Sr/2ukq/9rpKv/a6Sr/2ukq/9rpKv/a6Ss/2ukrP9rpKz/a6Os/2ujrP9ro6z/bKOs/22jsP91o7D/daOw/3WisP91oq//dKKt/3Girf9voq3/b6Kt/2+irf9voq3/cKOt/3Cjrf+Co63/gqOt/4Ojrf+Do63/hKK3/4Sit/+Eorr/hKK6/4Oiuv+Corv/daO7/3Sju/90o77/dKO//3Sjv/90o7//dKPB/3Sjwv90o9D/dKbQ/3Wn0P91p9D/dafQ/3Wn0P91p9D/dafP/3Wkz/91pLz/caS5/2+ktv9vpbb/b6a2/2+mtv9vp7f/cKe4/3CpuP9wq7j/cKu4/3Crsf9wrLH/cKyx/3Cssf9wrLH/cayx/3Gssf9xrLH/cqyx/3Kssf9yrrH/c66x/3Ousf9zrrH/dK6x/3Wusf91rbH/da2x/3Wtsf91rbL/da2y/3Wtsv92rbL/dq2y/3astP92rLj/day7/3Wsu/90rLv/dKu7/3Srt/90q7P/dKuz/3Wrs/91q7P/dauz/3Wqs/91qrP/daqz/3Wps/91qbP/damz/3Wps/91qbP/dqmz/3aps/92qbT/d6m0/3iotP94qLT/eaa0/3mmtP95prT/';
-  const SKYLINE_LO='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';
+  const SKYLINE_HI='rriX/664l/+tuJf/rLiX/6u4l/+quJf/qbiX/6i4lv+nuJb/p7iW/6e4lv+nuZX/p7mV/6a5lf+luZX/pLmV/6S5lf+kuZX/pLmV/6W5lf+muJX/p7eV/6i3lf+ptpb/qbaW/6m2lv+ptpb/qbaW/6m2lv+ptZb/qbSW/6mzlv+os5b/p7OW/6azl/+ls5f/pLOX/6OzmP+ispn/orKa/6Gxm/+hsJz/oa+c/6Gvm/+grpr/oK6Z/6CumP+grpf/n66W/5+ulf+erpX/nq6V/56ulf+erpX/nq6V/56tlf+erJX/n6yV/6Crlf+hq5X/oquW/6Oqlv+jqpf/o6mX/6Kpl/+hqJf/oaiY/6GonP+hqJ//oaik/6Gopf+gqKX/n6il/5+opf+fqKH/n6ed/56nmf+eppf/nqaW/52mlf+dp5P/naeS/52nkv+dp5L/naiU/52nlf+dp5b/naeX/56nmP+fp5n/oKiZ/6GomP+iqJf/o6mW/6Splf+lqZT/paqT/6Wqkv+lqpH/paqQ/6SpkP+jqZD/oqmQ/6GqkP+hqpH/oaqS/6Grk/+hq5P/oayU/6KslP+irJX/o6yV/6Sslv+lrJb/pq2W/6etlv+orZf/qa6X/6qul/+rrpf/rK6X/62ul/+urpj/r66Z/7Cvnv+xr57/sq+g/7Ovo/+zr6P/s7Cj/7Owo/+zsJj/srCY/7Gwl/+wsJf/sa+X/7Kvl/+yr5f/sq6X/7Kumf+zrpr/s66b/7OunP+zrp3/tK2e/7Wtn/+2raD/t62h/7esof+3rKL/t6ym/7ispv+4rKb/uayn/7msp/+5rKn/uKys/7issf+5q7L/uqu2/7urtv+8q7b/vau1/76qsv+/qq//wKqs/8GqqP/Bqqb/wKqm/7+qpv++qab/vqmm/76opf++qJz/vqic/76om/+/qJr/v6ea/7+nm/+/p5z/wKec/8GnnP/Bp5v/waea/8Gnmf/Bp5j/wqeX/8Kmlv/DppX/xKaU/8Smk//DppL/wqWS/8Glkv/ApZL/v6WS/76lkv+9pZL/vKWS/7ulkv+7pZL/u6WS/7ukkf+7pJD/uqOP/7mij/+4oo//t6GP/7ehkP+4oZH/uKGS/7ehk/+2oZT/taGV/7Shlv+zoZf/sqGY/7Ghmf+woJr/r6Cb/6+gnP+vn5z/r56c/6+enP+vnZ3/r52e/6+cof+vnKX/r5yp/7Ccqv+wnKr/sJur/6+bq/+um6r/rZup/6ybpv+rm6P/qpuf/6qbnv+qm5v/qZub/6mbm/+pm5v/qZuZ/6mblP+pm5P/qJuS/6ibkf+nm5L/p5uT/6eck/+nnJP/p5yS/6eckf+nnJD/p5yP/6acjv+mm43/ppuM/6ebi/+omor/qZqJ/6qZiv+rmYr/q5mK/6uYiv+rmIr/q5iK/6qYiv+pmIr/qZiK/6mXi/+pl4z/qZeN/6iXjv+ol47/qJeO/6iXjf+ol43/qJeM/6mXi/+pl4r/qpeJ/6uXiP+sl4f/rZiG/66Yhv+vmIb/sJiG/7GZhv+xmYX/sZqF/7Gahf+ymoX/spqF/7Gbhf+wm4X/r5uF/66bhf+tm4X/rJuG/6ubhv+rm4b/rJuH/6yaiP+rmon/qpqK/6mai/+pmoz/qpqN/6uajv+smo7/rZqO/66ajv+umo7/rpqO/62ajv+sm43/q5uN/6qbjf+pm43/qJuN/6ebjP+mnIz/pZyM/6ScjP+jnIz/opyL/6Gci/+gnIv/n5yL/56ci/+dnIv/nJyL/5uci/+anIz/mZyM/5idjP+XnY3/lp2N/5adjf+WnY3/lp2N/5adjf+WnI3/lpyN/5acjf+WnI3/lZuO/5Wbjv+Vm4//lZqP/5Saj/+TmY//k5mQ/5OZkP+TmJD/k5iR/5OYkf+SmJH/kpiR/5KYkP+SmJD/kZeQ/5GXj/+Rl4//kZeP/5CXjv+Ql47/kZeN/5KXjf+Tl43/lJeN/5WXjf+Wlo3/l5aN/5eVjP+WlIz/lZSL/5STi/+Tk4r/kpKK/5GSiv+Rkor/kZKK/5KSi/+Skov/kpKL/5OSi/+Tkov/lJKK/5WSiv+VkYn/lZGI/5WQiP+UkIn/k4+K/5KPi/+Sj4v/ko6L/5GOi/+RjYv/ko2K/5KNiv+SjYn/ko2J/5OMif+Ti4j/lIuI/5SKiP+Vioj/loqI/5eJiP+YiYj/mYmI/5mJiP+ZiIj/mYiI/5mJif+ZiYn/mYmJ/5mJif+ZiYj/mYmI/5mJiP+ZiYj/momI/5uJiP+ciYj/nYiI/56IiP+fiIj/n4iI/5+IiP+fiIj/n4iH/56Ih/+diIf/nImH/5uJh/+aiYf/mYmH/5iIh/+YiIf/mIiH/5iIh/+YiIf/mIeI/5iHiP+Yhoj/l4aJ/5aFif+VhYn/lIWJ/5OEif+ShIj/koOI/5KDiP+Sg4j/koKJ/5KCif+Sgon/kYKJ/5GBiv+RgYr/kIGK/4+Biv+OgYr/joCL/46Ai/+OgIv/joCL/46Aiv+OgIr/joCJ/46Aif+Of4j/jn+I/45/h/+Of4b/jX+F/41/hP+Nf4T/jH+F/4t/hv+Lf4j/i4CI/4uAiP+LgIj/i4CI/4yAiP+MgIj/jYCI/42Ah/+NgIf/jYCH/4yBh/+MgYb/jIGF/4yChf+MgoX/jIKF/4yChv+Lgob/ioKG/4mChv+IgYb/iICH/4d/h/+Hfof/hn2H/4Z8h/+Ge4f/hnqH/4Z5hv+GeIX/hneF/4Z2hf+GdYX/hnSF/4Zzhf+GcoX/hnGG/4Zwhv+Hb4b/iG6G/4lthv+KbIX/i2uF/4xqhf+NaYX/jWiG/41nhv+NZob/jWWG/41khv+NY4b/jWKG/41hhf+NYIX/jF+F/4tehf+KXYT/iVyE/4hbg/+GWoP/hVmD/4RYgv+DV4L/gleC/4JXgv+CV4L/gleC/4FXgv+BVoL/gVaD/4FXg/+BV4T/gVaE/4FWhf+BVoX/gVeG/4FXhv+BV4b/gFeG/4BXhv+AVob/gFaG/4BXhv+AV4b/gFeG/4BWh/9/Vof/f1aH/39WiP9/Voj/flaJ/35Xif9+WIn/fVmJ/31Zif99WIj/fVeI/31XiP99WIj/fVmH/31ahv99WoX/fVqE/31ag/99WoL/fFqB/3xagP98Wn//fFp+/3xafv98Wn7/fFp+/3xZf/98WYD/e1mB/3tagv97WoL/elmC/3pZgv96WYL/elmC/3pZgv96WYP/eVmD/3lZg/95WYP/elqD/3pag/96WoP/elqD/3pagv96WoL/elqC/3tagv97WoH/e1qB/3tagf97WoH/e1qB/3tagf97WoH/fFqB/3xbgf98XIH/fVyA/31cf/99XH7/fVx9/31cff99XH3/fVx9/3xcff97W33/elp9/3pafv96Wn7/elp+/3pafv96Wn7/elp+/3paf/96Wn//ell//3pZf/96WX//elmA/3pZgf96WIH/eleC/3pXgv96V4H/elaB/3pWgf96VYL/elWD/3pVhP96VIX/elSG/3pUh/96U4j/elOJ/3pTif96U4n/elOI/3tTiP98U4j/e1OI/3tTh/97U4f/fFOH/3xTh/98Uof/e1KG/3pRhv96UYb/elGF/3pRhf96UIX/eVCF/3hPhP94T4P/eU+E/3hPhP95T4T/ek+E/3pPhP97ToT/e06F/3tOhf97TYX/ekyF/3pMhf95TIX/eUyF/3hMhf94TIT/eEuD/3hLgv94S4L/eEqC/3hKgv94SoL/eEqC/3hKgv93SoL/dkqC/3ZKgv93SoP/d0qD/3dKg/93SoP/d0qD/3ZKg/92SoP/d0mD/3dIgv93R4L/d0aC/3dFgv93RYL/eEWC/3hFgv94RYH/eEWB/3hFgf94RYH/eEWB/3hFgv94RIL/eESC/3hEgv94RIL/eUSC/3lEgv95RIP/eUSD/3lFg/95RYP/ekWE/3pFhP96RoT/eUeE/3lHhf94RoX/d0WG/3ZEhv91Q4b/dEKG/3VBhv91QIb/dT+G/3U/hv91P4f/dT+H/3Y/iP93P4j/dz+I/3c/iP93P4j/dz+I/3c/iP93P4n/dz+J/3c/if94P4n/eD+J/3g+iv94Por/eD6K/3g+iv94PYr/eD2L/3g9i/94PIz/eDyM/3g8jf94PI3/eDyN/3g8jf94O43/eDuN/3c7jf93O4z/dzuM/3c7jP93O4v/dzuL/3c7i/92Oor/djqK/3Y6iv92Oor/dTqJ/3Y6if93Oon/eDqJ/3k6iP96Ooj/ezqI/3s5iP96OYj/eTmI/3g5iP93OYj/djmI/3U5iP90OIj/cziH/3M4h/9zOIf/cziG/3M4hv9zOIX/cziE/3M3g/9zN4L/czeC/3M2g/90NoT/dTaF/3Y2hv+ANof/gjaH/4I2h/+DNof/gzaG/4Y2hv+HNoX/jDaF/481hf+PNYX/lzaF/5c2hv+TNob/kzaG/5M2hv+INYb/iDWG/4M1hf+CNYT/gjWE/4E1hP+BNYP/gjWD/4I0g/+CNIP/gjSD/4M0g/+ENIP/hTSD/4Yzgv+HM4L/hzOC/4czgv+GMoL/hTKC/4Qygv+DMoL/gjKC/4Iygv+BMoL/gTKC/4Eygv+BMoL/gDKB/4Aygf9/MoH/fjKB/30ygf98MoH/ezKC/3oygv95MoL/eDKC/3cygv92MYP/dTGD/3Qxg/9zMYT/cjGE/3EwhP9wMIT/bzCF/24whf9tMIX/bDCF/2swhv9qMIb/aTCG/2kwhv9qMIb/azCG/2swhv9qMIb/aTCG/2kwhv9pMIb/ajCH/2owh/9qMIj/aTCI/2kwiP9pMIj/aTGI/2kyif9oM4n/aDSJ/2g1if9oNon/aDeJ/2c4if9nOIr/ZzmK/2c5iv9nOYn/ZzmJ/2c5if9nOYj/ZzmI/2c5iP9nOYj/ZjmI/2Y5iP9mOYj/ZjmI/2Y5if9mOYn/ZjmK/2c5i/9pOov/bzqL/3A6i/9xOov/dTqL/3U6i/9xO4r/cDuK/2s7iv9oO4r/ZzuL/2c7i/9mOoz/ZjqM/2Y7jP9mPI3/ZDyN/2Q8jf9kO43/ZDuN/2Q7jf9kO43/ZDuO/2U8jv9lPI//ZTyP/2U8j/9lPJD/ZTyQ/2U8kf9mPJH/ZjyR/2Y8kf9mPJD/ZjyP/2Y9jv9mPY7/ZT6O/2U+jf9lPo3/ZT6N/2U+jf9lPo3/ZT+N/2Y/jf9nP43/Zz+M/2c/jP9nP4z/Zz+M/2c/jP9nP43/Zj+N/2Y/jf9mP43/Zj+O/2Y/jv9mP47/ZkCN/2ZAjf9mQI3/ZkCN/2ZAjf9lQI3/ZUCN/2VAjf9lP47/ZT+O/2VAj/9lQI//ZECP/2RAkP9kQJD/ZEGR/2RBkf9kQZL/ZEGS/2RBkv9kQZL/ZEGS/2RBkv9kQpL/ZEKS/2RCkv9kQ5L/ZESS/2REk/9kRJP/ZEWT/2RFlP9kRZT/ZEWV/2RFlf9lRZb/ZUWX/2VFl/9lRZf/ZUWX/2VGl/9lR5f/ZUeX/2VHl/9lRpf/ZkaX/2ZGlv9mRpb/ZkaV/2ZGlf9mRpT/ZkWU/2ZFk/9mRZP/ZkWT/2ZFk/9nRZP/Z0WT/2ZFk/9mRZL/ZkWS/2ZFkv9lRZP/ZUWU/2VFlf9lRZX/ZEWW/2RFlv9kRZb/ZUWV/2RFlf9kRZX/ZEWU/2NFlP9iRZT/YUWU/2BFlP9fRZT/XkWT/11Fkv9cRZL/W0WR/1tFkf9aRZH/WkSR/1pEkf9aRJH/WkWR/1pFkf9aRZH/WkWS/1pFkv9aRZL/WkaS/1lGkv9ZRpL/WUaS/1hHkv9YR5L/WEiS/1hIkf9YSJH/WEiQ/1dIj/9XSI//V0iP/1dIj/9XSI//V0mO/1dJjv9XSY7/V0mO/1hKjv9YSo7/WEqN/1hJjf9YSI3/WEeN/1hHjf9ZR43/WUeO/1lIj/9ZR5D/WUaR/1lFkv9ZRJL/WUOS/1pEkv9aRJL/WkST/1pEk/9aRZP/WkWU/1pFlP9aRZT/WkSU/1pDlP9aRJT/WkSV/1pElv9bRJb/W0SW/1tEl/9bRZf/W0WX/1tFl/9bRZj/W0WY/1tFmP9bRZj/W0WX/1tFlv9cRpX/XUaV/11Glv9dRpf/XUeY/11Hmf9cR5r/XEib/1xJnP9bSp3/W0ud/1tMnf9bTZz/XE6c/1xPnP9cUJv/XVGb/15Smv9eU5r/XVSZ/1xVmf9cVpn/XFeY/1xYmP9cWJf/XFiX/1tYl/9bWJf/W1iX/1tYl/9bWJf/W1iX/1tYlv9bWJb/W1iW/1pYlf9aWJX/W1iU/1tYk/9cWJP/XViT/15Yk/9fWJP/YFiT/2BYlP9gWJT/YFiU/2FYlP9iWJT/YliT/2JYk/9iWJL/YliR/2JZkf9iWZD/YVmQ/2FZkP9hWZD/YVqQ/2FakP9hWpD/YVqP/2Faj/9hWo//YVqP/2Fajv9hWo7/YVqN/2Fajf9hW43/YVuN/2FbjP9hXIz/YVyM/2FcjP9gXIz/X1yL/2Bci/9hW4z/YlqM/2JbjP9iXIz/Yl2M/2FdjP9hXYv/Yl2L/2Ndiv9kXYr/ZF2K/2Rdiv9jXon/Y16J/2Reif9lXYn/Zl2K/2Zdiv9lXYr/Z1yL/2hci/9pXIv/aVyL/2lci/9pXIz/aVyM/2lcjP9pW4z/aVuM/2lbi/9pW4v/aVuK/2lbiv9pW4n/aluJ/2pciP9qXIj/aluI/2pbiP9qW4j/alqI/2paif9rWon/a1qJ/2xaif9sWon/bFqJ/21aif9tWoj/bVqI/21aiP9uWof/bluH/25bh/9vW4f/b1uH/29bh/9vW4b/b1uG/25chv9uXIX/blyF/25chf9uXYX/bl2F/25dhf9uXYX/bl2F/25dhf9uXYX/bl2F/25dhf9uXoX/b16G/29ehv9vXob/b16G/29eh/9wXof/cF2H/3Bchv9wW4b/cFqG/3FZhf9yWIX/c1eE/3NWg/9zVYL/c1WD/3NUhP9zVIT/c1SE/3NUhP90VIT/dVSD/3VUgv91VIL/dlSC/3ZUgv92VYH/dlWA/3ZVgP92VYH/dlaB/3ZXgf91WID/dVmA/3VZf/91WX//dVp//3Raf/90W3//dFt//3Rbfv90W37/dFt9/3Rbff90W33/dFt9/3Rbff9zW33/c1t9/3NbfP9zWnv/c1p6/3Jaev9yWnr/clp6/3Naev90Wnr/dFp6/3Raev90Wnr/dFp6/3Raev90W3r/dFt6/3Nbev9yW3v/clx7/3Jce/9yXHv/clx7/3Jde/9yXXv/c157/3Nee/9zXnv/c156/3Neev90Xnr/dF95/3Nfef9zX3n/dF95/3Rfef90X3n/dV95/3Vfef91X3n/dV95/3Vfef91X3n/dV95/3Vfef91X3r/dV96/3Rgev90YHr/dGB6/3Rgev90YHr/dGF6/3Rhev90YXr/c2J6/3Niev9zY3n/c2N4/3Njd/9zY3b/c2N2/3Njdv9yY3f/cmN4/3JjeP9yY3f/cWR3/3Fkd/9xZHf/cWV3/3Fld/9xZnf/cmZ2/3Jmdv9yZnf/c2Z3/3Nmd/9zZnf/c2Z3/3Nmd/9zZnf/c2Z2/3Nmdv9zZ3b/dGd2/3Rndv90aHf/dGh3/3Rod/90aHf/dGl3/3Npd/9zaXf/c2l3/3NpeP9yanj/cmp5/3Jqev9xa3r/cWt6/3Brev9wa3v/b2p8/25qff9uan7/bWl+/21pf/9uaX//b2l//29pf/9vaX//b2l//29pf/9vaX//b2h//29of/9uaH7/bmd9/25nff9uZ33/bmd9/25nff9uZ33/bmd9/21nff9tZ33/bWd9/21nff9tZ33/bWh9/21off9taH3/bWh9/21off9uaH3/bml+/25pf/9uaYD/bmqB/21qgv9taoP/bWqE/21qhf9taob/bWqH/21piP9taYn/bWmK/21pi/9saYz/bGmM/2xpjP9saYz/bGmM/2xpjP9saYv/bGmL/2xpiv9saYr/bGmJ/21pif9taon/bWqJ/21qif9taoj/bmqI/25qiP9uaoj/bmmI/25piP9uaYj/bmmH/25ph/9vaYf/b2mG/29phv9vaYb/cGmG/3Bph/9waIf/cWiH/3Foh/9xaIf/cmeH/3Jnh/9zZ4f/c2eG/3Nnhf9zZ4T/c2eD/3Nngv9zZ4H/dGaA/3Rmf/90Zn7/dGd9/3RofP90aHv/dGl7/3Npev9zaXn/cml4/3JpeP9yaXf/cml2/3Npdf9zaXX/cml1/3Fpdf9yanX/cmt2/3Fsd/9wbHf/b213/3Btd/9xbnf/cm53/3Jud/9ybnf/cm53/3Jud/9xbnf/cW53/3Jud/9ybnf/cm54/3JueP9ybnj/cm54/3JteP9ybXj/cmx4/3JreP9yanj/cml4/3NpeP9zaXj/c2l5/3Npef9zaXn/c2p5/3NqeP9zanf/cmp3/3Jqdv9ya3X/cmx1/3FtdP9xbXT/cW10/3FtdP9xbXT/cG10/3BudP9wbnT/b250/29udP9vbnT/b250/29udP9wb3T/cG90/3BwdP9wcHP/b3Bz/29wc/9wcXP/cHFz/3Bxc/9wcXP/cHJz/3Byc/9xcnP/cXJz/3Fyc/9xc3T/cnN0/3NzdP90c3X/dXN1/3Vzdv91c3b/dHR2/3R0dv90dHb/dHR2/3N0df9zdHX/c3R1/3N0df9zdHX/c3V1/3N1df90dnX/dHZ1/3R2df91d3X/dXd1/3Z3df92d3b/dnh3/3d4eP93eHj/d3h5/3h5ev94eXv/eHl8/3h5ff94eX7/eHl//3h5gP94eYH/eHmC/3h5g/94eYP/eHmD/3h4g/94eIP/eHiC/3h4gv94eYL/eHmC/3h5gf95eoH/eXuA/3l7f/95e3//ent//3p8f/97fH//e31//3x9fv99fX7/fX5+/31+fv99fn//fX5//31+f/99f3//fn9//35/gP9+gID/f4CA/3+Af/9/gH//gIB//4CAf/+AgH//gIF//4CBf/+AgX//gIF//4CBf/+AgX//f4B//3+Af/9+gH//fn9//31/f/99foD/fX6A/31+gP99foD/fH2A/3t9gP97fYD/fH2A/3x9f/97fX//e31//3t9fv96fH7/enx+/3p8fv95e37/eXt9/3l7ff95e33/eXt8/3l7fP96e3z/ent8/3p7ff96fH3/e3x9/3t8fP97fHz/e3x8/3t7fP96e3z/ent9/3p6ff95en3/eHp9/3h5ff94eXz/d3h7/3d4ev93eHn/d3h4/3d4d/92eHf/dnd3/3V3d/91d3f/dXd2/3V3dv91d3f/dXZ3/3Z2d/92dnj/dnZ4/3Z1eP92dHj/d3R4/3d0eP93dHj/d3V5/3d1ef93dXn/d3V5/3d1ef93dXn/d3V6/3d1ev93dXv/eHZ8/3h2fP94dnz/eHd8/3h3fP94d3z/eHh8/3h4fP94eHz/eHl8/3h5fP94eX3/eXp9/3l6fv95en7/ent+/3p7fv97fH//e3x//3t8f/98fYD/fH2A/3x9gP98fYD/fH2B/3x9gf98fYH/fH2B/3x9gP98fYD/fH6A/3x+f/98fn//fX5//31+f/99f3//fn9//39/f/+Af3//gH9//4B/f/+Af3//gH9//4B/f/+Af3//gH9//3+Af/9/gH//f4F//3+Bf/+Agn//gIKA/4CCgP+AgoD/gIKA/4CCgP+AgoD/f4GA/36Bgf99gYL/fYGD/32AhP99gIX/fYCG/32Ah/9+gIf/foCH/36AiP99gIj/fX+I/31/iP99f4j/fX+J/31+iv99for/fX6K/31+iv98fYv/fH2L/3x9jP98fY3/fH2O/3x8j/98fJD/fHyR/3x9kv98fZP/e32T/3p9k/96fZL/en2R/3p9kP96fY//e36O/3t+j/97f5D/e3+R/3p/kv96gJP/eoCU/3qBlf96gZb/eYGX/3mCmP95gpn/eYKa/3mCm/95gpz/eYKd/3mCnv96gp//eoKg/3qCof97gqL/e4Gi/3uBov97gKH/en+g/3l/n/94f57/d4Cd/3aAnP91gZv/dYGa/3WBmf91gJj/dYCZ/3R/mv90f5v/dH+c/3N/nP9zgJz/c4Gc/3OBm/9zgpr/c4OZ/3SEmP90hJf/c4OW/3KDlf9yg5T/coOi/3KEo/9yhKX/cYSl/3GFpv9xhqb/coep/3KIr/9yibT/coq1/3OLtf90i7X/dYu0/3aMs/93jbP/eI6t/3mSqv96k6X/epal/3qXo/96nKL/eqOb/3qmmv96qpf/erOS/3q0kv96xpL/esuS/3rLkv96y5L/esWS/3rEkv96upL/erGX/3qsnf96pp7/eqCf/3qen/96mqD/epil/3qYpv97k6j/fJCp/32Qqf99kKb/fZGm/32Sof98kp//e5Kf/3qSnv96kp7/epKd/3qSnP96kpz/epKc/3qSnf96kp7/epKf/3qSoP96kqH/epKi/3qTov96lKL/epSj/3qUo/96laP/epWk/3qVpf96laf/epaq/3qWrP96lqz/epeq/3qXqv96mKb/epik/3qYpP96maP/epmj/3qao/96m6P/epui/3qbov96m6H/epuh/3qcoP96nKH/epyi/3qco/96nKT/epul/3qbpf96m6b/epum/3qbpf96m6b/epun/3qaqP96mqn/epqq/3qaq/96mqz/epqt/3qarf96mq7/epqv/3qZr/96ma//epmv/3qZr/96mbD/epqw/3qasP96m7H/epux/3qbsf96m7H/e5ux/3ubsf97m7L/e5yy/3qcsv96nLL/epyz/3qdtP96nbn/ep69/3qevf97nr//fJ7A/32fwP9+n7z/f6C7/4CgtP+AobP/gKGz/4Chsv+BorL/gaKy/4Gisv+BorL/gaOy/4Gjsv+BpLH/gaSx/4Gksf+BpLH/gKSx/4CksP+ApLD/f6Sv/3+kr/9/o67/f6Ou/36jrv9+o6//fqOw/36jsf99orL/faKy/32isf99orD/faKv/32irv99oq7/faKv/32isP99orH/fqKy/3+js/+Ao7T/gaO1/4Kjtv+Dorf/hKK4/4Siuf+Eorr/g6K6/4Kiuv+Borr/gKO7/3+jvP9+o8D/faPA/32jv/99pL//fKXB/3ylxf98psv/fKbL/3ynzv97p8//e6fP/3unzv97p8v/e6fE/3unwf97qL7/e6i7/3uouf97qbn/e6m5/3uquf97qrn/e6q8/3qrvP96q7v/equ6/3qruf96rLj/eqy3/3qstv96rLX/eqy0/3qss/96rLL/eq2x/3qusP97rq//e66u/3uurf98rqz/fK6r/3yuqv99raT/fa2k/32tpP99ra7/fa2w/32tsP99rbL/fay2/36suf9+rLr/fqy9/36sv/9/rL//f6y7/3+ru/9/q7f/f6uy/3+rsf+Aq6//gaql/4Kqpf+CqqX/gqml/4Kppf+Dqaf/g6mo/4Spqf+Eqar/hamq/4Wpqv+Fqar/hqmq/4apqf+Hqqj/h6un/4erpv+Hq6X/';
+  const SKYLINE_LO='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';
   const skyline=crestTex(SKYLINE_HI,2172);
   /* Low byte of the same 16-bit crest, so the matte edge never stair-steps
      where the projected skyline runs nearly horizontal across the frame. */
@@ -3210,12 +3212,19 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     uniform sampler2D noiseSea,west,east,north,skyline,skylineLo;
     uniform vec3 stepsSea[6];uniform float clockSea;
     /* 16-bit crest height in metres for panel ch: floor(hi*256+lo) over
-       65535 maps 0..512 m. Two bytes keep the projected skyline smooth. */
-    float crest(vec2 uv,float ch){
+       65535 maps 0..512 m. Sample exact texels and mix in float so
+       hardware linear filtering never glitches across hi/lo byte carries. */
+    float crestSample(float ix,float ch){
+      vec2 uv=vec2((ix+.5)/2172.,.5);
       vec4 h=texture2D(skyline,uv),l=texture2D(skylineLo,uv);
       float hi=ch<.5?h.r:(ch<1.5?h.g:h.b);
       float lo=ch<.5?l.r:(ch<1.5?l.g:l.b);
       return (floor(hi*255.+.5)*256.+floor(lo*255.+.5))/65535.*512.;
+    }
+    float crest(vec2 uv,float ch){
+      float x=clamp(uv.x,0.,1.)*2172.-.5;
+      float i0=floor(x);
+      return mix(crestSample(clamp(i0,0.,2171.),ch),crestSample(clamp(i0+1.,0.,2171.),ch),clamp(x-i0,0.,1.));
     }
     /* The crest height stored for the same blended panel pair the colours
        use (the east map carries the same 31 m offset as its colour). */
@@ -3246,9 +3255,9 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
         float h=wp.y+12.;
         /* Terrain below the painted crest is 100% opaque; painted sky above
            it dissolves into the live vault (planet, constellations, clouds).
-           The 130 m floor keeps the painted shore/water band solid. */
-        float hs=clamp(skyH(wp.xz),130.,446.);
-        float a=1.-smoothstep(hs-2.,hs+2.,h);
+           The 65 m floor keeps distant low valleys grounded without flat bars. */
+        float hs=clamp(skyH(wp.xz),65.,446.);
+        float a=1.-smoothstep(hs-3.5,hs+2.5,h);
         a*=1.-smoothstep(436.,446.,h);
         gl_FragColor=vec4(shore(wp.xz,h),a);
       }`}),level+222).renderOrder=-10;
@@ -3990,7 +3999,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       ctx.moveTo(-r,0);ctx.lineTo(0,-r*(dome?1.1:2.68));ctx.lineTo(r,0);ctx.fill();ctx.restore();
       const peak=top+(dome?r*1.13:r*2.68);
       if(dome){
-        const cap=new THREE.SphereGeometry(r*1.025,n,8,0,TAU,0,PI/2);
+        const cap=new THREE.SphereGeometry(r*1.025,Math.max(8,n-2),6,0,TAU,0,PI/2);
         roofs.push(cap.scale(1,1.1,1).translate(x,top+.44,z));
         // Ornamental gold lotus collar at dome apex
         drum(lace,x,z,peak-.55,r*.22,.35,8,r*.14);
@@ -4009,7 +4018,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
             rib.rotateX(-Math.atan(1.06/2.68)).translate(0,top+1.34*r,.53*r).rotateY(a);
             lace.push(rib.translate(x,0,z));
           }else{
-            const rib=new THREE.TorusGeometry(r*1.03,r*.028,4,8,PI/2);
+            const rib=new THREE.TorusGeometry(r*1.03,r*.028,4,6,PI/2);
             lace.push(rib.scale(1,1.1,1).rotateY(a).translate(x,top+.44,z));
           }
         }
@@ -4935,7 +4944,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       put(stone,new THREE.BoxGeometry(2.6,12,3.8),130,-6.8,0,b);
       put(stone,new THREE.BoxGeometry(3.8,2,5),130,-11.4,0,b);
       put(gold,new THREE.BoxGeometry(3.2,.56,4.4),130,-2.1,0,b);
-      if(j<2)put(stone,new THREE.TorusGeometry(6.33,.72,4,10,PI),130,-8.7,0,b+PI/64);
+      if(j<2)put(stone,new THREE.TorusGeometry(6.33,.72,4,8,PI),130,-8.7,0,b+PI/64);
     }
     if(!k)continue;
     // Phase XII · Three load-bearing vaults. Local X runs along the route.
@@ -4947,13 +4956,13 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       shape.lineTo(-span/2,-.44);
       shape.lineTo(span/2,-.44);
       shape.lineTo(span/2,-7.7);
-      for(let i=0;i<=16;i++)shape.lineTo(opening*Math.cos(PI*i/16),-7.7+opening*Math.sin(PI*i/16));
+      for(let i=0;i<=12;i++)shape.lineTo(opening*Math.cos(PI*i/12),-7.7+opening*Math.sin(PI*i/12));
       shape.closePath();
       const vault=new THREE.ExtrudeGeometry(shape,{depth:6.7,bevelEnabled:false});
       put(stone,vault.translate(0,0,-3.35).rotateY(-PI/2),mid,0);
       for(const side of [-1,1]){
         const edge=side*3.37;
-        const band=new THREE.RingGeometry(opening+.08,opening+.37,20,1,0,PI);
+        const band=new THREE.RingGeometry(opening+.08,opening+.37,12,1,0,PI);
         put(gold,band.rotateY(side*PI/2),mid,-7.7,edge);
         put(stone,new THREE.BoxGeometry(.44,1.22,.76),mid,-1.04,edge);
         put(gold,new THREE.BoxGeometry(.48,.18,.84),mid,-1.42,edge);
@@ -5011,7 +5020,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     }
   }
   for(const y of [-10.42,-1.2])
-    gold.push(new THREE.TorusGeometry(130.45,.25,5,128).rotateX(PI/2).translate(0,y,0));
+    gold.push(new THREE.TorusGeometry(130.45,.25,4,96).rotateX(PI/2).translate(0,y,0));
   // Satin stone inlay. Transparent spaces retain the road's original marble.
   const inlay=canvasTex(2048,(c,w,h)=>{
     const brass='#bd873d', enamel='#477177', honey='#f2d493';
@@ -5442,7 +5451,7 @@ function bake(){
      angelStatue plinth base (placed at all 8 portal positions).
 ================================================================ */
 /* LOOP P-C — THE PREPARED HOUSES (WO-20260714-04): five figure-slots added,
-   every anchor EMPTY until the Seer's Meshy GLBs land (statues are the
+   every anchor EMPTY until the Meshy GLBs land (statues are the
    artistry of heavenly artists — his ruling; never a figure by primitive).
    The manifest is the only key: drop a GLB + one manifest line, done. */
 const SLOT_NAMES = ['treeOfLife','throne','fountain','gateArch','angelStatue',
@@ -6194,12 +6203,12 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     const balI = new THREE.InstancedMesh(balGeo, MAT.white, deck.length*4);
     const filParts = [
       xf(new THREE.BoxGeometry(segLen, .045, .045), 0, 0, 0),                      /* filigree mid-bar */
-      xf(new THREE.TorusGeometry(.30, .036, 5, 12), -segLen*.24, 0, 0),                /* left tracery ring */
-      xf(new THREE.TorusGeometry(.30, .036, 5, 12),  segLen*.24, 0, 0),                /* right tracery ring */
-      xf(new THREE.TorusGeometry(.27, .036, 5, 4),   0, 0, 0),                         /* central diamond quatrefoil */
-      xf(new THREE.ConeGeometry(.075, .36, 5), -segLen*.24, .58, 0),                   /* left gothic crest finial */
-      xf(new THREE.ConeGeometry(.095, .48, 5),  0, .64, 0),                            /* central crown finial */
-      xf(new THREE.ConeGeometry(.075, .36, 5),  segLen*.24, .58, 0),                   /* right gothic crest finial */
+      xf(new THREE.TorusGeometry(.30, .036, 4, 8), -segLen*.24, 0, 0),                /* left tracery ring */
+      xf(new THREE.TorusGeometry(.30, .036, 4, 8),  segLen*.24, 0, 0),                /* right tracery ring */
+      xf(new THREE.TorusGeometry(.27, .036, 4, 4),   0, 0, 0),                         /* central diamond quatrefoil */
+      xf(new THREE.ConeGeometry(.075, .36, 4), -segLen*.24, .58, 0),                   /* left gothic crest finial */
+      xf(new THREE.ConeGeometry(.095, .48, 4),  0, .64, 0),                            /* central crown finial */
+      xf(new THREE.ConeGeometry(.075, .36, 4),  segLen*.24, .58, 0),                   /* right gothic crest finial */
     ];
     const filGeo = mergeGeometries(filParts.map(g=> g.index ? g.toNonIndexed() : g));
     // Keep each inter-gate run independently cullable, especially from
@@ -6336,7 +6345,7 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
         /* outward & inward sunburst medallions at y=12.6 */
         for (const face of [-1.56, 1.56]){
           const mx = px + sx * face, mz = pz + cz * face;
-          gp.push(xf(new THREE.TorusGeometry(.78, .08, 6, 14), mx, 12.6, mz, a));
+          gp.push(xf(new THREE.TorusGeometry(.78, .08, 4, 10), mx, 12.6, mz, a));
           gp.push(xf(new THREE.OctahedronGeometry(.26, 0), mx, 12.6, mz, a));
         }
         /* crowning finial orb & gothic needle spire */
@@ -6505,7 +6514,7 @@ function isReserved(x,z,m){
   return false;
 }
 
-/* P-A THE OPEN DOORS (Seer beauty loop) — an enterable district building:
+/* P-A THE OPEN DOORS (interior pass) — an enterable district building:
    a HOLLOW shell (four walls, a door facing the core, an interior ceiling)
    with wall-segment colliders that leave the doorway open, and an interior
    made beautiful (a glowing apse niche, a hanging lamp, a gold floor
@@ -6706,7 +6715,7 @@ function buildEnterable(x,z,ry,w,dpt,h){
     /* THE NIGHT-BLUE VAULT: a dark royal-blue sky beneath the ivory ceiling
        (diffuse blue reads its colour even in the bright harness, unlike the
        reverted glow-constellation), so the metallic-gold stars and the
-       central lodestar read against a true night. Seer-approved blue. */
+       central lodestar read against a true night. Deep celestial blue. */
     /* THE CANOPY OF NIGHT — a dark royal-blue baldachin hovers over the
        raised shrine. A mid-air canopy renders clean, where a far ceiling
        vault z-fights the warm ivory. Gold star-gems stud its underside and
@@ -7089,7 +7098,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     scene.add(ti,ci);
   }
 
-  /* THE CRESSETS OF THE QUARTERS (Seer beauty loop — the fresh lane): the
+  /* THE CRESSETS OF THE QUARTERS (lantern pass): the
      plain, unlit district quarters gain ceremonial fire. Twelve standing
      braziers ring the district gap near r95, one per inter-gate sector, in
      the city's twelvefold rhythm — a gold foot + stem, a wide fire-bowl +
@@ -7380,7 +7389,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     }
   }
 
-  /* ===== THE LAMPLIT STREET (Seer beauty loop 2) — processional lamps
+  /* ===== THE LAMPLIT STREET (lantern pass 2) — processional lamps
      down the golden avenue so the whole arrival way is ONE path of light:
      causeway lamps → gate → this street → the Tree. Freestanding gold
      standards just inside the arcade (±5.4, clear of the centre walk),
@@ -7439,7 +7448,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
   const canM = new THREE.Mesh(mergeGeometries(canParts), canMat);
   canM.castShadow = SHADOWS; scene.add(canM);
 
-  /* market stalls — V-1 THE HEAVENLY MARKET (the Seer's ruling,
+  /* market stalls — V-1 THE HEAVENLY MARKET (design note,
      2026-07-14): no human wares in heaven. The counters carry GIFTS,
      freely given — scrolls of knowledge, orbs of wisdom, vials of new
      powers, emblems of skill. The 30 worldly produce-spheres (30 draws)
@@ -8353,7 +8362,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     }
   }
 
-  /* THE UPROOTING (2026-07-13, the Seer's ruling): the 16 riverbank
+  /* THE UPROOTING (2026-07-13): the 16 riverbank
      fruit-tree cards (Loop 10-C / 13-A) are REMOVED by his word — the
      scripture (Rev 22:2) stands untouched; only the primitives go. */
 
@@ -8542,7 +8551,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     tickers.push(t=>{ gloryMat.uniforms.uTime.value = t; });
   }
 
-  /* THE UPROOTING (2026-07-13, the Seer's ruling): the ivy wall, the six
+  /* THE UPROOTING (2026-07-13): the ivy wall, the six
      fountain garden beds, the cypress flames, the silver olives and the
      climbing roses (WATCH D + Loop 6-B) are REMOVED — no small green by
      primitive; life returns only through his GLB deposits. */
@@ -8681,7 +8690,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
 
   /* ========== LOOP V-2 — THE COURT OF THE RAINBOW (board 2) ==========
      Pass 1: the rainbow stands IN the spray, six carved urns ring the
-     court (EMPTY of green — the Seer's ruling governs life), and four
+     court (EMPTY of green — design canon), and four
      plinths rise at the fountain's base for his angels (the
      fountainAngel houses). The court's own paving is already rich —
      its pattern waits on his circle (rerun scope). */
@@ -8765,7 +8774,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     }
     /* THE URNS — six carved marble-and-gold urns on the old garden ring
        (r15.4, clear of the walkers' circuits — Law 15), EMPTY until the
-       Seer's word returns the green. Lathe-carved, merged, zero draws. */
+       Design canon returns the green. Lathe-carved, merged, zero draws. */
     const urnPts = [
       new THREE.Vector2(.001,0), new THREE.Vector2(.34,0), new THREE.Vector2(.42,.06),
       new THREE.Vector2(.30,.14), new THREE.Vector2(.26,.34), new THREE.Vector2(.44,.66),
@@ -9067,7 +9076,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
   const leaves=new THREE.MeshStandardMaterial({map:spray,alphaTest:.32,side:THREE.DoubleSide,
     roughness:.49,metalness:.32,emissive:0xffd557,emissiveIntensity:.29,envMapIntensity:.57});
   addBreath(leaves,.073);
-  const leafCount=tips.length*10;
+  const leafCount=tips.length*8;
   const leafI=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),leaves,leafCount);
   const leafDummy=new THREE.Object3D(),col=new THREE.Color();
   for(let i=0;i<leafCount;i++){
@@ -9675,7 +9684,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
    from the air, blazing at dawn and vespers. Additive shader, hour-linked,
    white-gold (zero-red on the Tree, Law 3, honored by construction), NO
    collider, base ABOVE the canopy so the fruit stay clear. +3 draws.
-   (Full creative authority — the Seer, 2026-07-20.)
+   (Design canon, 2026-07-20.)
 ================================================================ */
 {
   const PB = 32, PTOP = 322, PH = PTOP - PB;
@@ -10777,7 +10786,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
      both sides of the carpet (one instanced mesh, 16 columns), and a
      clerestory band of lancet lights high on the drum (glow planes ride
      P.glow; their gold lace joins the lancet mesh via clerestorySpots).
-     The dais stays EXACTLY as the Seer's hand left it. */
+     The dais stays EXACTLY as originally authored. */
   {
     /* Phase 8B: Monumental veined marble paired columns + sculpted golden Corinthian capitals */
     const colGeo = safeMerge([
@@ -11316,7 +11325,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
       scene.add(ring);
     }
     /* THE FOUR AND TWENTY SEATS (Rev 4:4) — a ring of elder seats about
-       the throne, EMPTY (no figure by primitive — the Seer's law). White
+       the throne, EMPTY (no figure by primitive — design law). White
        stone, gold-crowned backs; merged, zero new draws. */
     for (let i=0;i<24;i++){
       const sa = (32 + i*(296/23))*D2R;
@@ -11650,7 +11659,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     addCircle(x,z,.55);
   }
 
-  /* ===== THE CROWNED WALL (Seer beauty loop 3) — the rampart walk had
+  /* ===== THE CROWNED WALL (parapet pass 3) — the rampart walk had
      balusters and rails but no light. A ring of lamps now crowns the wall
      (outer parapet r WALL_R+1.18), so the whole city is lamplit — the
      processional below AND the crown above — and the aerial reads a wheel
@@ -11776,7 +11785,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
 
   /* ========== LOOP P-C — THE PREPARED HOUSES (WO-20260714-04) ==========
      Every place a sculpted figure will ever stand, anchored NOW so the
-     Seer's Meshy deposits land with zero code — a GLB + one manifest
+     Meshy deposits land with zero code — a GLB + one manifest
      line each. All groups empty (the loader clones straight into the
      scene per anchor); zero visual change today. */
   {
@@ -11817,7 +11826,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     /* THE PREPARED HOUSES CROWNED (Rev 3:12 / 2:10) — over every empty
        figure-house a crowned pillar of waiting glory stands: the place is
        reserved, the crown awaits its head. NO figure by primitive (the
-       Seer's law) — this honours the waiting until his Meshy statues land
+       design law) — this honours the waiting until Meshy statues land
        (then the figure stands within the glory, crowned). Merged into
        P.glow / P.gold (per-cell bucketed); no collider (overhead light). */
     const sanctHouses = [{x:54,y:.4,z:-13.5},{x:68,y:.4,z:-13.5},{x:54,y:.4,z:1.5},{x:68,y:.4,z:1.5}];
@@ -11890,7 +11899,7 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
     scene.add(new THREE.Mesh(mergeGeometries(treeShaftParts), treeShaftMat));
   }
 
-  /* THE UPROOTING (2026-07-13, the Seer's ruling): THE GARDENS planters
+  /* THE UPROOTING (2026-07-13): THE GARDENS planters
      (pilot ascent pass) are REMOVED — pots, leaf-clusters and blossoms. */
 
   /* gold garland swags along the Street colonnade (board 02's density) */
@@ -12230,7 +12239,7 @@ laceGold.onBeforeCompile = softenPaving;
   const SX0=42, SX1=86, SZ0=-21, SZ1=9, SCZ=-6;
   /* LOOP 14-B — THE SIX NEEDLES OF THE SANCTUARY (Washington DC temple crown):
      three tapering square shafts at each end, the centre of each trio tallest,
-     each crowned by a long thin gold needle — a clean point, NO statue (Seer).
+     each crowned by a long thin gold needle — a clean point, NO statue.
      All merged into the city pools — zero new draw calls. */
   for (const nx of [46, 82]){
     let j = 0;
@@ -12248,7 +12257,7 @@ laceGold.onBeforeCompile = softenPaving;
     }
   }
   /* ===== THE CROWNED ROOFS (2026-08-11 audit, aerial evidence) — the
-     sanctuary's great gable read from the Seer's Wings as a bare pale
+     sanctuary's great gable read from the aerial view as a bare pale
      slab (ridge y26.4, eaves y20.67, ~30° pitch, raycast-measured).
      A gilt ridge crest between the needle trios, two gilt tile-courses
      per slope (the buttress lesson: gold is the read from the air),
@@ -12360,7 +12369,7 @@ laceGold.onBeforeCompile = softenPaving;
   }
   /* LOOP 7 · PASS C — the dome coffered from within (LACE on the
      ceiling — an interior shell in the carved-stone merge, zero draws) */
-  LS.push(tileUV(xf(new THREE.SphereGeometry(16.6, 32, 12, 0, TAU, .36, PI/2 - .52), 0, 11.5, -72), 18, 5));
+  LS.push(tileUV(xf(new THREE.SphereGeometry(16.6, 24, 10, 0, TAU, .36, PI/2 - .52), 0, 11.5, -72), 18, 5));
   /* LOOP 7 · PASS B — the throne door's coffered jamb + lintel */
   for (const s of [-1, 1])
     LS.push(tileUV(xf(new THREE.BoxGeometry(.62, 10.6, .95), 7.35*s, 5.2, -56.2), 1, 5));
@@ -13004,9 +13013,9 @@ laceGold.onBeforeCompile = softenPaving;
     }
   }
   {
-    const ringT = new THREE.RingGeometry(11.2, 12.8, 64).rotateX(-PI/2);
+    const ringT = new THREE.RingGeometry(11.2, 12.8, 48).rotateX(-PI/2);
     LG2.push(tileUV(xf(ringT, 0, .075, 0), 10, 10));
-    const ringF = new THREE.RingGeometry(11.9, 13.3, 64).rotateX(-PI/2);
+    const ringF = new THREE.RingGeometry(11.9, 13.3, 48).rotateX(-PI/2);
     LG2.push(tileUV(xf(ringF, -52, .075, 8), 10, 10));
 
     /* LOOP 6 · PASS C — THE MOSAIC (blue-gold, L29): inlaid pavement in
@@ -13020,9 +13029,9 @@ laceGold.onBeforeCompile = softenPaving;
     const mosaic = (cx, cz, bands)=>{
       for (const b of bands){
         if (b.kind === 'blue'){
-          P.crimson.push(xf(new THREE.RingGeometry(b.r0, b.r1, 64).rotateX(-PI/2), cx, .035, cz));
+          P.crimson.push(xf(new THREE.RingGeometry(b.r0, b.r1, 48).rotateX(-PI/2), cx, .035, cz));
         } else if (b.kind === 'gold'){
-          LG2.push(tileUV(xf(new THREE.RingGeometry(b.r0, b.r1, 64).rotateX(-PI/2), cx, .035, cz), 56, 4));
+          LG2.push(tileUV(xf(new THREE.RingGeometry(b.r0, b.r1, 48).rotateX(-PI/2), cx, .035, cz), 56, 4));
         } else { /* checker — alternating blue/gold tesserae arcs */
           const N2 = b.n, arc = TAU/N2;
           for (let k = 0; k < N2; k++){
@@ -13656,7 +13665,7 @@ laceGold.onBeforeCompile = softenPaving;
   /* LOOP 14-A — THE CRYSTALLINE SPIRES (San Diego temple tongue): a stepped
      octagonal collar in two inward tiers, a THIN steep needle, and four
      corner spirelets shouldering the base — the quartz-point silhouette,
-     not a fat gothic crocket-cone. No statue, needle-tips only (Seer's law). */
+     not a fat gothic crocket-cone. No statue, needle-tips only. */
   /* THE QUARRY discipline: leaner than the old crocket-cone (76 tris) yet the
      San Diego silhouette — clean needle point (no ball finial, temple-true),
      6-seg collars, single-cone spirelets. ~52 tris/instance. */
@@ -13693,7 +13702,7 @@ laceGold.onBeforeCompile = softenPaving;
       for (const sgn of [-1, 1]){
         const gx = Math.sin(a) * WALL_R + Math.cos(a) * sgn * 5.6;
         const gz = Math.cos(a) * WALL_R - Math.sin(a) * sgn * 5.6;
-        gvGold.push(xf(new THREE.TorusGeometry(1.18, .12, 5, 12).rotateX(PI/2), gx, 16.95, gz));
+        gvGold.push(xf(new THREE.TorusGeometry(1.18, .12, 4, 10).rotateX(PI/2), gx, 16.95, gz));
       }
     }
     const gvM = new THREE.Mesh(safeMerge(gvGold), INT_MAT.goldLeaf);
@@ -13773,7 +13782,7 @@ async function initLace(){
    veil of mist parts, the Tree is revealed down the axis, the god-rays
    swell once, then stillness. Causeway folds into the baked white/gold
    meshes (ZERO draws); only the veil is a new draw. ≤2 total, honored.
-   NOTE (Seer): "east portal" here = the axial gate at +Z that heads the
+   NOTE: "east portal" here = the axial gate at +Z that heads the
    Street of Gold with the Tree straight down the axis — the compass
    name is lore; this is geometrically THE great portal.
 ================================================================ */
@@ -13810,7 +13819,7 @@ const APPROACH = { active:true, crossed:false, done:false, crossT:-1, veilMat:nu
   /* ========== LOOP V-5 — THE BRIDGE OF ANGELS (board 5) ==========
      The arrival becomes a processional bridge: pierced lace crest on the
      parapets (Law 44 — the silhouette reads), carved plinths marching in
-     five pairs (EMPTY — the causewayHost houses; the Seer's angels land
+     five pairs (EMPTY — the causewayHost houses; angel GLBs land
      here), and gold lamps of the way between them. The piers below the
      deck wait for this loop's next rerun (the from-the-sea read). */
   {
@@ -14056,7 +14065,7 @@ const PAD_R = 6.0;   /* GHOST-BUILD-04 — the overlook landing pads at each ter
         P.goldSt.push(xf(new THREE.RingGeometry(rt - 0.16, rt + 0.02, 8).rotateX(-PI/2), pc0[0], yt - 0.02, pc0[1], oct)); /* gold step-trim */
       }
     }
-    /* ===== THE HIGHWAYS OF GLORY (Seer beauty loop) — THE LIGHT =====
+    /* ===== THE HIGHWAYS OF GLORY (highway pass) — THE LIGHT =====
        GHOST-BUILD-05 (above) gave the roads their underside structure;
        this gives them their LIGHT: lamps of the way down every deck and
        around every pad rim, and a radiant glow at each arch keystone.
@@ -14653,7 +14662,7 @@ function applyGlide(t){
 }
 
 /* ================================================================
-   18.4  THE SEER'S WINGS — aerial eye · grand tours · orbit · gates
+   18.4  THE AERIAL WINGS — aerial eye · grand tours · orbit · gates
    One tap of the wing lifts the eye above the whole city; TOUR opens
    THE TOUR SCROLL (LOOP 20 — five authored pilgrimage flights);
    ORBIT turns the city slowly beneath the watcher; RETURN sets the
@@ -14677,7 +14686,7 @@ const FLIGHT = {
   tour:null,                            /* the active GRAND_TOURS entry */
   lookSm:new THREE.Vector3(),           /* smoothed gaze target (corners never jerk) */
 };
-/* L-2 rev 2 — THE NATIONS IN THE SEER'S EYE: the perch pulls back and
+/* L-2 rev 2 — THE NATIONS FROM ABOVE: the perch pulls back and
    the gaze lifts from plan-view to a high prospect, so ONE frame holds
    the whole bride AND the nations on the horizon (the old straight-down
    look framed the city but never the world). */
@@ -14708,7 +14717,7 @@ const flyOrbitBtn = document.getElementById('flyOrbit');
    Camera-driver + DOM only: zero geometry, zero draws.
 ================================================================ */
 /* THE SCOUT TOUR (ghost build order, WO-20260720) — the three outer-edge
-   capture vantages the Seer photographs: the arrival causeway looking in,
+   capture vantages for framing: the arrival causeway looking in,
    the tenth gate's edge looking out over the living sea, and the aerial
    perch over the whole ring. ONE source of truth for the vantages; the tour
    rides through them and __CITY.scoutVantage(n) parks dead-still at any one
@@ -15613,7 +15622,7 @@ function startGrandTour(key){
   /* the air frees the hand (Law 43) */
   if (document.pointerLockElement) document.exitPointerLock();
 }
-/* THE SCOUT PARK — sit the eye dead-still at one scout vantage so the Seer
+/* THE SCOUT PARK — sit the eye dead-still at one scout vantage for review
    photographs at leisure (hover holds the perch; RETURN/ESC lands the feet).
    n = 1 causeway-in · 2 gate's-edge-out · 3 aerial perch. */
 function scoutVantage(n){
@@ -15858,7 +15867,7 @@ document.getElementById('readerVeil').addEventListener('click', closeReader);
 
 /* ---- THE SEARCH LAMP ----
    Keyword search on data/search-index.json ([{ id, t, g, x }]). */
-let seekOpen = false, seekIndex = null, seekLoadState = 'cold';
+let seekOpen = false, seekIndex = null, seekLoadState = 'cold', seekLoadPromise = null;
 const seekEl = document.getElementById('seek');
 const seekInput = document.getElementById('seekInput');
 const seekResults = document.getElementById('seekResults');
@@ -15879,20 +15888,23 @@ async function loadSeekIndex(){
       return seekIndex;
     })
     .catch(()=>{
-      seekLoadState = 'cold';
+      seekLoadState = 'error';
+      if (seekOpen) renderSeek();
       return null;
     });
   return seekLoadPromise;
 }
-let seekLoadPromise = null;
 function openSeek(){
   if (seekOpen || readerOpen) return;
   seekOpen = true;
   if (document.pointerLockElement) document.exitPointerLock();
   seekEl.hidden = false;
   seekInput.value = '';
+  if (seekLoadState === 'error') seekLoadState = 'cold';
+  if (seekLoadState !== 'lit'){
+    loadSeekIndex().then(()=>{ if (seekOpen) renderSeek(); });
+  }
   renderSeek();
-  loadSeekIndex().then(renderSeek);
   setTimeout(()=> seekInput.focus(), 40);
 }
 function closeSeek(){
@@ -15941,8 +15953,11 @@ function renderSeek(){
       if (!seen.has(String(r.id))) hits.push(r);
     }
   }
-  if (!hits.length && seekLoadState==='loading'){
-    seekResults.textContent='Loading…'; return;
+  if (seekLoadState === 'loading' || (!seekIndex && seekLoadState !== 'error')){
+    seekResults.innerHTML = '<div class="seekHint">LOADING SCRIPTURE INDEX…</div>'; return;
+  }
+  if (seekLoadState === 'error' && !seekIndex){
+    seekResults.innerHTML = '<div class="seekHint">SCRIPTURE INDEX UNAVAILABLE — CHECK CONNECTION AND RETRY</div>'; return;
   }
   if (!hits.length){
     seekResults.innerHTML = '<div class="seekHint">NO MATCHING CHAPTERS — TRY ANOTHER BOOK OR TOPIC</div>'; return;
@@ -15970,10 +15985,32 @@ function seekTravel(id){
 let seekDebounce = 0;
 seekInput.addEventListener('input', ()=>{
   clearTimeout(seekDebounce);
-  seekDebounce = setTimeout(()=>{
-    if (seekLoadState !== 'lit'){ loadSeekIndex().then(renderSeek); }
+  if (seekLoadState !== 'lit'){
+    if (seekLoadState === 'error') seekLoadState = 'cold';
+    loadSeekIndex().then(()=>{ if (seekOpen) renderSeek(); });
     renderSeek();
+  }
+  seekDebounce = setTimeout(async ()=>{
+    if (seekLoadState !== 'lit'){
+      renderSeek();
+      await loadSeekIndex();
+    }
+    if (seekOpen) renderSeek();
   }, 160);
+});
+seekInput.addEventListener('keydown', async (e)=>{
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  clearTimeout(seekDebounce);
+  if (seekLoadState !== 'lit'){
+    if (seekLoadState === 'error') seekLoadState = 'cold';
+    renderSeek();
+    await loadSeekIndex();
+  }
+  if (!seekOpen) return;
+  renderSeek();
+  const firstHit = seekResults.querySelector('.seekHit');
+  if (firstHit) seekTravel(firstHit.dataset.id);
 });
 seekResults.addEventListener('click', e=>{
   const btn = e.target.closest('.seekHit');
@@ -15987,7 +16024,7 @@ document.getElementById('seekVeil').addEventListener('click', closeSeek);
    box/circle/segment (inflated by the walker's radius), the wall ring,
    and THE WATER LAW: the river and canal block the road EXCEPT within
    arm's reach of their ford stones and bridges (west-avenue ruling,
-   Seer-sealed). The Tree plaza is walked TO, never THROUGH (r<16).
+   design-locked). The Tree plaza is walked TO, never THROUGH (r<16).
    The walk itself rides the normal stepPlayer pipeline — collisions
    and ground resolve honestly, bridges lift the feet. Escape or a
    quick tap skips to arrival; touching the sticks/keys cancels —
@@ -16406,7 +16443,7 @@ function toggleCandle(){
 }
 document.getElementById('lampBtn').addEventListener('click', openSeek);
 
-/* ---- THE SCROLL STATIONS (THE FULLNESS, Seer's Ruling R3) ----
+/* ---- THE SCROLL STATIONS (THE FULLNESS, Design R3) ----
    Every gate vault serves its house's FULL roster through paged shelves
    of 24 lights; four lecterns bring the reading into the city's heart.
    One recipe, one law: the aim scan serves exactly what a touch opens
@@ -17025,7 +17062,7 @@ let moveTouchId = null, lookTouchId = null, lookLX=0, lookLY=0, stickCX=0, stick
 if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
-     (THE FREED HAND: the Seer's iPad found lamp/aerial/gates all dead) */
+     (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
   const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
@@ -17254,13 +17291,38 @@ function syncGalleryVideo(idx){
   v.setAttribute('muted', ''); v.setAttribute('loop', ''); v.setAttribute('autoplay', '');
   v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:'+(poster?'1':'0')+';transition:opacity .7s ease;pointer-events:none;';
-  const showVid = ()=>{ if (galleryVid === v){ v.style.opacity = '1'; v.play().catch(()=>{}); } };
+  const showVid = ()=>{
+    if (galleryVid !== v || started) return;
+    v.style.opacity = '1';
+    if (v.paused) v.play().catch(()=>{});
+  };
+  const restartLoop = ()=>{
+    if (galleryVid !== v || started) return;
+    v.currentTime = 0;
+    v.play().catch(()=>{});
+  };
   v.addEventListener('loadeddata', showVid, {once:true});
   v.addEventListener('canplay', showVid, {once:true});
+  v.addEventListener('ended', restartLoop);
+  v.addEventListener('timeupdate', ()=>{
+    if (galleryVid !== v || started) return;
+    if (Number.isFinite(v.duration) && v.duration > 0.2 && v.currentTime >= v.duration - 0.04){
+      v.currentTime = 0;
+      if (v.paused) v.play().catch(()=>{});
+    }
+  });
+  v.addEventListener('pause', ()=>{
+    if (galleryVid !== v || started || document.hidden) return;
+    if (Number.isFinite(v.duration) && v.duration > 0 && v.currentTime >= v.duration - 0.08) v.currentTime = 0;
+    v.play().catch(()=>{});
+  });
   art.append(v);
   v.load(); v.play().catch(()=>{});
   galleryVid = v;
 }
+document.addEventListener('visibilitychange', ()=>{
+  if (!document.hidden && !started && galleryVid && galleryVid.paused) galleryVid.play().catch(()=>{});
+});
 function visitView(i){
   viewIndex=(i+views.length)%views.length;
   const [n,title,next,x,y]=views[viewIndex];
@@ -17415,7 +17477,7 @@ ovEl.addEventListener('click', ()=>{ if (ovEl.classList.contains('paused')) begi
    The city as its own test bench for real devices: one tap runs the
    7-vantage battery — 4s settle + 6 one-second fps samples per vantage,
    median recorded, verdict vs the tier floor (50 desktop / 25 mobile).
-   Ends in a summary the Seer reads back; EXIT returns to free walk for
+   Ends in a summary readout; EXIT returns to free walk for
    the touch tests. Inert without the flag.
 ================================================================ */
 const PROVING_RESULTS = [];
@@ -17530,7 +17592,7 @@ if (PROVING){
 
 /* ================================================================
    20. AUDIO — intentionally silent for now.
-   The Seer will bring the true sound of the city in a later phase.
+   Ambient soundscape is authored for a later phase.
 ================================================================ */
 
 /* ================================================================
@@ -17611,7 +17673,7 @@ const _mv1 = new THREE.Vector3(), _mv2 = new THREE.Vector3(),
       _mPlane = new THREE.Plane(), _mClip = new THREE.Vector4(), _mQ = new THREE.Vector4();
 /* ================================================================
    LAW 28 × LAW 31 — THE CITY IN THE GLASS (2026-08-12)
-   The Seer's glass said no to the full-census reflection (the July
+   Design review rejected the full-census reflection (the July
    667.8k verdict had grown to ~850k at the water poses; ?proving
    failed on his devices). The far-cell sweep proved the burden is the
    NEAR core — so the reflection now renders a dedicated low-census
@@ -18170,7 +18232,7 @@ window.__CITY = {
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
   sacredInteriors: { west: WEST_SACRED_INTERIOR, east: EAST_SACRED_INTERIOR },
   get cathedralPilot(){ return window.__CATHEDRAL_PILOT; },
-  flight: FLIGHT, enterAerial, startFlightReturn, flyToGate,   /* THE SEER'S WINGS — test handles */
+  flight: FLIGHT, enterAerial, startFlightReturn, flyToGate,   /* AERIAL WINGS — test handles */
   get flightMode(){ return FLIGHT.mode + (FLIGHT.next ? '→'+FLIGHT.next : ''); },
   /* P-C — THE PREPARED HOUSES: every figure-slot, its status, its anchors */
   get houses(){ return SLOT_NAMES.map(s => ({ slot: s,
