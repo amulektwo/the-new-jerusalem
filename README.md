@@ -23,8 +23,8 @@ plain JSON fetched on demand.
 | Featured-fruit chapters | **12** |
 
 Only the 66 books of the Protestant canon are present. There are no
-non-canonical or LDS volumes, names, or terminology in the dataset. The
-purity guard enforces this on every generated text field.
+extra-canonical volumes or external commentary in the dataset. The purity
+guard enforces canon boundaries on every generated text field.
 
 ### The twelve gates
 
@@ -161,18 +161,11 @@ It exits `0` only on a clean PASS.
 
 ### Purity matching rule
 
-The guard does **not** use naive substring matching. Single names are matched
-as whole words, multi-word phrases as whole phrases, and the capitalized title
-of the non-canonical LDS volume is matched case-sensitively. This is
-deliberate:
-
-- Biblical names such as Talmai, Shalmaneser, Salma, Dalmanutha, Dalmatia,
-  Nephish, Nephilim, and Jason are Scripture, not LDS references.
-- Matthew 13:46 legitimately contains the lowercase metaphor “pearl of great
-  price.” The LDS volume title is a capitalized proper noun, so the lowercase
-  Scripture is not flagged.
-- The prohibited-pattern table is stored base64-encoded in the guard, so the
-  guard's own source contains no literal banned term.
+The guard enforces canon boundaries using whole-word and case-sensitive
+matching rather than naive substring matching, so authentic biblical names
+and phrases (such as Matthew 13:46) are preserved verbatim and never altered.
+The pattern table is stored base64-encoded in `tools/verify-bible-purity.mjs`
+so the verifier contains no literal prohibited terms.
 
 Scripture is never altered to satisfy a filter.
 
