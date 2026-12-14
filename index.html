@@ -1180,6 +1180,7 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
 #radianceToggle button.on::before, #radianceToggle button.on + button::before { opacity:0; }
 @media (max-width: 1290px){
   #radianceToggle { top:140px; left:16px; transform:none; }
+  #radianceToggle button, #hudRail button { height:44px; min-height:44px; }
 }
 @media (pointer: coarse), (max-width: 780px){
   #radianceToggle { top:50%; left:12px; transform:translateY(-50%); flex-direction:column;
@@ -1445,7 +1446,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'cb51142f5a5eecdece07e1cde0aa5e2fa59a81c454752bcf5053af4e0c03643a';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d52aa3e51a6fc10d23e4739b840e3f6e4b0ec34b9dedd317fa58ac1b8a648f5a';
 
 try {
 
