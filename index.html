@@ -1236,7 +1236,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'4571c1ad4c3aeba854f8c78992c9d0f2ae13f58359114fb60d363433750acf5b';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'ba99511d68dfd9cc06e1a06d8445714d7b4e73da3874dfaf016eae1f38f235c1';
 
 try {
 
@@ -1575,15 +1575,17 @@ function riverMat(flowX, flowZ, alpha, perVertexFlow){
         vec3 H = normalize(L + V);
         float ndv = clamp(dot(N, V), 0.0, 1.0);
         float fres = pow(1.0 - ndv, 3.0);
-        float spec = pow(max(dot(N, H), 0.0), 44.0) * 0.62;
+        float spec = pow(max(dot(N, H), 0.0), 48.0) * 0.72;
         float edgeDepth = smoothstep(0.0, 0.24, vUv.x) * (1.0 - smoothstep(0.76, 1.0, vUv.x));
         float ripple = smoothstep(0.50, 0.90, h);
-        vec3 shallowCol = vec3(0.76, 0.90, 0.96);
-        vec3 deepCol    = vec3(0.10, 0.40, 0.60);
-        vec3 skyGold    = vec3(1.00, 0.96, 0.86);
-        vec3 col = mix(shallowCol, deepCol, edgeDepth * 0.68);
-        col = mix(col, skyGold, clamp(fres * 0.55 + ripple * 0.28, 0.0, 0.82));
-        col += vec3(1.0, 0.96, 0.82) * spec;
+        /* Astra 6.3 — sunlit glass-and-gold caustic lace along the River of Life */
+        float caustic = smoothstep(0.56, 0.94, sin(vW.x * 1.25 + uTime * 1.35 + h * 4.2) * cos(vW.z * 1.25 - uTime * 1.05 + h * 3.6) * 0.5 + 0.5);
+        vec3 shallowCol = vec3(0.78, 0.92, 0.97);
+        vec3 deepCol    = vec3(0.09, 0.42, 0.62);
+        vec3 skyGold    = vec3(1.00, 0.97, 0.87);
+        vec3 col = mix(shallowCol, deepCol, edgeDepth * 0.66);
+        col = mix(col, skyGold, clamp(fres * 0.58 + ripple * 0.28 + caustic * 0.16, 0.0, 0.84));
+        col += vec3(1.0, 0.96, 0.84) * (spec + caustic * 0.14 * (1.0 - edgeDepth * 0.35));
         col *= uTint;
         float aOut = clamp(uAlpha * (0.68 + 0.32 * edgeDepth) + fres * 0.34 + spec * 0.45 + ripple * 0.14, 0.14, 0.88);
         /* LAW 31 — shared planar mirror rippled by analytic water normal */
@@ -1986,10 +1988,10 @@ const MAT = {
   // Separate the six flush inserts from domes and architectural pearls.
   pavingPearl: new THREE.MeshStandardMaterial({color:0xfff2da, roughness:.40,
     metalness:.22, envMapIntensity:.52}),
-  pearl:  new THREE.MeshPhysicalMaterial({ color:0xfdfaf4, roughness:.18, metalness:.08,
-            clearcoat:.92, clearcoatRoughness:.18, iridescence:.42, iridescenceIOR:1.38,
-            iridescenceThicknessRange:[180,460], sheen:.22, sheenRoughness:.35,
-            sheenColor:new THREE.Color(0xfff4e0), envMapIntensity:1.08 }),
+  pearl:  new THREE.MeshPhysicalMaterial({ color:0xfdfaf4, roughness:.14, metalness:.10,
+            clearcoat:.96, clearcoatRoughness:.13, iridescence:.62, iridescenceIOR:1.42,
+            iridescenceThicknessRange:[190,520], sheen:.34, sheenRoughness:.28,
+            sheenColor:new THREE.Color(0xfff6e5), envMapIntensity:1.18 }),
   glow:   new THREE.MeshStandardMaterial({ color:0xfff3d2, emissive:0xffd98a, emissiveIntensity:2.1, roughness:.4 }),
   glowHot:new THREE.MeshStandardMaterial({ color:0xfff8e8, emissive:0xffe9b0, emissiveIntensity:3.4, roughness:.3 }),
   crimson:new THREE.MeshStandardMaterial({ color:0x365b94, emissive:0x365b94, emissiveIntensity:.32, roughness:.7, metalness:0,   /* royal blue since THE PURGE */
@@ -3311,23 +3313,23 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
         float shoal=smoothstep(.21,.81,.73*bank.r+.27*bank.g);
         vec3 water=mix(vec3(.009,.105,.25),vec3(.016,.43,.58),shoal*.74+shallow*.26);
         water=mix(water,vec3(.065,.83,.69),shallow*(.22+.58*shoal));
-        // Refracted ribbons and narrow caustic cusps over the shallows.
+        // Refracted ribbons and narrow caustic cusps over the shallows (Astra 6.3 Crystal Sea polish).
         vec2 flow=texture2D(noiseSea,q*.002+rolls*.0017-drift*.42).ba-.5;
         vec2 silk=abs(flow+.34*rolls);
-        float caustic=1.-smoothstep(.002,.057,min(silk.x,silk.y));
-        float lace=1.-smoothstep(.01,.115,abs(flow.x-flow.y));
-        float focus=(1.-smoothstep(24.,130.,range))*(.2+.8*shallow);
-        water+=vec3(.22,.56,.43)*focus*(caustic*(.34+lace)+.085*lace);
+        float caustic=1.-smoothstep(.002,.062,min(silk.x,silk.y));
+        float lace=1.-smoothstep(.01,.125,abs(flow.x-flow.y));
+        float focus=(1.-smoothstep(24.,145.,range))*(.24+.76*shallow);
+        water+=vec3(.28,.64,.52)*focus*(caustic*(.46+lace)+.11*lace);
         reflected=portReflection(reflected,p,d,abs(eye.y)/max(.001,length(eye.xz)),waves);
         float glancing=pow(1.-abs(eye.y),3.);
-        float f=clamp(.105+.72*glancing+.025*waves.y,0.,.88);
+        float f=clamp(.115+.74*glancing+.028*waves.y,0.,.89);
         vec3 c=mix(water,reflected,f);
-        // Broad glancing highlights and short warm flecks, no solar track.
-        float bead=smoothstep(1.09,1.54,abs(fine.x*2.+rolls.y*1.65));
-        c+=vec3(1.4,1.16,.68)*bead*(.25+lace)*(.32+.68*shallow);
-        c+=vec3(.38,.77,.86)*focus*.07*max(0.,waves.y);
-        float foam=1.-smoothstep(1.,5.,rim+swell+.4*waves.x);
-        c=mix(c,vec3(.74,1.,.96),foam*(.36+.32*caustic));
+        // Sunlit glass-and-gold glancing highlights and warm shoreline flecks.
+        float bead=smoothstep(1.04,1.50,abs(fine.x*2.+rolls.y*1.65));
+        c+=vec3(1.52,1.28,.80)*bead*(.30+lace)*(.36+.64*shallow);
+        c+=vec3(.42,.82,.90)*focus*.09*max(0.,waves.y);
+        float foam=1.-smoothstep(1.,5.4,rim+swell+.4*waves.x);
+        c=mix(c,vec3(.82,1.,.96),foam*(.40+.34*caustic));
         c=mix(c,reflected,1.-smoothstep(0.,36.,ray));
         if(length(p-cameraPosition.xz)<12.){
           for(int i=0;i<6;i++){
@@ -5279,45 +5281,72 @@ let motesMat, motes;
   scene.add(volRays);
   tickers.push(t => { rayMat5.uniforms.uTime.value = t; });
 
-  /* (b) Subtle luminous atmospheric particles drifting gently through eternal daylight */
-  const N5 = 360;
+  /* (b) Astra 6.3 — Sacred Gold-Pearl Light Motes (540 <= 600, 1 draw call, GPU-animated)
+     drifting gently upward around the Tree of Life, Sanctuary Plaza, and 12 Gate approaches */
+  const N5 = 540;
   const p5 = new Float32Array(N5 * 3), s5 = new Float32Array(N5), sz5 = new Float32Array(N5);
   for (let i = 0; i < N5; i++){
-    const ang = r5() * TAU;
-    const rad = 18 + Math.sqrt(r5()) * 112;   /* stays outside Tree fruit canopy (r > 18) */
+    let ang, rad, y0;
+    if (i < 180){
+      /* Zone 1: Tree of Life & Sanctuary Plaza halo (outside fruit canopy r > 15) */
+      ang = r5() * TAU;
+      rad = 15.5 + Math.sqrt(r5()) * 24.5;
+      y0  = 2.2 + r5() * 28.0;
+    } else if (i < 360){
+      /* Zone 2: 12 Pearl Gate approaches */
+      const gateIdx = i % 12;
+      ang = (gateIdx / 12) * TAU + (r5() - 0.5) * 0.16;
+      rad = 108.0 + r5() * 26.0;
+      y0  = 1.8 + r5() * 22.0;
+    } else {
+      /* Zone 3: Grand Processional Courtyard & Avenues */
+      ang = r5() * TAU;
+      rad = 38.0 + Math.sqrt(r5()) * 72.0;
+      y0  = 2.0 + r5() * 32.0;
+    }
     p5[i*3]   = Math.sin(ang) * rad;
-    p5[i*3+1] = 1.6 + r5() * 32.0;
+    p5[i*3+1] = y0;
     p5[i*3+2] = Math.cos(ang) * rad;
     s5[i]     = r5() * 100.0;
-    sz5[i]    = 0.7 + r5() * 1.1;
+    sz5[i]    = 0.75 + r5() * 1.15;
   }
   const pg5 = new THREE.BufferGeometry();
   pg5.setAttribute('position', new THREE.BufferAttribute(p5, 3));
   pg5.setAttribute('aSeed', new THREE.BufferAttribute(s5, 1));
   pg5.setAttribute('aSize', new THREE.BufferAttribute(sz5, 1));
+  const moteSprite5 = canvasTex(64, (g, w, h) => {
+    const gr = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2);
+    gr.addColorStop(0.0, 'rgba(255,253,246,1.0)');
+    gr.addColorStop(0.28, 'rgba(255,244,214,0.88)');
+    gr.addColorStop(0.65, 'rgba(255,226,162,0.28)');
+    gr.addColorStop(1.0, 'rgba(255,220,150,0.0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  });
   const moteMat5 = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 } },
-    vertexShader: `attribute float aSeed; attribute float aSize; uniform float uTime; varying float vA;
+    uniforms: { uTime: { value: 0 }, uSprite: { value: moteSprite5 } },
+    vertexShader: `attribute float aSeed; attribute float aSize; uniform float uTime; varying float vA; varying float vTint;
       void main(){
         vec3 p = position;
-        p.x += sin(uTime * 0.22 + aSeed) * 1.9;
-        p.y = 1.6 + mod(p.y + uTime * (0.18 + fract(aSeed) * 0.16), 34.0);
-        p.z += cos(uTime * 0.19 + aSeed * 1.3) * 1.9;
+        p.x += sin(uTime * 0.24 + aSeed) * 1.75;
+        p.y = 1.6 + mod(p.y + uTime * (0.22 + fract(aSeed) * 0.18), 34.0);
+        p.z += cos(uTime * 0.21 + aSeed * 1.3) * 1.75;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         float dist = max(-mv.z, 2.0);
-        gl_PointSize = clamp((36.0 * aSize) / dist, 1.5, 14.0);
-        float hFade = smoothstep(1.6, 5.0, p.y) * smoothstep(35.6, 28.0, p.y);
-        float dFade = smoothstep(145.0, 35.0, dist);
-        vA = hFade * dFade * (0.24 + 0.22 * sin(uTime * 0.85 + aSeed * 2.7));
+        gl_PointSize = clamp((42.0 * aSize) / dist, 1.8, 16.0);
+        float hFade = smoothstep(1.6, 4.8, p.y) * smoothstep(35.6, 28.0, p.y);
+        float dFade = smoothstep(155.0, 32.0, dist);
+        vA = hFade * dFade * (0.30 + 0.24 * sin(uTime * 0.92 + aSeed * 2.7));
+        vTint = 0.5 + 0.5 * sin(aSeed * 3.1 + uTime * 0.45);
         gl_Position = projectionMatrix * mv;
       }`,
-    fragmentShader: `varying float vA;
+    fragmentShader: `uniform sampler2D uSprite; varying float vA; varying float vTint;
       void main(){
-        float d = length(gl_PointCoord - vec2(0.5));
-        float soft = smoothstep(0.5, 0.04, d);
-        vec3 col = mix(vec3(1.0, 0.92, 0.72), vec3(1.0, 0.99, 0.93), soft);
-        gl_FragColor = vec4(col, soft * soft * vA);
+        vec4 sp = texture2D(uSprite, gl_PointCoord);
+        if (sp.a < 0.01) discard;
+        vec3 col = mix(vec3(1.0, 0.93, 0.74), vec3(1.0, 0.99, 0.95), vTint);
+        gl_FragColor = vec4(col * sp.rgb, sp.a * vA);
       }`
   });
   const eternalMotes = new THREE.Points(pg5, moteMat5);
@@ -6010,12 +6039,12 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       fcol *= strataFlow;
       gWallRest = stone;
       gWallFadeG = detailFade;
-      /* fresnel edge-light on the cluster silhouette — a jewel whisper, not a wash */
-      float fres = pow(1.0 - abs(vN), 4.0);
-      fcol += jewels[k] * fres * gemC[k].y * 0.45 * (1.0 - detailFade * 0.6);
+      /* fresnel edge-light on the cluster silhouette — a jewel whisper, not a wash (Astra 6.3 luster) */
+      float fres = pow(1.0 - abs(vN), 3.6);
+      fcol += jewels[k] * fres * gemC[k].y * 0.56 * (1.0 - detailFade * 0.55);
       float bevel = (smoothstep(0.0,0.30,fy)-0.5)*0.5 + (0.5-smoothstep(0.70,1.0,fu))*0.5;
-      fcol *= 1.0 + bevel*0.20;                         /* the cut-block read stays */
-      fcol = min(fcol, vec3(1.35));                     /* bloom-safe ceiling */
+      fcol *= 1.0 + bevel*0.22;                         /* the cut-block read stays */
+      fcol = min(fcol, vec3(1.38));                     /* bloom-safe ceiling */
       // Blend distant, subpixel facets toward their own luminance.
       // The low footing recedes into haze beyond the central plaza.
       float haze = .44*smoothstep(62.0,100.0,wDist);
@@ -6034,7 +6063,7 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       /* L-1 rev 2 — THE INNER FIRE: a precious stone is never dead in
          shadow. A quiet self-luminance floor in the stone's own color
          keeps the shadowed faces alive (far beneath the 1.8 bloom line). */
-      gWallFire = fcol * stone * 0.26;
+      gWallFire = fcol * stone * 0.30;
   } else if (localY > 2.0*stoneH){
     // Cool the sunlit marble locally without increasing the scene exposure.
     diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.97,0.99,1.0),0.24);
@@ -9514,7 +9543,9 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
         _fq.setFromEuler(_fe);
         _fv.set(0,-2.35,0).applyQuaternion(_fq).add(fr.top);
         fr.pos.copy(_fv);
-        _fs.setScalar(fr.sz);
+        /* Astra 6.3 — gentle living breath on the 12 pearl-white fruits (#fffdf6, zero red) */
+        const breathScale = fr.lit ? (1.0 + 0.032 * Math.sin(t * 1.15 + fr.ph)) : 1.0;
+        _fs.setScalar(fr.sz * breathScale);
         _fm.compose(_fv, _fq, _fs);
         _fs.setScalar(1);
         fruitMesh.setMatrixAt(fr.i, _fm);
