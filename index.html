@@ -1210,7 +1210,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'dbabccf72ef40d582179d836b87cccd156057c20fb9014464710b43e8969aa81';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'e569537aa92a981988b9bf73b91f9027651818af064d6bf2b2307c8d52c80106';
 
 try {
 
@@ -17212,6 +17212,15 @@ const views = [[9, "Temple Court", "Tree of Life", 57, 50, 1], [4, "Tree of Life
 const gallery = document.getElementById('titleblock');
 const selectView = selector=>gallery.querySelector(selector);
 const photoPath = n=>'assets/entrance/'+n+'-Photo-'+n+'.webp'+(n===4?'?v=white3':'');
+const GALLERY_MEDIA = [
+  { video:'./assets/cinema/slide-01-temple-court.mp4',  poster:'./assets/cinema/slide-01-temple-court.webp' },
+  { video:'./assets/cinema/slide-02-tree-of-life.mp4',  poster:'./assets/cinema/slide-02-tree-of-life.webp' },
+  { video:'./assets/cinema/slide-03-living-waters.mp4', poster:'./assets/cinema/slide-03-living-waters.webp' },
+  { video:'./assets/cinema/slide-04-golden-way.mp4',    poster:'./assets/cinema/slide-04-golden-way.webp' },
+  { video:'./assets/cinema/slide-05-pearl-gate.mp4',    poster:'./assets/cinema/slide-05-pearl-gate.webp' },
+  { video:'./assets/cinema/slide-06-sanctuary.mp4',     poster:'./assets/cinema/slide-06-sanctuary.webp' },
+  { video:'./assets/cinema/slide-07-city-overlook.mp4', poster:'./assets/cinema/slide-07-city-overlook.webp' },
+];
 let viewIndex=0;
 const thumbnails = views.map(([n,title],i)=>{
   const button=document.createElement('button'), img=new Image();
@@ -17220,12 +17229,44 @@ const thumbnails = views.map(([n,title],i)=>{
   selectView('.thumbs').append(button);
   return button;
 });
+let galleryVid = null;
+function stopGalleryVideo(){
+  if (!galleryVid) return;
+  try { galleryVid.pause(); galleryVid.removeAttribute('src'); galleryVid.load(); } catch {}
+  galleryVid.remove(); galleryVid = null;
+}
+function syncGalleryVideo(idx){
+  if (PREFERS_STATIC) return;
+  if (viewIndex !== idx || started) return;
+  const media = GALLERY_MEDIA[idx];
+  if (!media || !media.video){ stopGalleryVideo(); return; }
+  if (galleryVid && galleryVid.dataset.src === media.video) return;
+  stopGalleryVideo();
+  const art = selectView('.art');
+  if (!art) return;
+  const poster = media.poster || '';
+  const v = document.createElement('video');
+  v.dataset.src = media.video;
+  if (poster){ v.poster = poster; v.dataset.poster = poster; }
+  v.src = media.video;
+  v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('muted', ''); v.setAttribute('loop', ''); v.setAttribute('autoplay', '');
+  v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:'+(poster?'1':'0')+';transition:opacity .7s ease;pointer-events:none;';
+  const showVid = ()=>{ if (galleryVid === v){ v.style.opacity = '1'; v.play().catch(()=>{}); } };
+  v.addEventListener('loadeddata', showVid, {once:true});
+  v.addEventListener('canplay', showVid, {once:true});
+  art.append(v);
+  v.load(); v.play().catch(()=>{});
+  galleryVid = v;
+}
 function visitView(i){
   viewIndex=(i+views.length)%views.length;
   const [n,title,next,x,y]=views[viewIndex];
   const art=selectView('.art'), pin=selectView('.pin');
   art.style.backgroundImage='url('+photoPath(n)+')';
   art.getAnimations().forEach(a=>{a.currentTime=0;});
+  syncGalleryVideo(viewIndex);
   pin.style.left=x+'%'; pin.style.top=y+'%';
   pin.querySelector('b').textContent=next+' ›';
   selectView('#sceneName').textContent=title;
@@ -17240,8 +17281,14 @@ selectView('footer > button:last-of-type').onclick=()=>visitView(viewIndex+1);
 const fullButton=selectView('#cityFull');
 if(!document.fullscreenEnabled) fullButton.style.display='none';
 fullButton.onclick=()=> (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{});
-// Serene procedural ambient soundscape (zero external network fetches).
-let bgmCtx = null, bgmGain = null, bgmOscs = [], bgmWanted = false, bgmDucked = false;
+// Continuous serene soundtrack (self-contained MP3 with graceful Web Audio fallback).
+const cityBgm = document.createElement('audio');
+cityBgm.id = 'cityBgm'; cityBgm.hidden = true;
+cityBgm.src = './assets/cinema/soundtrack.mp3';
+cityBgm.loop = true; cityBgm.preload = 'none'; cityBgm.volume = 0.72;
+cityBgm.setAttribute('playsinline', ''); cityBgm.setAttribute('webkit-playsinline', '');
+document.body.append(cityBgm);
+let bgmCtx = null, bgmGain = null, bgmOscs = [], bgmFallback = false, bgmWanted = false, bgmDucked = false;
 const soundBtns = [selectView('#citySound'), document.getElementById('soundBtn')].filter(Boolean);
 function renderSoundBtns(){
   const active = bgmWanted && !bgmDucked;
@@ -17253,7 +17300,7 @@ function renderSoundBtns(){
     if (x) x.style.display = active ? 'none' : '';
   }
 }
-function ensureBgmAudio(){
+function ensureBgmFallback(){
   if (bgmCtx) return true;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return false;
@@ -17270,27 +17317,48 @@ function ensureBgmAudio(){
   }
   return true;
 }
-function setBgmLevel(level){
+function setBgmFallbackLevel(level){
   if (!bgmCtx || !bgmGain) return;
   bgmGain.gain.setTargetAtTime(level, bgmCtx.currentTime, 0.35);
+}
+function startFallbackBgm(){
+  if (!ensureBgmFallback()){ bgmWanted = false; renderSoundBtns(); return; }
+  if (bgmCtx.state === 'suspended') bgmCtx.resume().catch(()=>{});
+  bgmFallback = true;
+  setBgmFallbackLevel(0.6);
+  renderSoundBtns();
 }
 function toggleCityBgm(){
   if (bgmWanted){
     bgmWanted = false; bgmDucked = false;
-    setBgmLevel(0); renderSoundBtns();
+    if (bgmFallback) setBgmFallbackLevel(0);
+    else cityBgm.pause();
+    renderSoundBtns();
   } else {
-    if (!ensureBgmAudio()) return;
-    if (bgmCtx.state === 'suspended') bgmCtx.resume().catch(()=>{});
     bgmWanted = true; bgmDucked = false;
-    setBgmLevel(0.6); renderSoundBtns();
+    if (bgmFallback){ startFallbackBgm(); return; }
+    cityBgm.muted = false; cityBgm.volume = 0.72;
+    renderSoundBtns();
+    const p = cityBgm.play();
+    if (p && p.catch) p.catch(()=> startFallbackBgm());
   }
 }
+cityBgm.addEventListener('playing', renderSoundBtns);
+cityBgm.addEventListener('pause', ()=>{ if (!bgmDucked && !bgmFallback) renderSoundBtns(); });
 function duckCityBgm(duck){
   if (duck){
-    if (bgmWanted && !bgmDucked){ bgmDucked = true; setBgmLevel(0); renderSoundBtns(); }
+    if (bgmWanted && !bgmDucked){
+      bgmDucked = true;
+      if (bgmFallback) setBgmFallbackLevel(0);
+      else if (!cityBgm.paused) cityBgm.pause();
+      renderSoundBtns();
+    }
   } else if (bgmDucked){
     bgmDucked = false;
-    if (bgmWanted) setBgmLevel(0.6);
+    if (bgmWanted){
+      if (bgmFallback) setBgmFallbackLevel(0.6);
+      else cityBgm.play().then(renderSoundBtns).catch(()=>{});
+    }
     renderSoundBtns();
   }
 }
@@ -17299,6 +17367,7 @@ renderSoundBtns();
 selectView('#cityGates').onclick=()=>{ begin(false); openGatePanel(); };
 selectView('#cityRead').onclick=selectView('#cityBooks').onclick=()=>{ begin(false); openSeek(); };
 function begin(lockMouse=true){
+  stopGalleryVideo();
   paused = false;
   ovEl.classList.add('hide'); ovEl.inert=true;
   dotEl.style.display = 'block';
