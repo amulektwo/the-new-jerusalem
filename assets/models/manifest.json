@@ -1,0 +1,24 @@
+[
+  {
+    "slot": "throne",
+    "file": "assets/models/throne.glb",
+    "scale": 2.3,
+    "yOffset": 0,
+    "castShadow": false
+  },
+  {
+    "slot": "fountain",
+    "file": "assets/models/fountain.glb",
+    "scale": 3.8,
+    "yOffset": 0
+  },
+  {
+    "slot": "gateArch",
+    "file": "assets/models/pearl-gate-arch.glb",
+    "scale": 1,
+    "yOffset": -8.4,
+    "far": "assets/models/pearl-gate-arch-far.glb",
+    "farDist": 85,
+    "castShadow": false
+  }
+]
