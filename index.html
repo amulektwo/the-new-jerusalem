@@ -1249,6 +1249,47 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
   #skyRealmLabel { display:none; }
   #skyRealmMenu { min-width:236px; max-width:calc(100vw - 20px); }
 }
+/* ---------- WAVE 8 · CELESTIAL SKY-MAP (M) ---------- */
+#skyMap { position:fixed; inset:0; z-index:34; display:flex; align-items:center; justify-content:center; }
+#skyMap[hidden] { display:none; }
+#skyMapVeil { position:absolute; inset:0; background:rgba(24,16,6,.35); }
+#skyMapBox { position:relative; width:min(94vmin, 560px); max-width:calc(100vw - 16px);
+  padding:14px 14px 10px; border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,253,246,.95), rgba(248,239,219,.93));
+  border:1px solid #b8912f;
+  box-shadow:0 24px 90px rgba(20,12,4,.55), inset 0 0 0 1px rgba(255,253,246,.6);
+  backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+#skyMapHead { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 4px 10px; }
+#skyMapHead h3 { margin:0; font-family:'Cinzel',serif; font-weight:600; font-size:.98rem;
+  letter-spacing:.12em; color:#2a1f14; }
+#skyMapHead h3 span { display:block; margin-top:2px; font-family:'EB Garamond',serif; font-style:italic;
+  font-size:.84rem; letter-spacing:0; color:#8a6d2f; }
+#skyMapClose { width:48px; height:48px; min-width:44px; min-height:44px; border:0; border-radius:50%;
+  background:rgba(188,148,66,.22); color:#241808; font-size:1.45rem; line-height:1; cursor:pointer; }
+#skyMapClose:hover, #skyMapClose:focus-visible { background:rgba(188,148,66,.42); }
+#skyMapDiscWrap { border-radius:50%; overflow:hidden; border:2px solid #b8912f;
+  box-shadow:inset 0 0 46px rgba(188,148,66,.28); }
+#skyMapSvg { display:block; width:100%; height:auto; touch-action:manipulation; }
+#skyMapSvg text { font-family:'Cinzel',serif; pointer-events:none; }
+#skyMapSvg .smHit { fill:#b8912f; fill-opacity:0; cursor:pointer; }
+#skyMapSvg .smHit:hover { fill-opacity:.16; }
+#skyMapSvg .smHit:focus-visible { fill-opacity:.24; stroke:#b8912f; stroke-width:2; outline:none; }
+#skyMapSvg circle:not(.smHit), #skyMapSvg line, #skyMapSvg rect, #skyMapSvg path { pointer-events:none; }
+#skyMapSvg #smPlayer { pointer-events:none; }
+#skyMapHint { margin:10px 2px 2px; text-align:center; font-family:'EB Garamond',serif;
+  font-style:italic; font-size:.92rem; color:#8a6d2f; }
+#skyMapHint b { font-style:normal; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.16em; color:#5a4718; }
+@media (max-width:600px){
+  #skyMapBox { padding:10px 10px 8px; }
+  #skyMapHead { padding-bottom:8px; }
+  #skyMapHint { margin-top:8px; }
+}
+body.postcard-capture #skyMap { display:none !important; }
+/* while the sky-map owns the screen, the street chrome yields it (0px overlap) */
+body.sky-map-open #hud, body.sky-map-open #hudRail, body.sky-map-open #flightCtl,
+body.sky-map-open #flyTouchCtl, body.sky-map-open #skyRealmWrap, body.sky-map-open #tourCap,
+body.sky-map-open #invite { visibility:hidden; }
+
 /* ---------- WAVE 2 & 3 · SINGLE PEARL HUD, WINGS OF LIGHT FLIGHT & CITY GUIDE ---------- */
 #hudRail {
   right:74px;
@@ -1699,6 +1740,18 @@ body.onFreeFly #flyTouchCtl {
     <div id="atlasFoot"><span id="atlasTotal">1,189 chapters · 66 books</span><span id="atlasPose"></span></div>
   </div>
 </div>
+<div id="skyMap" hidden role="dialog" aria-modal="true" aria-label="Celestial sky-map of the city, the three outer viaducts, and the two sister quays">
+  <div id="skyMapVeil"></div>
+  <div id="skyMapBox">
+    <div id="skyMapHead">
+      <h3>Celestial Sky-Map<span>the city &middot; three outer viaducts &middot; two sister quays</span></h3>
+      <button id="skyMapClose" type="button" aria-label="Close the sky-map">&times;</button>
+    </div>
+    <div id="skyMapDiscWrap"><svg id="skyMapSvg" viewBox="0 0 400 400" role="group"
+      aria-label="Top-down celestial map of The New Jerusalem. Tap a gate, viaduct, or quay to travel there."></svg></div>
+    <p id="skyMapHint">Tap a gate, viaduct, or quay to travel &middot; <b>M</b> folds it away</p>
+  </div>
+</div>
 <div id="voyageShade"></div><div id="tourPanel" hidden>
   <div id="tourVeil"></div>
   <div id="tourBox">
@@ -1758,7 +1811,7 @@ body.onFreeFly #flyTouchCtl {
     <h1 style="font-size:clamp(1.4rem,4vw,2.4rem)">PAUSED</h1>
         <div class="ctl" id="ctlDesk">
       <b>W A S D</b> — walk &nbsp;·&nbsp; <b>MOUSE</b> — look<br>
-      <b>SHIFT</b> — run &nbsp;·&nbsp; <b>SPACE</b> — jump &nbsp;·&nbsp; <b>ESC</b> — pause
+      <b>SHIFT</b> — run &nbsp;·&nbsp; <b>SPACE</b> — jump &nbsp;·&nbsp; <b>ESC</b> — pause &nbsp;·&nbsp; <b>M</b> — sky-map &nbsp;·&nbsp; <b>B</b> — atlas
     </div>
     <div class="ctl" id="ctlTouch" style="display:none">
       <b>LEFT STICK</b> — walk &nbsp;·&nbsp; <b>DRAG</b> — look
@@ -1808,7 +1861,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'fb738d0daf94e4958683b46c4b50de00cbfde7ef2a7aea3d3320140ed7f5fec3';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'f9457d5f01c3e35462d3148f01ed66279a5c7ead0ac47a2b20d921a3679a1371';
 
 try {
 
@@ -15725,7 +15778,8 @@ document.addEventListener('pointerlockchange', ()=>{
      open is expected — they own the screen; so is losing it aloft — the wing
      frees the cursor for its chips (C-3 compass + Loop 20 tour, unioned) */
   if (!locked && started && !IS_TOUCH && !readerOpen && !seekOpen && !WAYFARE.compassOn &&
-      !PILGRIMAGE.active && !ATLAS.open && document.getElementById('tourPanel').hidden && FLIGHT.mode === 'none'){ paused = true; showOverlay(true); }
+      !PILGRIMAGE.active && !ATLAS.open && document.getElementById('tourPanel').hidden &&
+      document.getElementById('skyMap').hidden && FLIGHT.mode === 'none'){ paused = true; showOverlay(true); }
 });
 addEventListener('mousemove', e=>{
   if (!started || paused || readerOpen || seekOpen) return;
@@ -16943,7 +16997,7 @@ addEventListener('keydown', e=>{
   if (e.code==='Escape' && FLIGHT.mode!=='none' && FLIGHT.next!=='landed'){
     startFlightReturn(); e.stopImmediatePropagation(); return; }
   if (e.code==='KeyV' && started && !readerOpen && !seekOpen) enterAerial();
-  if (e.code==='KeyM' && started && !readerOpen && !seekOpen) toggleAtlas();
+  if (e.code==='KeyB' && started && !readerOpen && !seekOpen) toggleAtlas();
   if (e.code==='KeyF' && started && !readerOpen && !seekOpen && !guideOpen){
     if (typeof toggleFreeFly === 'function') toggleFreeFly();
     e.preventDefault(); return;
@@ -17390,6 +17444,7 @@ function updateAtlasCompass(force){
 
 function openAtlas(){
   if (ATLAS.open) return;
+  if (typeof WAVE8 !== 'undefined' && WAVE8.mapOpen) closeSkyMap();
   if (!started) begin(false);
   if (readerOpen) closeReader();
   if (seekOpen) closeSeek();
@@ -18759,7 +18814,7 @@ function buildGateVaults(index){
       walkToLandmark(+b.dataset.tx, +b.dataset.tz);
     });
     addEventListener('keydown', (e)=>{
-      if (e.code !== 'KeyM' || !started || readerOpen || seekOpen) return;
+      if (e.code !== 'KeyP' || !started || readerOpen || seekOpen) return;
       showPetal(!WAYFARE.compassOn);
     });
     /* two-finger TAP (short, still) — never the pinch (which moves) */
@@ -18857,7 +18912,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
@@ -21448,6 +21503,296 @@ addEventListener('keydown', (e) => {
   });
 }
 
+/* ================================================================
+   WAVE 8 · CELESTIAL GATE BEACONS & THE SKY-MAP (M)
+   (1) Twelve Celestial Gate Beacons: one InstancedMesh of 12 soaring
+       translucent light pillars above the Tribal Gates — 192 tris
+       total, ONE draw call, zero shadow casters — tinted from the
+       JEWELS palette via InstancedBufferAttribute (never red near
+       the Tree of Life), gossamer ribbons rising with uTime, fresnel
+       edge softness, luminous across the Crystal Sea and softly
+       dissolved within 18m of each pearl arch, hidden inside the hall.
+   (2) The Celestial Sky-Map on M: frosted alabaster-and-gold circular
+       overlay — Tree of Life, 12 Tribal Gates, 3 Outer Viaducts, both
+       Sister City Quays, live rotating pilgrim arrow from player.pos
+       and player.yaw. Every mark travels there safely (gate ground /
+       viaduct deck / quay threshold) and raises a crisp toast.
+       Zero new #hudRail buttons. The City Atlas re-homes to B, the
+       compass petal to P (both were undocumented M bindings).
+   ================================================================ */
+const WAVE8 = { mapOpen: false, playerArrow: null };
+let wave8BeaconMesh = null, wave8BeaconShader = null;
+
+/* ---- (1) the twelve celestial gate beacons ---- */
+{
+  const BCN_H = 68;                                    /* soaring pillar height (m) */
+  const beaconGeo = new THREE.CylinderGeometry(1.45, 2.7, BCN_H, 8, 1, true);
+  /* 8 radial x 1 band x 2 = 16 tris per pillar; 12 instances = 192 tris */
+  const tintArr = new Float32Array(12 * 3);
+  const tintCol = new THREE.Color();
+  for (let k = 0; k < 12; k++){
+    tintCol.set(JEWELS[k % JEWELS.length]);            /* jewel tints; the palette carries no red */
+    tintArr[k*3] = tintCol.r; tintArr[k*3+1] = tintCol.g; tintArr[k*3+2] = tintCol.b;
+  }
+  beaconGeo.setAttribute('aTint', new THREE.InstancedBufferAttribute(tintArr, 3));
+
+  const beaconMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 1,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+    side: THREE.DoubleSide, toneMapped: false, fog: false,
+  });
+  beaconMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = { value: 0 };
+    shader.vertexShader =
+      'attribute vec3 aTint;\n' +
+      'varying vec3 vTint;\nvarying float vBeaconH;\nvarying vec3 vBeaconN;\nvarying vec3 vBeaconP;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', [
+        '#include <begin_vertex>',
+        'vTint = aTint;',
+        'vBeaconH = clamp(position.y / 68.0 + 0.5, 0.0, 1.0);',
+        'vBeaconN = normalize(mat3(instanceMatrix) * normal);',
+        'vBeaconP = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;',
+      ].join('\n'));
+    shader.fragmentShader =
+      'uniform float uTime;\n' +
+      'varying vec3 vTint;\nvarying float vBeaconH;\nvarying vec3 vBeaconN;\nvarying vec3 vBeaconP;\n' +
+      shader.fragmentShader.replace('#include <color_fragment>', [
+        '#include <color_fragment>',
+        'vec3 bV = normalize(cameraPosition - vBeaconP);',
+        'vec3 bN = normalize(vBeaconN);',
+        'float bFres = pow(1.0 - abs(dot(bN, bV)), 1.9);',
+        'float bPh = fract(vBeaconH * 2.6 - uTime * 0.4);',
+        'float bRib = smoothstep(0.18, 0.5, bPh) * smoothstep(0.94, 0.62, bPh);',
+        'float bCap = smoothstep(0.0, 0.08, vBeaconH) * smoothstep(1.0, 0.82, vBeaconH);',
+        'float bNear = smoothstep(18.0, 46.0, distance(vBeaconP.xz, cameraPosition.xz));',
+        'float bA = (0.14 + 0.34 * bRib + 0.42 * bFres) * bCap * bNear;',
+        'if (bA < 0.006) discard;',
+        'diffuseColor.rgb = mix(vTint, vec3(1.0, 0.94, 0.82), 0.30 + 0.38 * bRib) * (0.9 + 0.65 * bRib + 0.5 * bFres);',
+        'diffuseColor.a = bA;',
+      ].join('\n'));
+    wave8BeaconShader = shader;
+  };
+  beaconMat.customProgramCacheKey = () => 'wave8-gate-beacons';
+
+  const beaconMesh = new THREE.InstancedMesh(beaconGeo, beaconMat, 12);
+  beaconMesh.name = 'WAVE8.gateBeacons';
+  beaconMesh.castShadow = false;
+  beaconMesh.receiveShadow = false;
+  beaconMesh.frustumCulled = false;
+  beaconMesh.userData.extOnly = true;
+  beaconMesh.renderOrder = 6;
+  const bd = new THREE.Object3D();
+  for (let k = 0; k < 12; k++){
+    const a = k * PI / 6;
+    bd.position.set(Math.sin(a) * WALL_R, 9 + BCN_H / 2, Math.cos(a) * WALL_R);
+    bd.updateMatrix();
+    beaconMesh.setMatrixAt(k, bd.matrix);
+  }
+  beaconMesh.instanceMatrix.needsUpdate = true;
+  scene.add(beaconMesh);
+  if (typeof HALL !== 'undefined' && HALL.cull) HALL.cull.push(beaconMesh);
+  wave8BeaconMesh = beaconMesh;
+
+  tickers.push((t) => {
+    if (wave8BeaconShader) wave8BeaconShader.uniforms.uTime.value = t;
+    /* the hall owns its air: the pillars rest while the walker is inside */
+    if (typeof HALL !== 'undefined') beaconMesh.visible = !HALL.inside;
+  });
+}
+
+/* ---- (2) the celestial sky-map ---- */
+const skyMapEl  = document.getElementById('skyMap');
+const skyMapSvg = document.getElementById('skyMapSvg');
+const SM_C = 200, SM_SCALE = 195 / 900;                /* Crystal Sea rim at true scale */
+
+function smPt(a, r){ return [ SM_C + Math.sin(a) * r, SM_C + Math.cos(a) * r ]; }
+
+function buildSkyMapSvg(){
+  const N = (n) => n.toFixed(1);
+  let s = '<defs>'
+    + '<radialGradient id="smSea" cx="50%" cy="50%" r="50%">'
+    + '<stop offset="0" stop-color="#fffdf6"/><stop offset=".72" stop-color="#f8efda"/>'
+    + '<stop offset="1" stop-color="#ecdcba"/></radialGradient>'
+    + '<linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="#ecca7b"/><stop offset="1" stop-color="#b8912f"/></linearGradient>'
+    + '</defs>';
+  /* the Crystal Sea, the shoreline ring, the walled city disc */
+  s += `<circle cx="${SM_C}" cy="${SM_C}" r="195" fill="url(#smSea)" stroke="#b8912f" stroke-width="2"/>`;
+  s += `<circle cx="${SM_C}" cy="${SM_C}" r="156" fill="none" stroke="#caa64a" stroke-width="1" opacity=".28" stroke-dasharray="5 7"/>`;
+  s += `<circle cx="${SM_C}" cy="${SM_C}" r="108" fill="#fffdf6" stroke="url(#smGold)" stroke-width="5"/>`;
+  s += `<rect x="140" y="140" width="120" height="120" fill="none" stroke="#c9a24a" stroke-width="1" stroke-dasharray="7 6" opacity=".5"/>`;
+  /* the Street of Gold, from the Tree to the causeway gate (south) */
+  s += `<line x1="${SM_C}" y1="${SM_C}" x2="${SM_C}" y2="${SM_C + 108}" stroke="#e9c877" stroke-width="4" opacity=".55"/>`;
+  /* the Tree of Life at the heart — clickable */
+  s += `<circle class="smHit" data-dest="tree" cx="${SM_C}" cy="${SM_C}" r="28" role="button" tabindex="0"><title>The Tree of Life · travel to its plaza</title></circle>`;
+  s += `<circle cx="${SM_C}" cy="${SM_C}" r="6.5" fill="#e9c877" stroke="#8a6d2f" stroke-width="1.6"/>`;
+  s += `<text x="${SM_C}" y="${SM_C + 21}" text-anchor="middle" font-size="7.4" fill="#8a6d2f">TREE OF LIFE</text>`;
+  /* the twelve Tribal Gates upon the wall ring */
+  for (let k = 0; k < 12; k++){
+    const a = k * PI / 6, g = smPt(a, 108);
+    s += `<circle class="smHit" data-dest="gate" data-k="${k}" cx="${N(g[0])}" cy="${N(g[1])}" r="28" role="button" tabindex="0"><title>${TRIBES[k]} GATE · travel to the pearl arch</title></circle>`;
+    s += `<circle cx="${N(g[0])}" cy="${N(g[1])}" r="6" fill="#fffdf6" stroke="#8a6d2f" stroke-width="2"/>`;
+    const t = smPt(a, 134);
+    s += `<text x="${N(t[0])}" y="${N(t[1] + 2.6)}" text-anchor="middle" font-size="7.2" fill="#8a6d2f">${TRIBES[k]}</text>`;
+  }
+  /* the three Outer Viaducts at true scale, drawn along their own run */
+  OUTER_VIADUCTS.forEach((v, i) => {
+    const rr = v.offset * SM_SCALE;
+    const c = smPt(v.angle, rr);
+    const dx = Math.cos(v.angle), dy = -Math.sin(v.angle), L = 13;
+    const tag = ['SE VIADUCT', 'N VIADUCT', 'W VIADUCT'][i] || 'VIADUCT';
+    const l = smPt(v.angle, rr + 22);
+    s += `<circle class="smHit" data-dest="viaduct" data-k="${i}" cx="${N(c[0])}" cy="${N(c[1])}" r="28" role="button" tabindex="0"><title>${v.name} · travel to its deck</title></circle>`;
+    s += `<line x1="${N(c[0] - dx * L)}" y1="${N(c[1] - dy * L)}" x2="${N(c[0] + dx * L)}" y2="${N(c[1] + dy * L)}" stroke="#b8912f" stroke-width="4.5" stroke-linecap="round"/>`;
+    s += `<text x="${N(l[0])}" y="${N(l[1] + 2.6)}" text-anchor="middle" font-size="7.2" fill="#8a6d2f">${tag}</text>`;
+  });
+  /* both Sister City Quays, marked at their grand-bridge thresholds */
+  shorePorts.forEach((p, i) => {
+    const ga = (p.east ? 4 : 10) * PI / 6;             /* the bridge that ends on this quay */
+    const c = smPt(ga, 719 * SM_SCALE);
+    const tag = p.east ? 'E QUAY' : 'W QUAY';
+    const name = p.east ? 'Eastern Sister City Quay' : 'Western Sister City Quay';
+    const l = smPt(ga, 719 * SM_SCALE + 24);
+    s += `<circle class="smHit" data-dest="quay" data-k="${i}" cx="${N(c[0])}" cy="${N(c[1])}" r="28" role="button" tabindex="0"><title>${name} · travel to the waterfront</title></circle>`;
+    s += `<circle cx="${N(c[0])}" cy="${N(c[1])}" r="7.5" fill="${p.east ? '#1b4c7a' : '#5a4014'}" stroke="#b8912f" stroke-width="2"/>`;
+    s += `<text x="${N(l[0])}" y="${N(l[1] + 2.6)}" text-anchor="middle" font-size="7.2" fill="#8a6d2f">${tag}</text>`;
+  });
+  /* the live pilgrim arrow */
+  s += '<g id="smPlayer"><circle r="11" fill="rgba(188,148,66,.20)" stroke="#b8912f" stroke-width="1.2"/>'
+     + '<path d="M0,-9 L5.5,7 L0,3.4 L-5.5,7 Z" fill="#b8860b" stroke="#fffdf6" stroke-width="1"/></g>';
+  skyMapSvg.innerHTML = s;
+  WAVE8.playerArrow = skyMapSvg.querySelector('#smPlayer');
+}
+
+function updateSkyMapPlayer(){
+  if (!WAVE8.playerArrow) return;
+  const px = SM_C + player.pos.x * SM_SCALE;
+  const py = SM_C + player.pos.z * SM_SCALE;
+  const deg = -((player.yaw || 0) * 180 / Math.PI);
+  WAVE8.playerArrow.setAttribute('transform',
+    'translate(' + px.toFixed(1) + ',' + py.toFixed(1) + ') rotate(' + deg.toFixed(1) + ')');
+}
+
+function openSkyMap(){
+  if (WAVE8.mapOpen) return;
+  if (!started) begin(false);
+  if (readerOpen) closeReader();
+  if (seekOpen) closeSeek();
+  closeGatePanel(); closeTourScroll();
+  if (typeof closeGuide === 'function' && typeof guideOpen !== 'undefined' && guideOpen) closeGuide();
+  if (typeof ATLAS !== 'undefined' && ATLAS.open) closeAtlas();
+  WAVE8.mapOpen = true;
+  skyMapEl.hidden = false;
+  document.body.classList.add('sky-map-open');       /* the modal owns the screen */
+  /* the drawer frees the hand (Law 43) — a captive cursor cannot choose */
+  if (document.pointerLockElement) document.exitPointerLock();
+  updateSkyMapPlayer();
+}
+function closeSkyMap(){
+  if (!WAVE8.mapOpen) return;
+  WAVE8.mapOpen = false;
+  skyMapEl.hidden = true;
+  document.body.classList.remove('sky-map-open');
+}
+function toggleSkyMap(){ WAVE8.mapOpen ? closeSkyMap() : openSkyMap(); }
+
+/* glide the pilgrim to a mark — the gate-flight arc covenant with an
+   explicit, always-walkable landing height (never the open sea) */
+function skyMapFlyTo(end){
+  if (!started || readerOpen || seekOpen || glide.active) return false;
+  if (PILGRIMAGE.active) stopPilgrimage(false);
+  FLIGHT.tour = null; setTourCap(null);
+  if (FLIGHT.mode === 'none'){ FLIGHT.savedYaw = player.yaw; FLIGHT.savedPitch = player.pitch; }
+  WAYWALK.active = false;
+  syncVoyage();
+  FLIGHT.gateEnd = { x:end.x, z:end.z, yaw:end.yaw,
+                     pitch:(end.pitch === undefined ? .12 : end.pitch), y:end.y };
+  FLIGHT.a.copy(camera.position);
+  camera.getWorldDirection(_fdir);
+  FLIGHT.la.copy(camera.position).addScaledVector(_fdir, 40);
+  FLIGHT.b.set(end.x, end.y, end.z);
+  FLIGHT.lb.set(end.look[0], end.look[1], end.look[2]);
+  FLIGHT.mid.lerpVectors(FLIGHT.a, FLIGHT.b, .5);
+  FLIGHT.mid.y = Math.max(FLIGHT.a.y, 46);
+  FLIGHT.useArc = true; FLIGHT.bu = 0;
+  FLIGHT.dur = PREFERS_STATIC ? .6 : Math.min(6, 2.2 + FLIGHT.a.distanceTo(FLIGHT.b) * .014);
+  FLIGHT.next = 'gate'; FLIGHT.mode = 'blend';
+  aerialBtnEl.classList.remove('on');
+  flightCtlEl.classList.remove('show');
+  dotEl.style.display = 'none';
+  return true;
+}
+
+function skyMapGo(dest, k){
+  closeSkyMap();
+  if (dest === 'gate'){
+    flyToGate(k);
+    if (typeof TRIBES !== 'undefined') showToast(TRIBES[k] + ' GATE — the pearl arch rises before you');
+    return;
+  }
+  if (dest === 'tree'){
+    skyMapFlyTo({ x:0, z:24, y:1.7, yaw:0, pitch:.14, look:[0, 11, 0] });
+    showToast('The Tree of Life — twelve fruits, one river of life');
+    return;
+  }
+  if (dest === 'viaduct'){
+    const v = OUTER_VIADUCTS[k];
+    if (!v) return;
+    const w = viaductWorld(v, 0, 0);
+    const yaw = Math.atan2(w[0], w[1]);                /* eyes toward the city */
+    skyMapFlyTo({ x:w[0], z:w[1], y:v.deckY + 1.7, yaw, pitch:.1,
+                  look:[w[0] * .12, v.deckY + 10, w[1] * .12] });
+    showToast(v.name + ' — deck underfoot, the kingdom spread wide');
+    return;
+  }
+  if (dest === 'quay'){
+    const p = shorePorts[k];
+    if (!p) return;
+    const ga = (p.east ? 4 : 10) * PI / 6;             /* land on the quay's own bridge threshold */
+    skyMapFlyTo({ x:Math.sin(ga) * 715, z:Math.cos(ga) * 715, y:4.02 + 1.7, yaw:ga, pitch:.1,
+                  look:[Math.sin(ga) * 560, 12, Math.cos(ga) * 560] });
+    showToast((p.east ? 'Eastern' : 'Western') + ' Sister City Quay — the waterfront greets you');
+  }
+}
+
+buildSkyMapSvg();
+skyMapEl.addEventListener('click', (e)=>{
+  const n = e.target.closest ? e.target.closest('[data-dest]') : null;
+  if (n) skyMapGo(n.dataset.dest, +n.dataset.k || 0);
+});
+skyMapSvg.addEventListener('keydown', (e)=>{
+  if (e.code !== 'Enter' && e.code !== 'Space') return;
+  const n = e.target.closest ? e.target.closest('[data-dest]') : null;
+  if (!n) return;
+  e.preventDefault();
+  skyMapGo(n.dataset.dest, +n.dataset.k || 0);
+});
+document.getElementById('skyMapClose').addEventListener('click', closeSkyMap);
+document.getElementById('skyMapVeil').addEventListener('click', closeSkyMap);
+tickers.push(()=>{ if (WAVE8.mapOpen) updateSkyMapPlayer(); });
+
+/* M raises the sky-map; typing, the reader, the lamp, the guide and
+   the pause own the key first (Law 43 — the hand is always free) */
+addEventListener('keydown', (e)=>{
+  if (e.code !== 'KeyM' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!started || paused || readerOpen || seekOpen ||
+      (typeof guideOpen !== 'undefined' && guideOpen)) return;
+  const ae = e.target || document.activeElement;
+  const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' ||
+    ae.tagName === 'SELECT' || ae.isContentEditable);
+  if (typing) return;
+  e.preventDefault();
+  toggleSkyMap();
+});
+/* ESC folds the sky-map before it may pause the city */
+addEventListener('keydown', (e)=>{
+  if (WAVE8.mapOpen && e.code === 'Escape'){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closeSkyMap();
+  }
+}, { capture:true });
+
 window.__CITY = {
   THREE, scene, camera, player, keys, fruits,
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
@@ -21614,6 +21959,19 @@ window.__CITY = {
       newCasters: 0,
     };
   },
+  get wave8(){
+    return {
+      beacons: wave8BeaconMesh ? {
+        count: wave8BeaconMesh.count,
+        visible: wave8BeaconMesh.visible,
+        castShadow: wave8BeaconMesh.castShadow,
+      } : null,
+      mapOpen: WAVE8.mapOpen,
+      toggleSkyMap,
+      newCasters: (wave8BeaconMesh && wave8BeaconMesh.castShadow) ? 1 : 0,
+    };
+  },
+  openSkyMap, closeSkyMap, skyMapGo,
   openDailyIllumination,
 
   copyViewLink,
