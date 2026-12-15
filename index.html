@@ -1790,7 +1790,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'b0c6ac8be446614ad726f13c58702b316821b57a5ebf8c322aca4ac2b685f67d';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8b85c256621188c075ecf13189196f9eb62dcde220a566b691cef3479b342b59';
 
 try {
 
@@ -20728,38 +20728,48 @@ function downloadPostcard(blob){
   a.remove();
   setTimeout(()=> URL.revokeObjectURL(url), 4000);
 }
-async function deliverPostcard(snap){
-  const blob = await new Promise((resolve)=> snap.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('postcard');
-  const file = new File([blob], 'the-new-jerusalem.png', { type: 'image/png' });
-  const title = 'The New Jerusalem';
-  let shareOK = false;
-  if (isAppleTouchShare() && navigator.canShare){
-    try { shareOK = navigator.canShare({ files: [file] }); }
-    catch (e){ shareOK = false; }
-  }
-  if (shareOK && navigator.share){
-    try {
-      await navigator.share({ files: [file], title });
-      return 'shared';
-    } catch (e){ /* rejected or unavailable — fall through to the file */ }
-  }
-  downloadPostcard(blob);
-  return 'downloaded';
-}
 async function capturePostcard(){
-  if (postcardBusy) return false;
+  if (postcardBusy) return { ok: false, shared: false, cancelled: false, downloaded: false };
   postcardBusy = true;
   document.body.classList.add('postcard-capture');
   try {
+    /* Await a font load only when the engraved faces are not already
+       ready. A needless await drops Safari's transient user activation
+       before navigator.share() can open the sheet. */
+    const fonts = document.fonts;
+    if (fonts && (!fonts.check('600 32px Cinzel') || !fonts.check('italic 20px "EB Garamond"'))) {
+      await fonts.load('600 32px Cinzel');
+      await fonts.load('italic 20px "EB Garamond"');
+    }
     renderCleanFrame();
     const snap = composePostcard(renderer.domElement);
-    await deliverPostcard(snap);
-    return true;
+    const blob = await new Promise((resolve)=> snap.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('postcard');
+    const file = new File([blob], 'the-new-jerusalem.png', { type: 'image/png' });
+    const payload = { files: [file], title: 'The New Jerusalem' };
+    let shareOK = false;
+    if (isAppleTouchShare() && navigator.canShare){
+      try { shareOK = navigator.canShare(payload); }
+      catch (e){ shareOK = false; }
+    }
+    if (shareOK && navigator.share){
+      try {
+        await navigator.share(payload);
+        return { ok: true, shared: true, cancelled: false, downloaded: false };
+      } catch (err) {
+        /* Dismissing the sheet is not a failure. A download here would
+           save a file the pilgrim just declined. */
+        if (err && err.name === 'AbortError') {
+          return { ok: true, shared: false, cancelled: true, downloaded: false };
+        }
+      }
+    }
+    downloadPostcard(blob);
+    return { ok: true, shared: false, cancelled: false, downloaded: true };
   } catch (err){
     console.error(err);
     showToast('The postcard could not be saved.');
-    return false;
+    return { ok: false, shared: false, cancelled: false, downloaded: false };
   } finally {
     document.body.classList.remove('postcard-capture');
     postcardBusy = false;
