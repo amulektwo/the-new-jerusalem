@@ -1160,35 +1160,259 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
   #atlasFoot { flex-direction:column; align-items:flex-start; gap:3px; padding:8px 16px 10px; }
 }
 
-/* ---------- THE 3-RADIANCE PERPETUAL DAYLIGHT SWITCHER ---------- */
-#radianceToggle { position:fixed; top:16px; left:16px; z-index:12; display:flex; align-items:center;
-  gap:2px; padding:5px 7px; border-radius:999px; background:rgba(253,249,240,.86);
-  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
-  border:1px solid rgba(184,142,60,.58); box-shadow:0 8px 26px rgba(42,31,20,.12), inset 0 1px 0 rgba(255,255,255,.88);
-  max-width:calc(100vw - 24px); box-sizing:border-box; }
-#radianceToggle button { position:relative; display:inline-flex; align-items:center; justify-content:center;
-  gap:6px; height:44px; padding:0 13px; border-radius:999px; border:1px solid transparent;
-  background:transparent; color:#1c1305; font-family:'Cinzel',serif; font-size:.70rem; font-weight:700;
-  letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:all .24s ease;
-  white-space:nowrap; touch-action:manipulation; }
-#radianceToggle button svg { width:18px; height:18px; flex:none; }
-#radianceToggle button + button::before { content:""; position:absolute; left:-2px; top:22%; height:56%;
-  width:1px; background:rgba(196,158,82,.26); pointer-events:none; }
-#radianceToggle button:hover { background:rgba(218,180,96,.18); color:#241808; }
-#radianceToggle button.on { background:linear-gradient(135deg,#f3d689,#d4a648); color:#221606;
-  border-color:rgba(180,136,48,.55); box-shadow:0 2px 12px rgba(196,150,52,.35), inset 0 1px 0 rgba(255,252,240,.7); }
-#radianceToggle button.on::before, #radianceToggle button.on + button::before { opacity:0; }
-@media (max-width: 1290px){
-  #radianceToggle { top:140px; left:16px; transform:none; }
-  #radianceToggle button, #hudRail button { height:44px; min-height:44px; }
+/* ---------- 6-REALM CELESTIAL SKY SWITCHER (LUMINOUS CELESTIAL SKIES) ---------- */
+#skyRealmWrap {
+  position:fixed; top:16px; left:16px; z-index:12;
+  display:flex; flex-direction:column; align-items:flex-start; gap:8px;
 }
-@media (pointer: coarse), (max-width: 780px){
-  #radianceToggle { top:50%; left:12px; transform:translateY(-50%); flex-direction:column;
-    padding:3px; gap:1px; }
-  #radianceToggle button { width:44px; height:44px; min-width:44px; min-height:44px; padding:0; }
-  #radianceToggle button span { display:none; }
-  #radianceToggle button + button::before { left:22%; top:-2px; width:56%; height:1px; }
+#skyRealmBtn {
+  display:inline-flex; align-items:center; gap:9px;
+  height:48px; padding:0 15px 0 12px; border-radius:999px;
+  background:rgba(253,249,240,.86);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(184,142,60,.58);
+  box-shadow:0 8px 26px rgba(42,31,20,.12), inset 0 1px 0 rgba(255,255,255,.88);
+  color:#1c1305; font-family:'Cinzel', serif; font-size:.68rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+  transition:all .24s ease; white-space:nowrap; touch-action:manipulation;
 }
+#skyRealmBtn:hover { background:rgba(255,252,244,.95); border-color:rgba(184,142,60,.85); }
+#skyRealmBtn .srDot {
+  width:14px; height:14px; border-radius:50%; flex:none;
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 0 0 1px rgba(184,142,60,.55), 0 0 10px rgba(212,175,55,.45);
+}
+#skyRealmBtn .srChev { width:13px; height:13px; flex:none; opacity:.72; transition:transform .22s ease; }
+#skyRealmWrap.open #skyRealmBtn .srChev { transform:rotate(180deg); }
+#skyRealmMenu {
+  display:flex; flex-direction:column; gap:2px; min-width:248px; padding:6px;
+  border-radius:18px;
+  background:rgba(253,249,240,.94);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(184,142,60,.58);
+  box-shadow:0 16px 40px rgba(42,31,20,.18), inset 0 1px 0 rgba(255,255,255,.92);
+}
+#skyRealmMenu[hidden] { display:none; }
+.skyOpt {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:44px;
+  padding:8px 11px; border-radius:12px; border:1px solid transparent;
+  background:transparent; cursor:pointer; text-align:left;
+  transition:all .18s ease; touch-action:manipulation;
+}
+.skyOpt:hover { background:rgba(218,180,96,.16); }
+.skyOpt.on {
+  background:linear-gradient(135deg, rgba(243,214,137,.44), rgba(212,166,72,.28));
+  border-color:rgba(184,142,60,.55);
+}
+.skyOpt .srDot {
+  width:15px; height:15px; border-radius:50%; flex:none;
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 0 0 1px rgba(154,116,40,.42);
+}
+.skyOpt .srMeta { display:flex; flex-direction:column; gap:1px; min-width:0; }
+.skyOpt .srName {
+  font-family:'Cinzel', serif; font-size:.68rem; font-weight:700;
+  letter-spacing:.10em; text-transform:uppercase; color:#231707;
+}
+.skyOpt .srDesc {
+  font-family:'EB Garamond', Georgia, serif; font-style:italic;
+  font-size:.80rem; color:#6b532b; line-height:1.15;
+}
+@media (max-width: 1024px){
+  #skyRealmBtn { min-height:44px; min-width:44px; padding:0 12px 0 10px; font-size:.62rem; gap:7px; }
+}
+@media (max-width: 780px){
+  #skyRealmWrap { top:10px; left:10px; }
+  #skyRealmBtn { height:50px; min-height:48px; min-width:52px; padding:0 11px; gap:6px; }
+  #skyRealmLabel { display:none; }
+  #skyRealmMenu { min-width:236px; max-width:calc(100vw - 20px); }
+}
+/* ---------- WAVE 2 & 3 · SINGLE PEARL HUD, WINGS OF LIGHT FLIGHT & CITY GUIDE ---------- */
+#hudRail {
+  right:74px;
+  transition:opacity .28s ease, transform .28s ease;
+}
+#skyRealmWrap {
+  transition:opacity .28s ease, transform .28s ease;
+}
+#pearlMenuBtn {
+  position:fixed; top:16px; right:16px; z-index:14;
+  width:48px; height:48px; padding:0; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fdf6e3 45%, #ebd296 100%);
+  border:1.5px solid rgba(184,142,60,.78);
+  box-shadow:0 8px 26px rgba(42,31,20,.16), 0 0 18px rgba(243,214,137,.45), inset 0 2px 5px rgba(255,255,255,.95);
+  color:#2b1d08; cursor:pointer; touch-action:manipulation;
+  transition:transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+#pearlMenuBtn:hover {
+  transform:scale(1.06);
+  border-color:rgba(184,142,60,.98);
+  box-shadow:0 10px 30px rgba(42,31,20,.2), 0 0 24px rgba(243,214,137,.68), inset 0 2px 6px rgba(255,255,255,1);
+}
+#pearlMenuBtn svg { width:20px; height:20px; transition:transform .32s ease; }
+body.hud-folded #pearlMenuBtn svg { transform:rotate(180deg) scale(1.06); }
+body.hud-folded #pearlMenuBtn {
+  box-shadow:0 8px 28px rgba(42,31,20,.18), 0 0 26px rgba(243,214,137,.78), inset 0 2px 6px rgba(255,255,255,1);
+}
+body.hud-folded #hudRail,
+body.hud-folded #skyRealmWrap {
+  opacity:0; pointer-events:none;
+  transform:translateY(-10px) scale(.96);
+}
+@media (max-width: 1280px){
+  #hudRail { right:70px; padding:4px 5px; gap:1px; }
+  #hudRail button { height:44px; padding:0 7px; font-size:.55rem; gap:4px; letter-spacing:.09em; }
+  #hudRail button svg { width:15px; height:15px; }
+  #skyRealmBtn { height:44px; padding:0 11px 0 9px; font-size:.58rem; gap:6px; }
+}
+@media (max-width: 780px){
+  #pearlMenuBtn { top:10px; right:10px; width:48px; height:48px; }
+  #hudRail {
+    top:66px; right:auto; left:50%; transform:translateX(-50%);
+    padding:4px 6px; gap:2px; max-width:calc(100vw - 16px);
+    flex-wrap:wrap; justify-content:center; border-radius:22px;
+  }
+  body.hud-folded #hudRail { transform:translateX(-50%) translateY(-10px) scale(.96); }
+  #hudRail button { width:44px; height:44px; min-width:44px; min-height:44px; padding:0; }
+  #hud { top:168px; }
+  #toast { top:214px; }
+}
+/* Free-Flight ("Wings of Light") Touch & Altitude Dock */
+#flyTouchCtl {
+  position:fixed; right:20px; bottom:26px; z-index:13;
+  display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+  opacity:0; pointer-events:none; transform:translateY(12px);
+  transition:opacity .26s ease, transform .26s ease;
+}
+body.onFreeFly #flyTouchCtl {
+  opacity:1; pointer-events:auto; transform:translateY(0);
+}
+#flyAltReadout {
+  padding:7px 14px; border-radius:999px;
+  background:rgba(253,249,240,.88);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(184,142,60,.58);
+  box-shadow:0 8px 24px rgba(42,31,20,.14), inset 0 1px 0 rgba(255,255,255,.92);
+  color:#1c1305; font-family:'Cinzel', serif; font-size:.62rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.flyCtlRow { display:flex; align-items:center; gap:8px; }
+.flyPadBtn {
+  min-width:50px; min-height:50px; padding:0 14px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:rgba(253,249,240,.90);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(184,142,60,.62);
+  box-shadow:0 8px 24px rgba(42,31,20,.15), inset 0 1px 0 rgba(255,255,255,.94);
+  color:#1c1305; font-family:'Cinzel', serif; font-size:.66rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+  user-select:none; -webkit-user-select:none; touch-action:none;
+  transition:transform .12s ease, background .18s ease, border-color .18s ease;
+}
+.flyPadBtn:hover, .flyPadBtn.held {
+  background:linear-gradient(135deg, #f3d689, #d4a648);
+  border-color:rgba(164,120,36,.85); color:#1a1104;
+}
+.flyPadBtn:active { transform:scale(.95); }
+.flyPadBtn.landBtn { padding:0 16px; }
+@media (max-width: 780px){
+  #flyTouchCtl { right:12px; bottom:22px; }
+}
+/* Interactive City & Controls Guide Modal */
+#guidePanel {
+  position:fixed; inset:0; z-index:34;
+  display:flex; align-items:center; justify-content:center; padding:18px;
+}
+#guidePanel[hidden] { display:none; }
+#guideVeil {
+  position:absolute; inset:0;
+  background:rgba(20,15,8,.52);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  cursor:pointer;
+}
+#guideCard {
+  position:relative; width:min(540px, 94vw); max-height:86vh; overflow-y:auto;
+  border-radius:22px; padding:24px 26px 20px;
+  background:rgba(253,249,240,.96);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  backdrop-filter:blur(24px) saturate(145%);
+  border:1.5px solid rgba(184,142,60,.68);
+  box-shadow:0 24px 70px rgba(24,16,6,.28), inset 0 1px 0 rgba(255,255,255,.96);
+  color:#1c1305;
+}
+#guideHeader {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-bottom:12px; border-bottom:1px solid rgba(184,142,60,.26);
+}
+#guideStepTag {
+  font-family:'Cinzel', serif; font-size:.64rem; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; color:#8c6520;
+}
+#guideClose {
+  width:44px; height:44px; border-radius:50%;
+  border:1px solid rgba(184,142,60,.45); background:rgba(255,252,245,.8);
+  color:#2b1d08; font-size:1.25rem; line-height:1; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  touch-action:manipulation; transition:all .2s ease;
+}
+#guideClose:hover { background:rgba(243,214,137,.5); border-color:rgba(184,142,60,.85); }
+#guideTitle {
+  font-family:'Cinzel', serif; font-size:clamp(1.05rem, 2.6vw, 1.32rem);
+  font-weight:700; letter-spacing:.08em; color:#1f1406; margin:14px 0 8px;
+}
+#guideBody {
+  font-family:'EB Garamond', Georgia, serif; font-size:1.05rem; line-height:1.52;
+  color:#342510; margin:0 0 14px;
+}
+#guideTips {
+  list-style:none; margin:0 0 16px; padding:12px 14px; border-radius:14px;
+  background:rgba(235,214,164,.22); border:1px solid rgba(184,142,60,.28);
+  display:flex; flex-direction:column; gap:7px;
+}
+#guideTips li {
+  font-family:'EB Garamond', Georgia, serif; font-size:.98rem; line-height:1.38; color:#2b1e0c;
+}
+#guideTips li strong {
+  font-family:'Cinzel', serif; font-size:.68rem; letter-spacing:.09em;
+  text-transform:uppercase; color:#7a5616; margin-right:6px;
+}
+#guideActionRow {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:10px; padding-top:12px; border-top:1px solid rgba(184,142,60,.24);
+}
+#guideTryBtn {
+  min-height:44px; padding:0 18px; border-radius:999px;
+  background:linear-gradient(135deg, #f3d689, #d4a648);
+  border:1px solid rgba(164,120,36,.72); color:#1c1205;
+  font-family:'Cinzel', serif; font-size:.68rem; font-weight:700;
+  letter-spacing:.13em; text-transform:uppercase; cursor:pointer;
+  box-shadow:0 4px 14px rgba(196,150,52,.32); touch-action:manipulation;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+#guideTryBtn:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(196,150,52,.45); }
+.guideNavGroup { display:flex; align-items:center; gap:8px; }
+.guideNavBtn {
+  min-width:44px; min-height:44px; padding:0 14px; border-radius:999px;
+  background:rgba(255,252,244,.88); border:1px solid rgba(184,142,60,.52);
+  color:#231707; font-family:'Cinzel', serif; font-size:.65rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+  touch-action:manipulation; transition:all .18s ease;
+}
+.guideNavBtn:hover:not(:disabled) { background:rgba(243,214,137,.4); border-color:rgba(184,142,60,.85); }
+.guideNavBtn:disabled { opacity:.38; cursor:default; }
+#guideDots { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:14px; }
+.guideDot {
+  width:9px; height:9px; border-radius:50%; padding:0; border:1px solid rgba(164,120,36,.6);
+  background:rgba(212,175,55,.22); cursor:pointer; transition:all .2s ease;
+}
+.guideDot.on { width:24px; border-radius:999px; background:linear-gradient(135deg,#f3d689,#c99634); }
+
 </style>
 </head>
 <body>
@@ -1243,6 +1467,12 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
     <path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="sndWave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="sndOff" d="m22 9-6 6m0-6 6 6"/></svg>
   <span>Sound</span>
 </button>
+<button id="flyBtn" aria-label="Toggle Wings of Light free flight" aria-pressed="false" title="Wings of Light free flight ( F )">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19c-1.8-4.5-6-7.8-10-8.5 1.8-2.6 5.2-3.7 8.4-2.3L12 9l1.6-.8c3.2-1.4 6.6-.3 8.4 2.3-4 .7-8.2 4-10 8.5Z"/>
+    <path d="M12 9V4"/></svg>
+  <span>Fly</span>
+</button>
 <button id="pilgrimageBtn" aria-label="Cinematic Pilgrimage tour" aria-pressed="false" title="Cinematic Pilgrimage tour">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
@@ -1277,27 +1507,83 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
     <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
   <span>Search</span>
 </button>
+<button id="guideBtn" aria-label="Open City and Controls Guide" title="City & Controls Guide ( ? )">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.1-2.5 3.6"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>
+  <span>Guide</span>
+</button>
 </div>
 <div id="pilgrimageCaption" hidden aria-live="polite">
   <div class="pcTop"><span class="pcTitle"></span><span class="pcStep"></span></div>
   <div class="pcBeat"></div>
 </div>
-<div id="radianceToggle" role="group" aria-label="Perpetual daylight mood">
-  <button type="button" data-radiance="morning" aria-pressed="false" title="Morning Pearl">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 5.5v2.4M4.9 9.4l1.7 1.7M19.1 9.4l-1.7 1.7"/></svg>
-    <span>Morning Pearl</span>
+<button id="pearlMenuBtn" type="button" aria-label="Fold or unfold toolbar into Single Pearl" aria-expanded="true" title="Fold / Unfold Toolbar (Single Pearl)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="7.5"/>
+    <circle cx="12" cy="12" r="2.8" fill="currentColor" fill-opacity=".22"/>
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/>
+  </svg>
+</button>
+<div id="flyTouchCtl" aria-label="Free-flight altitude controls">
+  <div id="flyAltReadout">ALT 12M · WINGS OF LIGHT</div>
+  <div class="flyCtlRow">
+    <button id="flyDownBtn" type="button" class="flyPadBtn" aria-label="Descend">▼</button>
+    <button id="flyUpBtn" type="button" class="flyPadBtn" aria-label="Ascend">▲</button>
+    <button id="flyLandBtn" type="button" class="flyPadBtn landBtn" aria-label="Land and exit free flight">Land</button>
+  </div>
+</div>
+<div id="guidePanel" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div id="guideVeil"></div>
+  <div id="guideCard">
+    <div id="guideHeader">
+      <span id="guideStepTag">STEP 1 OF 6</span>
+      <button id="guideClose" type="button" aria-label="Close guide">×</button>
+    </div>
+    <h2 id="guideTitle">Welcome to The New Jerusalem</h2>
+    <p id="guideBody"></p>
+    <ul id="guideTips"></ul>
+    <div id="guideActionRow">
+      <button id="guideTryBtn" type="button">Explore</button>
+      <div class="guideNavGroup">
+        <button id="guidePrevBtn" type="button" class="guideNavBtn">Prev</button>
+        <button id="guideNextBtn" type="button" class="guideNavBtn">Next</button>
+      </div>
+    </div>
+    <div id="guideDots" role="tablist" aria-label="Guide slides"></div>
+  </div>
+</div>
+<div id="skyRealmWrap">
+  <button id="skyRealmBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Celestial sky realm" title="Celestial Sky Realms">
+    <span class="srDot" id="skyRealmDot" style="background:linear-gradient(135deg,#4b7dd8,#f7e4bc)"></span>
+    <span id="skyRealmLabel">Celestial Pearl</span>
+    <svg class="srChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
   </button>
-  <button type="button" data-radiance="noon" aria-pressed="true" title="High Noon" class="on">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M5.3 18.7l1.9-1.9M16.8 7.2l1.9-1.9"/></svg>
-    <span>High Noon</span>
-  </button>
-  <button type="button" data-radiance="golden" aria-pressed="false" title="Golden Hour">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 19h18"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/><path d="M12 6.4V9M5.2 10.2l1.8 1.8M18.8 10.2 17 12"/></svg>
-    <span>Golden Hour</span>
-  </button>
+  <div id="skyRealmMenu" role="listbox" aria-label="Choose a celestial sky" hidden>
+    <button type="button" class="skyOpt on" role="option" aria-selected="true" data-sky="0">
+      <span class="srDot" style="background:linear-gradient(135deg,#4b7dd8,#f7e4bc)"></span>
+      <span class="srMeta"><span class="srName">Celestial Pearl</span><span class="srDesc">Perpetual New Jerusalem daylight</span></span>
+    </button>
+    <button type="button" class="skyOpt" role="option" aria-selected="false" data-sky="1">
+      <span class="srDot" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"></span>
+      <span class="srMeta"><span class="srName">Sapphire Aurora</span><span class="srDesc">Aqua-sapphire ribbons &amp; silver-gold rim</span></span>
+    </button>
+    <button type="button" class="skyOpt" role="option" aria-selected="false" data-sky="2">
+      <span class="srDot" style="background:linear-gradient(135deg,#f59e0b,#fde68a)"></span>
+      <span class="srMeta"><span class="srName">Golden Sovereign</span><span class="srDesc">Amber-gold heaven &amp; honey clouds</span></span>
+    </button>
+    <button type="button" class="skyOpt" role="option" aria-selected="false" data-sky="3">
+      <span class="srDot" style="background:linear-gradient(135deg,#f0abbe,#f6dfb8)"></span>
+      <span class="srMeta"><span class="srName">Rose Alabaster Dawn</span><span class="srDesc">Pearl-rose &amp; champagne-gold tapestry</span></span>
+    </button>
+    <button type="button" class="skyOpt" role="option" aria-selected="false" data-sky="4">
+      <span class="srDot" style="background:linear-gradient(135deg,#10b981,#99f6e4)"></span>
+      <span class="srMeta"><span class="srName">Emerald Prism</span><span class="srDesc">Sea-glass emerald &amp; opal aurora veils</span></span>
+    </button>
+    <button type="button" class="skyOpt" role="option" aria-selected="false" data-sky="5">
+      <span class="srDot" style="background:linear-gradient(135deg,#1d4ed8,#fef08a)"></span>
+      <span class="srMeta"><span class="srName">Starlit Radiant Noon</span><span class="srDesc">Bright azure, vivid constellations &amp; rings</span></span>
+    </button>
+  </div>
 </div>
 <div id="flightCtl">
   <div id="voyageCtl" hidden>
@@ -1446,7 +1732,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'f2c2958635d6ae84cf32da8df978c005d1b4320a36b5010bcff2b3d1cabdc7c1';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'3a58bbbb92697d9bfe42a469a2f1baa67092c6f097cac2f394c112bc7300c3bc';
 
 try {
 
@@ -3092,6 +3378,26 @@ const skyUni = {
   uQual:   { value: TIER },
   uCoverBias: { value: 0 },   /* GOAL 5 — the hour thins the cloud decks at the peak */
   uVesp: { value: 0 },        /* LOOP 5 PASS C — vespers depth: zenith→indigo, horizon→amber */
+  /* 6-Realm Celestial Sky & Atmosphere Switcher (Luminous Celestial Skies) */
+  uZenC:       { value: new THREE.Vector3(0.16, 0.34, 0.72) },
+  uMidC:       { value: new THREE.Vector3(0.86, 0.87, 0.92) },
+  uHorC:       { value: new THREE.Vector3(0.98, 0.88, 0.66) },
+  uAurA:       { value: new THREE.Vector3(0.01, 1.16, 0.88) },
+  uAurB:       { value: new THREE.Vector3(0.68, 0.31, 1.24) },
+  uAurAmp:     { value: 1.0 },
+  uAurMode:    { value: 0.0 },
+  uStarAmp:    { value: 1.0 },
+  uPlanetBoost:{ value: 1.0 },
+  uCloudLit:   { value: new THREE.Vector3(1.08, 1.03, 0.94) },
+  uCloudGold:  { value: new THREE.Vector3(1.14, 0.99, 0.74) },
+  uCloudIri:   { value: 0.55 },
+  uSunGlow:    { value: new THREE.Vector3(1.00, 0.91, 0.74) },
+  uVeilTint:   { value: new THREE.Vector3(1.00, 0.95, 0.82) },
+};
+const seaSkyUni = {
+  uSeaHor: { value: new THREE.Vector3(1.00, 0.86, 0.64) },
+  uSeaZen: { value: new THREE.Vector3(0.28, 0.61, 1.00) },
+  uSeaAur: { value: new THREE.Vector3(0.00, 0.00, 0.00) },
 };
 {
   const skyMat = new THREE.ShaderMaterial({
@@ -3107,6 +3413,11 @@ const skyUni = {
       ${distantWorlds}
       uniform sampler2D uDayAtlas; uniform vec3 uSunDir; uniform float uTime; uniform float uQual;
       uniform float uCoverBias; uniform float uVesp;
+      uniform vec3 uZenC; uniform vec3 uMidC; uniform vec3 uHorC;
+      uniform vec3 uAurA; uniform vec3 uAurB; uniform float uAurAmp; uniform float uAurMode;
+      uniform float uStarAmp; uniform float uPlanetBoost;
+      uniform vec3 uCloudLit; uniform vec3 uCloudGold; uniform float uCloudIri;
+      uniform vec3 uSunGlow; uniform vec3 uVeilTint;
       varying vec3 vDir;
 
       float hash(vec2 p){
@@ -3150,16 +3461,16 @@ const skyUni = {
         toSun = dot(toSun,toSun) > 1e-6 ? normalize(toSun) : vec2(1.,0.);
         float f2  = field(p + toSun*0.30, billow, oct);
         float lit = clamp(0.60 + (f - f2)*3.0, 0.0, 1.0);
-        /* white cloud, grey underside — and the lit faces turn gold near the sun */
-        vec3 litC = mix(vec3(1.08,1.03,0.94), vec3(1.14,0.99,0.74), pow(sd,3.0)*0.65);
-        vec3 col = mix(vec3(0.58,0.54,0.52), litC, lit);
+        /* white cloud, pearl underside — lit faces warm with the active realm */
+        vec3 litC = mix(uCloudLit, uCloudGold, pow(sd,3.0)*0.65);
+        vec3 shadeC = mix(vec3(0.58,0.54,0.52), uMidC*0.66, 0.35);
+        vec3 col = mix(shadeC, litC, lit);
         /* silver lining — only thin edges facing the sun cross into bloom */
-        col += vec3(1.0,0.92,0.74) * d*(1.0-d)*2.2 * pow(sd, 5.0);
+        col += uSunGlow * d*(1.0-d)*2.2 * pow(sd, 5.0);
         /* THE NACRE (celestial pass) — mother-of-pearl iridescence breathes
-           along the thin edges, the way clouds shine in a higher air than
-           Earth's. Cosine palette over the raw field; edge-masked, faint. */
+           along the thin edges, scaled by realm prism shimmer. */
         vec3 iri = 0.5 + 0.5*cos(6.2832*(f*1.35 + uTime*0.008 + vec3(0.0, 0.33, 0.67)));
-        col += iri * d*(1.0-d) * 0.55 * (0.25 + 0.75*pow(sd, 2.0));
+        col += iri * d*(1.0-d) * uCloudIri * (0.25 + 0.75*pow(sd, 2.0));
         /* the projection blows up at the rim — hand the deck to the glow */
         d *= smoothstep(0.015, 0.10, dir.y);
         return vec4(col, d);
@@ -3170,27 +3481,34 @@ const skyUni = {
         float sd = max(dot(dir, uSunDir), 0.0);
         int oct  = uQual > 1.5 ? 5 : (uQual > 0.5 ? 4 : 3);
 
-        /* the gradient of the boards: deep warm blue falling to white-gold.
-           VESPERS: the zenith deepens to indigo, the horizon warms amber */
-        vec3 zenC = mix(vec3(0.16,0.34,0.72), vec3(0.10,0.12,0.36), uVesp);
-        vec3 midC = mix(vec3(0.86,0.87,0.92), vec3(0.72,0.62,0.66), uVesp*.8);
-        vec3 horC = mix(vec3(0.98,0.88,0.66), vec3(1.02,0.72,0.44), uVesp*.85);
+        /* 6-realm celestial gradient: luminous perpetual daylight only */
+        vec3 zenC = mix(uZenC, vec3(0.10,0.12,0.36), uVesp);
+        vec3 midC = mix(uMidC, vec3(0.72,0.62,0.66), uVesp*.8);
+        vec3 horC = mix(uHorC, vec3(1.02,0.72,0.44), uVesp*.85);
         vec3 col = mix(midC, zenC, smoothstep(0.10, 0.62, h));
         col = mix(horC, col, smoothstep(0.0, 0.20, h));
 
         // Unbroken daylight across the vault. No luminous disk or central flare.
-        col += vec3(1.,.91,.74)*(.086+.18*sd*sd);
-        col = worlds(col,dir);
+        col += uSunGlow*(.086+.18*sd*sd);
+        vec3 wCol = worlds(col, dir);
+        if (uPlanetBoost > 1.005){
+          float wMask = smoothstep(0.018, 0.14, length(wCol - col));
+          float pb = uPlanetBoost - 1.0;
+          col = mix(wCol, wCol * (1.0 + 0.26*pb) + vec3(0.08, 0.10, 0.14)*pb, wMask);
+        } else {
+          col = wCol;
+        }
 
         // Sky detail stays behind the drifting cloud layers. Rotation in
         // the tangent plane keeps constellations intact across the seam.
-        if(h>.16){
+        if(h>.08){
           vec2 chart=dir.xz/(1.+h);
           float drift=.048*sin(uTime*.018);
           chart=mat2(cos(drift),sin(drift),-sin(drift),cos(drift))*chart;
-          float haze=smoothstep(.16,.51,h);
+          float starHaze=smoothstep(mix(.16,.09,clamp((uStarAmp-1.)*.7,0.,1.)), .48, h);
           vec3 stars=texture2D(uDayAtlas,chart*.5+.5).rgb;
-          vec3 detail=stars*(.52+1.24*stars.g);
+          vec3 detail=stars*(.52+1.24*stars.g)*uStarAmp;
+          // Primary celestial aurora ribbon + realm-shaped heavenly curtains
           float curl=sin(5.7*dir.x+2.8*dir.z+uTime*.053);
           float fold=sin(dir.z*11.-dir.x*4.+uTime*.062);
           float lat=h-.61-.113*curl-.052*fold;
@@ -3198,8 +3516,29 @@ const skyUni = {
           float filaments=.72+.22*sin(thread*64.+4.*curl+uTime*.22)
                              +.06*sin(thread*169.+uTime*.51);
           float veil=exp(-abs(lat)*12.)*(.54+.46*filaments);
-          vec3 silk=mix(vec3(.01,1.16,.88),vec3(.68,.31,1.24),smoothstep(-.04,.21,lat));
-          col+=haze*(detail+silk*(veil*.52+.33*exp(-abs(lat+.055)*63.))*filaments);
+          vec3 silk=mix(uAurA,uAurB,smoothstep(-.04,.21,lat));
+          float baseHaze=smoothstep(.16,.51,h);
+          vec3 aurCol=baseHaze*silk*(veil*.52+.33*exp(-abs(lat+.055)*63.))*filaments*min(uAurAmp,1.35);
+
+          // Extended sweeping celestial aurora & tapestry curtains for active realms (uAurMode > 0)
+          float rm = clamp(uAurMode, 0., 1.);
+          if (rm > 0.01){
+            float phase = uAurMode * 1.18;
+            float wave1 = sin(3.8*dir.x + 2.4*dir.z + phase + uTime*.048)
+                        + 0.45*sin(7.2*dir.z - 5.1*dir.x - phase*.7 + uTime*.071);
+            float wave2 = sin(4.6*dir.z - 3.3*dir.x + phase*1.4 - uTime*.041)
+                        + 0.40*cos(8.8*dir.x + 4.2*dir.z + uTime*.064);
+            float band1 = exp(-abs(h - 0.30 - 0.095*wave1)*11.5);
+            float band2 = exp(-abs(h - 0.48 - 0.085*wave2)*10.0);
+            float rib1  = 0.62 + 0.38*sin((dir.x*.82 + dir.z*.57)*42. + 2.8*wave1 + uTime*.19);
+            float rib2  = 0.64 + 0.36*sin((dir.z*.78 - dir.x*.62)*56. + 2.2*wave2 - uTime*.16);
+            float lowFade = smoothstep(0.08, 0.24, h);
+            vec3 silk1 = mix(uAurA, uAurB, 0.5 + 0.5*sin(dir.x*2.4 - dir.z*2.1 + phase));
+            vec3 silk2 = mix(uAurB, uAurA, smoothstep(0.24, 0.62, h));
+            float extAmp = max(0.0, uAurAmp - 0.85) * 0.42;
+            aurCol += lowFade * (silk1 * band1 * rib1 + silk2 * band2 * rib2 * 0.78) * extAmp;
+          }
+          col += starHaze*detail + aurCol;
         }
 
         /* two decks of living cloud, drifting slowly */
@@ -3215,29 +3554,29 @@ const skyUni = {
           }
         }
 
-        /* THE HIGH GLORY (celestial pass) — this heaven is not Earth's:
-           a breathing veil of white-gold light drifts near the zenith,
-           and the deep blue holds its stars even at noon. Tier-gated;
-           both live inside this same single draw call. */
-        if (uQual > 0.5 && h > 0.30){
+        /* THE HIGH GLORY (celestial pass) — breathing zenith veil & daylight stars */
+        if (uQual > 0.5 && h > 0.18){
           float zen = smoothstep(0.30, 0.62, h);
-          /* the veil — two slow interfering curtains */
           float veil = sin(dir.x*2.6 + uTime*0.021 + fbm(dir.xz*1.7, 3)*2.4)
                      * sin(dir.z*2.1 - uTime*0.016 + 1.7);
           veil = pow(max(veil, 0.0), 2.0);
-          col += vec3(1.0, 0.95, 0.82) * veil * 0.085 * zen * (1.0 - cover);
-          /* the day-stars — faint, patient, high */
-          vec2 cell = floor(dir.xz/max(dir.y,0.35)*38.0);
+          col += uVeilTint * veil * 0.085 * uAurAmp * zen * (1.0 - cover);
+          /* the day-stars — faint in default noon, luminous in Starlit Radiant Noon */
+          float sZen = smoothstep(mix(0.30, 0.16, clamp((uStarAmp-1.)*.6,0.,1.)), 0.58, h);
+          vec2 cell = floor(dir.xz/max(dir.y,0.32)*38.0);
           float star = fract(sin(dot(cell, vec2(127.1, 311.7)))*43758.5453);
-          if (star > 0.9965){
-            vec2 cuv = fract(dir.xz/max(dir.y,0.35)*38.0) - 0.5;
-            float twk = 0.65 + 0.35*sin(uTime*0.6 + star*90.0);
-            col += vec3(1.0,0.98,0.9) * smoothstep(0.10,0.0,length(cuv)) * 0.16 * twk * zen * (1.0 - cover);
+          float sThresh = mix(0.9965, 0.989, clamp((uStarAmp-1.)*.65, 0., 1.));
+          if (star > sThresh){
+            vec2 cuv = fract(dir.xz/max(dir.y,0.32)*38.0) - 0.5;
+            float sp = exp(-dot(cuv,cuv)*120.0);
+            float tw = 0.65 + 0.35*sin(uTime*1.3 + star*628.0);
+            col += vec3(1.0, 0.96, 0.88) * sp * tw * 0.55 * uStarAmp * sZen * (1.0 - cover);
           }
         }
 
-        /* below the rim the heaven stays warm, never dark */
-        col = mix(col, vec3(1.0,0.90,0.72), smoothstep(0.10,-0.08,dir.y)*0.92);
+        /* below the rim the heaven stays warm & luminous, harmonized with the active realm */
+        vec3 rimCol = mix(horC, vec3(1.0,0.94,0.84), 0.25);
+        col = mix(col, rimCol, smoothstep(0.10,-0.08,dir.y)*0.92);
         gl_FragColor = vec4(col, 1.0);
       }`
   });
@@ -3418,7 +3757,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     skyline:{value:skyline},skylineLo:{value:skylineLo},clockSea:{value:0},
     /* THE RADIANCE — the Crystal Sea's sunlit specular tint (never a hue of red;
        Morning Pearl cools it, High Noon holds it, Golden Hour warms it) */
-    seaSpec:{value:new THREE.Color(1,1,1)}};
+    seaSpec:{value:new THREE.Color(1,1,1)},...seaSkyUni};
   SEA_SPEC = u.seaSpec;
   tickers.push(t=>{u.clockSea.value=t;});
   function add(name,g,m,y=0){
@@ -3437,6 +3776,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
   const coast=`varying vec3 wp;
     uniform sampler2D noiseSea,west,east,north,skyline,skylineLo;
     uniform vec3 stepsSea[6];uniform float clockSea;
+    uniform vec3 uSeaHor,uSeaZen,uSeaAur;
     /* 16-bit crest height in metres for panel ch: floor(hi*256+lo) over
        65535 maps 0..512 m. Sample exact texels and mix in float so
        hardware linear filtering never glitches across hi/lo byte carries. */
@@ -3529,7 +3869,8 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
         vec3 reflected=shore(p+d*ray+distortion*6.,max(.1,h+distortion.y*14.));
         vec3 n=normalize(vec3(.039*waves.x,1.,.039*waves.y));
         vec3 bounce=reflect(-eye,n);
-        vec3 sky=mix(vec3(1.,.86,.64),vec3(.28,.61,1.),smoothstep(100.,750.,h));
+        vec3 sky=mix(uSeaHor,uSeaZen,smoothstep(100.,750.,h));
+        sky+=uSeaAur*(.42+.58*sin(p.x*.008+p.y*.006+t*.18))*smoothstep(90.,520.,h);
         if(h>135.)sky=worlds(sky,bounce);
         reflected=mix(reflected,sky,smoothstep(135.,330.,h));
         float range=length(cameraPosition-wp);
@@ -3845,14 +4186,18 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
   }
 
   // A distant aqueduct crosses each of three bays. Both ends disappear
-  // into the painted shore. The central pavilions provide real parallax.
+  // into the painted shore. Wave 4: all 9 guard/light pavilions are hollowed
+  // at deck level into open arched walk-through portals so pilgrims stroll
+  // straight through every station across the outer kingdoms.
   const spans=[],caps=[];
   for(const [angle,offset,N] of [[.72,690,34],[3.02,580,40],[4.82,766,28]]){
     const width=2*Math.sqrt(R*R-offset*offset)/N;
     const height=width*.5;
-    function bay(pool,geo,x,y){
-      pool.push(xf(geo,x*Math.cos(angle)+offset*Math.sin(angle),y,
-        offset*Math.cos(angle)-x*Math.sin(angle),angle));
+    const deckTop=height+3.55;
+    function bay(pool,geo,x,y,zOff=0){
+      const wx = x*Math.cos(angle) + (offset+zOff)*Math.sin(angle);
+      const wz = (offset+zOff)*Math.cos(angle) - x*Math.sin(angle);
+      pool.push(xf(geo,wx,y,wz,angle));
     }
     bay(spans,new THREE.BoxGeometry(N*width,3,10),0,height+1);
     bay(caps,new THREE.BoxGeometry(N*width,1.1,11),0,height+3);
@@ -3864,17 +4209,43 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
         const h=height*(i===N/2?2.1:1.1);
         for(const j of [-1,0,1]){
           const r=j?4:10,z=x+j*14,top=height+h*(j?.67:1);
-          bay(spans,new THREE.CylinderGeometry(r,r+2,top+13,8),z,(top-13)/2);
-          bay(caps,new THREE.CylinderGeometry(r+1,r+2,2,8),z,top);
-          bay(caps,new THREE.SphereGeometry(r,8,3,0,TAU,0,PI/2),z,top+1);
-          bay(caps,new THREE.ConeGeometry(r*.32,r*2.5,6),z,top+r*2);
+          const portalH = j ? 7.6 : 10.2;
+          const baseTop = deckTop - 0.55;
+          const baseH = Math.max(4, baseTop + 13);
+          /* Sub-deck foundation pier rising from the Crystal Sea */
+          bay(spans,new THREE.CylinderGeometry(r*0.95,r+2,baseH,8),z,-13 + baseH*0.5);
+          /* Open walk-through portal at roadway level: 4 flanking columns outside the 11m deck */
+          const colR = j ? 0.95 : 1.55;
+          const dxCol = j ? r*0.55 : r*0.64;
+          const dzCol = j ? 6.05 : 6.55;
+          for(const sx of [-1, 1]) for(const sz of [-1, 1]){
+            bay(spans,new THREE.CylinderGeometry(colR, colR*1.12, portalH, 6), z + sx*dxCol, deckTop + portalH*0.5, sz*dzCol);
+          }
+          /* Twin gilded archway headers framing the open east/west walk-through doors */
+          for(const sx of [-1, 1]){
+            const archG = new THREE.TorusGeometry(dzCol - colR*0.6, j ? 0.42 : 0.65, 4, 8, PI);
+            archG.rotateY(PI/2);
+            bay(caps, archG, z + sx*dxCol, deckTop + portalH - (dzCol - colR*0.6), 0);
+          }
+          /* Upper tower drum, cupola & spire cleanly crowning the open portal */
+          const upperBot = deckTop + portalH;
+          if (top > upperBot + 0.8){
+            const upperH = top - upperBot;
+            bay(spans,new THREE.CylinderGeometry(r, r*1.04, upperH, 8), z, upperBot + upperH*0.5);
+          } else {
+            bay(spans,new THREE.CylinderGeometry(r, r*1.04, 1.4, 8), z, upperBot + 0.7);
+          }
+          const crownY = Math.max(top, upperBot + 1.2);
+          bay(caps,new THREE.CylinderGeometry(r+1,r+2,2,8),z,crownY);
+          bay(caps,new THREE.SphereGeometry(r,8,3,0,TAU,0,PI/2),z,crownY+1);
+          bay(caps,new THREE.ConeGeometry(r*.32,r*2.5,6),z,crownY+r*2);
         }
       }
     }
   }
   add('viaducts',safeMerge(spans),new THREE.MeshStandardMaterial({color:0xf3dfbc,roughness:.9}));
   add('cupolas',safeMerge(caps),MAT.goldSt);
-  // Lantern galleries at the outer crossings. Cull them at city distances.
+  // Lantern galleries at the outer crossings. Wave 4: roadway doorway bays left open for walk-through.
   const galleries=[],finials=[],glass=[];
   for(const a of [3.02,.72]){
     const r=a===3.02?580:690;
@@ -3884,16 +4255,22 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     }
     for(let j=0;j<12;j++){
       const b=j*TAU/12;
+      const isDoorCol = Math.abs(Math.sin(b)) > 0.78;
       const ring=(pool,g,d,y)=>putBay(pool,g,d*Math.sin(b),y,d*Math.cos(b),b);
-      ring(galleries,new THREE.CylinderGeometry(.48,.72,19,6),11,top-9);
-      ring(finials,new THREE.ConeGeometry(.82,6,6),11,top+3.4);
-      ring(finials,new THREE.CylinderGeometry(.86,1,.87,6),11,top);
+      if (!isDoorCol){
+        ring(galleries,new THREE.CylinderGeometry(.48,.72,19,6),11,top-9);
+        ring(finials,new THREE.ConeGeometry(.82,6,6),11,top+3.4);
+        ring(finials,new THREE.CylinderGeometry(.86,1,.87,6),11,top);
+      }
       ring(finials,new THREE.TorusGeometry(10.15,.17,4,10,PI/2).rotateY(PI/2),0,top+1);
       const c=b+PI/12;
-      for(const [pool,g,d,h] of [[glass,new THREE.BoxGeometry(3.9,12,.6),10.1,-10],
-         [finials,new THREE.TorusGeometry(2.84,.34,4,10,PI),10.62,-4],
-         [finials,new THREE.BoxGeometry(.3,13,.45),10.48,-10]])
-        putBay(pool,g,d*Math.sin(c),top+h,d*Math.cos(c),c);
+      const isDoorBay = Math.abs(Math.sin(c)) > 0.72;
+      if (!isDoorBay){
+        for(const [pool,g,d,h] of [[glass,new THREE.BoxGeometry(3.9,12,.6),10.1,-10],
+           [finials,new THREE.TorusGeometry(2.84,.34,4,10,PI),10.62,-4],
+           [finials,new THREE.BoxGeometry(.3,13,.45),10.48,-10]])
+          putBay(pool,g,d*Math.sin(c),top+h,d*Math.cos(c),c);
+      }
     }
     for(const h of [-18,-16,-1,1])putBay(finials,new THREE.CylinderGeometry(12,12,.58,24),0,top+h);
     for(const side of [-1,1]){
@@ -3901,6 +4278,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       for(const h of [0,-2.5])putBay(finials,new THREE.BoxGeometry(123,.68,.7),0,y+2.5+h,side*5.1);
       if(side===1)for(const j of [-1,1])for(let n=0;n<8;n++){
         const theta=n*PI/4;
+        if(Math.abs(Math.cos(theta))<0.72)continue;
         putBay(galleries,new THREE.CylinderGeometry(.28,.38,17,5),j*14+Math.sin(theta)*4.6,y+3.8,Math.cos(theta)*4.6);
       }
     }
@@ -14232,10 +14610,8 @@ const APPROACH = { active:true, crossed:false, done:false, crossT:-1, veilMat:nu
     }
     addBox(sx*CW - .4, sx*CW + .4, z0c, z1c);                                 /* parapet collider */
   }
-  P.white.push(xf(new THREE.BoxGeometry(CW*2+1.2, 1.5, .9), 0, .5, z1c));     /* far-end cap */
-  P.gold.push(xf(new THREE.BoxGeometry(CW*2+1.4, .16, 1.0), 0, 1.28, z1c));
-  addBox(-CW-.6, CW+.6, z1c - .45, z1c + .45);
-  platforms.push((x, z)=> (Math.abs(x) <= CW + .2 && z > z0c - .5 && z < z1c) ? 0 : -Infinity);
+  /* Bridge 0 opens cleanly past z=160 onto the Southern Grand Radial Bridge (no far-end wall/collider) */
+  platforms.push((x, z)=> (Math.abs(x) <= CW + .2 && z > z0c - .5 && z < z1c + 1.5) ? 0 : -Infinity);
 
   /* ========== LOOP V-5 — THE BRIDGE OF ANGELS (board 5) ==========
      The arrival becomes a processional bridge: pierced lace crest on the
@@ -14424,8 +14800,8 @@ const PAD_R = 6.0;   /* GHOST-BUILD-04 — the overlook landing pads at each ter
     P.white.push(xf(new THREE.CylinderGeometry(PAD_R, PAD_R, .5, 8), pc0[0], -.25, pc0[1], ga + PI/8));  /* pad slab, top y0 */
     P.goldSt.push(xf(new THREE.RingGeometry(5.05, 5.4, 8).rotateX(-PI/2), pc0[0], .015, pc0[1], ga + PI/8)); /* gold border ring */
     for (let i = 0; i < 8; i++){
-      const ph = i*PI/4;                                     /* pad-local face centres; ph=PI faces the city */
-      if (Math.cos(ph) < -0.92) continue;                    /* the entry face stays open */
+      const ph = i*PI/4;                                     /* pad-local face centres; ph=PI inward, ph=0 outward */
+      if (Math.abs(Math.cos(ph)) > 0.92) continue;           /* both entry & outer bridge exit stay open */
       const rc = W(HW_OUT + 5.7*Math.cos(ph), 5.7*Math.sin(ph));
       const ry = ga + ph + PI/2;                             /* tangent to the rim */
       P.white.push(xf(new THREE.BoxGeometry(.34, .4, 4.2), rc[0], .2, rc[1], ry));   /* rim parapet */
@@ -14452,7 +14828,7 @@ const PAD_R = 6.0;   /* GHOST-BUILD-04 — the overlook landing pads at each ter
     }
     for (let i = 0; i < 8; i++){
       const ph = i*PI/4;
-      if (Math.cos(ph) < -0.92) continue;
+      if (Math.abs(Math.cos(ph)) > 0.92) continue;
       const rc = W(HW_OUT + 5.7*Math.cos(ph), 5.7*Math.sin(ph));
       const ry = ga + ph + PI/2;
       const pan = new THREE.PlaneGeometry(4.2, .88);
@@ -14503,7 +14879,7 @@ const PAD_R = 6.0;   /* GHOST-BUILD-04 — the overlook landing pads at each ter
       for (const al of [141, 156, 171])                     /* three stations, both parapets */
         for (const s of [-1, 1]){ const p = W(al, s*(HW_HALF - .35)); lamp(p[0], p[1]); }
       for (let i = 0; i < 8; i++){                          /* the pad rim ring (entry face dark) */
-        const ph = i*PI/4; if (Math.cos(ph) < -0.92) continue;
+        const ph = i*PI/4; if (Math.abs(Math.cos(ph)) > 0.92) continue;
         const vc = W(HW_OUT + 5.7*Math.cos(ph), 5.7*Math.sin(ph)); lamp(vc[0], vc[1]);
       }
       P.glow.push(xf(new THREE.PlaneGeometry(.95, .95), ac[0], 8.5, ac[1], ga));      /* keystone glow */
@@ -14546,6 +14922,322 @@ const PAD_R = 6.0;   /* GHOST-BUILD-04 — the overlook landing pads at each ter
     scene.add(hbG);
   }
 }
+
+/* ================================================================
+   17.6  TWELVE CONNECTED GRAND RADIAL BRIDGES ("All Roads Lead to the Tree")
+   Extends all 12 Gate piers seamlessly across the Crystal Sea to the outer
+   ring aqueduct viaducts (k=1,2,5,6,7,9), the 3D Eastern & Western Sister
+   City waterfront quays (k=4,10), and the four open-bay Coastal Kingdoms
+   (k=0,3,8,11). InstancedMesh arches, sea columns & gilded pier finials
+   keep all 12 bridges strictly inside the 700k exterior triangle budget
+   with zero cast shadows, zero RNG calls, and full pilgrim walkability.
+   ================================================================ */
+const OUTER_VIADUCTS = [
+  { name: 'Southeast Kingdom Viaduct', angle: 0.72, offset: 690, N: 34 },
+  { name: 'Northern Kingdom Viaduct',  angle: 3.02, offset: 580, N: 40 },
+  { name: 'Western Kingdom Viaduct',   angle: 4.82, offset: 766, N: 28 },
+].map(v => {
+  const halfLen = Math.sqrt(900 * 900 - v.offset * v.offset);
+  const width = (2 * halfLen) / v.N;
+  const deckY = width * 0.5 + 3.55;
+  return { ...v, halfLen, deckY, halfW: 5.5, cs: Math.cos(v.angle), sn: Math.sin(v.angle) };
+});
+function viaductLocal(v, x, z){
+  const along  = x * v.cs - z * v.sn;
+  const across = x * v.sn + z * v.cs - v.offset;
+  return [along, across];
+}
+function viaductWorld(v, along, across){
+  return [
+    along * v.cs + (v.offset + across) * v.sn,
+    (v.offset + across) * v.cs - along * v.sn
+  ];
+}
+function portLocal(port, x, z){
+  const cs = Math.cos(port.angle), sn = Math.sin(port.angle);
+  return [x * cs - z * sn, x * sn + z * cs];
+}
+function portWorld(port, lx, lz){
+  const cs = Math.cos(port.angle), sn = Math.sin(port.angle);
+  return [lx * cs + lz * sn, lz * cs - lx * sn];
+}
+
+const GRAND_BRIDGES = [
+  { k:  0, r0: 159.5, r1: 898.0, y1:  0.00, halfW: 5.4, dest: 'Southern Kingdom Shore',     openEnd: 'shore' },
+  { k:  1, r0: 185.0, r1: 703.5, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'Southeast Viaduct Ring',     openEnd: 'viaduct' },
+  { k:  2, r0: 185.0, r1: 728.7, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'East-Southeast Viaduct Ring', openEnd: 'viaduct' },
+  { k:  3, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'Eastern Kingdom Shore',      openEnd: 'shore' },
+  { k:  4, r0: 185.0, r1: 719.0, y1:  4.02, halfW: 3.9, dest: 'Eastern Sister City Quay',   openEnd: 'port' },
+  { k:  5, r0: 185.0, r1: 630.2, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northeast Viaduct Ring',     openEnd: 'viaduct' },
+  { k:  6, r0: 185.0, r1: 584.3, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northern Viaduct Ring',      openEnd: 'viaduct' },
+  { k:  7, r0: 185.0, r1: 725.9, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northwest Viaduct Ring',     openEnd: 'viaduct' },
+  { k:  8, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'West-Northwest Kingdom Shore', openEnd: 'shore' },
+  { k:  9, r0: 185.0, r1: 770.5, y1: OUTER_VIADUCTS[2].deckY, halfW: 3.9, dest: 'Western Viaduct Ring',       openEnd: 'viaduct' },
+  { k: 10, r0: 185.0, r1: 719.0, y1:  4.02, halfW: 3.9, dest: 'Western Sister City Quay',   openEnd: 'port' },
+  { k: 11, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'Southwest Kingdom Shore',    openEnd: 'shore' },
+];
+function grandBridgeY(b, along){
+  if (b.y1 <= 0.01) return 0;
+  const rampLen = b.y1 > 10 ? 180 : 90;
+  const s0 = b.r1 - rampLen;
+  if (along <= s0) return 0;
+  const u = Math.max(0, Math.min(1, (along - s0) / rampLen));
+  return b.y1 * u * u * (3 - 2 * u);
+}
+{
+  const gbGroup = new THREE.Group();
+  gbGroup.name = 'BRIDGES.grandRadial';
+  gbGroup.userData.extOnly = true;
+
+  const deckParts = [], goldParts = [], balParts = [];
+  const archXforms = [], colXforms = [], postXforms = [];
+
+  /* Helper: build a clean swept ribbon segment from (rA,yA) to (rB,yB) along angle ga */
+  const pushQuad = (arr, p0, p1, p2, p3, u0=0, u1=1, v0=0, v1=1)=>{
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array([
+      p0[0],p0[1],p0[2], p1[0],p1[1],p1[2], p2[0],p2[1],p2[2],
+      p0[0],p0[1],p0[2], p2[0],p2[1],p2[2], p3[0],p3[1],p3[2]
+    ]);
+    const uv = new Float32Array([u0,v0, u1,v0, u1,v1, u0,v0, u1,v1, u0,v1]);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.computeVertexNormals();
+    arr.push(g);
+  };
+
+  for (const b of GRAND_BRIDGES){
+    const ga = b.k * PI / 6, sn = Math.sin(ga), cs = Math.cos(ga);
+    const W = (al, cr, y)=> [sn*al + cs*cr, y, cs*al - sn*cr];
+    const hw = b.halfW;
+
+    /* 1. Continuous curved marble deck + side skirts + twin curbs + gold handrails + openwork balustrade */
+    const knots = [];
+    const rampLen = b.y1 > 10 ? 180 : (b.y1 > 0 ? 90 : 0);
+    const rFlatEnd = rampLen > 0 ? Math.max(b.r0, b.r1 - rampLen) : b.r1;
+    knots.push(b.r0);
+    if (rFlatEnd > b.r0 + 1) knots.push(rFlatEnd);
+    if (rampLen > 0){
+      const steps = b.y1 > 10 ? 7 : 4;
+      for (let i = 1; i <= steps; i++) knots.push(rFlatEnd + rampLen * (i / steps));
+    }
+
+    for (let i = 0; i < knots.length - 1; i++){
+      const rA = knots[i], rB = knots[i + 1];
+      const yA = grandBridgeY(b, rA), yB = grandBridgeY(b, rB);
+      const segL = rB - rA;
+      /* Top marble deck surface (winding verified +Y upward normal!) */
+      pushQuad(deckParts, W(rA,-hw,yA), W(rB,-hw,yB), W(rB,hw,yB), W(rA,hw,yA), 0, 1, 0, segL/12);
+      /* Flush 24k golden center processional runner (+Y upward normal) */
+      pushQuad(goldParts, W(rA,-.48,yA+.025), W(rB,-.48,yB+.025), W(rB,.48,yB+.025), W(rA,.48,yA+.025), 0, 1, 0, segL/10);
+      /* Left & right side fascia skirts, beveled curbs, gold handrails & pierced openwork balustrades */
+      for (const s of [-1, 1]){
+        const cx = s * hw, ci = s * (hw - .38);
+        if (s > 0){
+          /* Right outer fascia skirt (+cross outward normal) */
+          pushQuad(deckParts, W(rA,cx,yA-1.08), W(rA,cx,yA+.44), W(rB,cx,yB+.44), W(rB,cx,yB-1.08), 0, 1, 0, segL/12);
+          /* Right curb bevel (upward & inward normal) */
+          pushQuad(deckParts, W(rA,ci,yA), W(rB,ci,yB), W(rB,cx,yB+.44), W(rA,cx,yA+.44), 0, 1, 0, segL/12);
+        } else {
+          /* Left outer fascia skirt (-cross outward normal) */
+          pushQuad(deckParts, W(rA,cx,yA-1.08), W(rB,cx,yB-1.08), W(rB,cx,yB+.44), W(rA,cx,yA+.44), 0, segL/12, 0, 1);
+          /* Left curb bevel (upward & inward normal) */
+          pushQuad(deckParts, W(rA,cx,yA+.44), W(rB,cx,yB+.44), W(rB,ci,yB), W(rA,ci,yA), 0, 1, 0, segL/12);
+        }
+        /* Openwork golden balustrade ribbon (y+.44 .. y+1.26, DoubleSide material) */
+        const rx = s * (hw - .18);
+        pushQuad(balParts, W(rA,rx,yA+.44), W(rB,rx,yB+.44), W(rB,rx,yB+1.26), W(rA,rx,yA+1.26), 0, segL/3.4, 0, 1);
+        /* Continuous 24k gold top handrail ribbon (+Y upward normal) */
+        pushQuad(goldParts, W(rA,rx-.15,yA+1.28), W(rB,rx-.15,yB+1.28), W(rB,rx+.15,yB+1.28), W(rA,rx+.15,yA+1.28), 0, 1, 0, segL/10);
+      }
+    }
+
+    /* 2. Instanced sweeping arch bays + tapered marble sea columns + twin golden obelisk finials */
+    const totalLen = b.r1 - b.r0;
+    const nBays = Math.max(6, Math.round(totalLen / 58));
+    const bayLen = totalLen / nBays;
+    for (let j = 0; j < nBays; j++){
+      const rA = b.r0 + j * bayLen, rB = rA + bayLen, rM = (rA + rB) * 0.5;
+      const yA = grandBridgeY(b, rA), yB = grandBridgeY(b, rB), yM = grandBridgeY(b, rM);
+      const pitch = Math.atan2(yB - yA, bayLen);
+      /* Arch crown sits cleanly at yM - 0.82m right beneath the marble roadbed (zero deck clipping) */
+      archXforms.push({ x: sn*rM, y: yM - 13.55, z: cs*rM, ry: ga, pitch, sx: bayLen / 58.0, sy: 1.0, sz: hw / 3.9 });
+      if (j < nBays - 1){
+        const colTop = yB - 0.65, colBot = -15.5, colH = colTop - colBot;
+        colXforms.push({ x: sn*rB, y: (colTop + colBot)*0.5, z: cs*rB, ry: ga, h: colH, rad: hw / 3.9 });
+        for (const s of [-1, 1]){
+          const px = sn*rB + cs*(s*(hw - .18)), pz = cs*rB - sn*(s*(hw - .18));
+          postXforms.push({ x: px, y: yB, z: pz, ry: ga });
+        }
+      }
+    }
+    /* Ceremonial landing pier twin terminus beacons at outer landing r1 */
+    const yEnd = grandBridgeY(b, b.r1);
+    for (const s of [-1, 1]){
+      const px = sn*(b.r1 - 1.5) + cs*(s*(hw - .18)), pz = cs*(b.r1 - 1.5) - sn*(s*(hw - .18));
+      postXforms.push({ x: px, y: yEnd, z: pz, ry: ga, scale: 1.48 });
+    }
+  }
+
+  /* Commit 3 merged ribbon batches (deck marble, gold rail/runner, openwork balustrade) */
+  const mDeck = new THREE.Mesh(safeMerge(deckParts), MAT.white);
+  mDeck.name = 'BRIDGES.decks'; mDeck.userData.extOnly = true; mDeck.frustumCulled = false;
+  const mGold = new THREE.Mesh(safeMerge(goldParts), MAT.goldSt);
+  mGold.name = 'BRIDGES.goldRunners'; mGold.userData.extOnly = true; mGold.frustumCulled = false;
+  const mBal  = new THREE.Mesh(safeMerge(balParts), P9_MAT.balconyRail);
+  mBal.name   = 'BRIDGES.balustrades'; mBal.userData.extOnly = true; mBal.frustumCulled = false;
+  gbGroup.add(mDeck, mGold, mBal);
+
+  /* Commit 3 InstancedMesh batches (arches, tapered sea columns, golden pier finials) */
+  const _bd = new THREE.Object3D();
+
+  const archGeo = new THREE.TorusGeometry(29.0, 1.30, 3, 6, PI);
+  archGeo.rotateY(PI/2);
+  archGeo.scale(1, 0.42, 1); /* graceful elliptical masonry arch rising cleanly beneath roadbed */
+  const imArch = new THREE.InstancedMesh(archGeo, MAT.white, archXforms.length);
+  imArch.name = 'BRIDGES.arches'; imArch.userData.extOnly = true; imArch.frustumCulled = false;
+  for (let i = 0; i < archXforms.length; i++){
+    const a = archXforms[i];
+    _bd.position.set(a.x, a.y, a.z);
+    _bd.rotation.set(-a.pitch, a.ry, 0, 'YXZ');
+    _bd.scale.set(a.sz, a.sy, a.sx);
+    _bd.updateMatrix();
+    imArch.setMatrixAt(i, _bd.matrix);
+  }
+  imArch.instanceMatrix.needsUpdate = true;
+
+  const colGeo = new THREE.CylinderGeometry(1.30, 1.95, 1.0, 5, 1, true);
+  const imCol = new THREE.InstancedMesh(colGeo, MAT.white, colXforms.length);
+  imCol.name = 'BRIDGES.columns'; imCol.userData.extOnly = true; imCol.frustumCulled = false;
+  for (let i = 0; i < colXforms.length; i++){
+    const c = colXforms[i];
+    _bd.position.set(c.x, c.y, c.z);
+    _bd.rotation.set(0, c.ry, 0);
+    _bd.scale.set(c.rad, c.h, c.rad);
+    _bd.updateMatrix();
+    imCol.setMatrixAt(i, _bd.matrix);
+  }
+  imCol.instanceMatrix.needsUpdate = true;
+
+  const postGeo = new THREE.CylinderGeometry(.06, .24, 1.68, 4, 1, false).rotateY(PI/4).translate(0, .84, 0);
+  const imPost = new THREE.InstancedMesh(postGeo, MAT.goldSt, postXforms.length);
+  imPost.name = 'BRIDGES.goldFinials'; imPost.userData.extOnly = true; imPost.frustumCulled = false;
+  for (let i = 0; i < postXforms.length; i++){
+    const p = postXforms[i];
+    const sc = p.scale || 1;
+    _bd.position.set(p.x, p.y, p.z);
+    _bd.rotation.set(0, p.ry, 0);
+    _bd.scale.setScalar(sc);
+    _bd.updateMatrix();
+    imPost.setMatrixAt(i, _bd.matrix);
+  }
+  imPost.instanceMatrix.needsUpdate = true;
+
+  gbGroup.add(imArch, imCol, imPost);
+
+  /* Aerial far-shore continuations for k=4 (East) and k=10 (West):
+     At close/mid range (<1005m) both bridges plug flush into their 3D Sister
+     City waterfront quays at r=719 (y=4.02). At extreme high-aerial distances
+     where a far Sister City is distance-culled, these ultra-lean continuations
+     seamlessly carry the spoke into the coastal shore (k=4 -> r=898) and the
+     outer western viaduct (k=10 -> r=838, y=19.6) so zero tips end in open water. */
+  const buildAerialTail = (k, rA, rB, yA, yB, hw, name)=>{
+    const ga = k * PI / 6, sn = Math.sin(ga), cs = Math.cos(ga);
+    const W = (al, cr, y)=> [sn*al + cs*cr, y, cs*al - sn*cr];
+    const parts = [];
+    const segs = Math.abs(yB - yA) > 1 ? 5 : 2;
+    const tailY = (u)=> yA + (yB - yA) * u * u * (3 - 2 * u);
+    for (let i = 0; i < segs; i++){
+      const u0 = i / segs, u1 = (i + 1) / segs;
+      const ra = rA + (rB - rA) * u0, rb = rA + (rB - rA) * u1;
+      const ya = tailY(u0), yb = tailY(u1), sl = rb - ra;
+      pushQuad(parts, W(ra,-hw,ya), W(rb,-hw,yb), W(rb,hw,yb), W(ra,hw,ya), 0, 1, 0, sl/12);
+      for (const s of [-1, 1]){
+        const cx = s * hw;
+        if (s > 0) pushQuad(parts, W(ra,cx,ya-1.08), W(ra,cx,ya+.44), W(rb,cx,yb+.44), W(rb,cx,yb-1.08), 0, 1, 0, sl/12);
+        else pushQuad(parts, W(ra,cx,ya-1.08), W(rb,cx,yb-1.08), W(rb,cx,yb+.44), W(ra,cx,ya+.44), 0, sl/12, 0, 1);
+      }
+    }
+    const nB = Math.max(2, Math.round((rB - rA) / 58)), bL = (rB - rA) / nB;
+    for (let j = 0; j < nB; j++){
+      const ra = rA + j * bL, rb = ra + bL, rm = (ra + rb) * 0.5;
+      const ya = tailY(j / nB), yb = tailY((j + 1) / nB), ym = tailY((j + 0.5) / nB);
+      const ag = archGeo.clone();
+      ag.scale(hw / 3.9, 1.0, bL / 58.0);
+      ag.rotateX(-Math.atan2(yb - ya, bL));
+      ag.rotateY(ga);
+      ag.translate(sn*rm, ym - 13.55, cs*rm);
+      parts.push(ag);
+      if (j < nB - 1){
+        const cTop = yb - 0.65, cH = cTop + 15.5;
+        const cg = colGeo.clone();
+        cg.scale(hw / 3.9, cH, hw / 3.9);
+        cg.rotateY(ga);
+        cg.translate(sn*rb, (cTop - 15.5) * 0.5, cs*rb);
+        parts.push(cg);
+      }
+    }
+    const m = new THREE.Mesh(safeMerge(parts), MAT.white);
+    m.name = name; m.userData.extOnly = true; m.frustumCulled = false; m.visible = false;
+    gbGroup.add(m);
+    return m;
+  };
+  const extEast = buildAerialTail(4, 718.0, 898.0, 4.02, 4.02, 3.9, 'BRIDGES.aerialTailEast');
+  const extWest = buildAerialTail(10, 718.0, 838.5, 4.02, 19.60, 3.9, 'BRIDGES.aerialTailWest');
+  tickers.push(()=>{
+    const eastVis = !!(shorePorts[1] && shorePorts[1].entry && shorePorts[1].entry.batches[0] && shorePorts[1].entry.batches[0].body.visible);
+    const westVis = !!(shorePorts[0] && shorePorts[0].entry && shorePorts[0].entry.batches[0] && shorePorts[0].entry.batches[0].body.visible);
+    extEast.visible = !HALL.inside && !eastVis;
+    extWest.visible = !HALL.inside && !westVis;
+  });
+
+  scene.add(gbGroup);
+
+  /* Walkable floor platform closure for all 12 Grand Radial Bridges */
+  platforms.push((x, z)=>{
+    const r = Math.hypot(x, z);
+    if (r < 158 || r > 901) return -Infinity;
+    const a = angOf(x, z);
+    const k = ((Math.round(a / (PI/6)) % 12) + 12) % 12;
+    const b = GRAND_BRIDGES[k];
+    const ga = k * PI / 6;
+    if (angDiff(a, ga) > 0.08) return -Infinity;
+    const along = x * Math.sin(ga) + z * Math.cos(ga);
+    const cross = x * Math.cos(ga) - z * Math.sin(ga);
+    if (along >= b.r0 - 1.5 && along <= b.r1 + 4.5 && Math.abs(cross) <= b.halfW + 0.55){
+      return grandBridgeY(b, Math.min(along, b.r1));
+    }
+    return -Infinity;
+  });
+
+  /* Wave 4: Walkable floor platforms across all 3 sweeping Outer Viaducts (walk past every kingdom & through every hollowed light tower) */
+  platforms.push((x, z, feetY)=>{
+    if (feetY < 14.0) return -Infinity;
+    for (const v of OUTER_VIADUCTS){
+      const [al, ac] = viaductLocal(v, x, z);
+      if (Math.abs(al) <= v.halfLen + 1.5 && Math.abs(ac) <= v.halfW + 0.8){
+        return v.deckY;
+      }
+    }
+    return -Infinity;
+  });
+
+  /* Wave 4: Walkable floor platforms for both 3D Sister Cities (East & West harbor quays, stairs, and upper courts) */
+  platforms.push((x, z)=>{
+    const r = Math.hypot(x, z);
+    if (r < 706 || r > 875) return -Infinity;
+    for (const port of shorePorts){
+      const [lx, lz] = portLocal(port, x, z);
+      const maxX = (!port.east && lx < 0) ? 88.5 : 112.5;
+      if (lz >= 712.5 && lz <= 866.0 && Math.abs(lx) <= maxX){
+        return shoreFloor(lx, lz);
+      }
+    }
+    return -Infinity;
+  });
+}
+
+/* ================================================================
 
 /* ================================================================
    GATE 00 · NW PLAZA — THE CEREMONIAL REFLECTING BASIN
@@ -14787,45 +15479,113 @@ function resolveCollisions(px, pz, prevR, pvx = player.pos.x, pvz = player.pos.z
      exempt — the rail was clamping the whole arrival bridge to r127.4
      (spawn included) since GOAL 6; the deck's own parapet and far-end
      colliders guard its edges, so the rail stands down over the deck. */
-  if (feetY < 8.0){
-    /* THE CELESTIAL HIGHWAYS — on a corridor the rim rail stands down
-       (as the causeway); beyond the foundation disc the deck edges and
-       the far end clamp the feet so the walker cannot fall into the void. */
+  if (feetY < 32.0){
+    /* Wave 4: THE CELESTIAL HIGHWAYS + 12 GRAND RADIAL BRIDGES + 3 OUTER VIADUCTS + 2 SISTER CITIES —
+       pilgrims walk seamlessly out any gate, across all 12 bridges, through all 9 hollowed-out
+       guard/light towers along the outer viaducts past every kingdom, and onto both Sister City quays. */
     let onHighway = false;
-    {
+
+    /* A. Check if pilgrim is on any of the 3 sweeping Outer Viaducts (y ≈ 20.4–20.8m) */
+    if (feetY >= 15.0){
+      for (const v of OUTER_VIADUCTS){
+        const [al, ac] = viaductLocal(v, px, pz);
+        if (Math.abs(al) <= v.halfLen + 2 && Math.abs(ac) <= v.halfW + 2.8){
+          /* Check if near a radial bridge junction mouth so pilgrim can step smoothly on/off */
+          let atSpokeMouth = false;
+          const aCur = angOf(px, pz);
+          const kCur = ((Math.round(aCur / (PI/6)) % 12) + 12) % 12;
+          const bCur = GRAND_BRIDGES[kCur];
+          if (bCur && bCur.openEnd === 'viaduct'){
+            const ga = kCur * PI / 6;
+            const cr = px * Math.cos(ga) - pz * Math.sin(ga);
+            if (Math.abs(cr) <= bCur.halfW + 0.4 && ac < 0) atSpokeMouth = true;
+          }
+          let cal = Math.max(-(v.halfLen - 2.5), Math.min(v.halfLen - 2.5, al));
+          let cac = ac;
+          const vHalf = v.halfW - PR;
+          if (!atSpokeMouth && Math.abs(cac) > vHalf) cac = Math.sign(cac) * vHalf;
+          else if (cac > vHalf) cac = vHalf;
+          [px, pz] = viaductWorld(v, cal, cac);
+          onHighway = true;
+          break;
+        }
+      }
+    }
+
+    /* B. Check if pilgrim is on either 3D Sister City (East & West harbor quays & terraces) */
+    if (!onHighway && Math.hypot(px, pz) > 708){
+      for (const port of shorePorts){
+        const [lx, lz] = portLocal(port, px, pz);
+        const maxX = (!port.east && lx < 0) ? 87.0 : 111.0;
+        if (lz >= 713.5 && lz <= 865.0 && Math.abs(lx) <= maxX + 2.5){
+          if (!shoreSafe(port, lx, lz, false, false)){
+            const [plx, plz] = portLocal(port, pvx, pvz);
+            if (shoreSafe(port, plx, plz, false, false)){
+              /* Slide along X or Z independently so walking feels silky smooth */
+              if (shoreSafe(port, lx, plz, false, false)) [px, pz] = portWorld(port, lx, plz);
+              else if (shoreSafe(port, plx, lz, false, false)) [px, pz] = portWorld(port, plx, lz);
+              else [px, pz] = [pvx, pvz];
+            } else {
+              const clx = Math.max(-maxX, Math.min(maxX, lx));
+              const clz = Math.max(714.5, Math.min(864.0, lz));
+              [px, pz] = portWorld(port, clx, clz);
+            }
+          }
+          onHighway = true;
+          break;
+        }
+      }
+    }
+
+    /* C. Check all 12 Grand Radial Bridges (open outer mouths into viaducts & Sister Cities!) */
+    if (!onHighway){
       const r0 = Math.hypot(px,pz);
-      if (r0 > WALL_R - 2 && r0 < HW_OUT + PAD_R + 3){
+      if (r0 > WALL_R - 2 && r0 < 902){
         const a = angOf(px,pz);
-        const k = Math.round(a / (PI/6));
-        if (k !== 0){
-          const ga = k*PI/6, cs = Math.cos(ga), sn = Math.sin(ga);
-          let cross = px*cs - pz*sn;
-          let along = px*sn + pz*cs;
+        const k = ((Math.round(a / (PI/6)) % 12) + 12) % 12;
+        const b = GRAND_BRIDGES[k];
+        const ga = k*PI/6, cs = Math.cos(ga), sn = Math.sin(ga);
+        let cross = px*cs - pz*sn;
+        let along = px*sn + pz*cs;
+        if (k === 0){
+          /* Gate 0 Causeway + Southern Grand Radial Bridge (r=127..898) */
+          if (along > 125 && along < b.r1 + 4 && Math.abs(cross) <= 7.5){
+            const half = along > 160 ? (b.halfW - PR) : (6.0 - PR);
+            if (Math.abs(cross) > half) cross = Math.sign(cross) * half;
+            if (along > b.r1 - 1.2) along = b.r1 - 1.2;
+            px = sn*along + cs*cross; pz = cs*along - sn*cross;
+            onHighway = true;
+          }
+        } else {
           if (along > WALL_R && along < HW_OUT + .6 && Math.abs(cross) <= HW_HALF) onHighway = true;
-          /* GHOST-BUILD-04 — the walkable region past the disc is the UNION
-             of the deck strip and the terminus pad disc; a stray point clamps
-             to whichever boundary is nearer (deck edge or the pad's rim rail) */
-          if (along > CITY_R && along < HW_OUT + PAD_R + 3 && Math.abs(cross) < PAD_R + 3){
+          if (along > CITY_R && along <= HW_OUT + PAD_R && Math.abs(cross) < PAD_R + 3){
             const half = HW_HALF - PR, padR = PAD_R - PR;
             const pd = Math.hypot(along - HW_OUT, cross);
-            const inDeck = Math.abs(cross) <= half && along <= HW_OUT;
+            const inDeck = Math.abs(cross) <= half && (along <= HW_OUT || along >= b.r0 - 2);
             if (!inDeck && pd > padR){
               const cc = Math.max(-half, Math.min(half, cross));
               const ca = Math.min(along, HW_OUT);
-              const dA = Math.hypot(cross - cc, along - ca);   /* to the deck strip */
-              const dB = pd - padR;                            /* to the pad rim */
+              const dA = Math.hypot(cross - cc, along - ca);
+              const dB = pd - padR;
               if (dA <= dB){ cross = cc; along = ca; }
               else { const s2 = padR / pd; along = HW_OUT + (along - HW_OUT)*s2; cross *= s2; }
               px = sn*along + cs*cross; pz = cs*along - sn*cross;
             }
-            onHighway = true;    /* in the corridor, or just clamped into it */
+            onHighway = true;
+          } else if (along > HW_OUT + PAD_R - 1 && along < b.r1 + 6 && Math.abs(cross) < b.halfW + 3.5){
+            const half = b.halfW - PR;
+            if (Math.abs(cross) > half) cross = Math.sign(cross) * half;
+            /* Open mouth at viaduct & Sister City termini so pilgrim steps straight through! */
+            if (b.openEnd === 'shore' && along > b.r1 - 1.2) along = b.r1 - 1.2;
+            px = sn*along + cs*cross; pz = cs*along - sn*cross;
+            onHighway = true;
           }
         }
       }
     }
     const r = Math.hypot(px,pz);
-    const onCauseway = Math.abs(px) <= 6.25 && pz > 100 && pz < 160.5;
-    if (!onCauseway && !onHighway){
+    const onCauseway = Math.abs(px) <= 6.25 && pz > 100 && pz < 900;
+    if (!onCauseway && !onHighway && feetY < 8.0){
       const a = angOf(px,pz);
       const lim = (angDiff(a,TERR_A) < TERR_HALF) ? TERR_RAIL-.5 : RAIL_R;
       if (r > lim){
@@ -15831,6 +16591,7 @@ function setFlightChips(){
     FLIGHT.mode!=='none' && FLIGHT.next!=='landed' && FLIGHT.next!=='gate');
 }
 function flightBlendTo(next, pos, look, dur){
+  if (typeof FREEFLY !== 'undefined' && FREEFLY.active) setFreeFly(false, { silent:true, keepAirPos:true });
   FLIGHT.a.copy(camera.position);
   camera.getWorldDirection(_fdir);
   FLIGHT.la.copy(camera.position).addScaledVector(_fdir, 40);
@@ -16035,6 +16796,7 @@ function openTourScroll(){
   if (document.pointerLockElement) document.exitPointerLock();
 }
 document.getElementById('tourClose').onclick=closeTourScroll;
+
 function closeTourScroll(){ tourPanelEl.hidden = true; }
 function startGrandTour(key){
   const T = GRAND_TOURS.find(t=> t.key === key);
@@ -16097,6 +16859,7 @@ flyOrbitBtn.addEventListener('click', ()=>{
 document.getElementById('flyReturn').addEventListener('click', startFlightReturn);
 addEventListener('keydown', e=>{
   /* the atlas owns Escape while it stands — it closes cleanly and nothing else fires */
+  if (e.code==='Escape' && guideOpen){ closeGuide(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && ATLAS.open){ closeAtlas(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && PILGRIMAGE.active){ stopPilgrimage(true); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && !gatePanelEl.hidden){ closeGatePanel(); e.stopImmediatePropagation(); return; }
@@ -16105,6 +16868,14 @@ addEventListener('keydown', e=>{
     startFlightReturn(); e.stopImmediatePropagation(); return; }
   if (e.code==='KeyV' && started && !readerOpen && !seekOpen) enterAerial();
   if (e.code==='KeyM' && started && !readerOpen && !seekOpen) toggleAtlas();
+  if (e.code==='KeyF' && started && !readerOpen && !seekOpen && !guideOpen){
+    if (typeof toggleFreeFly === 'function') toggleFreeFly();
+    e.preventDefault(); return;
+  }
+  if ((e.key==='?' || (e.code==='Slash' && e.shiftKey)) && started && !readerOpen && !seekOpen){
+    guideOpen ? closeGuide() : openGuide(0);
+    e.preventDefault(); return;
+  }
   if (e.code==='KeyT' && started && !readerOpen && !seekOpen)
     tourPanelEl.hidden ? openTourScroll() : closeTourScroll();
 }, true);
@@ -16316,6 +17087,8 @@ function updatePilgrimageAt(uRaw){
   setPilgrimageCaption(idx);
 }
 function startPilgrimage(){
+  if (typeof FREEFLY !== 'undefined' && FREEFLY.active) setFreeFly(false, { silent:true, keepAirPos:true });
+  if (typeof closeGuide === 'function' && guideOpen) closeGuide();
   if (!started) begin(false);
   if (readerOpen) closeReader();
   if (seekOpen) closeSeek();
@@ -16703,7 +17476,7 @@ function getRadiance(){
     seaSpec:[+c[R.SEA_R].toFixed(3), +c[R.SEA_G].toFixed(3), +c[R.SEA_B].toFixed(3)],
     fog:'#' + scene.fog.color.getHexString(), exposure:renderer.toneMappingExposure };
 }
-document.getElementById('radianceToggle').addEventListener('click', e=>{
+document.getElementById('radianceToggle')?.addEventListener('click', e=>{
   const b = e.target.closest ? e.target.closest('[data-radiance]') : null;
   if (b) setRadiance(b.dataset.radiance);
 });
@@ -18008,7 +18781,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#radianceToggle,#cityAtlas,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
@@ -18081,9 +18854,366 @@ if (IS_TOUCH){
   addEventListener('touchcancel', e=> endTouches(e, true));  // OS gestures cancel — never a tap
 }
 
+
+/* ================================================================
+   18.9  WAVE 2 & 3 · WINGS OF LIGHT FREE-FLIGHT, SINGLE PEARL HUD & CITY GUIDE
+================================================================ */
+const FREEFLY = {
+  active: false,
+  vel: new THREE.Vector3(),
+  upTouch: false,
+  downTouch: false,
+  lastAltInt: -999,
+  btnEl: document.getElementById('flyBtn'),
+  altEl: document.getElementById('flyAltReadout'),
+  upEl: document.getElementById('flyUpBtn'),
+  downEl: document.getElementById('flyDownBtn'),
+  landEl: document.getElementById('flyLandBtn')
+};
+const _ffFwd = new THREE.Vector3();
+const _ffRight = new THREE.Vector3();
+const _ffTargetVel = new THREE.Vector3();
+
+function setFreeFly(enable, opts){
+  const on = !!enable;
+  const silent = !!(opts && opts.silent);
+  const keepAirPos = !!(opts && opts.keepAirPos);
+  if (on === FREEFLY.active) return FREEFLY.active;
+  if (on){
+    if (!started) begin(false);
+    if (readerOpen || seekOpen || glide.active) return false;
+    if (typeof closeGuide === 'function' && guideOpen) closeGuide();
+    closeTourScroll(); closeGatePanel(); if (typeof closeAtlas === 'function' && ATLAS.open) closeAtlas();
+    clearApproachBanner();
+    if (typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active){
+      stopPilgrimage({ keepPose: false });
+      FLIGHT.mode = 'none';
+    }
+    if (FLIGHT.mode !== 'none'){
+      player.pos.copy(camera.position);
+      camera.getWorldDirection(_ffFwd);
+      player.yaw = Math.atan2(-_ffFwd.x, -_ffFwd.z);
+      player.pitch = Math.max(-1.42, Math.min(1.42, Math.asin(Math.max(-1, Math.min(1, _ffFwd.y)))));
+      FLIGHT.mode = 'none'; FLIGHT.next = null; FLIGHT.tour = null;
+      setTourCap(null); setFlightChips();
+    }
+    WAYWALK.active = false;
+    FREEFLY.active = true;
+    FREEFLY.vel.set(0, 0, 0);
+    FREEFLY.upTouch = false; FREEFLY.downTouch = false;
+    FREEFLY.lastAltInt = -999;
+    player.velY = 0; player.onGround = false;
+    const gH = groundAt(player.pos.x, player.pos.z, player.pos.y - 1.7);
+    if (gH > -1e8 && player.pos.y < gH + 3.8){
+      player.pos.y = gH + 4.2;
+    }
+    document.body.classList.add('onFreeFly');
+    if (FREEFLY.btnEl){
+      FREEFLY.btnEl.classList.add('on');
+      FREEFLY.btnEl.setAttribute('aria-pressed', 'true');
+    }
+    if (!silent && typeof showToast === 'function'){
+      showToast('WINGS OF LIGHT · SPACE/E RISE · SHIFT/Q DESCEND');
+    }
+    return true;
+  } else {
+    FREEFLY.active = false;
+    FREEFLY.vel.set(0, 0, 0);
+    FREEFLY.upTouch = false; FREEFLY.downTouch = false;
+    if (FREEFLY.upEl) FREEFLY.upEl.classList.remove('held');
+    if (FREEFLY.downEl) FREEFLY.downEl.classList.remove('held');
+    document.body.classList.remove('onFreeFly');
+    if (FREEFLY.btnEl){
+      FREEFLY.btnEl.classList.remove('on');
+      FREEFLY.btnEl.setAttribute('aria-pressed', 'false');
+    }
+    if (!keepAirPos){
+      const gH = groundAt(player.pos.x, player.pos.z, player.pos.y - 1.7);
+      if (gH > -1e7){
+        player.pos.y = gH + 1.7;
+        player.velY = 0;
+        player.onGround = true;
+      } else {
+        player.pos.set(0, 1.7, 108);
+        player.yaw = 0; player.pitch = 0;
+        player.velY = 0; player.onGround = true;
+        if (!silent && typeof showToast === 'function') showToast('RETURNED TO THE GOLDEN CAUSEWAY');
+      }
+      camera.position.copy(player.pos);
+    }
+    return false;
+  }
+}
+
+if (FREEFLY.btnEl){
+  FREEFLY.btnEl.addEventListener('click', ()=> setFreeFly(!FREEFLY.active));
+}
+if (FREEFLY.landEl){
+  FREEFLY.landEl.addEventListener('click', ()=> setFreeFly(false));
+}
+function bindFlyHold(el, prop){
+  if (!el) return;
+  const down = (e)=>{ e.preventDefault(); e.stopPropagation(); FREEFLY[prop] = true; el.classList.add('held'); };
+  const up   = (e)=>{ e.preventDefault(); e.stopPropagation(); FREEFLY[prop] = false; el.classList.remove('held'); };
+  el.addEventListener('pointerdown', down);
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', up);
+  el.addEventListener('touchstart', down, { passive: false });
+  el.addEventListener('touchend', up, { passive: false });
+  el.addEventListener('touchcancel', up, { passive: false });
+}
+bindFlyHold(FREEFLY.upEl, 'upTouch');
+bindFlyHold(FREEFLY.downEl, 'downTouch');
+
+/* Single Pearl Collapsible HUD */
+const pearlMenuBtnEl = document.getElementById('pearlMenuBtn');
+let hudFolded = false;
+function setHudFolded(fold){
+  hudFolded = !!fold;
+  document.body.classList.toggle('hud-folded', hudFolded);
+  if (pearlMenuBtnEl){
+    pearlMenuBtnEl.setAttribute('aria-expanded', String(!hudFolded));
+    pearlMenuBtnEl.setAttribute('aria-label', hudFolded ? 'Unfold New Jerusalem toolbar' : 'Fold toolbar into Single Pearl');
+  }
+  const skyMenu = document.getElementById('skyRealmMenu');
+  if (hudFolded && skyMenu && !skyMenu.hidden){
+    skyMenu.hidden = true;
+    const srWrap = document.getElementById('skyRealmWrap');
+    const srBtn = document.getElementById('skyRealmBtn');
+    if (srWrap) srWrap.classList.remove('open');
+    if (srBtn) srBtn.setAttribute('aria-expanded', 'false');
+  }
+  return hudFolded;
+}
+if (pearlMenuBtnEl){
+  pearlMenuBtnEl.addEventListener('click', ()=> setHudFolded(!hudFolded));
+}
+
+/* Interactive City & Controls Guide */
+const guideBtnEl = document.getElementById('guideBtn');
+const guidePanelEl = document.getElementById('guidePanel');
+const guideVeilEl = document.getElementById('guideVeil');
+const guideCloseEl = document.getElementById('guideClose');
+const guideStepTagEl = document.getElementById('guideStepTag');
+const guideTitleEl = document.getElementById('guideTitle');
+const guideBodyEl = document.getElementById('guideBody');
+const guideTipsEl = document.getElementById('guideTips');
+const guideTryBtnEl = document.getElementById('guideTryBtn');
+const guidePrevBtnEl = document.getElementById('guidePrevBtn');
+const guideNextBtnEl = document.getElementById('guideNextBtn');
+const guideDotsEl = document.getElementById('guideDots');
+let guideOpen = false;
+let guideIdx = 0;
+
+const GUIDE_SLIDES = [
+  {
+    title: 'Welcome & Simple Controls',
+    body: 'Walk freely across The New Jerusalem, look around at any landmark, or fold the entire toolbar into a single glowing Pearl for pure full-screen viewing.',
+    tips: [
+      ['Move', 'WASD or Arrow keys on desktop · Left-side thumb stick on iPad & mobile.'],
+      ['Look', 'Click & drag (or swipe on the right side) to look up at the canopy and skies.'],
+      ['Single Pearl', 'Tap the glowing Pearl orb at top-right anytime to hide or show the toolbar.']
+    ],
+    cta: 'Explore the City',
+    action(){ closeGuide(); }
+  },
+  {
+    title: 'Wings of Light — Free Flight',
+    body: 'Soar anywhere across the 915-meter Crystal Sea, glide over the 12 grand bridges, hover beside the waterfalls, or rise high above the Tree of Life.',
+    tips: [
+      ['Toggle Flight', 'Press Fly on the toolbar or press F on your keyboard.'],
+      ['Desktop Flight', 'WASD flies where you look · Space / E rises · Shift / Q descends.'],
+      ['iPad & Touch', 'Use the frosted ▲ Ascend, ▼ Descend, and Land buttons at bottom-right.']
+    ],
+    cta: 'Take Flight Now',
+    action(){
+      closeGuide();
+      setFreeFly(true);
+      player.pos.y = Math.max(player.pos.y, 26);
+      camera.position.copy(player.pos);
+    }
+  },
+  {
+    title: '6 Celestial Sky Realms',
+    body: 'Transform the entire heavens above The New Jerusalem with one tap using the Sky Realm pill in the top-left corner—every realm stays bright, sunlit, and shadow-free.',
+    tips: [
+      ['6 Realms', 'Celestial Pearl, Sapphire Aurora, Golden Sovereign, Rose Alabaster Dawn, Emerald Prism, and Starlit Radiant Noon.'],
+      ['Instant Harmony', 'Skies, clouds, auroras, and Crystal Sea reflections transition smoothly together.']
+    ],
+    cta: 'Preview Sapphire Aurora',
+    action(){
+      if (typeof setSkyRealm === 'function') setSkyRealm(1, false);
+      closeGuide();
+    }
+  },
+  {
+    title: '12 Grand Bridges, Viaducts & Sister Cities',
+    body: 'Twelve sunlit white-marble and gold bridges radiate 360° across the Crystal Sea—connecting seamlessly to the outer viaducts, hollowed-out arched guard towers, and both Sister City quays.',
+    tips: [
+      ['Walkable Spans', 'Every bridge deck, outer viaduct, and hollowed guard tower portal has smooth solid marble footing.'],
+      ['Outer Kingdoms', 'Follow the East or West grand bridge all the way into the Sister City waterfront quays.']
+    ],
+    cta: 'Visit East Grand Bridge',
+    action(){
+      closeGuide();
+      setFreeFly(false, { silent: true, keepAirPos: true });
+      if (typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active) stopPilgrimage({ keepPose: false });
+      if (FLIGHT.mode !== 'none'){ FLIGHT.mode = 'none'; FLIGHT.next = null; FLIGHT.tour = null; setTourCap(null); setFlightChips(); }
+      const ang = (4 * Math.PI * 2) / 12;
+      const r = 420;
+      const gx = Math.sin(ang) * r, gz = Math.cos(ang) * r;
+      const gh = groundAt(gx, gz, 8);
+      player.pos.set(gx, (gh > -1e7 ? gh : 4.2) + 1.7, gz);
+      player.yaw = Math.atan2(gx, gz);
+      player.pitch = -0.04;
+      player.velY = 0; player.onGround = true;
+      camera.position.copy(player.pos);
+    }
+  },
+  {
+    title: 'Tree of Life, Bible Atlas & 1,189 Chapters',
+    body: 'At the heart of the city stands the Tree of Life, bearing twelve luminous white fruits—with the entire 66-book Christian Bible (KJV & WEB) anchored across the Twelve Gates.',
+    tips: [
+      ['Read Scripture', 'Walk near any glowing white fruit and tap or click it to open the reader with KJV / WEB toggle.'],
+      ['Atlas ( M ) & Search ( / )', 'Open the 12-Gate Bible Atlas or search all 1,189 chapters by book, chapter, or verse.']
+    ],
+    cta: 'Go to the Tree of Life',
+    action(){
+      closeGuide();
+      setFreeFly(false, { silent: true, keepAirPos: true });
+      if (typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active) stopPilgrimage({ keepPose: false });
+      if (FLIGHT.mode !== 'none'){ FLIGHT.mode = 'none'; FLIGHT.next = null; FLIGHT.tour = null; setTourCap(null); setFlightChips(); }
+      const gh = groundAt(0, 26, 4);
+      player.pos.set(0, (gh > -1e7 ? gh : 1.0) + 1.7, 26);
+      player.yaw = 0; player.pitch = 0.08;
+      player.velY = 0; player.onGround = true;
+      camera.position.copy(player.pos);
+    }
+  },
+  {
+    title: 'Pilgrimage, Atlas, Tours, Gates & Sound',
+    body: 'Prefer a guided journey or instant travel? Every button on the frosted-alabaster toolbar takes you straight to the best views.',
+    tips: [
+      ['Pilgrimage & Atlas', 'One-tap 6-stop Cinematic Pilgrimage auto-glide or top-down 12-Gate Bible Atlas (M).'],
+      ['Tours & Gates', 'Pick a narrated Grand Tour (T) or jump straight to any of the Twelve Gates.'],
+      ['Aerial & Sound', 'Tap Aerial (V) for a sweeping sky overview, and Sound for the ambient score.']
+    ],
+    cta: 'Start Cinematic Pilgrimage',
+    action(){
+      closeGuide();
+      startPilgrimage();
+    }
+  }
+];
+
+function renderGuideSlide(){
+  const s = GUIDE_SLIDES[guideIdx];
+  if (!s) return;
+  if (guideStepTagEl) guideStepTagEl.textContent = `STEP ${guideIdx + 1} OF ${GUIDE_SLIDES.length}`;
+  if (guideTitleEl) guideTitleEl.textContent = s.title;
+  if (guideBodyEl) guideBodyEl.textContent = s.body;
+  if (guideTipsEl){
+    guideTipsEl.innerHTML = s.tips.map(([k, v])=> `<li><strong>${k}</strong> ${v}</li>`).join('');
+  }
+  if (guideTryBtnEl) guideTryBtnEl.textContent = s.cta;
+  if (guidePrevBtnEl) guidePrevBtnEl.disabled = guideIdx === 0;
+  if (guideNextBtnEl) guideNextBtnEl.textContent = guideIdx === GUIDE_SLIDES.length - 1 ? 'Done' : 'Next';
+  if (guideDotsEl){
+    guideDotsEl.innerHTML = GUIDE_SLIDES.map((_, i)=>
+      `<button type="button" class="guideDot${i===guideIdx?' on':''}" aria-label="Slide ${i+1}" data-gidx="${i}"></button>`
+    ).join('');
+  }
+}
+
+function openGuide(idx = 0){
+  if (!started) begin(false);
+  if (readerOpen || seekOpen) return false;
+  closeTourScroll(); closeGatePanel(); if (typeof closeAtlas === 'function' && ATLAS.open) closeAtlas();
+  if (document.pointerLockElement) document.exitPointerLock();
+  guideIdx = Math.max(0, Math.min(GUIDE_SLIDES.length - 1, idx | 0));
+  renderGuideSlide();
+  guideOpen = true;
+  if (guidePanelEl) guidePanelEl.hidden = false;
+  if (guideBtnEl) guideBtnEl.classList.add('on');
+  return true;
+}
+
+function closeGuide(){
+  if (!guideOpen) return false;
+  guideOpen = false;
+  if (guidePanelEl) guidePanelEl.hidden = true;
+  if (guideBtnEl) guideBtnEl.classList.remove('on');
+  return true;
+}
+
+if (guideBtnEl) guideBtnEl.addEventListener('click', ()=> guideOpen ? closeGuide() : openGuide(0));
+if (guideVeilEl) guideVeilEl.addEventListener('click', closeGuide);
+if (guideCloseEl) guideCloseEl.addEventListener('click', closeGuide);
+if (guidePrevBtnEl) guidePrevBtnEl.addEventListener('click', ()=>{ if (guideIdx > 0){ guideIdx--; renderGuideSlide(); } });
+if (guideNextBtnEl) guideNextBtnEl.addEventListener('click', ()=>{
+  if (guideIdx < GUIDE_SLIDES.length - 1){ guideIdx++; renderGuideSlide(); }
+  else closeGuide();
+});
+if (guideTryBtnEl) guideTryBtnEl.addEventListener('click', ()=>{
+  const s = GUIDE_SLIDES[guideIdx];
+  if (s && typeof s.action === 'function') s.action();
+});
+if (guideDotsEl) guideDotsEl.addEventListener('click', (e)=>{
+  const btn = e.target.closest('[data-gidx]');
+  if (!btn) return;
+  guideIdx = Math.max(0, Math.min(GUIDE_SLIDES.length - 1, parseInt(btn.dataset.gidx, 10) || 0));
+  renderGuideSlide();
+});
+
+
 function stepPlayer(dt){
   if (!started || paused) return;
-  if (readerOpen || glide.active || FLIGHT.mode !== 'none' || PILGRIMAGE.active) return;   /* the world holds still while a scroll is open or a tour/wing is active */
+  if (readerOpen || guideOpen || glide.active || FLIGHT.mode !== 'none' || PILGRIMAGE.active) return;   /* the world holds still while a scroll/guide is open or a tour/wing is active */
+  if (FREEFLY.active){
+    let mx = 0, mz = 0, my = 0;
+    if (keys['KeyW'] || keys['ArrowUp']) mz += 1;
+    if (keys['KeyS'] || keys['ArrowDown']) mz -= 1;
+    if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+    if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+    mx += touchMove.x; mz -= touchMove.y;
+    const hm = Math.hypot(mx, mz);
+    if (hm > 1){ mx /= hm; mz /= hm; }
+    if (keys['Space'] || keys['KeyE'] || FREEFLY.upTouch) my += 1;
+    if (keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyQ'] || FREEFLY.downTouch) my -= 1;
+    const cp = Math.cos(player.pitch), spPitch = Math.sin(player.pitch);
+    const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
+    _ffFwd.set(-sy * cp, spPitch, -cy * cp);
+    _ffRight.set(cy, 0, -sy);
+    const hSpeed = 30, vSpeed = 19;
+    _ffTargetVel.set(
+      (_ffFwd.x * mz + _ffRight.x * mx) * hSpeed,
+      (_ffFwd.y * mz) * hSpeed + my * vSpeed,
+      (_ffFwd.z * mz + _ffRight.z * mx) * hSpeed
+    );
+    const damp = 1 - Math.exp(-6.5 * dt);
+    FREEFLY.vel.lerp(_ffTargetVel, damp);
+    let nx = player.pos.x + FREEFLY.vel.x * dt;
+    let ny = player.pos.y + FREEFLY.vel.y * dt;
+    let nz = player.pos.z + FREEFLY.vel.z * dt;
+    const rad = Math.hypot(nx, nz);
+    if (rad > 915){ const sc = 915 / rad; nx *= sc; nz *= sc; }
+    const gH = groundAt(nx, nz, ny - 1.7);
+    const minY = Math.max(gH > -1e7 ? gH + 1.85 : 2.2, 2.2);
+    if (ny < minY){ ny = minY; if (FREEFLY.vel.y < 0) FREEFLY.vel.y = 0; }
+    if (ny > 260){ ny = 260; if (FREEFLY.vel.y > 0) FREEFLY.vel.y = 0; }
+    player.pos.set(nx, ny, nz);
+    camera.position.set(nx, ny, nz);
+    camera.rotation.set(0, 0, 0);
+    camera.rotateY(player.yaw);
+    camera.rotateX(player.pitch);
+    const altInt = Math.max(0, Math.round(ny));
+    if (FREEFLY.altEl && altInt !== FREEFLY.lastAltInt){
+      FREEFLY.lastAltInt = altInt;
+      FREEFLY.altEl.textContent = `ALT ${altInt}M · WINGS OF LIGHT`;
+    }
+    return;
+  }
   if (PILGRIMAGE.parked){
     const run = keys['ShiftLeft']||keys['ShiftRight'];
     const sp = (run?14:8) * dt;
@@ -19042,6 +20172,174 @@ const islandDetail=scene.children.filter(o=>(o.isMesh||o.isGroup||o.isPoints) &&
   !o.name.startsWith('HORIZON.')&&!o.name.startsWith('SHORE.')&&!o.name.endsWith('_SACRED_INTERIOR')&&
   o.material?.uniforms!==skyUni&&!o.material?.isShaderMaterial);
 
+const _sunBaseHex = sun.color.getHex();
+const SKY_REALMS = [
+  {
+    key: 'pearl', name: 'Celestial Pearl',
+    swatch: 'linear-gradient(135deg,#4b7dd8,#f7e4bc)',
+    zenC: [0.16, 0.34, 0.72], midC: [0.86, 0.87, 0.92], horC: [0.98, 0.88, 0.66],
+    aurA: [0.01, 1.16, 0.88], aurB: [0.68, 0.31, 1.24], aurAmp: 1.00, aurMode: 0.0,
+    starAmp: 1.00, planetBoost: 1.00,
+    cloudLit: [1.08, 1.03, 0.94], cloudGold: [1.14, 0.99, 0.74], cloudIri: 0.55,
+    sunGlow: [1.00, 0.91, 0.74], veilTint: [1.00, 0.95, 0.82],
+    seaHor: [1.00, 0.86, 0.64], seaZen: [0.28, 0.61, 1.00], seaAur: [0.00, 0.00, 0.00],
+    sunHex: _sunBaseHex, hemiSky: 0xfff6e6, hemiGnd: 0xffebce, fillHex: 0xfff4df,
+    fogHex: 0xd8bd94, cloudSpr: 0xfffdf6, warm: 0.95, coverBias: 0.055,
+  },
+  {
+    key: 'sapphire', name: 'Sapphire Aurora',
+    swatch: 'linear-gradient(135deg,#06b6d4,#3b82f6)',
+    zenC: [0.05, 0.24, 0.68], midC: [0.54, 0.82, 0.96], horC: [0.94, 0.93, 0.84],
+    aurA: [0.02, 1.40, 1.34], aurB: [0.28, 0.64, 1.50], aurAmp: 2.20, aurMode: 1.0,
+    starAmp: 1.38, planetBoost: 1.22,
+    cloudLit: [1.04, 1.09, 1.14], cloudGold: [1.12, 1.06, 0.88], cloudIri: 0.98,
+    sunGlow: [0.92, 0.97, 1.08], veilTint: [0.76, 0.98, 1.05],
+    seaHor: [0.90, 0.94, 0.88], seaZen: [0.10, 0.56, 1.06], seaAur: [0.04, 0.36, 0.40],
+    sunHex: 0xf4f0e4, hemiSky: 0xf0f8ff, hemiGnd: 0xedf2f5, fillHex: 0xe6f4ff,
+    fogHex: 0xc2d6e8, cloudSpr: 0xf4fbff, warm: 0.50, coverBias: 0.065,
+  },
+  {
+    key: 'golden', name: 'Golden Sovereign',
+    swatch: 'linear-gradient(135deg,#f59e0b,#fde68a)',
+    zenC: [0.22, 0.38, 0.66], midC: [1.08, 0.85, 0.46], horC: [1.14, 0.86, 0.36],
+    aurA: [1.45, 1.02, 0.20], aurB: [1.26, 0.78, 0.32], aurAmp: 2.15, aurMode: 2.0,
+    starAmp: 0.95, planetBoost: 1.10,
+    cloudLit: [1.14, 1.01, 0.70], cloudGold: [1.30, 0.98, 0.40], cloudIri: 0.78,
+    sunGlow: [1.12, 0.92, 0.46], veilTint: [1.14, 0.96, 0.54],
+    seaHor: [1.14, 0.84, 0.36], seaZen: [0.48, 0.62, 0.80], seaAur: [0.38, 0.24, 0.02],
+    sunHex: 0xffe4b0, hemiSky: 0xfff6dc, hemiGnd: 0xffebd0, fillHex: 0xfff0cc,
+    fogHex: 0xe6c382, cloudSpr: 0xfff4d2, warm: 1.12, coverBias: 0.042,
+  },
+  {
+    key: 'rose', name: 'Rose Alabaster Dawn',
+    swatch: 'linear-gradient(135deg,#f0abbe,#f6dfb8)',
+    zenC: [0.30, 0.34, 0.78], midC: [1.08, 0.76, 0.88], horC: [1.08, 0.86, 0.78],
+    aurA: [1.40, 0.60, 0.94], aurB: [0.86, 0.62, 1.38], aurAmp: 2.20, aurMode: 3.0,
+    starAmp: 1.18, planetBoost: 1.16,
+    cloudLit: [1.12, 0.97, 1.04], cloudGold: [1.18, 0.95, 0.84], cloudIri: 1.18,
+    sunGlow: [1.06, 0.88, 0.86], veilTint: [1.08, 0.86, 0.96],
+    seaHor: [1.08, 0.80, 0.84], seaZen: [0.46, 0.46, 0.94], seaAur: [0.36, 0.14, 0.26],
+    /* Keep scene lighting in pure champagne-pearl ivory so Tree canopy stays 0 red pixels */
+    sunHex: 0xfff5e8, hemiSky: 0xfffaf4, hemiGnd: 0xfff2e8, fillHex: 0xfcf4f2,
+    fogHex: 0xe2c4c6, cloudSpr: 0xfff2f6, warm: 0.32, coverBias: 0.048,
+  },
+  {
+    key: 'emerald', name: 'Emerald Prism',
+    swatch: 'linear-gradient(135deg,#10b981,#99f6e4)',
+    zenC: [0.07, 0.42, 0.62], midC: [0.64, 0.93, 0.88], horC: [0.94, 0.96, 0.80],
+    aurA: [0.06, 1.46, 0.96], aurB: [0.46, 1.20, 1.30], aurAmp: 2.25, aurMode: 4.0,
+    starAmp: 1.28, planetBoost: 1.18,
+    cloudLit: [1.02, 1.11, 1.05], cloudGold: [1.08, 1.13, 0.86], cloudIri: 1.38,
+    sunGlow: [0.92, 1.03, 0.92], veilTint: [0.78, 1.06, 0.96],
+    seaHor: [0.88, 0.98, 0.84], seaZen: [0.12, 0.72, 0.76], seaAur: [0.04, 0.38, 0.25],
+    sunHex: 0xf3f7e8, hemiSky: 0xf2fff8, hemiGnd: 0xecf6ee, fillHex: 0xe8fbf2,
+    fogHex: 0xc4ddd4, cloudSpr: 0xf2fff9, warm: 0.48, coverBias: 0.060,
+  },
+  {
+    key: 'starlit', name: 'Starlit Radiant Noon',
+    swatch: 'linear-gradient(135deg,#1d4ed8,#fef08a)',
+    zenC: [0.08, 0.28, 0.78], midC: [0.54, 0.78, 0.98], horC: [0.96, 0.93, 0.80],
+    aurA: [0.36, 0.84, 1.40], aurB: [0.96, 0.88, 1.30], aurAmp: 1.12, aurMode: 5.0,
+    starAmp: 2.65, planetBoost: 1.45,
+    cloudLit: [1.08, 1.09, 1.12], cloudGold: [1.14, 1.08, 0.90], cloudIri: 0.82,
+    sunGlow: [0.98, 0.96, 0.90], veilTint: [0.92, 0.96, 1.06],
+    seaHor: [0.94, 0.92, 0.82], seaZen: [0.14, 0.52, 1.06], seaAur: [0.08, 0.16, 0.32],
+    sunHex: 0xfbf4e4, hemiSky: 0xf6f9ff, hemiGnd: 0xf4f1e8, fillHex: 0xedf4ff,
+    fogHex: 0xc8d8e8, cloudSpr: 0xf7faff, warm: 0.62, coverBias: 0.115,
+  },
+];
+const SKY_REALM_STATE = {
+  idx: 0,
+  warm: SKY_REALMS[0].warm,
+  coverBias: SKY_REALMS[0].coverBias,
+  _cTmp: new THREE.Color(),
+  _vTmp: new THREE.Vector3(),
+};
+function _applySkyRealm(r, alpha){
+  const a = alpha;
+  const lv = (u, arr)=>{ SKY_REALM_STATE._vTmp.set(arr[0], arr[1], arr[2]); if (a >= 1) u.value.copy(SKY_REALM_STATE._vTmp); else u.value.lerp(SKY_REALM_STATE._vTmp, a); };
+  const lf = (u, val)=>{ u.value = a >= 1 ? val : (u.value + (val - u.value) * a); };
+  const lc = (col, hex)=>{ SKY_REALM_STATE._cTmp.setHex(hex); if (a >= 1) col.copy(SKY_REALM_STATE._cTmp); else col.lerp(SKY_REALM_STATE._cTmp, a); };
+  lv(skyUni.uZenC, r.zenC); lv(skyUni.uMidC, r.midC); lv(skyUni.uHorC, r.horC);
+  lv(skyUni.uAurA, r.aurA); lv(skyUni.uAurB, r.aurB);
+  lf(skyUni.uAurAmp, r.aurAmp);
+  if (a >= 1) skyUni.uAurMode.value = r.aurMode;
+  else skyUni.uAurMode.value += (r.aurMode - skyUni.uAurMode.value) * a;
+  lf(skyUni.uStarAmp, r.starAmp); lf(skyUni.uPlanetBoost, r.planetBoost);
+  lv(skyUni.uCloudLit, r.cloudLit); lv(skyUni.uCloudGold, r.cloudGold);
+  lf(skyUni.uCloudIri, r.cloudIri);
+  lv(skyUni.uSunGlow, r.sunGlow); lv(skyUni.uVeilTint, r.veilTint);
+  lv(seaSkyUni.uSeaHor, r.seaHor); lv(seaSkyUni.uSeaZen, r.seaZen); lv(seaSkyUni.uSeaAur, r.seaAur);
+  lc(sun.color, r.sunHex);
+  lc(hemi.color, r.hemiSky);
+  lc(hemi.groundColor, r.hemiGnd);
+  lc(skyFill.color, r.fillHex);
+  if (scene.fog) lc(scene.fog.color, r.fogHex);
+  for (let i = 0; i < cloudSprites.length; i++) lc(cloudSprites[i].material.color, r.cloudSpr);
+  SKY_REALM_STATE.warm = a >= 1 ? r.warm : (SKY_REALM_STATE.warm + (r.warm - SKY_REALM_STATE.warm) * a);
+  SKY_REALM_STATE.coverBias = a >= 1 ? r.coverBias : (SKY_REALM_STATE.coverBias + (r.coverBias - SKY_REALM_STATE.coverBias) * a);
+}
+function _syncSkyRealmUI(){
+  const r = SKY_REALMS[SKY_REALM_STATE.idx];
+  const lbl = document.getElementById('skyRealmLabel');
+  const dot = document.getElementById('skyRealmDot');
+  if (lbl) lbl.textContent = r.name;
+  if (dot) dot.style.background = r.swatch;
+  document.querySelectorAll('#skyRealmMenu .skyOpt').forEach((btn, i)=>{
+    const on = i === SKY_REALM_STATE.idx;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function setSkyRealm(idOrKey, instant = false){
+  let idx = -1;
+  if (typeof idOrKey === 'number' && Number.isFinite(idOrKey)) idx = Math.max(0, Math.min(SKY_REALMS.length - 1, idOrKey | 0));
+  else if (typeof idOrKey === 'string'){
+    const s = idOrKey.trim().toLowerCase();
+    const asNum = Number(s);
+    if (s !== '' && Number.isFinite(asNum)) idx = Math.max(0, Math.min(SKY_REALMS.length - 1, asNum | 0));
+    else idx = SKY_REALMS.findIndex(r => r.key === s || r.name.toLowerCase() === s || r.name.toLowerCase().includes(s));
+  }
+  if (idx < 0) return SKY_REALMS[SKY_REALM_STATE.idx];
+  SKY_REALM_STATE.idx = idx;
+  if (instant) _applySkyRealm(SKY_REALMS[idx], 1);
+  _syncSkyRealmUI();
+  return SKY_REALMS[idx];
+}
+function stepSkyRealm(dt){
+  _applySkyRealm(SKY_REALMS[SKY_REALM_STATE.idx], Math.min(1, Math.max(0.02, dt * 3.2)));
+}
+{
+  const wrap = document.getElementById('skyRealmWrap');
+  const btn = document.getElementById('skyRealmBtn');
+  const menu = document.getElementById('skyRealmMenu');
+  const closeMenu = ()=>{ if (!wrap || !menu || !btn) return; wrap.classList.remove('open'); menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  if (btn && menu && wrap){
+    wrap.addEventListener('touchstart', (e)=>{ e.stopPropagation(); }, { passive: true });
+    wrap.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); });
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      wrap.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    menu.addEventListener('click', (e)=>{
+      const opt = e.target.closest('.skyOpt');
+      if (!opt) return;
+      e.stopPropagation();
+      setSkyRealm(Number(opt.dataset.sky), false);
+      closeMenu();
+    });
+    document.addEventListener('click', (e)=>{ if (!wrap.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+  }
+  const initSky = qs.get('sky');
+  if (initSky !== null) setSkyRealm(initSky, true);
+  else _syncSkyRealmUI();
+}
+
+
 const _sd = new THREE.Vector3();
 let frameI = 0;
 function animate(){
@@ -19071,23 +20369,26 @@ function animate(){
   _sd.set(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el));
   skyUni.uSunDir.value.copy(_sd);
   skyUni.uTime.value = t;
-  skyUni.uCoverBias.value = .055 * _rad[R.COVER];
+  stepSkyRealm(dt);
+  skyUni.uCoverBias.value = SKY_REALM_STATE.idx === 0 ? (.055 * _rad[R.COVER]) : SKY_REALM_STATE.coverBias;
   skyUni.uVesp.value = 0;
   sun.position.copy(_sd).multiplyScalar(320);
-  sun.color.setRGB(_rad[R.SUN_R], _rad[R.SUN_G], _rad[R.SUN_B]);
   sun.intensity = _rad[R.SUN_I];
-  hemi.color.setRGB(_rad[R.HSKY_R], _rad[R.HSKY_G], _rad[R.HSKY_B]);
-  hemi.groundColor.setRGB(_rad[R.HGRD_R], _rad[R.HGRD_G], _rad[R.HGRD_B]);
   hemi.intensity = _rad[R.HEM_I];
   skyFill.intensity = _rad[R.FILL_I];
-  scene.fog.color.setRGB(_rad[R.FOG_R], _rad[R.FOG_G], _rad[R.FOG_B]);
+  if (SKY_REALM_STATE.idx === 0 && RADIANCE.mode !== 'noon'){
+    sun.color.setRGB(_rad[R.SUN_R], _rad[R.SUN_G], _rad[R.SUN_B]);
+    hemi.color.setRGB(_rad[R.HSKY_R], _rad[R.HSKY_G], _rad[R.HSKY_B]);
+    hemi.groundColor.setRGB(_rad[R.HGRD_R], _rad[R.HGRD_G], _rad[R.HGRD_B]);
+    scene.fog.color.setRGB(_rad[R.FOG_R], _rad[R.FOG_G], _rad[R.FOG_B]);
+  }
   if (SEA_SPEC) SEA_SPEC.value.setRGB(_rad[R.SEA_R], _rad[R.SEA_G], _rad[R.SEA_B]);
 
   const _inSanct = camera.position.x > 41 && camera.position.x < 87 &&
                    camera.position.z > -22 && camera.position.z < 10 && camera.position.y < 18;
   INTZ.z += (((HALL.inside || _inSanct) ? 1 : 0) - INTZ.z) * Math.min(1, dt*2.4);
   gradePass.uniforms.uZone.value = INTZ.z * .64;
-  gradePass.uniforms.uWarm.value = .95 * _rad[R.WARM];
+  gradePass.uniforms.uWarm.value = SKY_REALM_STATE.idx === 0 ? (.95 * _rad[R.WARM]) : SKY_REALM_STATE.warm;
   if (HOUR.rayMat) HOUR.rayMat.uniforms.uLen.value = (.62 - .28*h + .10*v) * _rad[R.RAYLEN];
   NACRE.t.value = t;
   RIVER.time.value = t;
@@ -19360,6 +20661,33 @@ window.__CITY = {
   /* THE 3-RADIANCE PERPETUAL DAYLIGHT SWITCHER — verification handles */
   setRadiance, getRadiance,
   get radianceModes(){ return Object.keys(RADIANCE_PRESETS); },
+  get skyRealm(){ const r = SKY_REALMS[SKY_REALM_STATE.idx]; return { idx: SKY_REALM_STATE.idx, key: r.key, name: r.name }; },
+  get skyRealms(){ return SKY_REALMS.map((r, i) => ({ idx: i, key: r.key, name: r.name })); },
+  setSkyRealm(id, instant = false){ return setSkyRealm(id, !!instant); },
+  get freeFly(){ return { active: FREEFLY.active, y: +player.pos.y.toFixed(2) }; },
+  setFreeFly(on, opts){ return setFreeFly(!!on, opts); },
+  get hudFolded(){ return hudFolded; },
+  setHudFolded(fold){ return setHudFolded(!!fold); },
+  get guideOpen(){ return guideOpen; },
+  get guideSlide(){ return guideIdx; },
+  openGuide(idx = 0){ return openGuide(idx); },
+  closeGuide(){ return closeGuide(); },
+  get outerViaducts(){ return OUTER_VIADUCTS.map(v => ({ name: v.name, angle: v.angle, offset: v.offset, halfLen: +v.halfLen.toFixed(1), deckY: +v.deckY.toFixed(2) })); },
+  teleportViaduct(idx = 1, along = 0){
+    const v = OUTER_VIADUCTS[Math.max(0, Math.min(OUTER_VIADUCTS.length - 1, idx | 0))];
+    const [vx, vz] = viaductWorld(v, along, 0);
+    setFreeFly(false, { silent: true, keepAirPos: true });
+    if (typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active) stopPilgrimage({ keepPose: false });
+    if (FLIGHT.mode !== 'none'){ FLIGHT.mode = 'none'; FLIGHT.next = null; FLIGHT.tour = null; setTourCap(null); setFlightChips(); }
+    player.pos.set(vx, v.deckY + 1.7, vz);
+    player.yaw = v.angle - PI / 2;
+    player.pitch = 0;
+    player.velY = 0; player.onGround = true;
+    camera.position.copy(player.pos);
+    return { name: v.name, pos: [vx, v.deckY + 1.7, vz] };
+  },
+  get grandBridges(){ return GRAND_BRIDGES.map(b => ({ k: b.k, kind: b.dest, r0: b.r0, r1: b.r1, y0: 0, y1: b.y1, w: +(b.halfW * 2).toFixed(2), angle: +(b.k * PI / 6).toFixed(4) })); },
+
 };
 
 } catch(err){
