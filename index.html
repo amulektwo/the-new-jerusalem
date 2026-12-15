@@ -1811,7 +1811,7 @@ body.onFreeFly #flyTouchCtl {
     <h1 style="font-size:clamp(1.4rem,4vw,2.4rem)">PAUSED</h1>
         <div class="ctl" id="ctlDesk">
       <b>W A S D</b> — walk &nbsp;·&nbsp; <b>MOUSE</b> — look<br>
-      <b>SHIFT</b> — run &nbsp;·&nbsp; <b>SPACE</b> — jump &nbsp;·&nbsp; <b>ESC</b> — pause &nbsp;·&nbsp; <b>M</b> — sky-map &nbsp;·&nbsp; <b>B</b> — atlas
+      <b>SHIFT</b> — run &nbsp;·&nbsp; <b>SPACE</b> — jump &nbsp;·&nbsp; <b>ESC</b> — pause &nbsp;·&nbsp; <b>M</b> — sky-map &nbsp;·&nbsp; <b>B</b> — atlas &nbsp;·&nbsp; <b>N</b> — compass
     </div>
     <div class="ctl" id="ctlTouch" style="display:none">
       <b>LEFT STICK</b> — walk &nbsp;·&nbsp; <b>DRAG</b> — look
@@ -1861,7 +1861,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'f9457d5f01c3e35462d3148f01ed66279a5c7ead0ac47a2b20d921a3679a1371';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'b39af5af4776b26721309123976a6d6b54cbf132d836de551e99689b0cb93939';
 
 try {
 
@@ -18792,7 +18792,7 @@ function buildGateVaults(index){
       if (dirty) alphaAttr.needsUpdate = true;
     });
 
-    /* the compass petal — hidden until summoned (M / two-finger tap),
+    /* the compass petal — hidden until summoned (N / two-finger tap),
        bearings to the Tree, the hall, and the nearest vault house.
        Every UI surface dismissible; nothing covers the center gaze. */
     const petal = document.getElementById('petal');
@@ -18814,7 +18814,7 @@ function buildGateVaults(index){
       walkToLandmark(+b.dataset.tx, +b.dataset.tz);
     });
     addEventListener('keydown', (e)=>{
-      if (e.code !== 'KeyP' || !started || readerOpen || seekOpen) return;
+      if (e.code !== 'KeyN' || !started || readerOpen || seekOpen) return;
       showPetal(!WAYFARE.compassOn);
     });
     /* two-finger TAP (short, still) — never the pinch (which moves) */
