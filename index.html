@@ -1936,7 +1936,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'41f1513412711b67287a4f6a32df6594642dd735a5340ab1b5beff22b6273509';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'e1235ca5ac85598196dc6a4b7384fba7500b2d888f44230eda8306fdd5b55215';
 
 try {
 
@@ -20324,12 +20324,15 @@ function renderMirror(){
   for (const o of MIRROR.meshes) o.visible = false;
   const hidden = [];
   for (const o of MIRROR.glassHide) if (o.visible){ o.visible = false; hidden.push(o); }
+  const _w10WasVis = !!(typeof wave10StarMesh !== 'undefined' && wave10StarMesh && wave10StarMesh.visible);
+  if (_w10WasVis) wave10StarMesh.visible = false;
   MIRROR.glass.visible = true;
   renderer.setRenderTarget(MIRROR.rt);
   renderer.clear();
   renderer.render(scene, m);
   renderer.setRenderTarget(null);
   MIRROR.glass.visible = false;
+  if (_w10WasVis) wave10StarMesh.visible = true;
   for (const o of hidden) o.visible = true;
   for (const o of MIRROR.meshes) o.visible = true;
 }
@@ -22080,7 +22083,398 @@ addEventListener('keydown', (e)=>{
   }
 }, { capture:true });
 
+/* ================================================================
+   WAVE 10 — GRAND BRIDGE & VIADUCT TOURS + CELESTIAL SHOOTING STARS
+   Drop-in module for The New Jerusalem (and portable to Eternal City).
+   - 3 new native GRAND_TOURS entries rendered into #tourList:
+       1. 'bridges'  — THE GRAND BRIDGES WALK (78s)
+       2. 'viaducts' — VIADUCTS & GUARD TOWERS (82s)
+       3. 'beacons'  — THE TWELVE BEACONS CIRCUIT (72s, closed loop)
+   - Ambient Sanctuary Auto-Loop toggle (>= 44px touch target inside #tourFoot)
+   - WAVE10.shootingStars: 1 InstancedMesh draw call (14 slots = 28 tris),
+     additive pearl-and-champagne-gold streaks (zero red), realm-reactive
+     via SKY_REALMS[SKY_REALM_STATE.idx].starAmp, 0 shadow casters,
+     0 mirror draws, zero per-frame allocations, respects PREFERS_STATIC.
+   ================================================================ */
+const WAVE10 = {
+  ambientLoop: false,
+  ambientWait: 0,
+  tourKeys: ['bridges', 'viaducts', 'beacons'],
+  stars: { count: 14, triangles: 28, drawCalls: 1, activeCount: 0 },
+};
+let wave10StarMesh = null;
+
+/* ---- (1) Three new Grand Tours using live city geometry ---- */
+{
+  const _w10TourPts = [];
+
+  /* Tour A: THE GRAND BRIDGES WALK — eye-level stroll out Bridge k=4 to
+     Eastern Sister City Quay, sweeping over the Crystal Sea to Southeast
+     Viaduct, and returning along Bridge k=1 toward the Pearly Gates. */
+  const bEast = GRAND_BRIDGES[4];
+  const bSE   = GRAND_BRIDGES[1];
+  const aEast = bEast.k * PI / 6, snE = Math.sin(aEast), csE = Math.cos(aEast);
+  const aSE   = bSE.k * PI / 6,   snS = Math.sin(aSE),   csS = Math.cos(aSE);
+  const bridgePt = (b, sn, cs, along, lift = 2.15) => [
+    +(sn * along).toFixed(2),
+    +(grandBridgeY(b, along) + lift).toFixed(2),
+    +(cs * along).toFixed(2),
+  ];
+  const ePort = (typeof shorePorts !== 'undefined' && shorePorts[1]) ? shorePorts[1] : null;
+  const ePortPt = ePort ? portWorld(ePort, 0, 745) : [snE * 745, csE * 745];
+  const vSE = OUTER_VIADUCTS[0];
+  const vSEMid = viaductWorld(vSE, 0, 0);
+
+  const bridgesTour = {
+    key: 'bridges',
+    name: 'THE GRAND BRIDGES WALK',
+    dur: 78,
+    tension: 0.45,
+    line: 'across the eastern sea-bridge, the sister quay, and the southern return',
+    pts: [
+      bridgePt(bEast, snE, csE, 192, 2.3),
+      bridgePt(bEast, snE, csE, 320, 2.2),
+      bridgePt(bEast, snE, csE, 480, 2.2),
+      bridgePt(bEast, snE, csE, 635, 2.4),
+      bridgePt(bEast, snE, csE, 712, 2.6),
+      [+ePortPt[0].toFixed(2), 9.5, +ePortPt[1].toFixed(2)],
+      [+(ePortPt[0] * 0.65 + vSEMid[0] * 0.35).toFixed(2), 28, +(ePortPt[1] * 0.65 + vSEMid[1] * 0.35).toFixed(2)],
+      [+vSEMid[0].toFixed(2), +(vSE.deckY + 5.0).toFixed(2), +vSEMid[1].toFixed(2)],
+      bridgePt(bSE, snS, csS, 680, 2.6),
+      bridgePt(bSE, snS, csS, 510, 2.3),
+      bridgePt(bSE, snS, csS, 330, 2.2),
+      bridgePt(bSE, snS, csS, 196, 2.5),
+    ],
+    gaze: [
+      { a: 0.36, b: 0.50, x: +ePortPt[0].toFixed(2), y: 12, z: +ePortPt[1].toFixed(2) },
+      { a: 0.84, b: 1.01, x: 0, y: 24, z: 0 },
+    ],
+    caps: [
+      { a: 0.02, b: 0.24, n: 'THE EASTERN BRIDGE',    l: 'marble spans above the crystal sea' },
+      { a: 0.32, b: 0.52, n: 'EASTERN SISTER QUAY',   l: 'blue domes standing by the outer shore' },
+      { a: 0.58, b: 0.78, n: 'SOUTHEAST VIADUCT RING', l: 'arches linking the outer kingdom roads' },
+      { a: 0.82, b: 0.99, n: 'RETURN TO THE GATES',   l: 'the twelve pearls shining ahead' },
+    ],
+  };
+
+  /* Tour B: VIADUCTS & GUARD TOWERS — sweeps cleanly along Northern Kingdom
+     Viaduct right through the hollowed guard towers, then out to Western Quay. */
+  const vNorth = OUTER_VIADUCTS[1];
+  const nY = +(vNorth.deckY + 2.35).toFixed(2);
+  const spanN = Math.min(vNorth.halfLen * 0.78, 460);
+  const vN = (al, lift = 0) => {
+    const [wx, wz] = viaductWorld(vNorth, al, 0);
+    return [+wx.toFixed(2), +(nY + lift).toFixed(2), +wz.toFixed(2)];
+  };
+  const bWest = GRAND_BRIDGES[10];
+  const aWest = bWest.k * PI / 6, snW = Math.sin(aWest), csW = Math.cos(aWest);
+  const wPort = (typeof shorePorts !== 'undefined' && shorePorts[0]) ? shorePorts[0] : null;
+  const wPortPt = wPort ? portWorld(wPort, 0, 740) : [snW * 740, csW * 740];
+
+  const viaductsTour = {
+    key: 'viaducts',
+    name: 'VIADUCTS & GUARD TOWERS',
+    dur: 82,
+    tension: 0.45,
+    line: 'through the hollowed outer watchtowers and along the western harbor',
+    pts: [
+      vN(-spanN, 1.5),
+      vN(-spanN * 0.55, 0.2),
+      vN(-spanN * 0.15, 0.0),
+      vN( spanN * 0.25, 0.0),
+      vN( spanN * 0.65, 0.4),
+      vN( spanN * 0.92, 6.0),
+      [+(wPortPt[0] * 0.78).toFixed(2), 34, +(wPortPt[1] * 0.78).toFixed(2)],
+      [+wPortPt[0].toFixed(2), 10.5, +wPortPt[1].toFixed(2)],
+      bridgePt(bWest, snW, csW, 690, 2.4),
+      bridgePt(bWest, snW, csW, 470, 2.2),
+      bridgePt(bWest, snW, csW, 240, 3.2),
+    ],
+    gaze: [
+      { a: 0.56, b: 0.72, x: +wPortPt[0].toFixed(2), y: 14, z: +wPortPt[1].toFixed(2) },
+      { a: 0.85, b: 1.01, x: 0, y: 26, z: 0 },
+    ],
+    caps: [
+      { a: 0.03, b: 0.30, n: 'NORTHERN VIADUCT',     l: 'high stone causeway across the northern sea' },
+      { a: 0.32, b: 0.54, n: 'THE GUARD TOWERS',     l: 'hollowed watchtowers open to every traveler' },
+      { a: 0.60, b: 0.80, n: 'WESTERN SISTER QUAY',  l: 'golden spires along the western waters' },
+      { a: 0.84, b: 0.99, n: 'THE CITY HORIZON',     l: 'walls of jasper rising from the sea of glass' },
+    ],
+  };
+
+  /* Tour C: THE TWELVE BEACONS CIRCUIT — smooth high-altitude closed circuit
+     circling all 12 Celestial Gate Beacons with sweeping views of the Tree. */
+  const beaconPts = [];
+  for (let k = 0; k < 12; k++){
+    const a = k * PI / 6;
+    const r = WALL_R + 36;
+    const y = 58 + Math.sin(k * PI / 3) * 10;
+    beaconPts.push([+(Math.sin(a) * r).toFixed(2), +y.toFixed(2), +(Math.cos(a) * r).toFixed(2)]);
+  }
+  const beaconsTour = {
+    key: 'beacons',
+    name: 'THE TWELVE BEACONS CIRCUIT',
+    dur: 72,
+    closed: true,
+    tension: 0.5,
+    line: 'a sovereign flight around all twelve pillars of light',
+    pts: beaconPts,
+    gaze: [
+      { a: 0.00, b: 1.01, x: 0, y: 20, z: 0 },
+    ],
+    caps: [
+      { a: 0.02, b: 0.24, n: 'THE TWELVE BEACONS',  l: 'pillars of light rising above every gate' },
+      { a: 0.28, b: 0.50, n: 'THE GOLDEN STREETS',  l: 'four-square geometry shining in perpetual day' },
+      { a: 0.54, b: 0.76, n: 'THE TREE OF LIFE',    l: 'twelve fruits of light at the heart of the city' },
+      { a: 0.80, b: 0.98, n: 'THE SEA OF GLASS',    l: 'bridges reaching outward to every shore' },
+    ],
+  };
+
+  /* Append only if not already registered, then re-render #tourList cleanly */
+  for (const t of [bridgesTour, viaductsTour, beaconsTour]){
+    if (!GRAND_TOURS.some(g => g.key === t.key)) GRAND_TOURS.push(t);
+  }
+  const tourListEl = document.getElementById('tourList');
+  if (tourListEl){
+    tourListEl.innerHTML = GRAND_TOURS.map(t =>
+      `<button class="tourRow" data-key="${t.key}"><time>${Math.floor(t.dur/60)}:${String(t.dur%60).padStart(2,'0')}</time><span class="tn">${t.name}</span><span class="td">${t.line}</span></button>`
+    ).join('');
+  }
+
+  /* Ambient Sanctuary Auto-Loop toggle inside #tourFoot (>= 44px touch target) */
+  const tourFootEl = document.getElementById('tourFoot');
+  if (tourFootEl && !document.getElementById('ambientLoopBtn')){
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-top:.55rem;display:flex;justify-content:center;';
+    const btn = document.createElement('button');
+    btn.id = 'ambientLoopBtn';
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.style.cssText = [
+      'min-height:44px;min-width:190px;padding:0 16px;border-radius:999px;',
+      'border:1px solid rgba(212,175,55,.48);background:rgba(212,175,55,.10);',
+      'color:#f3d98b;font-family:Cinzel,serif;font-size:.72rem;letter-spacing:.14em;',
+      'cursor:pointer;transition:background .2s ease,border-color .2s ease;',
+    ].join('');
+    const syncAmbientBtn = () => {
+      btn.setAttribute('aria-pressed', String(WAVE10.ambientLoop));
+      btn.textContent = WAVE10.ambientLoop ? '✦ AMBIENT LOOP · ON' : '✧ AMBIENT LOOP · OFF';
+      btn.style.background = WAVE10.ambientLoop ? 'rgba(212,175,55,.28)' : 'rgba(212,175,55,.10)';
+      btn.style.borderColor = WAVE10.ambientLoop ? 'rgba(243,217,139,.88)' : 'rgba(212,175,55,.48)';
+    };
+    syncAmbientBtn();
+    btn.addEventListener('click', () => {
+      setAmbientLoop(!WAVE10.ambientLoop);
+      if (WAVE10.ambientLoop && FLIGHT.mode !== 'tour') startGrandTour('bridges');
+    });
+    wrap.appendChild(btn);
+    tourFootEl.appendChild(wrap);
+    WAVE10._syncBtn = syncAmbientBtn;
+  }
+}
+
+function setAmbientLoop(on){
+  WAVE10.ambientLoop = !!on;
+  WAVE10.ambientWait = 0;
+  if (WAVE10._syncBtn) WAVE10._syncBtn();
+  return WAVE10.ambientLoop;
+}
+
+/* ---- (2) Celestial Shooting Stars (1 InstancedMesh, 28 tris, 0 shadow casters) ---- */
+const _w10Stars = [];
+const _w10Dummy = new THREE.Object3D();
+const _w10Pos   = new THREE.Vector3();
+const _w10Dir   = new THREE.Vector3();
+const _w10ToCam = new THREE.Vector3();
+const _w10Side  = new THREE.Vector3();
+const _w10Up    = new THREE.Vector3();
+const _w10Mat4  = new THREE.Matrix4();
+let _w10AlphaAttr = null;
+let _w10StarShader = null;
+
+function _spawnShootingStar(slot, immediate = false){
+  /* High celestial dome arc — completely outside walls, never clips towers */
+  const az = Math.random() * TAU;
+  const r  = 470 + Math.random() * 210;
+  const y0 = 175 + Math.random() * 145;
+  const tangentAz = az + (Math.random() < 0.5 ? 1 : -1) * (1.05 + Math.random() * 0.55);
+  const len = 140 + Math.random() * 135;
+  const drop = 28 + Math.random() * 48;
+
+  slot.sx = Math.sin(az) * r;
+  slot.sy = y0;
+  slot.sz = Math.cos(az) * r;
+  slot.vx = Math.sin(tangentAz) * len;
+  slot.vy = -drop;
+  slot.vz = Math.cos(tangentAz) * len;
+  slot.dur = 1.15 + Math.random() * 1.05;
+  slot.streakLen = 28 + Math.random() * 24;
+  slot.width = 0.72 + Math.random() * 0.52;
+  slot.age = immediate ? 0.01 : -(1.6 + Math.random() * 7.8);
+}
+
+function triggerShootingStar(){
+  const slot = _w10Stars.find(s => s.age < 0) || _w10Stars[0];
+  if (!slot) return false;
+  _spawnShootingStar(slot, true);
+  return true;
+}
+
+{
+  const COUNT = WAVE10.stars.count;
+  /* Simple 2-triangle quad oriented along +X (head at +0.5, tail at -0.5) */
+  const geo = new THREE.PlaneGeometry(1, 1, 1, 1);
+  const alphaArr = new Float32Array(COUNT);
+  _w10AlphaAttr = new THREE.InstancedBufferAttribute(alphaArr, 1);
+  _w10AlphaAttr.setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aStarAlpha', _w10AlphaAttr);
+
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 1.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    toneMapped: false,
+    fog: false,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uSkyBoost = { value: 1.0 };
+    shader.vertexShader =
+      'attribute float aStarAlpha;\nvarying float vStarA;\nvarying vec2 vStarUv;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', [
+        '#include <begin_vertex>',
+        'vStarA = aStarAlpha;',
+        'vStarUv = uv;',
+      ].join('\n'));
+    shader.fragmentShader =
+      'uniform float uSkyBoost;\nvarying float vStarA;\nvarying vec2 vStarUv;\n' +
+      shader.fragmentShader.replace('#include <color_fragment>', [
+        '#include <color_fragment>',
+        'if (vStarA <= 0.002) discard;',
+        /* uv.x: 0 = fading tail, 1 = luminous pearl-white head */
+        'float along = smoothstep(0.0, 0.88, vStarUv.x) * smoothstep(1.0, 0.90, vStarUv.x);',
+        'float head  = pow(smoothstep(0.72, 0.98, vStarUv.x), 2.2) * smoothstep(1.0, 0.94, vStarUv.x);',
+        'float core  = exp(-pow((vStarUv.y - 0.5) * 4.4, 2.0));',
+        'float a     = vStarA * uSkyBoost * core * (0.48 * along + 0.95 * head);',
+        'if (a < 0.005) discard;',
+        /* Pure pearl-white head fading into warm champagne-gold tail (zero red) */
+        'vec3 tailCol = vec3(1.00, 0.92, 0.72);',
+        'vec3 headCol = vec3(1.00, 0.99, 0.96);',
+        'diffuseColor.rgb = mix(tailCol, headCol, clamp(head * 1.4 + 0.25 * vStarUv.x, 0.0, 1.0)) * (1.15 + 0.65 * head);',
+        'diffuseColor.a   = clamp(a, 0.0, 1.0);',
+      ].join('\n'));
+    _w10StarShader = shader;
+  };
+  mat.customProgramCacheKey = () => 'wave10-shooting-stars';
+
+  const mesh = new THREE.InstancedMesh(geo, mat, COUNT);
+  mesh.name = 'WAVE10.shootingStars';
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
+  mesh.frustumCulled = false;
+  mesh.userData.extOnly = true;
+  mesh.renderOrder = 7;
+
+  _w10Dummy.scale.set(0, 0, 0);
+  _w10Dummy.updateMatrix();
+  for (let i = 0; i < COUNT; i++){
+    const slot = { sx:0, sy:0, sz:0, vx:0, vy:0, vz:0, dur:1.5, streakLen:36, width:0.9, age:0 };
+    _spawnShootingStar(slot, i < 2);
+    if (i >= 2) slot.age = -(i * 0.85 + Math.random() * 2.5);
+    _w10Stars.push(slot);
+    mesh.setMatrixAt(i, _w10Dummy.matrix);
+    alphaArr[i] = 0;
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  _w10AlphaAttr.needsUpdate = true;
+  scene.add(mesh);
+  if (typeof HALL !== 'undefined' && HALL.cull) HALL.cull.push(mesh);
+  wave10StarMesh = mesh;
+}
+
+/* ---- (3) Per-frame ticker: update shooting stars + Ambient Loop handoff ---- */
+let _w10LastT = 0;
+tickers.push((t) => {
+  const dt = _w10LastT > 0 ? Math.min(0.05, Math.max(0.001, t - _w10LastT)) : 0.016;
+  _w10LastT = t;
+
+  /* 3a. Ambient Sanctuary auto-advance when a tour finishes */
+  if (WAVE10.ambientLoop && FLIGHT.mode === 'tour' && voyageEnd && FLIGHT.tour){
+    WAVE10.ambientWait += dt;
+    if (WAVE10.ambientWait >= 2.5){
+      WAVE10.ambientWait = 0;
+      const curIdx = GRAND_TOURS.findIndex(g => g.key === FLIGHT.tour.key);
+      const nextTour = GRAND_TOURS[(curIdx + 1) % GRAND_TOURS.length];
+      if (nextTour) startGrandTour(nextTour.key);
+    }
+  } else {
+    WAVE10.ambientWait = 0;
+  }
+
+  /* 3b. Shooting stars update (zero allocations) */
+  if (!wave10StarMesh || !_w10AlphaAttr) return;
+  if (PREFERS_STATIC){
+    wave10StarMesh.visible = false;
+    WAVE10.stars.activeCount = 0;
+    return;
+  }
+  if (_w10StarShader && typeof SKY_REALMS !== 'undefined' && typeof SKY_REALM_STATE !== 'undefined'){
+    const realm = SKY_REALMS[SKY_REALM_STATE.idx];
+    const amp = realm ? (0.58 + 0.42 * (realm.starAmp || 1.0)) : 0.85;
+    _w10StarShader.uniforms.uSkyBoost.value = amp;
+  }
+
+  let active = 0;
+  const arr = _w10AlphaAttr.array;
+  for (let i = 0; i < _w10Stars.length; i++){
+    const s = _w10Stars[i];
+    s.age += dt;
+    if (s.age < 0){
+      arr[i] = 0;
+      continue;
+    }
+    if (s.age >= s.dur){
+      _spawnShootingStar(s, false);
+      arr[i] = 0;
+      _w10Dummy.scale.set(0, 0, 0);
+      _w10Dummy.updateMatrix();
+      wave10StarMesh.setMatrixAt(i, _w10Dummy.matrix);
+      continue;
+    }
+    const p = s.age / s.dur;
+    /* Smooth ease-in-out fade envelope */
+    const env = Math.sin(p * PI);
+    arr[i] = env * env;
+    active++;
+
+    _w10Pos.set(s.sx + s.vx * p, s.sy + s.vy * p, s.sz + s.vz * p);
+    _w10Dir.set(s.vx, s.vy, s.vz).normalize();
+    _w10ToCam.subVectors(camera.position, _w10Pos).normalize();
+    _w10Side.crossVectors(_w10ToCam, _w10Dir);
+    if (_w10Side.lengthSq() < 1e-5) _w10Side.set(0, 1, 0);
+    else _w10Side.normalize();
+    _w10Up.crossVectors(_w10Dir, _w10Side).normalize();
+
+    const curLen = s.streakLen * (0.45 + 0.55 * env);
+    const curW   = s.width * (0.7 + 0.45 * env);
+    _w10Mat4.makeBasis(
+      _w10Dir.multiplyScalar(curLen),
+      _w10Side.multiplyScalar(curW),
+      _w10Up
+    );
+    _w10Mat4.setPosition(_w10Pos);
+    wave10StarMesh.setMatrixAt(i, _w10Mat4);
+  }
+  WAVE10.stars.activeCount = active;
+  wave10StarMesh.instanceMatrix.needsUpdate = true;
+  _w10AlphaAttr.needsUpdate = true;
+});
+
 window.__CITY = {
+  get wave10(){ return { tours: WAVE10.tourKeys.slice(), ambientLoop: WAVE10.ambientLoop, setAmbientLoop, triggerShootingStar, shootingStars: wave10StarMesh ? { count: wave10StarMesh.count, triangles: WAVE10.stars.triangles, drawCalls: 1, visible: wave10StarMesh.visible, castShadow: wave10StarMesh.castShadow, activeCount: WAVE10.stars.activeCount } : null, newCasters: (wave10StarMesh && wave10StarMesh.castShadow) ? 1 : 0 }; },
+
   THREE, scene, camera, player, keys, fruits,
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
   sacredInteriors: { west: WEST_SACRED_INTERIOR, east: EAST_SACRED_INTERIOR },
@@ -22267,6 +22661,7 @@ window.__CITY = {
       newCasters: 0,
     };
   },
+  openScriptureCard, closeScriptureCard,
   openSkyMap, closeSkyMap, skyMapGo,
   openDailyIllumination,
 
