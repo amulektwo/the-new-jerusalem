@@ -72,6 +72,12 @@
   #ov.paused #titleblock { display:none; }
   #ov.paused #pausemsg { display:block; }
   /* ---------- HUD ($100M Frosted Alabaster + Hairline Living Gold) ---------- */
+  #compassWhisper { display:block; margin-top:4px; font-size:clamp(.56rem,1.4vw,.68rem);
+    letter-spacing:.22em; text-transform:uppercase; color:rgba(47,34,15,.68);
+    text-shadow:0 1px 10px rgba(255,250,238,.85); pointer-events:none;
+    opacity:0; transition:opacity .4s ease; }
+  #compassWhisper.on { opacity:1; }
+  body.hud-folded #compassWhisper { opacity:0; }
   #hud { position:fixed; top:20px; left:0; right:0; z-index:10; text-align:center;
     pointer-events:none; }
   #area { display:inline-block; color:#2f220f; letter-spacing:.34em; text-indent:.34em;
@@ -83,7 +89,7 @@
   #area::after { content:"❖"; display:block; margin:5px auto 0; width:140px;
     font-size:.55rem; letter-spacing:0; text-indent:0; line-height:1; color:#a47c2e;
     background:linear-gradient(90deg,transparent 0%,rgba(196,158,82,.65) 38%,transparent 45%,transparent 55%,rgba(196,158,82,.65) 62%,transparent 100%) center/100% 1px no-repeat; }
-  #toast { position:fixed; top:74px; left:0; right:0; z-index:10; text-align:center;
+  #toast { position:fixed; top:102px; left:0; right:0; z-index:10; text-align:center;
     color:#3a2b14; letter-spacing:.24em; text-indent:.24em; pointer-events:none;
     font-size:clamp(.7rem,1.9vw,.95rem);
     text-shadow:0 0 16px rgba(255,251,240,.95), 0 1px 0 rgba(255,255,255,.85);
@@ -92,7 +98,7 @@
   #toast.on { opacity:1; }
   @media (max-width: 1720px){
     #hud { top:76px; }
-    #toast { top:126px; }
+    #toast { top:160px; }
   }
   @media (max-width: 520px){
     #area { font-size:clamp(.72rem,3vw,.92rem); letter-spacing:.2em; text-indent:.2em; max-width:calc(100vw - 24px); }
@@ -1295,8 +1301,20 @@ body.hud-folded #skyRealmWrap {
   }
   body.hud-folded #hudRail { transform:translateX(-50%) translateY(-10px) scale(.96); }
   #hudRail button { width:44px; height:44px; min-width:44px; min-height:44px; padding:0; }
-  #hud { top:178px; }
-  #toast { top:224px; }
+  #hud { top:196px; }
+  #toast { top:268px; }
+}
+/* WAVE 7 clearance: the compass line sits under the area caption, clear of
+   the toolbar, the arrival title, and the toast. */
+#compassWhisper {
+  width:max-content; max-width:calc(100vw - 28px); margin-left:auto; margin-right:auto;
+  margin-top:12px;
+}
+@media (max-width: 1720px) and (min-width: 781px){
+  #approach { padding-top:22vh; }
+}
+@media (max-width: 780px){
+  #whisper { top:38%; }
 }
 /* ---------- WAVE 5 · PEARLY GATE HALOS, LANTERNS OF PRAISE, PILGRIM'S POSTCARD ---------- */
 #postcardBtn { min-width:44px; min-height:44px; }
@@ -1468,7 +1486,7 @@ body.onFreeFly #flyTouchCtl {
 </head>
 <body>
 <div id="vig"></div>
-<div id="hud"><span id="area"></span></div>
+<div id="hud"><span id="area"></span><div id="compassWhisper"></div></div>
 <div id="toast"></div>
 
 <div id="reader" hidden>
@@ -1790,7 +1808,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'adeafb76bd2a48639a39572f8566de2d34e2a4a1b004faf3788eb13f14f4e32f';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'fb738d0daf94e4958683b46c4b50de00cbfde7ef2a7aea3d3320140ed7f5fec3';
 
 try {
 
@@ -19169,9 +19187,11 @@ const GUIDE_SLIDES = [
 function renderGuideSlide(){
   const s = GUIDE_SLIDES[guideIdx];
   if (!s) return;
-  if (guideStepTagEl) guideStepTagEl.textContent = `STEP ${guideIdx + 1} OF ${GUIDE_SLIDES.length}`;
+  if (guideStepTagEl) guideStepTagEl.textContent = s.eyebrow
+    ? `${s.eyebrow} · ${guideIdx + 1}/${GUIDE_SLIDES.length}`
+    : `STEP ${guideIdx + 1} OF ${GUIDE_SLIDES.length}`;
   if (guideTitleEl) guideTitleEl.textContent = s.title;
-  if (guideBodyEl) guideBodyEl.textContent = s.body;
+  if (guideBodyEl) guideBodyEl.textContent = s.body || s.lead || '';
   if (guideTipsEl){
     guideTipsEl.innerHTML = s.tips.map(([k, v])=> `<li><strong>${k}</strong> ${v}</li>`).join('');
   }
@@ -21245,6 +21265,189 @@ addEventListener('keydown', (e) => {
   copyViewLink();
 });
 
+
+/* ================================================================
+   WAVE 7 · THE LIVING SANCTUARY
+   (1) Daily Illumination: date-seeded YYYY-MM-DD highlight from the
+       12 Tree of Life fruits + Guide slide + I shortcut.
+   (2) Celestial Compass & Landmark Whisper: live bearing + nearest
+       Gate / Viaduct / Waterfront Quay tucked cleanly inside #hud.
+   (3) Living Atmosphere Audio: procedural high-altitude shimmer,
+       Crystal Sea resonance, and Sanctuary harmonic swell — strictly
+       gated behind the existing Sound toggle and user-gesture AudioContext.
+   Zero extra triangles, zero draw calls, zero shadow casters, zero new rail buttons.
+================================================================ */
+const WAVE7 = {
+  daily: null,
+  compass: { bearing: 'N', nearest: 'TREE OF LIFE', dist: 0, text: '' },
+  atmo: { ready: false, active: false, sky: 0, sea: 0, sanctuary: 0 },
+};
+
+function getDailyIllumination(){
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  const dateKey = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const list = (typeof fruits !== 'undefined' && fruits.length) ? fruits : [];
+  if (!list.length) return { date: dateKey, idx: 0, id: '', title: '' };
+  const idx = ((y * 372 + m * 31 + d) % list.length + list.length) % list.length;
+  const f = list[idx];
+  const title = (f && f.title) ? f.title : (f && f.id ? String(f.id) : 'Tree of Life');
+  WAVE7.daily = { date: dateKey, idx, id: f ? f.id : '', title };
+  return WAVE7.daily;
+}
+
+function openDailyIllumination(){
+  const d = getDailyIllumination();
+  if (!d || !d.id || typeof openScroll !== 'function') return { ok: false, daily: d };
+  if (typeof closeGuide === 'function' && typeof guideOpen !== 'undefined' && guideOpen) closeGuide();
+  if (typeof started !== 'undefined' && !started && typeof begin === 'function') begin(false);
+  openScroll(d.id, null);
+  if (typeof showToast === 'function') showToast(`Daily Illumination (${d.date}) — ${d.title}`);
+  return { ok: true, daily: d };
+}
+
+{
+  getDailyIllumination();
+  if (typeof GUIDE_SLIDES !== 'undefined' && Array.isArray(GUIDE_SLIDES)){
+    GUIDE_SLIDES.push({
+      eyebrow: 'DAILY ILLUMINATION',
+      title: 'Today\u2019s Living Word',
+      lead: 'Each calendar day illuminates one of the twelve treasures on the Tree of Life, waiting for you whenever you return.',
+      tips: [
+        ['Today\u2019s Selection', 'Press I anytime to open today\u2019s illuminated reading straight from the Tree of Life.'],
+        ['Celestial Compass', 'Look beneath the area caption for your live bearing and distance to the nearest Gate or Quay.'],
+        ['Living Atmosphere', 'Turn Sound on to hear subtle high-altitude breeze, Crystal Sea resonance, and Sanctuary harmony.']
+      ],
+      cta: 'Open Today\u2019s Illumination',
+      action(){ openDailyIllumination(); }
+    });
+  }
+}
+
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyI' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!started || readerOpen || seekOpen || (typeof guideOpen !== 'undefined' && guideOpen)) return;
+  const ae = e.target || document.activeElement;
+  const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+  if (typing) return;
+  e.preventDefault();
+  openDailyIllumination();
+});
+
+{
+  const compassEl = document.getElementById('compassWhisper');
+  const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const landmarks = [{ name: 'TREE OF LIFE', x: 0, z: 0 }];
+  if (typeof TRIBES !== 'undefined' && typeof WALL_R !== 'undefined'){
+    for (let k = 0; k < Math.min(12, TRIBES.length); k++){
+      const a = k * PI / 6;
+      landmarks.push({ name: TRIBES[k] + ' GATE', x: Math.sin(a) * WALL_R, z: Math.cos(a) * WALL_R });
+    }
+  }
+  if (typeof shorePorts !== 'undefined' && Array.isArray(shorePorts)){
+    shorePorts.forEach((p, i) => {
+      const a = p.angle || 0;
+      landmarks.push({ name: (i === 0 ? 'WEST QUAY' : 'EAST QUAY'), x: Math.sin(a) * 730, z: Math.cos(a) * 730 });
+    });
+  }
+  if (typeof OUTER_VIADUCTS !== 'undefined' && Array.isArray(OUTER_VIADUCTS)){
+    OUTER_VIADUCTS.forEach((v) => {
+      const a = v.angle || 0, r = v.offset || 520;
+      landmarks.push({ name: (v.name || 'OUTER VIADUCT').toUpperCase(), x: Math.sin(a) * r, z: Math.cos(a) * r });
+    });
+  }
+
+  let atmoNodes = null;
+  function ensureAtmoAudio(){
+    if (atmoNodes) return atmoNodes;
+    const ctx = (typeof chimeCtx !== 'undefined' && chimeCtx && chimeCtx.state === 'running') ? chimeCtx : null;
+    if (!ctx) return null;
+    try {
+      const master = ctx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(ctx.destination);
+
+      const bufLen = ctx.sampleRate * 2;
+      const nBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      const ch = nBuf.getChannelData(0);
+      let s = 0x51A7E;
+      for (let i = 0; i < bufLen; i++){
+        s = (s * 1664525 + 1013904223) >>> 0;
+        ch[i] = ((s / 4294967296) * 2 - 1) * 0.25;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = nBuf; noise.loop = true;
+      const skyFilter = ctx.createBiquadFilter();
+      skyFilter.type = 'bandpass'; skyFilter.frequency.value = 640; skyFilter.Q.value = 2.4;
+      const skyGain = ctx.createGain(); skyGain.gain.value = 0.0001;
+      noise.connect(skyFilter); skyFilter.connect(skyGain); skyGain.connect(master);
+      noise.start();
+
+      const seaGain = ctx.createGain(); seaGain.gain.value = 0.0001;
+      const seaOsc1 = ctx.createOscillator(); seaOsc1.type = 'sine'; seaOsc1.frequency.value = 146.83;
+      const seaOsc2 = ctx.createOscillator(); seaOsc2.type = 'sine'; seaOsc2.frequency.value = 220.0;
+      seaOsc1.connect(seaGain); seaOsc2.connect(seaGain); seaGain.connect(master);
+      seaOsc1.start(); seaOsc2.start();
+
+      const sancGain = ctx.createGain(); sancGain.gain.value = 0.0001;
+      const sOsc1 = ctx.createOscillator(); sOsc1.type = 'sine'; sOsc1.frequency.value = 261.63;
+      const sOsc2 = ctx.createOscillator(); sOsc2.type = 'sine'; sOsc2.frequency.value = 392.0;
+      sOsc1.connect(sancGain); sOsc2.connect(sancGain); sancGain.connect(master);
+      sOsc1.start(); sOsc2.start();
+
+      atmoNodes = { ctx, master, skyGain, seaGain, sancGain };
+      WAVE7.atmo.ready = true;
+    } catch (e) { atmoNodes = null; }
+    return atmoNodes;
+  }
+
+  let w7NextCheck = 0;
+  tickers.push((t) => {
+    if (t < w7NextCheck) return;
+    w7NextCheck = t + 0.25;
+
+    const px = player.pos.x, py = player.pos.y, pz = player.pos.z;
+    const deg = (((-(player.yaw || 0) * 180 / PI) % 360) + 360) % 360;
+    const bearing = DIRS[Math.round(deg / 45) % 8];
+    let best = landmarks[0], bestD = Infinity;
+    for (let i = 0; i < landmarks.length; i++){
+      const lm = landmarks[i];
+      const d = Math.hypot(px - lm.x, pz - lm.z);
+      if (d < bestD){ bestD = d; best = lm; }
+    }
+    const distM = Math.round(bestD);
+    const flying = (typeof FREEFLY !== 'undefined' && FREEFLY.active);
+    const label = flying
+      ? `${bearing} \u00b7 ${best.name} \u00b7 ${distM}M \u00b7 ALT ${Math.max(0, Math.round(py))}M`
+      : `${bearing} \u00b7 ${best.name} \u00b7 ${distM}M`;
+    WAVE7.compass = { bearing, nearest: best.name, dist: distM, text: label };
+    if (compassEl){
+      const show = (typeof started !== 'undefined' && started) && (typeof FLIGHT === 'undefined' || FLIGHT.mode === 'none');
+      if (compassEl.textContent !== label) compassEl.textContent = label;
+      compassEl.classList.toggle('on', show);
+    }
+
+    const soundOn = (typeof bgmWanted !== 'undefined' && bgmWanted) && !(typeof bgmDucked !== 'undefined' && bgmDucked);
+    WAVE7.atmo.active = soundOn;
+    const nodes = soundOn ? ensureAtmoAudio() : atmoNodes;
+    if (nodes && nodes.ctx && nodes.ctx.state === 'running'){
+      const now = nodes.ctx.currentTime;
+      const rHoriz = Math.hypot(px, pz);
+      const inside = (typeof HALL !== 'undefined' && HALL.inside);
+      const skyAmt = (soundOn && !inside && py > 18) ? Math.min(1, (py - 18) / 36) : 0;
+      const seaAmt = (soundOn && !inside && rHoriz > (WALL_R + 6) && py < 10) ? Math.min(1, (10 - py) / 14) : 0;
+      const sancAmt = (soundOn && inside) ? 1 : 0;
+      WAVE7.atmo.sky = +skyAmt.toFixed(2);
+      WAVE7.atmo.sea = +seaAmt.toFixed(2);
+      WAVE7.atmo.sanctuary = +sancAmt.toFixed(2);
+      nodes.master.gain.setTargetAtTime(soundOn ? 1.0 : 0.0001, now, 0.35);
+      nodes.skyGain.gain.setTargetAtTime(0.0001 + skyAmt * 0.045, now, 0.45);
+      nodes.seaGain.gain.setTargetAtTime(0.0001 + seaAmt * 0.022, now, 0.45);
+      nodes.sancGain.gain.setTargetAtTime(0.0001 + sancAmt * 0.026, now, 0.45);
+    }
+  });
+}
+
 window.__CITY = {
   THREE, scene, camera, player, keys, fruits,
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
@@ -21403,6 +21606,16 @@ window.__CITY = {
     };
   },
   buildViewLink,
+  get wave7(){
+    return {
+      daily: getDailyIllumination(),
+      compass: WAVE7.compass,
+      atmosphere: WAVE7.atmo,
+      newCasters: 0,
+    };
+  },
+  openDailyIllumination,
+
   copyViewLink,
 
   setSkyRealm(id, instant = false){ return setSkyRealm(id, !!instant); },
