@@ -1790,7 +1790,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8b85c256621188c075ecf13189196f9eb62dcde220a566b691cef3479b342b59';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'adeafb76bd2a48639a39572f8566de2d34e2a4a1b004faf3788eb13f14f4e32f';
 
 try {
 
@@ -19646,6 +19646,13 @@ ovEl.addEventListener('click', ()=>{ if (ovEl.classList.contains('paused')) begi
     if (isFinite(px) && isFinite(pz)) player.pos.set(px, groundAt(px, pz) + 1.7, pz);
     const yw = parseFloat(qs.get('yaw'));   if (isFinite(yw)) player.yaw = yw * D2R;
     const pt = parseFloat(qs.get('pitch')); if (isFinite(pt)) player.pitch = Math.max(-1.45, Math.min(1.45, pt));
+    const pyParam = parseFloat(qs.get('y'));
+    if (isFinite(pyParam) && pyParam > -10 && pyParam < 420) player.pos.y = pyParam;
+    if (qs.get('fly') === '1' && typeof setFreeFly === 'function'){
+      setTimeout(() => { setFreeFly(true, { silent: true, keepAirPos: true }); if (isFinite(pyParam)) player.pos.y = pyParam; }, 120);
+    }
+    const rlm = qs.get('realm');
+    if (rlm && typeof setSkyRealm === 'function') setTimeout(() => setSkyRealm(rlm, true), 60);
   }
   if (qs.get('autostart') === '1') begin();
   const sc = qs.get('scroll');
@@ -20969,6 +20976,275 @@ renderer.setAnimationLoop(animate);
 /* ================================================================
    22. DEBUG / TEST HANDLE  (also phase-2 scroll wiring surface)
 ================================================================ */
+
+/* ================================================================
+   WAVE 6 · WINGS OF GLORY & SHAREABLE SANCTUARY
+   (1) Wing-Wake: 48 additive pearl-gold light motes on one InstancedMesh
+       (384 tris, castShadow: false, hidden when walking -> 0 idle draws).
+   (2) Crystal Sea Skim Ripples: 12 expanding concentric golden-pearl rings
+       at y = -11.92 (24 tris, castShadow: false, hidden when high/inland).
+   (3) Shareable Viewpoint Deep-Links: L shortcut + buildViewLink() /
+       copyViewLink() encoding exact 3D pos, yaw, pitch, Sky Realm, and fly.
+================================================================ */
+let wave6WakeMesh = null, wave6RippleMesh = null;
+let wave6WakeActive = 0, wave6RippleActive = 0;
+{
+  const WAKE_N = 48;
+  const wakeGeo = new THREE.OctahedronGeometry(0.16, 0);
+  const wakeMat = new THREE.MeshBasicMaterial({
+    color: 0xffe8b0, transparent: true, opacity: 0.85,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+    toneMapped: false, fog: false,
+  });
+  const wakeMesh = new THREE.InstancedMesh(wakeGeo, wakeMat, WAKE_N);
+  wakeMesh.name = 'WAVE6.wingWake';
+  wakeMesh.castShadow = false;
+  wakeMesh.receiveShadow = false;
+  wakeMesh.frustumCulled = false;
+  wakeMesh.userData.extOnly = true;
+  wakeMesh.renderOrder = 5;
+  wakeMesh.visible = false;
+  wakeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const wakeDummy = new THREE.Object3D();
+  wakeDummy.scale.set(0.0001, 0.0001, 0.0001);
+  wakeDummy.updateMatrix();
+  for (let i = 0; i < WAKE_N; i++) wakeMesh.setMatrixAt(i, wakeDummy.matrix);
+  wakeMesh.instanceMatrix.needsUpdate = true;
+  scene.add(wakeMesh);
+  if (typeof HALL !== 'undefined' && HALL.cull) HALL.cull.push(wakeMesh);
+  wave6WakeMesh = wakeMesh;
+
+  const wakePool = Array.from({ length: WAKE_N }, () => ({
+    x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, age: 9, life: 1.6, spin: 0
+  }));
+  let wakeHead = 0, wakeEmitAcc = 0;
+
+  const RIPPLE_N = 12;
+  const SEA_SURFACE_Y = -11.92;
+  const rippleGeo = new THREE.PlaneGeometry(1, 1);
+  rippleGeo.rotateX(-PI / 2);
+  const rippleLifeArr = new Float32Array(RIPPLE_N);
+  const rippleAttr = new THREE.InstancedBufferAttribute(rippleLifeArr, 1);
+  rippleAttr.setUsage(THREE.DynamicDrawUsage);
+  rippleGeo.setAttribute('aProg', rippleAttr);
+  const rippleMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 1,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+    side: THREE.DoubleSide, toneMapped: false, fog: false,
+  });
+  rippleMat.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'attribute float aProg;\nvarying float vProg;\nvarying vec2 vRipUv;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', `
+        vec3 transformed = vec3(position);
+        vProg = aProg;
+        vRipUv = position.xz * 2.0;
+      `);
+    shader.fragmentShader =
+      'varying float vProg;\nvarying vec2 vRipUv;\n' +
+      shader.fragmentShader.replace('#include <color_fragment>', `
+        #include <color_fragment>
+        float r = length(vRipUv);
+        if (r > 1.0 || vProg <= 0.0 || vProg >= 1.0) discard;
+        float ring1 = smoothstep(0.11, 0.0, abs(r - vProg));
+        float ring2 = smoothstep(0.09, 0.0, abs(r - max(0.0, vProg - 0.24))) * 0.55;
+        float fade = sin(vProg * 3.14159265) * (1.0 - vProg * 0.45);
+        float a = (ring1 + ring2) * fade * 0.72;
+        if (a < 0.006) discard;
+        diffuseColor.rgb = mix(vec3(1.15, 1.08, 0.92), vec3(1.42, 1.02, 0.52), ring1);
+        diffuseColor.a = a;
+      `);
+  };
+  rippleMat.customProgramCacheKey = () => 'wave6-sea-ripples';
+  const rippleMesh = new THREE.InstancedMesh(rippleGeo, rippleMat, RIPPLE_N);
+  rippleMesh.name = 'WAVE6.seaRipples';
+  rippleMesh.castShadow = false;
+  rippleMesh.receiveShadow = false;
+  rippleMesh.frustumCulled = false;
+  rippleMesh.userData.extOnly = true;
+  rippleMesh.renderOrder = 3;
+  rippleMesh.visible = false;
+  rippleMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  for (let i = 0; i < RIPPLE_N; i++) rippleMesh.setMatrixAt(i, wakeDummy.matrix);
+  rippleMesh.instanceMatrix.needsUpdate = true;
+  scene.add(rippleMesh);
+  if (typeof HALL !== 'undefined' && HALL.cull) HALL.cull.push(rippleMesh);
+  wave6RippleMesh = rippleMesh;
+
+  const ripplePool = Array.from({ length: RIPPLE_N }, () => ({
+    x: 0, z: 0, age: 9, life: 2.2, maxR: 12
+  }));
+  let rippleHead = 0, rippleEmitAcc = 0;
+
+  let w6LastT = 0, w6LastX = 0, w6LastY = 0, w6LastZ = 0, w6Seed = 0x6A09E6;
+  function w6Rand(){
+    w6Seed = (w6Seed + 0x6D2B79F5) | 0;
+    let r = Math.imul(w6Seed ^ (w6Seed >>> 15), 1 | w6Seed);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  }
+
+  tickers.push((t) => {
+    const dt = w6LastT ? Math.min(0.08, Math.max(0, t - w6LastT)) : 0.016;
+    w6LastT = t;
+    const px = camera.position.x, py = camera.position.y, pz = camera.position.z;
+    const dx = px - w6LastX, dy = py - w6LastY, dz = pz - w6LastZ;
+    const speed = dt > 0.0001 ? Math.hypot(dx, dy, dz) / dt : 0;
+    w6LastX = px; w6LastY = py; w6LastZ = pz;
+    const inside = (typeof HALL !== 'undefined' && HALL.inside);
+
+    const flying = (typeof FREEFLY !== 'undefined' && FREEFLY.active) || (typeof FLIGHT !== 'undefined' && FLIGHT.mode !== 'none');
+    if (flying && !inside && speed > 1.2){
+      wakeEmitAcc += dt * Math.min(26, 8 + speed * 0.45);
+      while (wakeEmitAcc >= 1){
+        wakeEmitAcc -= 1;
+        const p = wakePool[wakeHead];
+        wakeHead = (wakeHead + 1) % WAKE_N;
+        const yaw = player.yaw || 0;
+        const backX = Math.sin(yaw), backZ = Math.cos(yaw);
+        const sideX = Math.cos(yaw), sideZ = -Math.sin(yaw);
+        const spread = (w6Rand() - 0.5) * 1.9;
+        p.x = px + backX * (1.8 + w6Rand() * 0.9) + sideX * spread;
+        p.y = py - 0.35 + (w6Rand() - 0.5) * 0.7;
+        p.z = pz + backZ * (1.8 + w6Rand() * 0.9) + sideZ * spread;
+        p.vx = (w6Rand() - 0.5) * 0.55;
+        p.vy = 0.25 + w6Rand() * 0.55;
+        p.vz = (w6Rand() - 0.5) * 0.55;
+        p.age = 0;
+        p.life = 1.25 + w6Rand() * 0.75;
+        p.spin = w6Rand() * TAU;
+      }
+    } else {
+      wakeEmitAcc = 0;
+    }
+
+    let aliveWake = 0;
+    for (let i = 0; i < WAKE_N; i++){
+      const p = wakePool[i];
+      if (p.age < p.life){
+        p.age += dt;
+        if (p.age < p.life){
+          p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+          const u = p.age / p.life;
+          const s = Math.sin(u * PI) * (1.15 - u * 0.45);
+          wakeDummy.position.set(p.x, p.y, p.z);
+          wakeDummy.rotation.set(p.spin + p.age * 1.4, p.spin + p.age * 2.1, 0);
+          wakeDummy.scale.set(s, s * 1.35, s);
+          wakeDummy.updateMatrix();
+          wakeMesh.setMatrixAt(i, wakeDummy.matrix);
+          aliveWake++;
+          continue;
+        }
+      }
+      wakeDummy.position.set(0, -999, 0);
+      wakeDummy.scale.set(0.0001, 0.0001, 0.0001);
+      wakeDummy.updateMatrix();
+      wakeMesh.setMatrixAt(i, wakeDummy.matrix);
+    }
+    wave6WakeActive = aliveWake;
+    if (aliveWake > 0) wakeMesh.instanceMatrix.needsUpdate = true;
+    wakeMesh.visible = aliveWake > 0 && !inside;
+
+    const rHoriz = Math.hypot(px, pz);
+    const overSeaLow = !inside && rHoriz > (WALL_R + 6) && rHoriz < 880 && py < 6.5 && py > -12.5;
+    if (overSeaLow && speed > 0.6){
+      rippleEmitAcc += dt * Math.min(5.5, 1.8 + speed * 0.14);
+      while (rippleEmitAcc >= 1){
+        rippleEmitAcc -= 1;
+        const rp = ripplePool[rippleHead];
+        rippleHead = (rippleHead + 1) % RIPPLE_N;
+        rp.x = px + (w6Rand() - 0.5) * 1.4;
+        rp.z = pz + (w6Rand() - 0.5) * 1.4;
+        rp.age = 0;
+        rp.life = 1.9 + w6Rand() * 0.7;
+        rp.maxR = 9.5 + Math.min(8, speed * 0.25);
+      }
+    } else {
+      rippleEmitAcc = 0;
+    }
+
+    let aliveRip = 0;
+    for (let i = 0; i < RIPPLE_N; i++){
+      const rp = ripplePool[i];
+      if (rp.age < rp.life){
+        rp.age += dt;
+        if (rp.age < rp.life){
+          const u = rp.age / rp.life;
+          rippleLifeArr[i] = u;
+          const dia = rp.maxR * 2;
+          wakeDummy.position.set(rp.x, SEA_SURFACE_Y, rp.z);
+          wakeDummy.rotation.set(0, 0, 0);
+          wakeDummy.scale.set(dia, 1, dia);
+          wakeDummy.updateMatrix();
+          rippleMesh.setMatrixAt(i, wakeDummy.matrix);
+          aliveRip++;
+          continue;
+        }
+      }
+      rippleLifeArr[i] = 0;
+    }
+    wave6RippleActive = aliveRip;
+    if (aliveRip > 0){
+      rippleMesh.instanceMatrix.needsUpdate = true;
+      rippleAttr.needsUpdate = true;
+    }
+    rippleMesh.visible = aliveRip > 0 && !inside;
+  });
+}
+
+function buildViewLink(){
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = '';
+  u.searchParams.set('pos', player.pos.x.toFixed(1) + ',' + player.pos.z.toFixed(1));
+  if (typeof FREEFLY !== 'undefined' && FREEFLY.active){
+    u.searchParams.set('y', player.pos.y.toFixed(1));
+    u.searchParams.set('fly', '1');
+  } else if (player.pos.y > 4){
+    u.searchParams.set('y', player.pos.y.toFixed(1));
+  }
+  u.searchParams.set('yaw', (player.yaw / D2R).toFixed(1));
+  u.searchParams.set('pitch', player.pitch.toFixed(3));
+  if (typeof SKY_REALMS !== 'undefined' && typeof SKY_REALM_STATE !== 'undefined' && SKY_REALMS[SKY_REALM_STATE.idx]){
+    u.searchParams.set('realm', SKY_REALMS[SKY_REALM_STATE.idx].key);
+  }
+  u.searchParams.set('autostart', '1');
+  return u.toString();
+}
+async function copyViewLink(){
+  const url = buildViewLink();
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    }
+  } catch (e) { copied = false; }
+  if (!copied){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { copied = false; }
+  }
+  if (typeof showToast === 'function'){
+    showToast(copied ? 'Viewpoint link copied — share this exact vista (L)' : 'Vista link ready in URL bar');
+  }
+  return { ok: true, copied, url };
+}
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyL' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!started || readerOpen || seekOpen || (typeof guideOpen !== 'undefined' && guideOpen)) return;
+  const ae = e.target || document.activeElement;
+  const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+  if (typing) return;
+  e.preventDefault();
+  copyViewLink();
+});
+
 window.__CITY = {
   THREE, scene, camera, player, keys, fruits,
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
@@ -21115,6 +21391,20 @@ window.__CITY = {
   get radianceModes(){ return Object.keys(RADIANCE_PRESETS); },
   get skyRealm(){ const r = SKY_REALMS[SKY_REALM_STATE.idx]; return { idx: SKY_REALM_STATE.idx, key: r.key, name: r.name }; },
   get skyRealms(){ return SKY_REALMS.map((r, i) => ({ idx: i, key: r.key, name: r.name })); },
+  get wave6(){
+    let casters = 0;
+    if (wave6WakeMesh && wave6WakeMesh.castShadow) casters++;
+    if (wave6RippleMesh && wave6RippleMesh.castShadow) casters++;
+    return {
+      wingWake: wave6WakeMesh ? { count: wave6WakeMesh.count, active: wave6WakeActive, visible: wave6WakeMesh.visible, castShadow: wave6WakeMesh.castShadow } : null,
+      seaRipples: wave6RippleMesh ? { count: wave6RippleMesh.count, active: wave6RippleActive, visible: wave6RippleMesh.visible, castShadow: wave6RippleMesh.castShadow } : null,
+      newCasters: casters,
+      viewLink: buildViewLink(),
+    };
+  },
+  buildViewLink,
+  copyViewLink,
+
   setSkyRealm(id, instant = false){ return setSkyRealm(id, !!instant); },
   get freeFly(){ return { active: FREEFLY.active, y: +player.pos.y.toFixed(2) }; },
   setFreeFly(on, opts){ return setFreeFly(!!on, opts); },
