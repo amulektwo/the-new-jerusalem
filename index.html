@@ -328,6 +328,63 @@
     100% { transform:rotateX(88deg); opacity:0; }
   }
   .animate-refurl { animation:refurl .5s ease-in both; transform-origin:top center; }
+
+  /* ---------- WAVE 9 — SCRIPTURE CARD (fruit click overlay) ---------- */
+  #scriptureCard { position:fixed; inset:0; z-index:35; display:flex; align-items:center;
+    justify-content:center; padding:4vh 3vw; }
+  #scriptureCard[hidden] { display:none; }
+  #scriptureCardVeil { position:absolute; inset:0; background:rgba(12,8,2,.82); cursor:pointer; pointer-events:auto; }
+  #scriptureCardPanel { position:relative; width:min(640px, 92vw); max-height:84vh;
+    display:flex; flex-direction:column; perspective:1000px;
+    background:linear-gradient(178deg,#efe5cb 0%,#f3ead3 28%,#f1e7cd 68%,#e9dec1 100%);
+    border-radius:8px; padding:clamp(1rem,2.8vw,2.2rem);
+    box-shadow:0 0 50px rgba(212,175,55,.42), inset 0 0 60px rgba(120,84,20,.1);
+    transform-origin:top center; pointer-events:auto; }
+  #scriptureCardThread { position:absolute; top:0; left:0; right:0; height:3px;
+    border-radius:8px 8px 0 0; overflow:hidden; opacity:0; transition:opacity .3s; }
+  #scriptureCardThread.on { opacity:1; }
+  #scriptureCardThread i { display:block; height:100%; width:0%;
+    background:linear-gradient(90deg,#b8912f,#e2c672); }
+  #scriptureCardHead { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:.6rem; margin-bottom:.4rem;
+    border-bottom:1px solid rgba(184,145,47,.3); }
+  #scriptureCardTheme { font-family:'Cinzel', serif; font-size:.58rem; font-weight:700;
+    letter-spacing:.24em; color:#8a6d2f; text-transform:uppercase;
+    background:rgba(184,145,47,.12); padding:.22rem .7rem; border-radius:999px;
+    border:1px solid rgba(184,145,47,.28); white-space:nowrap; }
+  #scriptureCardClose { width:44px; height:44px; min-width:44px; min-height:44px;
+    border:0; border-radius:50%; background:transparent; color:#5a4718;
+    font-family:'Cinzel', serif; font-size:1.4rem; line-height:1; cursor:pointer;
+    transition:all .2s; display:flex; align-items:center; justify-content:center; }
+  #scriptureCardClose:hover, #scriptureCardClose:focus-visible {
+    background:rgba(184,145,47,.22); color:#1f1506; }
+  #scriptureCardRef { font-family:'Cinzel', serif; color:#8a6d2f; letter-spacing:.18em;
+    font-size:.62rem; text-align:center; margin:.3rem 0 .6rem; }
+  #scriptureCardBody { font-family:'EB Garamond', Georgia, serif; color:#2A1F14;
+    font-size:1.15rem; line-height:1.85; word-wrap:break-word;
+    overflow-y:auto; flex:1; margin:0; padding-right:.5rem;
+    -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+  #scriptureCardBody .verse { margin:0 0 .75em; line-height:1.85; }
+  #scriptureCardBody .verse .vnum { font-family:'Cinzel', serif; font-size:.7em;
+    font-weight:700; color:#8a6d2f; margin-right:.4em; vertical-align:super; line-height:0; }
+  #scriptureCardFoot { display:flex; gap:.6rem; justify-content:center; align-items:center;
+    margin-top:1rem; padding-top:.6rem; border-top:1px solid rgba(184,145,47,.25); }
+  #scriptureCardFoot button { font-family:'Cinzel', serif; font-size:.6rem;
+    letter-spacing:.22em; text-indent:.22em; color:#5a4718;
+    background:transparent; border:1px solid #b8912f; cursor:pointer;
+    padding:.5rem 1.3rem; border-radius:999px; transition:all .25s; white-space:nowrap;
+    min-height:44px; min-width:44px; }
+  #scriptureCardFoot button:hover, #scriptureCardFoot button:focus-visible {
+    background:#b8912f; color:#fff; }
+  #scriptureCardFoot button:disabled { opacity:.35; cursor:not-allowed; }
+  @media (max-width:520px){
+    #scriptureCardFoot { flex-wrap:wrap; gap:.45rem; }
+    #scriptureCardFoot button { padding:.5rem .9rem; font-size:.54rem;
+      letter-spacing:.12em; text-indent:.12em; flex:1 1 auto; }
+    #scriptureCardBody { font-size:1.05rem; }
+  }
+  .animate-card-unfurl { animation:unfurl 1s ease-out both; transform-origin:top center; }
+  .animate-card-refurl { animation:refurl .4s ease-in both; transform-origin:top center; }
   @keyframes seal-break {
     0%   { transform:scale(1) rotate(0deg); opacity:1; }
     50%  { transform:scale(1.2) rotate(180deg); opacity:.8; }
@@ -1530,6 +1587,24 @@ body.onFreeFly #flyTouchCtl {
 <div id="hud"><span id="area"></span><div id="compassWhisper"></div></div>
 <div id="toast"></div>
 
+<div id="scriptureCard" hidden>
+  <div id="scriptureCardVeil"></div>
+  <div id="scriptureCardPanel">
+    <div id="scriptureCardThread" aria-hidden="true"><i></i></div>
+    <div id="scriptureCardHead">
+      <span id="scriptureCardTheme"></span>
+      <button id="scriptureCardClose" type="button" aria-label="Close scripture card">&times;</button>
+    </div>
+    <div id="scriptureCardRef"></div>
+    <div id="scriptureCardBody"></div>
+    <div id="scriptureCardFoot">
+      <button id="scriptureCardPrev" type="button" aria-label="Previous fruit">‹ Prev</button>
+      <button id="scriptureCardRead" type="button">Read Full Chapter</button>
+      <button id="scriptureCardNext" type="button" aria-label="Next fruit">Next ›</button>
+      <button id="scriptureCardCloseFoot" type="button" aria-label="Close scripture card">Close</button>
+    </div>
+  </div>
+</div>
 <div id="reader" hidden>
   <div id="readerVeil"></div>
   <div id="readerPanel">
@@ -1861,7 +1936,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'b39af5af4776b26721309123976a6d6b54cbf132d836de551e99689b0cb93939';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'41f1513412711b67287a4f6a32df6594642dd735a5340ab1b5beff22b6273509';
 
 try {
 
@@ -1907,6 +1982,38 @@ const FRUIT_TITLES = [
   'Isaiah 53', 'Matthew 5', 'John 1', 'John 3',
   'Romans 8', '1 Corinthians 13', 'Hebrews 11', 'Revelation 21'
 ];
+
+/* WAVE 9 — Curated Scripture passages for each Tree of Life fruit.
+   Each entry maps a fruit index to a specific verse range drawn from the
+   66-book Protestant canon (KJV/WEB). Heavy weight: Isaiah, Daniel,
+   Atonement/Sacrifice, Biblical Zion. No LDS/Kolob/Book of Mormon terms. */
+const FRUIT_SCRIPTURES = [
+  /* 0 — genesis-1 → Isaiah 40:28–31 (The Everlasting Creator) */
+  { theme: 'Isaiah Prophecy', ref: 'Isaiah 40:28–31', chapterId: 'isaiah-40', vStart: 28, vEnd: 31 },
+  /* 1 — psalms-23 → Psalm 48:1–2 (Mount Zion, the City of the Great King) */
+  { theme: 'Mount Zion', ref: 'Psalm 48:1–2', chapterId: 'psalms-48', vStart: 1, vEnd: 2 },
+  /* 2 — psalms-91 → Isaiah 25:8–9 (Death Swallowed Up in Victory) */
+  { theme: 'Isaiah Prophecy', ref: 'Isaiah 25:8–9', chapterId: 'isaiah-25', vStart: 8, vEnd: 9 },
+  /* 3 — proverbs-3 → Isaiah 28:16 (The Sure Foundation Stone in Zion) */
+  { theme: 'Isaiah Prophecy', ref: 'Isaiah 28:16', chapterId: 'isaiah-28', vStart: 16, vEnd: 16 },
+  /* 4 — isaiah-53 → Isaiah 53:4–6 (The Atonement: Wounded for Our Transgressions) */
+  { theme: 'The Atonement', ref: 'Isaiah 53:4–6', chapterId: 'isaiah-53', vStart: 4, vEnd: 6 },
+  /* 5 — matthew-5 → Daniel 7:13–14 (Son of Man Receives Everlasting Dominion) */
+  { theme: 'Daniel Prophecy', ref: 'Daniel 7:13–14', chapterId: 'daniel-7', vStart: 13, vEnd: 14 },
+  /* 6 — john-1 → Isaiah 7:14 (Immanuel: God With Us) */
+  { theme: 'Isaiah Prophecy', ref: 'Isaiah 7:14', chapterId: 'isaiah-7', vStart: 14, vEnd: 14 },
+  /* 7 — john-3 → John 3:16–17 (God So Loved / The Atonement) */
+  { theme: 'The Atonement', ref: 'John 3:16–17', chapterId: 'john-3', vStart: 16, vEnd: 17 },
+  /* 8 — romans-8 → Romans 8:1, 38–39 (No Condemnation / Nothing Separates) */
+  { theme: 'The Atonement', ref: 'Romans 8:1, 38–39', chapterId: 'romans-8', vStart: 1, vEnd: 1, vExtra: [38, 39] },
+  /* 9 — 1-corinthians-13 → 2 Corinthians 5:21 (Made Sin for Us / The Atonement) */
+  { theme: 'The Atonement', ref: '2 Corinthians 5:21', chapterId: '2-corinthians-5', vStart: 21, vEnd: 21 },
+  /* 10 — hebrews-11 → Hebrews 9:12–15 (Eternal Redemption / The Atonement) */
+  { theme: 'The Atonement', ref: 'Hebrews 9:12–15', chapterId: 'hebrews-9', vStart: 12, vEnd: 15 },
+  /* 11 — revelation-21 → Revelation 21:1–5 (New Jerusalem / Mount Zion) */
+  { theme: 'Mount Zion', ref: 'Revelation 21:1–5', chapterId: 'revelation-21', vStart: 1, vEnd: 5 }
+];
+
 /* the twelve gate vaults, chapter for chapter — 1,189 in all */
 const GATE_CHAPTERS = [90, 97, 126, 123, 243, 118, 65, 67, 89, 73, 76, 22];
 const GATE_CHAPTER_TOTAL = GATE_CHAPTERS.reduce((n, c)=> n + c, 0);
@@ -15757,6 +15864,7 @@ addEventListener('keydown', e=>{
     toggleCandle(); return;
   }
   if (e.code==='Escape' && readerOpen){ closeReader(); return; }
+  if (e.code==='Escape' && scriptureCardOpen){ closeScriptureCard(); return; }
   /* "/" or Cmd/Ctrl-K lights the lamp */
   if ((e.code==='Slash' || ((e.metaKey||e.ctrlKey) && e.code==='KeyK'))
       && started && !paused && !readerOpen){
@@ -15876,13 +15984,18 @@ function scanScrollTarget(ndcX, ndcY){
 }
 function tryFruitTap(cx, cy, useCenter = (document.pointerLockElement === canvasEl)){
   if (FLIGHT.mode !== 'none'){ flightTap(); return false; }   /* a tap in the air stills the wing */
-  if (!started || paused || readerOpen || seekOpen) return false;
+  if (!started || paused || readerOpen || seekOpen || scriptureCardOpen) return false;
   const best = useCenter ? scanScrollTarget(0, 0)
     : scanScrollTarget(cx/innerWidth*2 - 1, -(cy/innerHeight)*2 + 1);
   if (!best) return false;
   if (best.kind === 'shelf'){ best.station.turn(best.dir); return true; }
-  if (best.kind === 'fruit') best.rec.flashT = clock.elapsedTime;
-  openScroll(best.id, best.pos.clone());
+  if (best.kind === 'fruit') {
+    best.rec.flashT = clock.elapsedTime;
+    const fruitIdx = fruits.findIndex(f => f.id === best.id);
+    if (fruitIdx >= 0) openScriptureCard(fruitIdx, best.pos.clone());
+  } else {
+    openScroll(best.id, best.pos.clone());
+  }
   return true;
 }
 
@@ -15943,6 +16056,8 @@ const DATA_VERSION = '2026-12-13-nj-v1';
 const HARVEST = { status: 'LOADING', index: null };
 const vaultGroups  = [];   /* the scroll stations: 12 gate vaults + 4 lecterns */
 let readerOpen = false, readerScrollId = null, readerCloseTimer = null;
+/* WAVE 9 — Scripture Card state */
+let scriptureCardOpen = false, scriptureCardFruitIdx = -1, scriptureCardCloseTimer = null;
 const PREFERS_STATIC = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const readerEl    = document.getElementById('reader');
@@ -15954,6 +16069,19 @@ const readerMeta  = document.getElementById('readerMeta');
 const readerTransEl = document.getElementById('readerTrans');
 const readerBody  = document.getElementById('readerBody');
 const readerSeal  = document.getElementById('readerSeal');
+
+/* WAVE 9 — Scripture Card elements */
+const scriptureCardEl      = document.getElementById('scriptureCard');
+const scriptureCardPanel   = document.getElementById('scriptureCardPanel');
+const scriptureCardThread  = document.getElementById('scriptureCardThread');
+const scriptureCardTheme   = document.getElementById('scriptureCardTheme');
+const scriptureCardRef     = document.getElementById('scriptureCardRef');
+const scriptureCardBody    = document.getElementById('scriptureCardBody');
+const scriptureCardPrevBtn = document.getElementById('scriptureCardPrev');
+const scriptureCardNextBtn = document.getElementById('scriptureCardNext');
+const scriptureCardReadBtn = document.getElementById('scriptureCardRead');
+const scriptureCardCloseBtn= document.getElementById('scriptureCardClose');
+const scriptureCardCloseFoot = document.getElementById('scriptureCardCloseFoot');
 
 /* camera glide toward the tapped scroll, and back on close */
 const glide = { active:false, returning:false, t0:0, dur:.9,
@@ -17713,6 +17841,157 @@ function closeReader(){
 document.getElementById('readerClose').addEventListener('click', closeReader);
 document.getElementById('readerVeil').addEventListener('click', closeReader);
 
+/* WAVE 9 — Scripture Card functions */
+function extractVerses(text, vStart, vEnd, vExtra) {
+  if (!text) return '';
+  const lines = text.split('\n');
+  const verses = [];
+  const wanted = new Set();
+  for (let v = vStart; v <= vEnd; v++) wanted.add(v);
+  if (vExtra) vExtra.forEach(v => wanted.add(v));
+  for (const line of lines) {
+    const m = line.match(/^(\d+)\s+(.*)/);
+    if (m && wanted.has(parseInt(m[1], 10))) {
+      verses.push({ num: parseInt(m[1], 10), text: m[2] });
+    }
+  }
+  verses.sort((a,b) => a.num - b.num);
+  return verses.map(v => `<span class="verse"><span class="vnum">${v.num}</span>${v.text}</span>`).join('');
+}
+
+async function loadScriptureCard(fruitIdx) {
+  if (fruitIdx < 0 || fruitIdx >= FRUIT_SCRIPTURES.length) return;
+  const spec = FRUIT_SCRIPTURES[fruitIdx];
+  scriptureCardFruitIdx = fruitIdx;
+  scriptureCardTheme.textContent = spec.theme;
+  scriptureCardRef.textContent = spec.ref;
+  scriptureCardBody.innerHTML = '<div style="text-align:center;color:#8a6d2f;padding:2rem;">LOADING…</div>';
+  
+  try {
+    const res = await fetch(`data/scrolls/${encodeURIComponent(spec.chapterId)}.json?v=${DATA_VERSION}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const doc = await res.json();
+    if (!scriptureCardOpen || scriptureCardFruitIdx !== fruitIdx) return;
+    
+    const translation = localStorage.getItem('nj.translation') || 'kjv';
+    const text = doc[translation] || doc.kjv || '';
+    const html = extractVerses(text, spec.vStart, spec.vEnd, spec.vExtra);
+    scriptureCardBody.innerHTML = html || '<div style="text-align:center;color:#8a6d2f;padding:2rem;">VERSES NOT FOUND</div>';
+    
+    // Update Prev/Next button states
+    scriptureCardPrevBtn.disabled = (fruitIdx === 0);
+    scriptureCardNextBtn.disabled = (fruitIdx === FRUIT_SCRIPTURES.length - 1);
+    
+  } catch (err) {
+    if (!scriptureCardOpen || scriptureCardFruitIdx !== fruitIdx) return;
+    scriptureCardBody.innerHTML = '<div style="text-align:center;color:#8a6d2f;padding:2rem;">FAILED TO LOAD</div>';
+  }
+}
+
+function openScriptureCard(fruitIdx, fromPos) {
+  if (scriptureCardOpen) return;
+  if (PILGRIMAGE.active) stopPilgrimage({ keepPose: true });
+  if (readerOpen) closeReader();
+  if (seekOpen) closeSeek();
+  
+  scriptureCardOpen = true;
+  
+  // Gentle chime on fruit selection (sound-gated)
+  if (typeof playGateChime === 'function') playGateChime();
+  
+  // Release pointer lock
+  if (document.pointerLockElement) document.exitPointerLock();
+  
+  // Glide to fruit position
+  glide.fromYaw = player.yaw; glide.fromPitch = player.pitch;
+  glide.didGlide = !PREFERS_STATIC && !!fromPos;
+  if (glide.didGlide) startGlide(fromPos);
+  
+  scriptureCardPanel.classList.remove('animate-card-unfurl','animate-card-refurl');
+  scriptureCardThread.classList.remove('on');
+  scriptureCardEl.hidden = false;
+  
+  loadScriptureCard(fruitIdx);
+  
+  if (!PREFERS_STATIC) {
+    void scriptureCardPanel.offsetWidth;
+    scriptureCardPanel.classList.add('animate-card-unfurl');
+    setTimeout(() => { if (scriptureCardOpen) scriptureCardThread.classList.add('on'); }, 300);
+  }
+}
+
+function closeScriptureCard() {
+  if (scriptureCardCloseTimer) { clearTimeout(scriptureCardCloseTimer); scriptureCardCloseTimer = null; }
+  if (!scriptureCardOpen) return;
+  scriptureCardOpen = false;
+  
+  const finish = () => {
+    scriptureCardCloseTimer = null;
+    if (scriptureCardOpen) return;
+    scriptureCardEl.hidden = true;
+    scriptureCardPanel.classList.remove('animate-card-refurl');
+  };
+  
+  if (!PREFERS_STATIC) {
+    scriptureCardPanel.classList.remove('animate-card-unfurl');
+    void scriptureCardPanel.offsetWidth;
+    scriptureCardPanel.classList.add('animate-card-refurl');
+    scriptureCardCloseTimer = setTimeout(finish, 450);
+    if (glide.didGlide) {
+      glide.active = true; glide.returning = true; glide.t0 = clock.elapsedTime;
+    } else {
+      player.yaw = glide.fromYaw; player.pitch = glide.fromPitch;
+    }
+  } else {
+    finish();
+    player.yaw = glide.fromYaw; player.pitch = glide.fromPitch;
+  }
+}
+
+function openScriptureCardPrev() {
+  if (!scriptureCardOpen) return;
+  const idx = scriptureCardFruitIdx - 1;
+  if (idx < 0) return;
+  scriptureCardPanel.classList.remove('animate-card-unfurl','animate-card-refurl');
+  scriptureCardThread.classList.remove('on');
+  loadScriptureCard(idx);
+  if (!PREFERS_STATIC) {
+    void scriptureCardPanel.offsetWidth;
+    scriptureCardPanel.classList.add('animate-card-unfurl');
+    setTimeout(() => { if (scriptureCardOpen) scriptureCardThread.classList.add('on'); }, 300);
+  }
+}
+
+function openScriptureCardNext() {
+  if (!scriptureCardOpen) return;
+  const idx = scriptureCardFruitIdx + 1;
+  if (idx >= FRUIT_SCRIPTURES.length) return;
+  scriptureCardPanel.classList.remove('animate-card-unfurl','animate-card-refurl');
+  scriptureCardThread.classList.remove('on');
+  loadScriptureCard(idx);
+  if (!PREFERS_STATIC) {
+    void scriptureCardPanel.offsetWidth;
+    scriptureCardPanel.classList.add('animate-card-unfurl');
+    setTimeout(() => { if (scriptureCardOpen) scriptureCardThread.classList.add('on'); }, 300);
+  }
+}
+
+function openScriptureCardFullChapter() {
+  if (!scriptureCardOpen || scriptureCardFruitIdx < 0) return;
+  const spec = FRUIT_SCRIPTURES[scriptureCardFruitIdx];
+  closeScriptureCard();
+  // Small delay to let card close animation start
+  setTimeout(() => openScroll(spec.chapterId, null), 50);
+}
+
+// Event listeners
+scriptureCardCloseBtn.addEventListener('click', closeScriptureCard);
+scriptureCardCloseFoot.addEventListener('click', closeScriptureCard);
+document.getElementById('scriptureCardVeil').addEventListener('click', closeScriptureCard);
+scriptureCardPrevBtn.addEventListener('click', openScriptureCardPrev);
+scriptureCardNextBtn.addEventListener('click', openScriptureCardNext);
+scriptureCardReadBtn.addEventListener('click', openScriptureCardFullChapter);
+
 /* ---- THE SEARCH LAMP ----
    Keyword search on data/search-index.json ([{ id, t, g, x }]). */
 let seekOpen = false, seekIndex = null, seekLoadState = 'cold', seekLoadPromise = null;
@@ -18912,7 +19191,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal,#scriptureCard';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
@@ -21792,6 +22071,14 @@ addEventListener('keydown', (e)=>{
     closeSkyMap();
   }
 }, { capture:true });
+/* ESC folds the scripture card before it may pause the city */
+addEventListener('keydown', (e)=>{
+  if (scriptureCardOpen && e.code === 'Escape'){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closeScriptureCard();
+  }
+}, { capture:true });
 
 window.__CITY = {
   THREE, scene, camera, player, keys, fruits,
@@ -21969,6 +22256,15 @@ window.__CITY = {
       mapOpen: WAVE8.mapOpen,
       toggleSkyMap,
       newCasters: (wave8BeaconMesh && wave8BeaconMesh.castShadow) ? 1 : 0,
+    };
+  },
+  get wave9(){
+    return {
+      fruitsTotal: fruits.length,
+      fruitsClickable: fruits.filter(f => f.lit).length,
+      scriptureCardOpen: scriptureCardOpen,
+      scriptureCardFruitIdx: scriptureCardFruitIdx,
+      newCasters: 0,
     };
   },
   openSkyMap, closeSkyMap, skyMapGo,
