@@ -331,9 +331,9 @@
 
   /* ---------- WAVE 9 — SCRIPTURE CARD (fruit click overlay) ---------- */
   #scriptureCard { position:fixed; inset:0; z-index:35; display:flex; align-items:center;
-    justify-content:center; padding:4vh 3vw; pointer-events:none; }
+    justify-content:center; padding:4vh 3vw; }
   #scriptureCard[hidden] { display:none; }
-  #scriptureCardVeil { position:absolute; inset:0; background:rgba(12,8,2,.82); cursor:pointer; }
+  #scriptureCardVeil { position:absolute; inset:0; background:rgba(12,8,2,.82); cursor:pointer; pointer-events:auto; }
   #scriptureCardPanel { position:relative; width:min(640px, 92vw); max-height:84vh;
     display:flex; flex-direction:column; perspective:1000px;
     background:linear-gradient(178deg,#efe5cb 0%,#f3ead3 28%,#f1e7cd 68%,#e9dec1 100%);
@@ -372,7 +372,8 @@
   #scriptureCardFoot button { font-family:'Cinzel', serif; font-size:.6rem;
     letter-spacing:.22em; text-indent:.22em; color:#5a4718;
     background:transparent; border:1px solid #b8912f; cursor:pointer;
-    padding:.5rem 1.3rem; border-radius:999px; transition:all .25s; white-space:nowrap; }
+    padding:.5rem 1.3rem; border-radius:999px; transition:all .25s; white-space:nowrap;
+    min-height:44px; min-width:44px; }
   #scriptureCardFoot button:hover, #scriptureCardFoot button:focus-visible {
     background:#b8912f; color:#fff; }
   #scriptureCardFoot button:disabled { opacity:.35; cursor:not-allowed; }
@@ -1586,9 +1587,6 @@ body.onFreeFly #flyTouchCtl {
 <div id="hud"><span id="area"></span><div id="compassWhisper"></div></div>
 <div id="toast"></div>
 
-<div id="reader" hidden>
-  <div id="readerVeil"></div>
-  <div id="readerPanel">
 <div id="scriptureCard" hidden>
   <div id="scriptureCardVeil"></div>
   <div id="scriptureCardPanel">
@@ -1938,7 +1936,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'70e22ca6e5621f69fde8d79a197475d60b34abef99c762e6a3dbaeb0a8e39d73';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'41f1513412711b67287a4f6a32df6594642dd735a5340ab1b5beff22b6273509';
 
 try {
 
@@ -15995,6 +15993,8 @@ function tryFruitTap(cx, cy, useCenter = (document.pointerLockElement === canvas
     best.rec.flashT = clock.elapsedTime;
     const fruitIdx = fruits.findIndex(f => f.id === best.id);
     if (fruitIdx >= 0) openScriptureCard(fruitIdx, best.pos.clone());
+  } else {
+    openScroll(best.id, best.pos.clone());
   }
   return true;
 }
@@ -19191,7 +19191,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal,#scriptureCard';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
