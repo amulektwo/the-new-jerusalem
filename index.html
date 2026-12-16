@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- THE PERIMETER (LOOP 12 Pass D) — Content Security Policy. Locks every
      origin the city may reach: scripts/styles/fonts/images/connections. The
      wide grants are load-bearing, not laziness:
@@ -63,11 +64,11 @@
   #ov .ctl { color:#7a6430; font-size:clamp(.85rem,2.2vw,1.05rem); line-height:1.9;
     letter-spacing:.12em; padding:0 1.2rem; }
   #ov .ctl b { color:var(--ink); letter-spacing:.18em; }
-  #resume { margin-top:2rem; padding:.85rem 3.2rem; font-family:inherit;
+  #resumeBtn { margin-top:2rem; padding:.85rem 3.2rem; font-family:inherit;
     font-size:clamp(.95rem,2.4vw,1.2rem); letter-spacing:.34em; text-indent:.34em;
     color:var(--ink); background:transparent; border:1px solid var(--gold);
     cursor:pointer; transition:all .35s; }
-  #resume:hover { background:var(--gold); color:#fff; box-shadow:0 0 34px rgba(212,175,55,.65); }
+  #resumeBtn:hover { background:var(--gold); color:#fff; box-shadow:0 0 34px rgba(212,175,55,.65); }
   #pausemsg { display:none; }
   #ov.paused #titleblock { display:none; }
   #ov.paused #pausemsg { display:block; }
@@ -978,7 +979,7 @@
 #titleblock .actions {flex-wrap:wrap}
 #titleblock .actions button {white-space:nowrap}
 #titleblock #sceneName {font-family:Cinzel,serif;color:#fff9e9;letter-spacing:normal;text-indent:0}
-#ov:not(.paused) #resume {display:none}
+#ov:not(.paused) #resumeBtn {display:none}
 #ov.hide {visibility:hidden;transition:opacity .8s,visibility 0s .8s}
 #ov.hide #titleblock * {animation:none}
 @media(max-width:390px){#titleblock .actions button{padding:0 10px;gap:6px}#titleblock nav{gap:12px}}
@@ -1892,7 +1893,7 @@ body.onFreeFly #flyTouchCtl {
       <b>LEFT STICK</b> — walk &nbsp;·&nbsp; <b>DRAG</b> — look
     </div>
   </div>
-  <button id="resume">RETURN TO THE CITY</button>
+  <button id="resumeBtn">RETURN TO THE CITY</button>
 </div>
 
 <script type="importmap">
@@ -1936,7 +1937,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'ee80e6e571458fa70db0398d18a5997ed6a5f3c8a0820800e180f05aa2ff85b6';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'1a374670771ee117bcd68933e140829fc3efbbc9fd0644edd9318a5a067c5ed9';
 
 try {
 
@@ -17873,7 +17874,7 @@ async function loadScriptureCard(fruitIdx) {
     const doc = await res.json();
     if (!scriptureCardOpen || scriptureCardFruitIdx !== fruitIdx) return;
     
-    const translation = localStorage.getItem('nj.translation') || 'kjv';
+    const translation = (() => { try { return localStorage.getItem('nj.translation') || 'kjv'; } catch { return 'kjv'; } })();
     const text = doc[translation] || doc.kjv || '';
     const html = extractVerses(text, spec.vStart, spec.vEnd, spec.vExtra);
     scriptureCardBody.innerHTML = html || '<div style="text-align:center;color:#8a6d2f;padding:2rem;">VERSES NOT FOUND</div>';
