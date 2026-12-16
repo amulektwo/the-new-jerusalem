@@ -16,7 +16,7 @@
          jsdelivr — without these the throne/fountain/gate heroes never load.
        • img data:: the favicon. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <meta name="description" content="Explore The New Jerusalem in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 walkable grand bridges, 6 luminous skies, and Wings of Light free flight.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -314,7 +314,9 @@
   #reader.loading #readerMark { display:none; }
   #readerClose, #readerWalk { padding:.55rem 2.2rem; font-family:'Cinzel', serif;
     font-size:.72rem; letter-spacing:.3em; text-indent:.3em; color:#5a4718;
-    background:transparent; border:1px solid #b8912f; cursor:pointer; transition:all .3s; }
+    background:transparent; border:1px solid #b8912f; cursor:pointer; transition:all .3s;
+    min-height:44px; min-width:44px; display:inline-flex; align-items:center;
+    justify-content:center; box-sizing:border-box; }
   #readerWalk { padding:.55rem 1.3rem; font-size:.6rem; opacity:.85; }
   #readerWalk[hidden] { display:none; }
   #readerClose:hover, #readerWalk:hover { background:#b8912f; color:#fff; }
@@ -847,8 +849,8 @@
     gap: 6px;
   }
   #titleblock .tools button, #titleblock footer > button {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   #titleblock footer {
     gap: 11px;
@@ -935,8 +937,10 @@
     gap: 5px;
   }
   #titleblock .close {
-    width: 33px;
-    height: 33px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 @media (max-height: 560px) {
@@ -998,7 +1002,7 @@
 #tourBox .td{color:#eee4ce;font-size:1rem;letter-spacing:.02em}
 #tourBox time{float:right;color:#d8be8b;font:14px Georgia}
 #tourBox button:focus-visible{outline:2px solid #ffda85;outline-offset:-3px}
-#tourClose{float:right;width:42px;height:42px;font-size:24px;color:#efd691;background:none;border:0;cursor:pointer;margin:9px}
+#tourClose{float:right;width:44px;height:44px;min-width:44px;min-height:44px;font-size:24px;color:#efd691;background:none;border:0;cursor:pointer;margin:9px}
 #shorePick{display:flex;border-block:1px solid #ecc67844}
 #shorePick button{flex:1;font:16px Cinzel,serif;color:#ffe4a3;cursor:pointer;padding:12px 0;background:#bc813123;border:none}
 #shorePick button+button{border-left:1px solid #ecc67844;background:#417db338}
@@ -1163,7 +1167,7 @@ canvas { position:fixed; inset:0; width:100vw !important; height:100vh !importan
   letter-spacing:.26em; text-transform:uppercase; color:#7c5a18; }
 #atlasHead .atlasSub { display:block; margin-top:3px; font-family:'EB Garamond',Georgia,serif;
   font-style:italic; font-size:.86rem; letter-spacing:.02em; color:#5a4420; text-transform:none; }
-#atlasClose { width:42px; height:42px; min-width:42px; min-height:42px; border-radius:50%; border:0;
+#atlasClose { width:44px; height:44px; min-width:44px; min-height:44px; border-radius:50%; border:0;
   background:rgba(188,148,66,.18); color:#3a280d; font-size:22px; line-height:1; cursor:pointer;
   touch-action:manipulation; }
 #atlasClose:hover { background:rgba(188,148,66,.34); }
@@ -1352,7 +1356,9 @@ body.postcard-capture #skyMap { display:none !important; }
 /* while the sky-map owns the screen, the street chrome yields it (0px overlap) */
 body.sky-map-open #hud, body.sky-map-open #hudRail, body.sky-map-open #flightCtl,
 body.sky-map-open #flyTouchCtl, body.sky-map-open #skyRealmWrap, body.sky-map-open #tourCap,
-body.sky-map-open #invite { visibility:hidden; }
+body.sky-map-open #invite, body.sky-map-open #pearlMenuBtn, body.sky-map-open #compassWhisper,
+body.sky-map-open #whisper, body.sky-map-open #dot, body.sky-map-open #pilgrimageCaption,
+body.sky-map-open #petal, body.sky-map-open #scriptureCard { visibility:hidden; }
 
 /* ---------- WAVE 2 & 3 · SINGLE PEARL HUD, WINGS OF LIGHT FLIGHT & CITY GUIDE ---------- */
 #hudRail {
@@ -1451,6 +1457,8 @@ body.postcard-capture #seek,
 body.postcard-capture #cityAtlas,
 body.postcard-capture #ov,
 body.postcard-capture #petal,
+body.postcard-capture #compassWhisper,
+body.postcard-capture #scriptureCard,
 body.postcard-capture #voyageShade {
   visibility:hidden !important;
 }
@@ -1580,12 +1588,18 @@ body.onFreeFly #flyTouchCtl {
 }
 .guideNavBtn:hover:not(:disabled) { background:rgba(243,214,137,.4); border-color:rgba(184,142,60,.85); }
 .guideNavBtn:disabled { opacity:.38; cursor:default; }
-#guideDots { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:14px; }
+#guideDots { display:flex; align-items:center; justify-content:center; gap:0; margin-top:14px; }
 .guideDot {
-  width:9px; height:9px; border-radius:50%; padding:0; border:1px solid rgba(164,120,36,.6);
-  background:rgba(212,175,55,.22); cursor:pointer; transition:all .2s ease;
+  position:relative; width:44px; height:44px; min-width:44px; min-height:44px; padding:0;
+  border:0; border-radius:50%; background:transparent; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  touch-action:manipulation; transition:all .2s ease;
 }
-.guideDot.on { width:24px; border-radius:999px; background:linear-gradient(135deg,#f3d689,#c99634); }
+.guideDot::before {
+  content:""; width:9px; height:9px; border-radius:50%; border:1px solid rgba(164,120,36,.6);
+  background:rgba(212,175,55,.22); transition:all .2s ease;
+}
+.guideDot.on::before { width:24px; border-radius:999px; background:linear-gradient(135deg,#f3d689,#c99634); }
 
 </style>
 </head>
@@ -1945,7 +1959,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'cbffb029be8f0a37869b31505e8de1f91d0b8112f30b32388ee38670286abe52';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'408418f6c4a5fe67a0eb171579d59351d73bba01cda581a6ac17e3c5c45d3cd4';
 
 try {
 
@@ -2111,6 +2125,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.95;
 renderer.shadowMap.enabled = SHADOWS;
 document.body.appendChild(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost', (e)=>{ e.preventDefault(); });
 renderer.info.autoReset = false;   /* reset once per frame in animate — else the
                                       composer's last pass masks the real call count */
 
@@ -2154,6 +2169,7 @@ scene.add(sun); scene.add(sun.target);
   envC.mapping = THREE.EquirectangularReflectionMapping;
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromEquirectangular(envC).texture;
+  envC.dispose();
   pm.dispose();
 }
 
@@ -2917,6 +2933,7 @@ function safeMerge(parts){
     return g;
   });
   const merged = mergeGeometries(norm, false);
+  for (const g of norm) g.dispose();
   if (!merged) throw new Error('safeMerge: mergeGeometries returned null');
   merged.computeBoundingSphere();
   return merged;
@@ -15861,6 +15878,12 @@ addEventListener('keydown', e=>{
     if (e.code==='Escape'){ e.preventDefault(); closeSeek(); }
     return;
   }
+  /* Cmd/Ctrl-K lights the lamp (modifier shortcut, above the single-key guard) */
+  if ((e.metaKey||e.ctrlKey) && e.code==='KeyK' && !e.altKey && started && !paused && !readerOpen){
+    e.preventDefault(); openSeek(); return;
+  }
+  /* browser/OS modifier combos are never single-key city shortcuts ([BUG-M2]) */
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   keys[e.code]=true;
   if (PILGRIMAGE.active && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
       e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
@@ -15874,9 +15897,8 @@ addEventListener('keydown', e=>{
   }
   if (e.code==='Escape' && readerOpen){ closeReader(); return; }
   if (e.code==='Escape' && scriptureCardOpen){ closeScriptureCard(); return; }
-  /* "/" or Cmd/Ctrl-K lights the lamp */
-  if ((e.code==='Slash' || ((e.metaKey||e.ctrlKey) && e.code==='KeyK'))
-      && started && !paused && !readerOpen){
+  /* "/" lights the lamp (Cmd/Ctrl-K handled above) */
+  if (e.code==='Slash' && started && !paused && !readerOpen){
     e.preventDefault(); openSeek(); return;
   }
   /* ESC must still pause when pointer lock was denied or lost (drag-look mode) */
@@ -15895,7 +15917,8 @@ document.addEventListener('pointerlockchange', ()=>{
      open is expected — they own the screen; so is losing it aloft — the wing
      frees the cursor for its chips (C-3 compass + Loop 20 tour, unioned) */
   if (!locked && started && !IS_TOUCH && !readerOpen && !seekOpen && !WAYFARE.compassOn &&
-      !PILGRIMAGE.active && !ATLAS.open && document.getElementById('tourPanel').hidden &&
+      !PILGRIMAGE.active && !ATLAS.open && gatePanelEl.hidden && !guideOpen && !scriptureCardOpen &&
+      document.getElementById('tourPanel').hidden &&
       document.getElementById('skyMap').hidden && FLIGHT.mode === 'none'){ paused = true; showOverlay(true); }
 });
 addEventListener('mousemove', e=>{
@@ -17133,10 +17156,12 @@ addEventListener('keydown', e=>{
   if (e.code==='Escape' && !tourPanelEl.hidden){ closeTourScroll(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && FLIGHT.mode!=='none' && FLIGHT.next!=='landed'){
     startFlightReturn(); e.stopImmediatePropagation(); return; }
+  /* browser/OS modifier combos are never single-key city shortcuts ([BUG-M2]) */
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.code==='KeyV' && started && !readerOpen && !seekOpen) enterAerial();
   if (e.code==='KeyB' && started && !readerOpen && !seekOpen) toggleAtlas();
   if (e.code==='KeyF' && started && !readerOpen && !seekOpen && !guideOpen){
-    if (typeof toggleFreeFly === 'function') toggleFreeFly();
+    setFreeFly(!FREEFLY.active);
     e.preventDefault(); return;
   }
   if ((e.key==='?' || (e.code==='Slash' && e.shiftKey)) && started && !readerOpen && !seekOpen){
@@ -17659,100 +17684,6 @@ atlasEl.addEventListener('keydown', e=>{
   atlasGo(n.dataset.kind, n.dataset.key, n.dataset.k);
 });
 
-/* ================================================================
-   18.4e  THE 3-RADIANCE PERPETUAL DAYLIGHT SWITCHER
-   Morning Pearl · High Noon · Golden Hour. Every mode is luminous
-   perpetual daylight — no night, no bloom blowout, no red on the
-   Tree. One eased ~1.2 s lerp over preallocated channels: the sun's
-   elevation, azimuth, colour temperature and intensity; the sky /
-   horizon fog warmth and the ambient hemisphere balance; the Crystal
-   Sea's specular tint and the River's gold-shimmer warmth. Zero
-   geometry, zero draw calls, zero per-frame allocations.
-   ================================================================ */
-const R = { EL:0, AZ:1, SUN_R:2, SUN_G:3, SUN_B:4, SUN_I:5,
-            HSKY_R:6, HSKY_G:7, HSKY_B:8, HGRD_R:9, HGRD_G:10, HGRD_B:11, HEM_I:12,
-            FILL_I:13, FOG_R:14, FOG_G:15, FOG_B:16, WARM:17,
-            RIV_R:18, RIV_G:19, RIV_B:20, SEA_R:21, SEA_G:22, SEA_B:23,
-            COVER:24, NACRE:25, RAYLEN:26, SHAFT:27, GLOWARCH:28, GLASS:29, N:30 };
-const _radC = new THREE.Color();
-function radPreset(o){
-  const a = new Array(R.N).fill(1);
-  a[R.EL] = o.el; a[R.AZ] = o.az;
-  _radC.setHSL(o.sunH, o.sunS, o.sunL); a[R.SUN_R] = _radC.r; a[R.SUN_G] = _radC.g; a[R.SUN_B] = _radC.b;
-  a[R.SUN_I] = o.sunI;
-  _radC.setHex(o.hemiSky); a[R.HSKY_R] = _radC.r; a[R.HSKY_G] = _radC.g; a[R.HSKY_B] = _radC.b;
-  _radC.setHex(o.hemiGnd); a[R.HGRD_R] = _radC.r; a[R.HGRD_G] = _radC.g; a[R.HGRD_B] = _radC.b;
-  a[R.HEM_I] = o.hemiI;
-  a[R.FILL_I] = o.fillI;
-  _radC.setHex(o.fog); a[R.FOG_R] = _radC.r; a[R.FOG_G] = _radC.g; a[R.FOG_B] = _radC.b;
-  a[R.WARM] = o.warm;
-  a[R.RIV_R] = o.river[0]; a[R.RIV_G] = o.river[1]; a[R.RIV_B] = o.river[2];
-  a[R.SEA_R] = o.sea[0];   a[R.SEA_G] = o.sea[1];   a[R.SEA_B] = o.sea[2];
-  a[R.COVER] = o.cover; a[R.NACRE] = o.nacre; a[R.RAYLEN] = o.rayLen;
-  a[R.SHAFT] = o.shaft; a[R.GLOWARCH] = o.glowArch; a[R.GLASS] = o.glass;
-  return a;
-}
-const RADIANCE_PRESETS = {
-  /* HIGH NOON — the shipped frame, byte for byte (every factor 1) */
-  noon: radPreset({ el:36, az:232, sunH:.075, sunS:.30, sunL:.78, sunI:1.42,
-    hemiSky:0xfff6e6, hemiGnd:0xffebce, hemiI:1.22, fillI:.145, fog:0xd8bd94,
-    warm:1, river:[1,1,1], sea:[1,1,1], cover:1, nacre:1, rayLen:1, shaft:1, glowArch:1, glass:1 }),
-  /* MORNING PEARL — a lower, paler, pearlescent key; cooler air, cooler water */
-  morning: radPreset({ el:25, az:208, sunH:.112, sunS:.13, sunL:.89, sunI:1.30,
-    hemiSky:0xf2f7ff, hemiGnd:0xfdf3e4, hemiI:1.28, fillI:.20, fog:0xdcdad2,
-    warm:.70, river:[.965,1.012,1.045], sea:[.93,1.0,1.08], cover:.55, nacre:1.15,
-    rayLen:1.18, shaft:1.16, glowArch:1, glass:1 }),
-  /* GOLDEN HOUR — amber gold, never red: the whole city glows, it never dims */
-  golden: radPreset({ el:21, az:254, sunH:.094, sunS:.40, sunL:.77, sunI:1.46,
-    hemiSky:0xfff1d6, hemiGnd:0xffe3b4, hemiI:1.22, fillI:.125, fog:0xe3c290,
-    warm:1.16, river:[1.06,1.012,.92], sea:[1.16,1.02,.82], cover:1.35, nacre:1.3,
-    rayLen:1.32, shaft:1.28, glowArch:1, glass:1 }),
-};
-const RADIANCE = { mode:'noon', t:1, dur:1.2,
-  from:new Array(R.N).fill(0), to:new Array(R.N).fill(0), cur:RADIANCE_PRESETS.noon.slice() };
-const radianceBtns = Array.from(document.querySelectorAll('#radianceToggle [data-radiance]'));
-function syncRadianceButtons(){
-  for (const b of radianceBtns){
-    const on = b.dataset.radiance === RADIANCE.mode;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-}
-function setRadiance(mode, instant){
-  const p = RADIANCE_PRESETS[mode];
-  if (!p) return RADIANCE.mode;
-  if (mode === RADIANCE.mode && RADIANCE.t >= 1){ syncRadianceButtons(); return RADIANCE.mode; }
-  for (let i = 0; i < R.N; i++){ RADIANCE.from[i] = RADIANCE.cur[i]; RADIANCE.to[i] = p[i]; }
-  RADIANCE.mode = mode;
-  RADIANCE.t = instant ? 1 : 0;
-  if (instant) for (let i = 0; i < R.N; i++) RADIANCE.cur[i] = RADIANCE.to[i];
-  syncRadianceButtons();
-  return RADIANCE.mode;
-}
-function stepRadiance(dt){
-  if (RADIANCE.t >= 1) return;
-  RADIANCE.t = Math.min(1, RADIANCE.t + dt / RADIANCE.dur);
-  const u = RADIANCE.t, e = u * u * (3 - 2 * u);
-  const f = RADIANCE.from, to = RADIANCE.to, c = RADIANCE.cur;
-  for (let i = 0; i < R.N; i++) c[i] = f[i] + (to[i] - f[i]) * e;
-}
-function getRadiance(){
-  const c = RADIANCE.cur;
-  return { mode:RADIANCE.mode, progress:+RADIANCE.t.toFixed(3), duration:RADIANCE.dur,
-    elevation:+c[R.EL].toFixed(2), azimuth:+c[R.AZ].toFixed(2),
-    sunIntensity:+c[R.SUN_I].toFixed(3), hemi:+c[R.HEM_I].toFixed(3), fill:+c[R.FILL_I].toFixed(3),
-    warm:+c[R.WARM].toFixed(3), cover:+c[R.COVER].toFixed(3),
-    riverTint:[+c[R.RIV_R].toFixed(3), +c[R.RIV_G].toFixed(3), +c[R.RIV_B].toFixed(3)],
-    seaSpec:[+c[R.SEA_R].toFixed(3), +c[R.SEA_G].toFixed(3), +c[R.SEA_B].toFixed(3)],
-    fog:'#' + scene.fog.color.getHexString(), exposure:renderer.toneMappingExposure };
-}
-document.getElementById('radianceToggle')?.addEventListener('click', e=>{
-  const b = e.target.closest ? e.target.closest('[data-radiance]') : null;
-  if (b) setRadiance(b.dataset.radiance);
-});
-syncRadianceButtons();
-
-
 async function openScroll(id, fromPos){
   if (readerOpen) return;
   if (PILGRIMAGE.active) stopPilgrimage(true);
@@ -17867,7 +17798,7 @@ function extractVerses(text, vStart, vEnd, vExtra) {
     }
   }
   verses.sort((a,b) => a.num - b.num);
-  return verses.map(v => `<span class="verse"><span class="vnum">${v.num}</span>${v.text}</span>`).join('');
+  return verses.map(v => `<span class="verse"><span class="vnum">${v.num}</span>${escHTML(v.text)}</span>`).join('');
 }
 
 async function loadScriptureCard(fruitIdx) {
@@ -19105,6 +19036,7 @@ function buildGateVaults(index){
       walkToLandmark(+b.dataset.tx, +b.dataset.tz);
     });
     addEventListener('keydown', (e)=>{
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.code !== 'KeyN' || !started || readerOpen || seekOpen) return;
       showPetal(!WAYFARE.compassOn);
     });
@@ -19153,7 +19085,7 @@ function buildGateVaults(index){
         const bearing = Math.atan2(-dx, -dz) - player.yaw;
         const R2 = petal.clientWidth/2 - 16;
         const px3 = Math.sin(-bearing)*R2, py3 = -Math.cos(bearing)*R2;
-        return `<button class="pmark" data-tx="${tg.x.toFixed(2)}" data-tz="${tg.z.toFixed(2)}" style="transform:translate(calc(-50% + ${px3.toFixed(0)}px), calc(-50% + ${py3.toFixed(0)}px))">${tg.n}<span class="pdist">${Math.round(dist)}m</span></button>`;
+        return `<button class="pmark" data-tx="${tg.x.toFixed(2)}" data-tz="${tg.z.toFixed(2)}" style="transform:translate(calc(-50% + ${px3.toFixed(0)}px), calc(-50% + ${py3.toFixed(0)}px))">${escHTML(tg.n)}<span class="pdist">${Math.round(dist)}m</span></button>`;
       }).join('');
     });
   }
@@ -19555,10 +19487,10 @@ function openGuide(idx = 0){
   if (!started) begin(false);
   if (readerOpen || seekOpen) return false;
   closeTourScroll(); closeGatePanel(); if (typeof closeAtlas === 'function' && ATLAS.open) closeAtlas();
-  if (document.pointerLockElement) document.exitPointerLock();
   guideIdx = Math.max(0, Math.min(GUIDE_SLIDES.length - 1, idx | 0));
-  renderGuideSlide();
   guideOpen = true;
+  if (document.pointerLockElement) document.exitPointerLock();
+  renderGuideSlide();
   if (guidePanelEl) guidePanelEl.hidden = false;
   if (guideBtnEl) guideBtnEl.classList.add('on');
   return true;
@@ -21182,54 +21114,44 @@ function animate(){
   applyGlide(t);
   applyFlight(t, dt);
   applyPilgrimage(dt);
-  stepRadiance(dt);
   updateAtlasCompass(false);
 
   /* Rev 21:23 / 22:5. The sun does not travel or cast a shadow.
-     Keep the clock for water, clouds, motes and glints.
-     THE RADIANCE breathes the key between Morning Pearl, High Noon and
-     Golden Hour — every one of them luminous perpetual daylight. */
+     Keep the clock for water, clouds, motes and glints. */
   const s = HOUR.fixed ?? .5;
   const h = Math.max(0, s), v = Math.max(0, -s);
   HOUR.h = h; HOUR.v = v;
-  const _rad = RADIANCE.cur;
-  const el = _rad[R.EL] * D2R, az = _rad[R.AZ] * D2R;
+  const el = 36 * D2R, az = 232 * D2R;
   _sd.set(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el));
   skyUni.uSunDir.value.copy(_sd);
   skyUni.uTime.value = t;
   stepSkyRealm(dt);
-  skyUni.uCoverBias.value = SKY_REALM_STATE.idx === 0 ? (.055 * _rad[R.COVER]) : SKY_REALM_STATE.coverBias;
+  skyUni.uCoverBias.value = SKY_REALM_STATE.idx === 0 ? .055 : SKY_REALM_STATE.coverBias;
   skyUni.uVesp.value = 0;
   sun.position.copy(_sd).multiplyScalar(320);
-  sun.intensity = _rad[R.SUN_I];
-  hemi.intensity = _rad[R.HEM_I];
-  skyFill.intensity = _rad[R.FILL_I];
-  if (SKY_REALM_STATE.idx === 0 && RADIANCE.mode !== 'noon'){
-    sun.color.setRGB(_rad[R.SUN_R], _rad[R.SUN_G], _rad[R.SUN_B]);
-    hemi.color.setRGB(_rad[R.HSKY_R], _rad[R.HSKY_G], _rad[R.HSKY_B]);
-    hemi.groundColor.setRGB(_rad[R.HGRD_R], _rad[R.HGRD_G], _rad[R.HGRD_B]);
-    scene.fog.color.setRGB(_rad[R.FOG_R], _rad[R.FOG_G], _rad[R.FOG_B]);
-  }
-  if (SEA_SPEC) SEA_SPEC.value.setRGB(_rad[R.SEA_R], _rad[R.SEA_G], _rad[R.SEA_B]);
+  sun.intensity = 1.42;
+  hemi.intensity = 1.22;
+  skyFill.intensity = .145;
+  if (SEA_SPEC) SEA_SPEC.value.setRGB(1, 1, 1);
 
   const _inSanct = camera.position.x > 41 && camera.position.x < 87 &&
                    camera.position.z > -22 && camera.position.z < 10 && camera.position.y < 18;
   INTZ.z += (((HALL.inside || _inSanct) ? 1 : 0) - INTZ.z) * Math.min(1, dt*2.4);
   gradePass.uniforms.uZone.value = INTZ.z * .64;
-  gradePass.uniforms.uWarm.value = SKY_REALM_STATE.idx === 0 ? (.95 * _rad[R.WARM]) : SKY_REALM_STATE.warm;
-  if (HOUR.rayMat) HOUR.rayMat.uniforms.uLen.value = (.62 - .28*h + .10*v) * _rad[R.RAYLEN];
+  gradePass.uniforms.uWarm.value = SKY_REALM_STATE.idx === 0 ? .95 : SKY_REALM_STATE.warm;
+  if (HOUR.rayMat) HOUR.rayMat.uniforms.uLen.value = (.62 - .28*h + .10*v);
   NACRE.t.value = t;
   RIVER.time.value = t;
-  RIVER.tint.value.setRGB((1 + .05*(1-h) - .05*v) * _rad[R.RIV_R],
-                          (1 + .012*(1-h) + .01*v) * _rad[R.RIV_G],
-                          (1 - .04*(1-h) + .09*v) * _rad[R.RIV_B]);
-  NACRE.amp.value = (.10 + .10*(1 - h) + .08*v) * _rad[R.NACRE];   /* the pearls breathe with the hour */
-  MAT.glowArch.emissiveIntensity = (2.1 + 1.2*v) * _rad[R.GLOWARCH];
-  MAT.districtGlass.emissiveIntensity = (1.42 + .65*v) * _rad[R.GLASS];     /* Phase 9I: calibrated so stained-glass jewel detail & leadwork stay crisp in daylight */
+  RIVER.tint.value.setRGB(1 + .05*(1-h) - .05*v,
+                          1 + .012*(1-h) + .01*v,
+                          1 - .04*(1-h) + .09*v);
+  NACRE.amp.value = (.10 + .10*(1 - h) + .08*v);   /* the pearls breathe with the hour */
+  MAT.glowArch.emissiveIntensity = 2.1 + 1.2*v;
+  MAT.districtGlass.emissiveIntensity = 1.42 + .65*v;     /* Phase 9I: calibrated so stained-glass jewel detail & leadwork stay crisp in daylight */
   if (HOUR.stars){ HOUR.stars.visible = v > .02;
     HOUR.stars.material.opacity = Math.min(.95, v*1.1); }
-  /* SINGLE WRITER of shaft opacity: tier × hour × approach-swell × radiance */
-  const shaftHourF = (TIER === 0 ? .45 : 1) * (1.35 - .62*h) * (1 + .3*v) * APPROACH.f * _rad[R.SHAFT];
+  /* SINGLE WRITER of shaft opacity: tier × hour × approach-swell */
+  const shaftHourF = (TIER === 0 ? .45 : 1) * (1.35 - .62*h) * (1 + .3*v) * APPROACH.f;
   for (const m of TR.shafts) m.uniforms.uOp.value = m.userData.baseOp * shaftHourF * (m.userData.walkBoost || 1);
 
   /* LOOP 7 · PASS B — the hall owns its air: exterior atmosphere culls
@@ -22627,9 +22549,6 @@ window.__CITY = {
     total:GATE_CHAPTER_TOTAL, landmarks:ATLAS_MARKS.map(m=>({ key:m.key, name:m.name })),
     lecterns:ATLAS_LECTERNS.map(l=>({ key:l.key, name:l.name, x:l.x, z:l.z })) }; },
   atlasGo,
-  /* THE 3-RADIANCE PERPETUAL DAYLIGHT SWITCHER — verification handles */
-  setRadiance, getRadiance,
-  get radianceModes(){ return Object.keys(RADIANCE_PRESETS); },
   get skyRealm(){ const r = SKY_REALMS[SKY_REALM_STATE.idx]; return { idx: SKY_REALM_STATE.idx, key: r.key, name: r.name }; },
   get skyRealms(){ return SKY_REALMS.map((r, i) => ({ idx: i, key: r.key, name: r.name })); },
   get wave6(){

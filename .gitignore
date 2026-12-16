@@ -27,6 +27,12 @@ venv/
 *.tmp
 *.bak
 
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+
 # Generated scroll conflict copies (macOS/iCloud, older builders)
 # The real dataset has exactly 1,189 files named <book-slug>-<chapter>.json.
 data/scrolls/* [0-9].json
