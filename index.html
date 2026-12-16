@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'87fff2a4869f47759ef4868e588857be12a5d84b9791dfff898df93bd6b86f76';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'7d5f1c51e73ea8a21f8ebeddc08fda950cc025eda03ccae01c27ce7dbaff1338';
 
 try {
 
@@ -15432,18 +15432,18 @@ function grandBridgeY(b, along){
       }
     }
 
-    /* 2. Instanced sweeping arch bays + tapered marble sea columns + twin golden obelisk finials */
+    /* 2. Classical vaulted marble spandrel bays + banded piers + gold archivolts & finials */
     const totalLen = b.r1 - b.r0;
-    const nBays = Math.max(6, Math.round(totalLen / 58));
+    const nBays = Math.max(6, Math.round(totalLen / 48));
     const bayLen = totalLen / nBays;
     for (let j = 0; j < nBays; j++){
       const rA = b.r0 + j * bayLen, rB = rA + bayLen, rM = (rA + rB) * 0.5;
       const yA = grandBridgeY(b, rA), yB = grandBridgeY(b, rB), yM = grandBridgeY(b, rM);
       const pitch = Math.atan2(yB - yA, bayLen);
-      /* Arch crown sits cleanly at yM - 0.82m right beneath the marble roadbed (zero deck clipping) */
-      archXforms.push({ x: sn*rM, y: yM - 13.55, z: cs*rM, ry: ga, pitch, sx: bayLen / 58.0, sy: 1.0, sz: hw / 3.9 });
+      /* Classical marble spandrel vault seated flush at yM - 0.44m beneath roadbed */
+      archXforms.push({ x: sn*rM, y: yM, z: cs*rM, ry: ga, pitch, sx: bayLen / 48.0, sy: 1.0, sz: hw / 3.9 });
       if (j < nBays - 1){
-        const colTop = yB - 0.65, colBot = -15.5, colH = colTop - colBot;
+        const colTop = yB - 0.44, colBot = -15.5, colH = colTop - colBot;
         colXforms.push({ x: sn*rB, y: (colTop + colBot)*0.5, z: cs*rB, ry: ga, h: colH, rad: hw / 3.9 });
         for (const s of [-1, 1]){
           const px = sn*rB + cs*(s*(hw - .18)), pz = cs*rB - sn*(s*(hw - .18));
@@ -15468,14 +15468,43 @@ function grandBridgeY(b, along){
   mBal.name   = 'BRIDGES.balustrades'; mBal.userData.extOnly = true; mBal.frustumCulled = false;
   gbGroup.add(mDeck, mGold, mBal);
 
-  /* Commit 3 InstancedMesh batches (arches, tapered sea columns, golden pier finials) */
+  /* Commit InstancedMesh batches (classical marble spandrel vaults, gold archivolts/diamonds, banded piers, finials) */
   const _bd = new THREE.Object3D();
 
-  const archGeo = new THREE.TorusGeometry(29.0, 1.30, 3, 6, PI);
-  archGeo.rotateY(PI/2);
-  archGeo.scale(1, 0.42, 1); /* graceful elliptical masonry arch rising cleanly beneath roadbed */
+  const archSpan = 48.0, archRx = 21.4, archRy = 6.95, archSpring = -8.40, archTop = -0.44;
+  const archShape = new THREE.Shape();
+  archShape.moveTo(-archSpan / 2, archSpring);
+  archShape.lineTo(-archSpan / 2, archTop);
+  archShape.lineTo( archSpan / 2, archTop);
+  archShape.lineTo( archSpan / 2, archSpring);
+  for (let i = 0; i <= 8; i++){
+    const ang = PI * (i / 8);
+    archShape.lineTo(archRx * Math.cos(ang), archSpring + archRy * Math.sin(ang));
+  }
+  archShape.closePath();
+  const archGeo = new THREE.ExtrudeGeometry(archShape, { depth: 7.44, bevelEnabled: false });
+  archGeo.translate(0, 0, -3.72);
+  archGeo.rotateY(-PI / 2);
   const imArch = new THREE.InstancedMesh(archGeo, MAT.white, archXforms.length);
   imArch.name = 'BRIDGES.arches'; imArch.userData.extOnly = true; imArch.frustumCulled = false;
+
+  const archGoldParts = [];
+  for (const s of [-1, 1]){
+    const rim = new THREE.RingGeometry(1.0, 1.055, 8, 1, 0, PI);
+    rim.scale(archRx, archRy, 1);
+    rim.rotateY(s * PI / 2);
+    rim.translate(s * 3.745, archSpring, 0);
+    archGoldParts.push(rim);
+    const dia = new THREE.OctahedronGeometry(.58);
+    dia.scale(.32, 1.85, .86);
+    dia.translate(s * 3.78, -3.65, archSpan / 2 - 1.15);
+    archGoldParts.push(dia);
+  }
+  archGoldParts.push(new THREE.BoxGeometry(7.66, .34, .88).translate(0, -1.32, 0));
+  const archGoldGeo = safeMerge(archGoldParts);
+  const imArchGold = new THREE.InstancedMesh(archGoldGeo, MAT.goldSt, archXforms.length);
+  imArchGold.name = 'BRIDGES.archGold'; imArchGold.userData.extOnly = true; imArchGold.frustumCulled = false;
+
   for (let i = 0; i < archXforms.length; i++){
     const a = archXforms[i];
     _bd.position.set(a.x, a.y, a.z);
@@ -15483,12 +15512,26 @@ function grandBridgeY(b, along){
     _bd.scale.set(a.sz, a.sy, a.sx);
     _bd.updateMatrix();
     imArch.setMatrixAt(i, _bd.matrix);
+    imArchGold.setMatrixAt(i, _bd.matrix);
   }
   imArch.instanceMatrix.needsUpdate = true;
+  imArchGold.instanceMatrix.needsUpdate = true;
 
-  const colGeo = new THREE.CylinderGeometry(1.30, 1.95, 1.0, 5, 1, true);
+  const colGeo = new THREE.BoxGeometry(7.56, 1.0, 3.30);
   const imCol = new THREE.InstancedMesh(colGeo, MAT.white, colXforms.length);
   imCol.name = 'BRIDGES.columns'; imCol.userData.extOnly = true; imCol.frustumCulled = false;
+
+  const colGoldParts = [];
+  for (const cy of [0.46, -0.05]){
+    const band = new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 1.0, 4, 1, true).rotateY(PI / 4);
+    band.scale(7.74, 0.032, 3.48);
+    band.translate(0, cy, 0);
+    colGoldParts.push(band);
+  }
+  const colGoldGeo = safeMerge(colGoldParts);
+  const imColGold = new THREE.InstancedMesh(colGoldGeo, MAT.goldSt, colXforms.length);
+  imColGold.name = 'BRIDGES.columnGold'; imColGold.userData.extOnly = true; imColGold.frustumCulled = false;
+
   for (let i = 0; i < colXforms.length; i++){
     const c = colXforms[i];
     _bd.position.set(c.x, c.y, c.z);
@@ -15496,8 +15539,10 @@ function grandBridgeY(b, along){
     _bd.scale.set(c.rad, c.h, c.rad);
     _bd.updateMatrix();
     imCol.setMatrixAt(i, _bd.matrix);
+    imColGold.setMatrixAt(i, _bd.matrix);
   }
   imCol.instanceMatrix.needsUpdate = true;
+  imColGold.instanceMatrix.needsUpdate = true;
 
   const postGeo = new THREE.CylinderGeometry(.06, .24, 1.68, 4, 1, false).rotateY(PI/4).translate(0, .84, 0);
   const imPost = new THREE.InstancedMesh(postGeo, MAT.goldSt, postXforms.length);
@@ -15513,7 +15558,7 @@ function grandBridgeY(b, along){
   }
   imPost.instanceMatrix.needsUpdate = true;
 
-  gbGroup.add(imArch, imCol, imPost);
+  gbGroup.add(imArch, imArchGold, imCol, imColGold, imPost);
 
   /* Aerial far-shore continuations for k=4 (East) and k=10 (West):
      At close/mid range (<1005m) both bridges plug flush into their 3D Sister
