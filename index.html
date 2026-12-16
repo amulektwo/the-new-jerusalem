@@ -19,6 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <meta name="description" content="Explore The New Jerusalem in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 walkable grand bridges, 6 luminous skies, and Wings of Light free flight.">
+<link rel="canonical" href="https://newjerusalem.thesphereoflight.org/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -30,10 +31,12 @@
 <meta property="og:image" content="https://newjerusalem.thesphereoflight.org/assets/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The New Jerusalem — golden spires and the pearl gate of the 12-gate holy city">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The New Jerusalem — 3D Bible Experience">
 <meta name="twitter:description" content="Walk the 12-Gate Holy City in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 grand bridges, and Wings of Light free flight.">
 <meta name="twitter:image" content="https://newjerusalem.thesphereoflight.org/assets/og-share.jpg">
+<meta name="twitter:image:alt" content="The New Jerusalem — golden spires and the pearl gate of the 12-gate holy city">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="The New Jerusalem">
@@ -137,7 +140,8 @@
   #flightCtl.show { opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
   #flightCtl button { font-family:'Cinzel',serif; font-size:.66rem; letter-spacing:.22em;
     color:var(--gold); background:rgba(12,8,2,.55); border:1px solid rgba(212,175,55,.45);
-    border-radius:22px; padding:.62rem 1.5rem .55rem; cursor:pointer; transition:all .3s; }
+    border-radius:22px; padding:.62rem 1.5rem .55rem; cursor:pointer; transition:all .3s;
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px; }
   #flightCtl button:hover { border-color:var(--gold); box-shadow:0 0 18px rgba(212,175,55,.35); }
   #flightCtl button.on { background:rgba(212,175,55,.88); color:#1a1206; }
   @media (pointer:coarse){ #flightCtl { bottom:162px; } }
@@ -1963,7 +1967,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'2d01e123b3aa96d3a6517c505e98dcc61e0fe6e0b5af54a7983e541a37ee3612';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'91fb679c11cecc64d8ce1ffb5320ad5aff18cf1810b7d0915400514a93af9fa8';
 
 try {
 
