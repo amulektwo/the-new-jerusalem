@@ -19,9 +19,11 @@ JSON fetched on demand.
 |---|---|
 | Books | **66** |
 | Chapters | **1,189** — 929 Old Testament + 260 New Testament |
-| Translations | **KJV** and **WEB** |
+| Translations | **KJV**, **WEB**, **BSB** and **BBE** — all public domain |
 | KJV verses | **31,102** |
 | WEB verses | **31,098** (five verse numbers are absent in the WEB) |
+| BSB verses | **31,086** (sixteen verse numbers are absent in the BSB) |
+| BBE verses | **31,086** (sixteen verse numbers are absent in the BBE) |
 | Gates | **12** |
 | Featured-fruit chapters | **12** |
 
@@ -65,6 +67,8 @@ data/
   sources/
     kjv.json                 public-domain KJV source (66 books)
     web.json                 public-domain WEB source (66 books)
+    bsb.json                 public-domain BSB source (66 books)
+    bbe.json                 public-domain BBE source (66 books)
   scrolls/
     genesis-1.json           one chapter per file (1,189 files)
     ...
@@ -74,7 +78,7 @@ data/
 
 ### Scroll schema
 
-Every scroll has exactly these twelve keys, in this order:
+Every scroll has exactly these fourteen keys, in this order:
 
 ```json
 {
@@ -89,11 +93,13 @@ Every scroll has exactly these twelve keys, in this order:
   "featuredFruit": true,
   "theme": "The creation of the heavens and the earth in six days",
   "kjv": "1 In the beginning God created the heaven and the earth.\n2 And the earth...",
-  "web": "1 In the beginning, God created the heavens and the earth.\n2 The earth..."
+  "web": "1 In the beginning, God created the heavens and the earth.\n2 The earth...",
+  "bsb": "1 In the beginning God created the heavens and the earth.\n2 Now the earth...",
+  "bbe": "1 At the first God made the heaven and the earth.\n2 And the earth..."
 }
 ```
 
-`kjv` and `web` are verse-numbered chapter text:
+`kjv`, `web`, `bsb` and `bbe` are verse-numbered chapter text:
 
 ```
 1 <verse text>
@@ -109,6 +115,13 @@ Acts 24:7, or Romans 16:25–27. Those verses are omitted rather than renumbered
 so the surrounding verses keep their original numbers. The KJV includes them.
 The reader therefore shows each translation faithfully, including the
 differences in verse numbering.
+
+**BSB and BBE omissions.** The BSB and BBE leave the same sixteen verse
+numbers without text: Matthew 17:21, Matthew 18:11, Matthew 23:14, Mark 7:16,
+Mark 9:44, Mark 9:46, Mark 11:26, Mark 15:28, Luke 17:36, Luke 23:17, John 5:4,
+Acts 8:37, Acts 15:34, Acts 24:7, Acts 28:29, and Romans 16:24. Those verses
+are omitted rather than renumbered, so the surrounding verses keep their
+original numbers.
 
 ### Search index
 
@@ -138,10 +151,10 @@ Node.js 18+ is sufficient; there are no dependencies.
 node tools/build-bible-dataset.mjs
 ```
 
-The builder is deterministic. It reads the two source files, validates the
-66-book / 1,189-chapter canon, removes and regenerates `data/scrolls/`, and
-rewrites `data/search-index.json`. It refuses to write a partial or
-misnumbered canon.
+The builder is deterministic. It reads the four source files (KJV, WEB, BSB,
+BBE), validates the 66-book / 1,189-chapter canon, removes and regenerates
+`data/scrolls/`, and rewrites `data/search-index.json`. It refuses to write a
+partial or misnumbered canon.
 
 ## Verify the canon
 
@@ -187,8 +200,8 @@ Then open <http://localhost:8080/>.
 
 The app is a single `index.html` backed by self-hosted `data/` and `assets/`
 (only Google Fonts and Three.js via jsDelivr are loaded externally). It
-includes a reader with KJV/WEB switching, keyword search, the twelve gate
-vaults, the Tree of Life, and the city walk.
+includes a reader with KJV / WEB / BSB / BBE switching, keyword search, the
+twelve gate vaults, the Tree of Life, and the city walk.
 
 If you edit `index.html`, restamp its build witness and verify it:
 
@@ -208,8 +221,14 @@ node tools/build-witness.mjs verify
 - **WEB** — public-domain World English Bible, parsed from the official
   eBible.org HTML edition (`eng-web_html.zip`). Footnotes, section headings,
   and speaker labels are stripped; verse text and verse numbers are preserved.
+- **BSB** — public-domain Berean Standard Bible (dedicated to the public
+  domain by the Berean Bible Translation Committee, 2023), sourced from the
+  official `https://bereanbible.com/bsb.txt`.
+- **BBE** — public-domain Bible in Basic English, parsed from the official
+  eBible.org HTML edition (`engBBE_html.zip`); verse text and verse numbers
+  are preserved, with the sixteen omitted verse numbers kept as omissions.
 
-Both source files are checked into `data/sources/` so the dataset can be
+All four source files are checked into `data/sources/` so the dataset can be
 rebuilt offline. See `data/sources/README.md` for retrieval details and
 checksums.
 

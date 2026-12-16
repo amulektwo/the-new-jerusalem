@@ -18,21 +18,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="robots" content="index, follow">
-<meta name="description" content="Explore The New Jerusalem in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV &amp; WEB), 12 walkable grand bridges, 6 luminous skies, and Wings of Light free flight.">
+<meta name="description" content="Explore The New Jerusalem in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 walkable grand bridges, 6 luminous skies, and Wings of Light free flight.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The New Jerusalem">
 <meta property="og:title" content="The New Jerusalem — 3D Bible Experience">
-<meta property="og:description" content="Walk the 12-Gate Holy City in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV &amp; WEB), 12 grand bridges, 6 luminous skies, and Wings of Light free flight.">
+<meta property="og:description" content="Walk the 12-Gate Holy City in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 grand bridges, 6 luminous skies, and Wings of Light free flight.">
 <meta property="og:url" content="https://newjerusalem.thesphereoflight.org/">
 <meta property="og:image" content="https://newjerusalem.thesphereoflight.org/assets/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The New Jerusalem — 3D Bible Experience">
-<meta name="twitter:description" content="Walk the 12-Gate Holy City in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV &amp; WEB), 12 grand bridges, and Wings of Light free flight.">
+<meta name="twitter:description" content="Walk the 12-Gate Holy City in 3D: all 66 books and 1,189 chapters of the Christian Bible (KJV, WEB, BSB &amp; BBE), 12 grand bridges, and Wings of Light free flight.">
 <meta name="twitter:image" content="https://newjerusalem.thesphereoflight.org/assets/og-share.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -239,13 +239,19 @@
   #readerTheme:empty { display:none; }
   #readerMeta { font-family:'Cinzel', serif; color:#8a6d2f; letter-spacing:.18em;
     font-size:.62rem; text-align:center; margin-bottom:.75rem; }
-  #readerTrans { display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  #readerTrans { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:3px;
+    max-width:100%; box-sizing:border-box;
     margin:0 auto .95rem; padding:3px; border-radius:999px;
     background:rgba(233,222,193,.72); border:1px solid rgba(184,145,62,.52);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.75); }
   #readerTrans .transBtn { font-family:'Cinzel', serif; font-size:.66rem; font-weight:700;
     letter-spacing:.18em; padding:.38rem 1.05rem; border-radius:999px; border:1px solid transparent;
-    background:transparent; color:#5a4116; cursor:pointer; transition:all .2s ease; }
+    background:transparent; color:#5a4116; cursor:pointer; transition:all .2s ease;
+    min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center;
+    box-sizing:border-box; touch-action:manipulation; }
+  @media (max-width:420px){
+    #readerTrans .transBtn { padding:.38rem .78rem; letter-spacing:.12em; }
+  }
   #readerTrans .transBtn:hover { color:#1f1506; background:rgba(218,180,96,.22); }
   #readerTrans .transBtn.on { background:linear-gradient(135deg,#f3d689,#cfa042); color:#201505;
     border-color:rgba(176,132,42,.62); box-shadow:0 2px 8px rgba(176,132,42,.26), inset 0 1px 0 rgba(255,252,240,.75); }
@@ -1623,6 +1629,8 @@ body.onFreeFly #flyTouchCtl {
     <div id="readerTrans" role="group" aria-label="Bible translation" hidden>
       <button type="button" class="transBtn on" data-trans="kjv" aria-pressed="true">KJV</button>
       <button type="button" class="transBtn" data-trans="web" aria-pressed="false">WEB</button>
+      <button type="button" class="transBtn" data-trans="bsb" aria-pressed="false">BSB</button>
+      <button type="button" class="transBtn" data-trans="bbe" aria-pressed="false">BBE</button>
     </div>
     <div id="readerLoading">OPENING SCRIPTURE…</div>
     <div id="readerBody"></div>
@@ -1937,7 +1945,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'1a374670771ee117bcd68933e140829fc3efbbc9fd0644edd9318a5a067c5ed9';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'cbffb029be8f0a37869b31505e8de1f91d0b8112f30b32388ee38670286abe52';
 
 try {
 
@@ -1986,7 +1994,7 @@ const FRUIT_TITLES = [
 
 /* WAVE 9 — Curated Scripture passages for each Tree of Life fruit.
    Each entry maps a fruit index to a specific verse range drawn from the
-   66-book Protestant canon (KJV/WEB). Heavy weight: Isaiah, Daniel,
+   66-book Protestant canon (KJV/WEB/BSB/BBE). Heavy weight: Isaiah, Daniel,
    Atonement/Sacrifice, Biblical Zion. No LDS/Kolob/Book of Mormon terms. */
 const FRUIT_SCRIPTURES = [
   /* 0 — genesis-1 → Isaiah 40:28–31 (The Everlasting Creator) */
@@ -16050,10 +16058,10 @@ addEventListener('mouseup', e=>{
 /* ================================================================
    18.5  THE SCRIPTURE ARCHIVE — static JSON chapter reader
    data/search-index.json is the shared chapter registry; each chapter
-   body is fetched on demand from data/scrolls/${id}.json with KJV and
-   WEB translations.
+   body is fetched on demand from data/scrolls/${id}.json with KJV, WEB,
+   BSB and BBE translations.
 ================================================================ */
-const DATA_VERSION = '2026-12-13-nj-v1';
+const DATA_VERSION = '2026-12-16-nj-v2';
 const HARVEST = { status: 'LOADING', index: null };
 const vaultGroups  = [];   /* the scroll stations: 12 gate vaults + 4 lecterns */
 let readerOpen = false, readerScrollId = null, readerCloseTimer = null;
@@ -17139,9 +17147,11 @@ addEventListener('keydown', e=>{
     tourPanelEl.hidden ? openTourScroll() : closeTourScroll();
 }, true);
 
-/* THE SCRIPTURE READER — static JSON chapters (KJV & WEB translations). */
+/* THE SCRIPTURE READER — static JSON chapters (KJV / WEB / BSB / BBE translations). */
 const TRANS_KEY = 'nj.translation';
-let readerDoc = null, readerTrans = (()=>{ try { return localStorage.getItem(TRANS_KEY)==='web' ? 'web' : 'kjv'; } catch { return 'kjv'; } })();
+const TRANS_KEYS = ['kjv', 'web', 'bsb', 'bbe'];
+const normTrans = v => TRANS_KEYS.includes(v) ? v : 'kjv';
+let readerDoc = null, readerTrans = (()=>{ try { return normTrans(localStorage.getItem(TRANS_KEY)); } catch { return 'kjv'; } })();
 const SCRIPTURE_RE = /\b((?:[1-3]\s)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation)\s\d+:\d+(?:[-–]\d+)?)/g;
 function dressInline(text){
   let t = escHTML(text);
@@ -17194,7 +17204,7 @@ function renderReaderBody(){
   let activeTrans = readerTrans;
   let content = readerDoc[activeTrans];
   if (!content || (Array.isArray(content) && !content.length)){
-    activeTrans = activeTrans === 'kjv' ? 'web' : 'kjv';
+    activeTrans = TRANS_KEYS.find(t => readerDoc[t] && (!Array.isArray(readerDoc[t]) || readerDoc[t].length)) || 'kjv';
     content = readerDoc[activeTrans] || readerDoc.body || '';
   }
   const verses = parseScriptureVerses(content);
@@ -17235,7 +17245,7 @@ if (readerTransEl){
   readerTransEl.addEventListener('click', e=>{
     const btn = e.target.closest('.transBtn');
     if (!btn) return;
-    const next = btn.dataset.trans === 'web' ? 'web' : 'kjv';
+    const next = normTrans(btn.dataset.trans);
     if (next === readerTrans) return;
     readerTrans = next;
     try { localStorage.setItem(TRANS_KEY, readerTrans); } catch(err){}
@@ -17782,7 +17792,7 @@ async function openScroll(id, fromPos){
     const res = await fetch(`data/scrolls/${encodeURIComponent(id)}.json?v=${DATA_VERSION}`);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const doc = await res.json();
-    if (!doc || (!doc.kjv && !doc.web && !doc.body)) throw new Error('EMPTY CHAPTER');
+    if (!doc || (!doc.kjv && !doc.web && !doc.bsb && !doc.bbe && !doc.body)) throw new Error('EMPTY CHAPTER');
     if (!readerOpen || readerScrollId !== id) return;
     readerDoc = doc;
     readerLabel.textContent = doc.book ? `${String(doc.book).toUpperCase()}${doc.chapter ? ' · CHAPTER ' + doc.chapter : ''}` : 'SCRIPTURE';
@@ -17791,7 +17801,7 @@ async function openScroll(id, fromPos){
     const metaParts = [doc.gate, doc.author, doc.testament].filter(Boolean);
     readerMeta.textContent = metaParts.join(' · ');
     if (readerTransEl){
-      readerTransEl.hidden = !(doc.kjv || doc.web);
+      readerTransEl.hidden = !(doc.kjv || doc.web || doc.bsb || doc.bbe);
       syncTransButtons();
     }
     renderReaderBody();
@@ -17874,8 +17884,9 @@ async function loadScriptureCard(fruitIdx) {
     const doc = await res.json();
     if (!scriptureCardOpen || scriptureCardFruitIdx !== fruitIdx) return;
     
-    const translation = (() => { try { return localStorage.getItem('nj.translation') || 'kjv'; } catch { return 'kjv'; } })();
+    const translation = normTrans(readerTrans);
     const text = doc[translation] || doc.kjv || '';
+    scriptureCardRef.textContent = spec.ref + ' · ' + translation.toUpperCase();
     const html = extractVerses(text, spec.vStart, spec.vEnd, spec.vExtra);
     scriptureCardBody.innerHTML = html || '<div style="text-align:center;color:#8a6d2f;padding:2rem;">VERSES NOT FOUND</div>';
     
@@ -19484,9 +19495,9 @@ const GUIDE_SLIDES = [
   },
   {
     title: 'Tree of Life, Bible Atlas & 1,189 Chapters',
-    body: 'At the heart of the city stands the Tree of Life, bearing twelve luminous white fruits—with the entire 66-book Christian Bible (KJV & WEB) anchored across the Twelve Gates.',
+    body: 'At the heart of the city stands the Tree of Life, bearing twelve luminous white fruits—with the entire 66-book Christian Bible (KJV, WEB, BSB & BBE) anchored across the Twelve Gates.',
     tips: [
-      ['Read Scripture', 'Walk near any glowing white fruit and tap or click it to open the reader with KJV / WEB toggle.'],
+      ['Read Scripture', 'Walk near any glowing white fruit and tap or click it to open the reader with KJV / WEB / BSB / BBE toggle.'],
       ['Atlas ( M ) & Search ( / )', 'Open the 12-Gate Bible Atlas or search all 1,189 chapters by book, chapter, or verse.']
     ],
     cta: 'Go to the Tree of Life',

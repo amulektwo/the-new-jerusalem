@@ -5,9 +5,9 @@
  * Independently verifies the generated 66-book Protestant canon:
  *
  *   - 66 books, 1,189 chapters (929 OT + 260 NT), 12 gates
- *   - 1,189 scroll files, each with exactly the twelve required keys
+ *   - 1,189 scroll files, each with exactly the fourteen required keys
  *   - 1,189 search-index entries with { id, t, g, x }
- *   - verse-numbered KJV and WEB text, no empty chapters
+ *   - verse-numbered KJV, WEB, BSB and BBE text, no empty chapters
  *   - exactly the twelve featured-fruit chapters
  *   - zero prohibited-term leakage in every generated text field
  *
@@ -27,6 +27,8 @@ const SCROLLS_DIR = join(ROOT, 'data/scrolls');
 const SEARCH_INDEX_PATH = join(ROOT, 'data/search-index.json');
 const KJV_PATH = join(ROOT, 'data/sources/kjv.json');
 const WEB_PATH = join(ROOT, 'data/sources/web.json');
+const BSB_PATH = join(ROOT, 'data/sources/bsb.json');
+const BBE_PATH = join(ROOT, 'data/sources/bbe.json');
 
 const EXPECTED = Object.freeze({
   books: 66,
@@ -37,6 +39,12 @@ const EXPECTED = Object.freeze({
   webVerses: 31098,
   webSlots: 31103,
   webOmissions: 5,
+  bsbVerses: 31086,
+  bsbSlots: 31102,
+  bsbOmissions: 16,
+  bbeVerses: 31086,
+  bbeSlots: 31102,
+  bbeOmissions: 16,
   featured: 12,
   gates: 12,
   scrollFiles: 1189,
@@ -77,7 +85,7 @@ const EXPECTED_FEATURED = new Set([
 
 const SCROLL_KEYS = Object.freeze([
   'id', 'title', 'book', 'chapter', 'testament', 'author',
-  'gate', 'gateIndex', 'featuredFruit', 'theme', 'kjv', 'web',
+  'gate', 'gateIndex', 'featuredFruit', 'theme', 'kjv', 'web', 'bsb', 'bbe',
 ]);
 
 const SEARCH_KEYS = Object.freeze(['id', 't', 'g', 'x']);
@@ -92,6 +100,30 @@ const WEB_OMISSIONS = new Map([
   ['acts-8', new Set([37])],
   ['acts-15', new Set([34])],
   ['acts-24', new Set([7])],
+]);
+
+/**
+ * The Berean Standard Bible and Bible in Basic English both omit the same
+ * sixteen verse numbers (the classic Majority/Textus Receptus verses that
+ * modern versions leave without text). They are preserved as omissions, so
+ * surrounding verse numbers keep their original values.
+ */
+const BSB_BBE_OMISSIONS = new Map([
+  ['matthew-17', new Set([21])],
+  ['matthew-18', new Set([11])],
+  ['matthew-23', new Set([14])],
+  ['mark-7', new Set([16])],
+  ['mark-9', new Set([44, 46])],
+  ['mark-11', new Set([26])],
+  ['mark-15', new Set([28])],
+  ['luke-17', new Set([36])],
+  ['luke-23', new Set([17])],
+  ['john-5', new Set([4])],
+  ['acts-8', new Set([37])],
+  ['acts-15', new Set([34])],
+  ['acts-24', new Set([7])],
+  ['acts-28', new Set([29])],
+  ['romans-16', new Set([24])],
 ]);
 
 /**
@@ -274,6 +306,30 @@ function checkWebNumbering(verses, id) {
   }
 }
 
+function checkOmissionNumbering(verses, id, label) {
+  const numbers = new Set(verses.map((verse) => verse.number));
+  const max = verses.length ? verses[verses.length - 1].number : 0;
+  const allowed = BSB_BBE_OMISSIONS.get(id) ?? new Set();
+
+  for (let number = 1; number <= max; number += 1) {
+    if (!numbers.has(number) && !allowed.has(number)) {
+      fail(`${id} ${label}: missing verse ${number}`);
+    }
+    if (numbers.has(number) && allowed.has(number)) {
+      fail(`${id} ${label}: verse ${number} should be omitted`);
+    }
+  }
+
+  for (const number of allowed) {
+    if (numbers.has(number)) {
+      fail(`${id} ${label}: verse ${number} should be omitted`);
+    }
+    if (number > max) {
+      fail(`${id} ${label}: omitted verse ${number} is beyond the chapter's verse count`);
+    }
+  }
+}
+
 function scanText(text, where) {
   const normalized = String(text ?? '').replace(/\s+/g, ' ').trim();
   if (!normalized) return;
@@ -385,11 +441,19 @@ if (sortedFeatured.join('\n') !== sortedExpectedFeatured.join('\n')) {
 
 const kjvSource = readJson(KJV_PATH, 'data/sources/kjv.json');
 const webSource = readJson(WEB_PATH, 'data/sources/web.json');
+const bsbSource = readJson(BSB_PATH, 'data/sources/bsb.json');
+const bbeSource = readJson(BBE_PATH, 'data/sources/bbe.json');
 
 let sourceKjvVerses = 0;
 let sourceWebSlots = 0;
 let sourceWebVerses = 0;
 const sourceWebEmpty = [];
+let sourceBsbSlots = 0;
+let sourceBsbVerses = 0;
+const sourceBsbEmpty = [];
+let sourceBbeSlots = 0;
+let sourceBbeVerses = 0;
+const sourceBbeEmpty = [];
 
 if (kjvSource && webSource) {
   if (!Array.isArray(kjvSource) || kjvSource.length !== EXPECTED.books) {
@@ -479,6 +543,62 @@ if (kjvSource && webSource) {
   }
 }
 
+for (const [label, source, slotsObj, versesObj, emptyArr] of [
+  ['BSB', bsbSource, () => sourceBsbSlots, () => sourceBsbVerses, sourceBsbEmpty],
+  ['BBE', bbeSource, () => sourceBbeSlots, () => sourceBbeVerses, sourceBbeEmpty],
+]) {
+  if (!source) continue;
+  if (!Array.isArray(source) || source.length !== EXPECTED.books) {
+    fail(`${label} source: expected ${EXPECTED.books} books, got ${source.length}`);
+    continue;
+  }
+
+  let slots = 0;
+  let verses = 0;
+  const emptyList = [];
+  for (let index = 0; index < BOOKS.length; index += 1) {
+    const book = BOOKS[index];
+    const srcBook = source[index];
+    if (srcBook?.name !== book.name) {
+      fail(`${label} source: book ${index + 1} is ${srcBook?.name}, expected ${book.name}`);
+      continue;
+    }
+    if (!Array.isArray(srcBook.chapters) || srcBook.chapters.length !== book.chapters) {
+      fail(`${label} source: ${book.name} has ${srcBook.chapters?.length} chapters, expected ${book.chapters}`);
+      continue;
+    }
+    for (let chapterIndex = 0; chapterIndex < book.chapters; chapterIndex += 1) {
+      const chapter = chapterIndex + 1;
+      const versesForChapter = srcBook.chapters[chapterIndex];
+      if (!Array.isArray(versesForChapter) || versesForChapter.length === 0) {
+        fail(`${label} source: ${book.name} ${chapter} is empty`);
+        continue;
+      }
+      for (let verseIndex = 0; verseIndex < versesForChapter.length; verseIndex += 1) {
+        const text = String(versesForChapter[verseIndex] ?? '').trim();
+        slots += 1;
+        if (!text) emptyList.push(`${book.name} ${chapter}:${verseIndex + 1}`);
+        else verses += 1;
+      }
+    }
+  }
+  emptyArr.push(...emptyList);
+  const expectedSlotsKey = label === 'BSB' ? 'bsbSlots' : 'bbeSlots';
+  const expectedVersesKey = label === 'BSB' ? 'bsbVerses' : 'bbeVerses';
+  const expectedEmptyKey = label === 'BSB' ? 'bsbOmissions' : 'bbeOmissions';
+  if (slots !== EXPECTED[expectedSlotsKey]) fail(`${label} source: ${slots} verse slots, expected ${EXPECTED[expectedSlotsKey]}`);
+  if (verses !== EXPECTED[expectedVersesKey]) fail(`${label} source: ${verses} non-empty verses, expected ${EXPECTED[expectedVersesKey]}`);
+  if (emptyList.length !== EXPECTED[expectedEmptyKey]) fail(`${label} source: ${emptyList.length} empty verse slots, expected ${EXPECTED[expectedEmptyKey]}`);
+  const expectedBEmpty = [
+    'Matthew 17:21', 'Matthew 18:11', 'Matthew 23:14', 'Mark 7:16', 'Mark 9:44',
+    'Mark 9:46', 'Mark 11:26', 'Mark 15:28', 'Luke 17:36', 'Luke 23:17',
+    'John 5:4', 'Acts 8:37', 'Acts 15:34', 'Acts 24:7', 'Acts 28:29', 'Romans 16:24',
+  ];
+  if (emptyList.join('|') !== expectedBEmpty.join('|')) {
+    fail(`${label} source: empty verse slots are ${emptyList.join(', ')}`);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 3. Scroll files                                                     */
 /* ------------------------------------------------------------------ */
@@ -518,6 +638,8 @@ let otScrolls = 0;
 let ntScrolls = 0;
 let kjvVerses = 0;
 let webVerses = 0;
+let bsbVerses = 0;
+let bbeVerses = 0;
 let emptyChapters = 0;
 let featuredCount = 0;
 
@@ -593,12 +715,18 @@ for (const id of expectedIds) {
 
   if (typeof doc.kjv !== 'string' || doc.kjv.trim() === '') emptyChapters += 1;
   if (typeof doc.web !== 'string' || doc.web.trim() === '') emptyChapters += 1;
+  if (typeof doc.bsb !== 'string' || doc.bsb.trim() === '') emptyChapters += 1;
+  if (typeof doc.bbe !== 'string' || doc.bbe.trim() === '') emptyChapters += 1;
 
   const kjvChapter = parseVerses(doc.kjv, `${id} kjv`);
   const webChapter = parseVerses(doc.web, `${id} web`);
+  const bsbChapter = parseVerses(doc.bsb, `${id} bsb`);
+  const bbeChapter = parseVerses(doc.bbe, `${id} bbe`);
 
   checkContiguous(kjvChapter, `${id} kjv`);
   checkWebNumbering(webChapter, id);
+  checkOmissionNumbering(bsbChapter, id, 'bsb');
+  checkOmissionNumbering(bbeChapter, id, 'bbe');
 
   const expectedDiff = VERSE_COUNT_DIFF.get(id) ?? 0;
   const actualDiff = webChapter.length - kjvChapter.length;
@@ -606,8 +734,18 @@ for (const id of expectedIds) {
     fail(`${id}: KJV ${kjvChapter.length} verses, WEB ${webChapter.length} (diff ${actualDiff}, expected ${expectedDiff})`);
   }
 
+  const expectedOmitted = BSB_BBE_OMISSIONS.get(id)?.size ?? 0;
+  if (bsbChapter.length !== kjvChapter.length - expectedOmitted) {
+    fail(`${id}: KJV ${kjvChapter.length} verses, BSB ${bsbChapter.length} (expected ${kjvChapter.length - expectedOmitted})`);
+  }
+  if (bbeChapter.length !== kjvChapter.length - expectedOmitted) {
+    fail(`${id}: KJV ${kjvChapter.length} verses, BBE ${bbeChapter.length} (expected ${kjvChapter.length - expectedOmitted})`);
+  }
+
   kjvVerses += kjvChapter.length;
   webVerses += webChapter.length;
+  bsbVerses += bsbChapter.length;
+  bbeVerses += bbeChapter.length;
   booksSeen.add(book.name);
 
   if (book.testament === 'Old Testament') otScrolls += 1;
@@ -617,6 +755,8 @@ for (const id of expectedIds) {
 
   for (const verse of kjvChapter) scanText(verse.body, `${id} kjv:${verse.number}`);
   for (const verse of webChapter) scanText(verse.body, `${id} web:${verse.number}`);
+  for (const verse of bsbChapter) scanText(verse.body, `${id} bsb:${verse.number}`);
+  for (const verse of bbeChapter) scanText(verse.body, `${id} bbe:${verse.number}`);
   scanText(doc.theme, `${id} theme`);
   scanText(doc.title, `${id} title`);
   scanText(doc.book, `${id} book`);
@@ -637,6 +777,12 @@ if (kjvVerses !== EXPECTED.kjvVerses) {
 }
 if (webVerses !== EXPECTED.webVerses) {
   fail(`scrolls: ${webVerses} WEB verses, expected ${EXPECTED.webVerses}`);
+}
+if (bsbVerses !== EXPECTED.bsbVerses) {
+  fail(`scrolls: ${bsbVerses} BSB verses, expected ${EXPECTED.bsbVerses}`);
+}
+if (bbeVerses !== EXPECTED.bbeVerses) {
+  fail(`scrolls: ${bbeVerses} BBE verses, expected ${EXPECTED.bbeVerses}`);
 }
 if (featuredCount !== EXPECTED.featured) {
   fail(`scrolls: ${featuredCount} featured chapters, expected ${EXPECTED.featured}`);
@@ -770,7 +916,7 @@ console.log('THE NEW JERUSALEM — BIBLE PURITY GUARD');
 console.log('='.repeat(58));
 console.log(`Canon:        ${booksSeen.size} books · ${otScrolls + ntScrolls} chapters (${otScrolls} OT + ${ntScrolls} NT)`);
 console.log(`Scrolls:      ${scrollFiles.length} files · ${scrollById.size} unique ids`);
-console.log(`Verses:       KJV ${kjvVerses.toLocaleString('en-US')} · WEB ${webVerses.toLocaleString('en-US')}`);
+console.log(`Verses:       KJV ${kjvVerses.toLocaleString('en-US')} · WEB ${webVerses.toLocaleString('en-US')} · BSB ${bsbVerses.toLocaleString('en-US')} · BBE ${bbeVerses.toLocaleString('en-US')}`);
 console.log(`Featured:     ${featuredCount} / ${EXPECTED.featured}`);
 console.log(`Gates:        ${GATES.length} / ${EXPECTED.gates}`);
 console.log(`Search index: ${searchEntries} entries`);
