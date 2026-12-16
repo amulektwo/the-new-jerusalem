@@ -30,6 +30,8 @@ jobs:
           # publish only runtime assets: drop the unreferenced source JPG textures
           # (og-share.jpg is the social preview image and stays)
           find _site/assets -type f -name '*.jpg' ! -name 'og-share.jpg' -delete
+          # keep the 2k HDR master in git but out of the deploy artifact (Wave 12/13 diet)
+          rm -f _site/assets/hdri/golden_sky_2k.hdr
           cp -R data/scrolls _site/data/scrolls
           cp data/search-index.json _site/data/search-index.json
       - name: Upload Pages artifact
