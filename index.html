@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'7fee67b38304031b95b6881923d9ff9c7f4156248244f3737c53c9f120a90358';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'87fff2a4869f47759ef4868e588857be12a5d84b9791dfff898df93bd6b86f76';
 
 try {
 
@@ -21060,92 +21060,7 @@ function playGateChime(){
   HALL.cull.push(wave5Halos);
 }
 
-{
-  function paintGeo(geo, r, g, b){
-    const src = geo;
-    const g2 = src.index ? src.toNonIndexed() : src;
-    const n = g2.getAttribute('position').count;
-    const col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++){ col[i * 3] = r; col[i * 3 + 1] = g; col[i * 3 + 2] = b; }
-    g2.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    if (g2 !== src) src.dispose();
-    return g2;
-  }
-  const body = paintGeo(new THREE.CylinderGeometry(0.22, 0.28, 0.70, 7), 0.98, 0.95, 0.88);
-  const cap = paintGeo(new THREE.ConeGeometry(0.32, 0.26, 7).translate(0, 0.48, 0), 0.91, 0.72, 0.34);
-  const lip = paintGeo(new THREE.CylinderGeometry(0.30, 0.30, 0.06, 7).translate(0, 0.33, 0), 0.96, 0.80, 0.42);
-  const core = paintGeo(new THREE.SphereGeometry(0.11, 6, 5).translate(0, 0.04, 0), 1.35, 1.22, 0.86);
-  const lanternGeo = mergeGeometries([body, cap, lip, core]);
-  const lanternTime = { value: 0 };
-  const lanternMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    color: 0xffffff,
-    emissive: 0xffe2a4,
-    emissiveIntensity: 1.15,
-    roughness: 0.38,
-    metalness: 0.22,
-    transparent: true,
-    depthWrite: false,
-    toneMapped: true,
-  });
-  lanternMat.customProgramCacheKey = ()=> 'wave5-lantern-rise';
-  lanternMat.onBeforeCompile = (sh)=>{
-    sh.uniforms.uTime = lanternTime;
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying float vFade;')
-      .replace('#include <project_vertex>', `
-        vec4 mvPosition = vec4( transformed, 1.0 );
-        #ifdef USE_INSTANCING
-          mvPosition = instanceMatrix * mvPosition;
-          float phase = fract(instanceMatrix[3][0] * 0.013 + instanceMatrix[3][2] * 0.017);
-          float cycle = fract(uTime * 0.055 + phase);
-          float sway = sin(uTime * 0.65 + phase * 6.2831853) * 0.55;
-          mvPosition.x += sway;
-          mvPosition.y += cycle * 32.0;
-          vFade = smoothstep(0.0, 0.08, cycle) * (1.0 - smoothstep(0.88, 1.0, cycle));
-        #else
-          vFade = 1.0;
-        #endif
-        mvPosition = modelViewMatrix * mvPosition;
-        gl_Position = projectionMatrix * mvPosition;`);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vFade;')
-      .replace('#include <premultiplied_alpha_fragment>',
-        'gl_FragColor.rgb *= vFade;\ngl_FragColor.a *= vFade;\n#include <premultiplied_alpha_fragment>');
-  };
-  wave5Lanterns = new THREE.InstancedMesh(lanternGeo, lanternMat, 240);
-  wave5Lanterns.name = 'WAVE5.lanternsOfPraise';
-  wave5Lanterns.castShadow = false;
-  wave5Lanterns.receiveShadow = false;
-  wave5Lanterns.frustumCulled = false;
-  wave5Lanterns.count = 240;
-  const ld = new THREE.Object3D();
-  let n = 0;
-  for (let p = 0; p < shorePorts.length && n < 240; p++){
-    const port = shorePorts[p];
-    for (const bank of [-1, 1]){
-      const maxAbs = (!port.east && bank < 0) ? 76 : 98;
-      for (let i = 0; i < 60 && n < 240; i++, n++){
-        const col = i % 20;
-        const row = (i / 20) | 0;
-        const lx = bank * (18 + col * ((maxAbs - 22) / 19));
-        const lz = 712.6 + row * 2.2;
-        const [wx, wz] = portWorld(port, lx, lz);
-        ld.position.set(wx, 4.35, wz);
-        ld.rotation.set(0, (n * 0.73) % TAU, 0);
-        const sc = 0.90 + ((n * 17) % 9) * 0.028;
-        ld.scale.setScalar(sc);
-        ld.updateMatrix();
-        wave5Lanterns.setMatrixAt(n, ld.matrix);
-      }
-    }
-  }
-  wave5Lanterns.instanceMatrix.needsUpdate = true;
-  wave5Lanterns.userData.extOnly = true;
-  scene.add(wave5Lanterns);
-  HALL.cull.push(wave5Lanterns);
-  tickers.push((t)=>{ lanternTime.value = t; });
-}
+/* Wave 5 floating sky lanterns removed — Sister City quays remain clean in daylight */
 
 tickers.push((t, dt)=>{
   const px = camera.position.x, py = camera.position.y, pz = camera.position.z;
