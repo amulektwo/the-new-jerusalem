@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'0df3506c03f6221c50ec40e121598d1819a3aa46c63a8159f8002b551e836c98';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'7fee67b38304031b95b6881923d9ff9c7f4156248244f3737c53c9f120a90358';
 
 try {
 
@@ -7831,31 +7831,31 @@ function addBuilding(x,z,ry,big,enter){
      break into spires, domes, and hipped ridges (board-05). Type chosen by
      a COARSE spatial hash so each ~26m zone shares a roof family — variety
      across the city, coherence within a quarter. No rng (layout law). */
-  const roofH = h*.42, roofBase = Math.max(w,dpt)*.74;
+  const roofH = h*.42, roofBase = Math.min(w,dpt)*.52, roofY0 = h + .20;
   const rtype = Math.abs(Math.floor(x/26)*7 + Math.floor(z/26)*13) % 4;
   let apexY;
-  if (rtype === 1){                 /* SPIRE — Phase 10A cathedral stepped octagonal steeple */
+  if (rtype === 1){                 /* SPIRE — Phase 10A cathedral stepped octagonal steeple seated inside cornice */
     const t1 = 1.5, t2 = 1.15;      /* two inward-stepping octagonal tiers (LOOP 14-A) */
-    P.ivory.push(xf(new THREE.CylinderGeometry(roofBase*.72, roofBase*.88, t1, 8, 1, true), x, h+t1/2, z, ry));
-    P.ivory.push(xf(new THREE.CylinderGeometry(roofBase*.52, roofBase*.66, t2, 8, 1, true), x, h+t1+t2/2, z, ry));
+    P.ivory.push(xf(new THREE.CylinderGeometry(roofBase*.72, roofBase*.88, t1, 8, 1, false), x, roofY0+t1/2, z, ry));
+    P.ivory.push(xf(new THREE.CylinderGeometry(roofBase*.52, roofBase*.66, t2, 8, 1, false), x, roofY0+t1+t2/2, z, ry));
     /* Phase 10A: sculpted gold transition collars, pierced crown band & 4 corner spirelet pinnacles */
-    P.gold.push(xf(new THREE.TorusGeometry(roofBase*.70, .09, 5, 8).rotateX(PI/2), x, h+t1, z, ry));
-    P.gold.push(xf(new THREE.CylinderGeometry(roofBase*.51, roofBase*.55, .40, 8, 1, true), x, h+t1+t2+.14, z, ry));
+    P.gold.push(xf(new THREE.TorusGeometry(roofBase*.70, .09, 5, 8).rotateX(PI/2), x, roofY0+t1, z, ry));
+    P.gold.push(xf(new THREE.CylinderGeometry(roofBase*.51, roofBase*.55, .40, 8, 1, true), x, roofY0+t1+t2+.14, z, ry));
     const sH = roofH*2.0, sBase = roofBase*.48;
-    P.ivory.push(xf(new THREE.ConeGeometry(sBase, sH, 8, 1, true), x, h+t1+t2+sH/2, z, ry));
+    P.ivory.push(xf(new THREE.ConeGeometry(sBase, sH, 8, 1, false), x, roofY0+t1+t2+sH/2, z, ry));
     const tilt = Math.atan2(sBase, sH);
     for (let k = 0; k < 4; k++){
       const ba = ry + k*PI/2 + PI/4;
       const sx2 = Math.sin(ba), sz2 = Math.cos(ba);
       /* miniature surrounding corner pinnacle seated on tier-1 shoulder */
       const pr = roofBase*.72;
-      P.gold.push(xf(new THREE.ConeGeometry(.15, 2.3, 5, 1, true), x + sx2*pr, h+t1+1.15, z + sz2*pr));
+      P.gold.push(xf(new THREE.ConeGeometry(.15, 2.3, 5, 1, true), x + sx2*pr, roofY0+t1+1.15, z + sz2*pr));
       /* delicate vertical golden rib climbing the octagonal steeple slope */
       const rib = new THREE.BoxGeometry(.075, Math.hypot(sBase, sH)*.88, .075);
       rib.rotateX(-tilt);
-      P.gold.push(xf(rib, x + sx2*sBase*.52, h+t1+t2+sH*.46, z + sz2*sBase*.52, ba));
+      P.gold.push(xf(rib, x + sx2*sBase*.52, roofY0+t1+t2+sH*.46, z + sz2*sBase*.52, ba));
     }
-    apexY = h + t1 + t2 + sH;
+    apexY = roofY0 + t1 + t2 + sH;
     /* Phase 10A: pierced finial collar + pearl-gold orb + slender needle */
     P.gold.push(xf(new THREE.CylinderGeometry(.22, .26, .34, 6, 1, true), x, apexY+.08, z));
     P.pearl.push(xf(new THREE.SphereGeometry(.17, 6, 5), x, apexY+.32, z));
@@ -7872,15 +7872,22 @@ function addBuilding(x,z,ry,big,enter){
     P.pearl.push(xf(new THREE.SphereGeometry(.17, 6, 5), x, apexY+.62+domeR*.25, z));
     P.gold.push(xf(new THREE.ConeGeometry(.11, 2.2, 6, 1, true), x, apexY+1.65+domeR*.25, z));
     apexY += 1.5;
-  } else if (rtype === 3){          /* HIP — Phase 10F refined ridge with seated pearl finial & slender needle */
-    P.ivory.push(xf(new THREE.ConeGeometry(roofBase, roofH, 4, 1, true), x, h+roofH/2, z, ry+PI/4, 1, 1, 1.75));
-    apexY = h + roofH;
+  } else if (rtype === 3){          /* HIP — Architectural mansard pavilion crown tailored to exact (w,dpt) footprint */
+    const bw = w + .24, bd = dpt + .24, h1 = roofH * .72, h2 = roofH * .28;
+    const hipLower = new THREE.CylinderGeometry(Math.SQRT1_2 * .46, Math.SQRT1_2, 1, 4, 1, false).rotateY(PI/4);
+    P.ivory.push(xf(hipLower, x, roofY0 + h1/2, z, ry, bw, h1, bd));
+    P.gold.push(xf(new THREE.BoxGeometry(bw * .48, .22, bd * .48), x, roofY0 + h1, z, ry));
+    const hipUpper = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, false).rotateY(PI/4);
+    P.ivory.push(xf(hipUpper, x, roofY0 + h1 + h2/2, z, ry, bw * .44, h2, bd * .44));
+    apexY = roofY0 + roofH;
     P.pearl.push(xf(new THREE.SphereGeometry(.16, 6, 5), x, apexY+.06, z));
     P.gold.push(xf(new THREE.ConeGeometry(.11, 2.5, 6, 1, true), x, apexY+1.30, z, ry));
     apexY += 1.4;
-  } else {                          /* PYRAMID — Phase 10F refined square cap with seated pearl finial & slender needle */
-    P.ivory.push(xf(new THREE.ConeGeometry(roofBase, roofH, 4, 1, true), x, h+roofH/2, z, ry+PI/4));
-    apexY = h + roofH;
+  } else {                          /* PYRAMID — Tailored rectangular pyramid seated flush on (w,dpt) cornice */
+    const bw = w + .24, bd = dpt + .24;
+    const pyr = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, false).rotateY(PI/4);
+    P.ivory.push(xf(pyr, x, roofY0 + roofH/2, z, ry, bw, roofH, bd));
+    apexY = roofY0 + roofH;
     P.pearl.push(xf(new THREE.SphereGeometry(.16, 6, 5), x, apexY+.06, z));
     P.gold.push(xf(new THREE.ConeGeometry(.11, 2.5, 6, 1, true), x, apexY+1.30, z, ry));
     apexY += 1.4;
@@ -8122,16 +8129,28 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
      ornament in this city, geometry is not (companion to Law 16). */
   const byHeight = bldRecords.slice().sort((a,b)=> b.h - a.h);
   for (const b of byHeight.slice(0, 36)){
-    /* spirelet cluster ringing the roof apex — bases sunk in the slope,
-       tops proud of it, beneath the apex finial (board-05 crossing towers).
-       The flat parapet corner was a wrong guess: these roofs overhang. */
+    /* spirelet cluster seated cleanly on each building's actual roof family & (w,dpt) footprint */
     const ps = Math.min(1.15, .5 + b.h*.022);
-    const roofH = b.h*.42, coneR = Math.max(b.w, b.dpt)*.74;
-    for (let k = 0; k < 4; k++){
-      const a2 = b.ry + PI/4 + k*PI/2;
-      lacePinnacles.push([ b.x + Math.sin(a2)*coneR*.55,
-                           b.h + roofH*.40,
-                           b.z + Math.cos(a2)*coneR*.55, ps ]);
+    const roofH = b.h*.42;
+    const rtB = Math.abs(Math.floor(b.x/26)*7 + Math.floor(b.z/26)*13) % 4;
+    const cb = Math.cos(b.ry), sb = Math.sin(b.ry);
+    if (rtB === 1){
+      const sr = Math.min(b.w, b.dpt) * .52 * .68;
+      for (let k = 0; k < 4; k++){
+        const a2 = b.ry + PI/4 + k*PI/2;
+        lacePinnacles.push([ b.x + Math.sin(a2)*sr, b.h + 1.70, b.z + Math.cos(a2)*sr, ps ]);
+      }
+    } else if (rtB === 2){
+      const ox = b.w * .5 - .38, oz = b.dpt * .5 - .38;
+      for (const sx2 of [-1, 1]) for (const sz2 of [-1, 1]){
+        lacePinnacles.push([ b.x + cb*sx2*ox + sb*sz2*oz, b.h + .24, b.z - sb*sx2*ox + cb*sz2*oz, ps ]);
+      }
+    } else {
+      const f = rtB === 3 ? .35 : .31;
+      const ox = (b.w + .24) * f, oz = (b.dpt + .24) * f;
+      for (const sx2 of [-1, 1]) for (const sz2 of [-1, 1]){
+        lacePinnacles.push([ b.x + cb*sx2*ox + sb*sz2*oz, b.h + .20 + roofH * .32, b.z - sb*sx2*ox + cb*sz2*oz, ps ]);
+      }
     }
   }
 
@@ -13585,9 +13604,12 @@ laceGold.onBeforeCompile = softenPaving;
     {
       const rt2 = Math.abs(Math.floor(b.x/26)*7 + Math.floor(b.z/26)*13) % 4;
       if (rt2 === 3 || rt2 === 0){
-        const roofH2 = b.h * .42, rb2 = Math.max(b.w, b.dpt) * .74;
-        const band = new THREE.TorusGeometry(rb2 * .53, .085, 5, 10).rotateX(PI/2);   /* weaves: shows on faces, hides at hips */
-        LG2.push(tileUV(xf(band, b.x, b.h + roofH2 * .38, b.z, b.ry + PI/4, 1, 1, rt2 === 3 ? 1.75 : 1), 4));
+        const roofH2 = b.h * .42, y0 = b.h + .20, bw = b.w + .24, bd = b.dpt + .24;
+        const yMid = roofH2 * .38;
+        const sTop = rt2 === 3 ? (1 - .54 * ((yMid + .11) / (roofH2 * .72))) : (1 - (yMid + .11) / roofH2);
+        const sBot = rt2 === 3 ? (1 - .54 * ((yMid - .11) / (roofH2 * .72))) : (1 - (yMid - .11) / roofH2);
+        const band = new THREE.CylinderGeometry(Math.SQRT1_2 * sTop, Math.SQRT1_2 * sBot, .22, 4, 1, true).rotateY(PI/4);
+        LG2.push(tileUV(xf(band, b.x, y0 + yMid, b.z, b.ry, bw + .10, 1, bd + .10), 4));
       }
     }
     /* ===== THE CARVED FACES (2026-08-11 audit) — the mid-band prisms
@@ -14730,7 +14752,7 @@ laceGold.onBeforeCompile = softenPaving;
       const rtype = Math.abs(Math.floor(b.x/26)*7 + Math.floor(b.z/26)*13) % 4;
       if (rtype === 2){
         /* Pearl cupola dome: 4 gilded meridian ribs + drum collar ring */
-        const drumH = 1.3, domeR = Math.min(b.w, b.dpt) * .54;
+        const drumH = 1.45, domeR = Math.min(b.w, b.dpt) * .54;
         const collar = new THREE.TorusGeometry(domeR * 1.04, .09, 5, 16); collar.rotateX(PI/2);
         B[gKey].push(xf(collar, b.x, b.h + drumH, b.z));
         for (let k = 0; k < 4; k++){
@@ -14739,10 +14761,10 @@ laceGold.onBeforeCompile = softenPaving;
           B.goldLeaf.push(xf(rib, b.x, b.h + drumH, b.z));
         }
       } else if (rtype === 1){
-        /* Stepped crystalline spire: gilded octagonal tier collar */
-        const roofBase = Math.max(b.w, b.dpt) * .74;
-        const collar = new THREE.TorusGeometry(roofBase * .73, .08, 5, 12); collar.rotateX(PI/2);
-        B[gKey].push(xf(collar, b.x, b.h + 1.52, b.z));
+        /* Stepped crystalline spire: gilded octagonal tier collar aligned to steeple */
+        const roofBase = Math.min(b.w, b.dpt) * .52;
+        const collar = new THREE.TorusGeometry(roofBase * .73, .08, 5, 8); collar.rotateX(PI/2);
+        B[gKey].push(xf(collar, b.x, b.h + 1.72, b.z, b.ry));
       } else {
         /* Hip / Pyramid: pearl-topped parapet corner medallions */
         for (const cx of [-1, 1]) for (const cz of [-1, 1]){
@@ -19864,6 +19886,8 @@ const GATE_WHISPER_ORD = ['FIRST','SECOND','THIRD','FOURTH','FIFTH','SIXTH',
                           'SEVENTH','EIGHTH','NINTH','TENTH','ELEVENTH','TWELFTH'];
 function showGateWhisper(k, now){
   if (!gateWhisperEl) return;
+  const wEl = document.getElementById('whisper');
+  if (wEl) wEl.classList.remove('show');
   if (gateWhisperNameEl) gateWhisperNameEl.textContent = 'THE GATE OF ' + TRIBES[k];
   if (gateWhisperRefEl) gateWhisperRefEl.textContent = 'THE ' + GATE_WHISPER_ORD[k] + ' PEARL · REVELATION 21:21';
   gateWhisperEl.classList.add('show');
