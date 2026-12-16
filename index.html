@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'adb7552803f4415f252f8b5646ba2eff0ceaedd40f622584196aa0cf4a671903';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'7ed152032f12322e0e9248a92e3981b3d4dc45ff00aadb0486be5ad4fd84ea32';
 
 try {
 
@@ -21545,35 +21545,10 @@ renderer.setAnimationLoop(animate);
 let wave6WakeMesh = null, wave6RippleMesh = null;
 let wave6WakeActive = 0, wave6RippleActive = 0;
 {
-  const WAKE_N = 48;
-  const wakeGeo = new THREE.OctahedronGeometry(0.16, 0);
-  const wakeMat = new THREE.MeshBasicMaterial({
-    color: 0xffe8b0, transparent: true, opacity: 0.85,
-    blending: THREE.AdditiveBlending, depthWrite: false,
-    toneMapped: false, fog: false,
-  });
-  const wakeMesh = new THREE.InstancedMesh(wakeGeo, wakeMat, WAKE_N);
-  wakeMesh.name = 'WAVE6.wingWake';
-  wakeMesh.castShadow = false;
-  wakeMesh.receiveShadow = false;
-  wakeMesh.frustumCulled = false;
-  wakeMesh.userData.extOnly = true;
-  wakeMesh.renderOrder = 5;
-  wakeMesh.visible = false;
-  wakeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  /* Wing-Wake octahedron trail removed for clean aerial sightlines (wave6WakeMesh remains null) */
   const wakeDummy = new THREE.Object3D();
   wakeDummy.scale.set(0.0001, 0.0001, 0.0001);
   wakeDummy.updateMatrix();
-  for (let i = 0; i < WAKE_N; i++) wakeMesh.setMatrixAt(i, wakeDummy.matrix);
-  wakeMesh.instanceMatrix.needsUpdate = true;
-  scene.add(wakeMesh);
-  if (typeof HALL !== 'undefined' && HALL.cull) HALL.cull.push(wakeMesh);
-  wave6WakeMesh = wakeMesh;
-
-  const wakePool = Array.from({ length: WAKE_N }, () => ({
-    x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, age: 9, life: 1.6, spin: 0
-  }));
-  let wakeHead = 0, wakeEmitAcc = 0;
 
   const RIPPLE_N = 12;
   const SEA_SURFACE_Y = -11.92;
@@ -21650,56 +21625,7 @@ let wave6WakeActive = 0, wave6RippleActive = 0;
     const inside = (typeof HALL !== 'undefined' && HALL.inside);
 
     const flying = (typeof FREEFLY !== 'undefined' && FREEFLY.active) || (typeof FLIGHT !== 'undefined' && FLIGHT.mode !== 'none');
-    if (flying && !inside && speed > 1.2){
-      wakeEmitAcc += dt * Math.min(26, 8 + speed * 0.45);
-      while (wakeEmitAcc >= 1){
-        wakeEmitAcc -= 1;
-        const p = wakePool[wakeHead];
-        wakeHead = (wakeHead + 1) % WAKE_N;
-        const yaw = player.yaw || 0;
-        const backX = Math.sin(yaw), backZ = Math.cos(yaw);
-        const sideX = Math.cos(yaw), sideZ = -Math.sin(yaw);
-        const spread = (w6Rand() - 0.5) * 1.9;
-        p.x = px + backX * (1.8 + w6Rand() * 0.9) + sideX * spread;
-        p.y = py - 0.35 + (w6Rand() - 0.5) * 0.7;
-        p.z = pz + backZ * (1.8 + w6Rand() * 0.9) + sideZ * spread;
-        p.vx = (w6Rand() - 0.5) * 0.55;
-        p.vy = 0.25 + w6Rand() * 0.55;
-        p.vz = (w6Rand() - 0.5) * 0.55;
-        p.age = 0;
-        p.life = 1.25 + w6Rand() * 0.75;
-        p.spin = w6Rand() * TAU;
-      }
-    } else {
-      wakeEmitAcc = 0;
-    }
-
-    let aliveWake = 0;
-    for (let i = 0; i < WAKE_N; i++){
-      const p = wakePool[i];
-      if (p.age < p.life){
-        p.age += dt;
-        if (p.age < p.life){
-          p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
-          const u = p.age / p.life;
-          const s = Math.sin(u * PI) * (1.15 - u * 0.45);
-          wakeDummy.position.set(p.x, p.y, p.z);
-          wakeDummy.rotation.set(p.spin + p.age * 1.4, p.spin + p.age * 2.1, 0);
-          wakeDummy.scale.set(s, s * 1.35, s);
-          wakeDummy.updateMatrix();
-          wakeMesh.setMatrixAt(i, wakeDummy.matrix);
-          aliveWake++;
-          continue;
-        }
-      }
-      wakeDummy.position.set(0, -999, 0);
-      wakeDummy.scale.set(0.0001, 0.0001, 0.0001);
-      wakeDummy.updateMatrix();
-      wakeMesh.setMatrixAt(i, wakeDummy.matrix);
-    }
-    wave6WakeActive = aliveWake;
-    if (aliveWake > 0) wakeMesh.instanceMatrix.needsUpdate = true;
-    wakeMesh.visible = aliveWake > 0 && !inside;
+    wave6WakeActive = 0;
 
     const rHoriz = Math.hypot(px, pz);
     const overSeaLow = !inside && rHoriz > (WALL_R + 6) && rHoriz < 880 && py < 6.5 && py > -12.5;
