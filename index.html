@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'7d5f1c51e73ea8a21f8ebeddc08fda950cc025eda03ccae01c27ce7dbaff1338';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'adb7552803f4415f252f8b5646ba2eff0ceaedd40f622584196aa0cf4a671903';
 
 try {
 
@@ -4023,6 +4023,7 @@ let WEST_SACRED_INTERIOR,EAST_SACRED_INTERIOR;
 /* the Crystal Sea's shared specular-tint uniform, lifted to module scope so
    THE RADIANCE (declared after this block) can breathe it */
 let SEA_SPEC = null;
+const SHORE_DROP=4.015;
 const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
 /* XI · The Outer Horizon. Metres relative to the street. The coast and its reflected
    rays share a world cylinder so the horizon tracks the camera in flight. */
@@ -4530,30 +4531,67 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
   // at deck level into open arched walk-through portals so pilgrims stroll
   // straight through every station across the outer kingdoms.
   const spans=[],caps=[];
+  const vArchSpring=-8.40, vArchTop=-0.50, vArchRy=6.85;
   for(const [angle,offset,N] of [[.72,690,34],[3.02,580,40],[4.82,766,28]]){
     const width=2*Math.sqrt(R*R-offset*offset)/N;
-    const height=width*.5;
-    const deckTop=height+3.55;
+    const deckTop=0.0;
+    const vArchRx=width*0.445;
     function bay(pool,geo,x,y,zOff=0){
       const wx = x*Math.cos(angle) + (offset+zOff)*Math.sin(angle);
       const wz = (offset+zOff)*Math.cos(angle) - x*Math.sin(angle);
       pool.push(xf(geo,wx,y,wz,angle));
     }
-    bay(spans,new THREE.BoxGeometry(N*width,3,10),0,height+1);
-    bay(caps,new THREE.BoxGeometry(N*width,1.1,11),0,height+3);
+    /* Flat marble viaduct deck seated at y=0.00 (matches all radial bridges & Sister City quays) */
+    bay(spans,new THREE.BoxGeometry(N*width,1.10,10.6),0,-0.55);
+    /* Twin 24k gold edge cornice bands along both sides of the viaduct deck */
+    for(const sz of [-1,1]) bay(caps,new THREE.BoxGeometry(N*width,0.38,0.35),0,-0.10,sz*5.35);
+    /* Classical extruded marble spandrel vault template for this viaduct's bay width */
+    const vShape=new THREE.Shape();
+    vShape.moveTo(-width*0.5,vArchSpring);
+    vShape.lineTo(-width*0.5,vArchTop);
+    vShape.lineTo( width*0.5,vArchTop);
+    vShape.lineTo( width*0.5,vArchSpring);
+    for(let s=0;s<=8;s++){
+      const ang=PI*(s/8);
+      vShape.lineTo(vArchRx*Math.cos(ang),vArchSpring+vArchRy*Math.sin(ang));
+    }
+    vShape.closePath();
+    const vArchTpl=new THREE.ExtrudeGeometry(vShape,{depth:9.8,bevelEnabled:false});
+    vArchTpl.translate(0,0,-4.9);
     for(let i=0;i<=N;i++){
       const x=(i-N/2)*width;
-      if(i<N)bay(spans,new THREE.TorusGeometry(height,2.4,3,9,PI),x+height,-1);
-      bay(spans,new THREE.CylinderGeometry(2.7,4.4,16,5),x,-6);
-      if(i===N/2 || i===6 || i===N-6){
-        const h=height*(i===N/2?2.1:1.1);
+      if(i<N){
+        /* Classical marble spandrel vault + front/back gold archivolts + gold crown keystone */
+        bay(spans,vArchTpl.clone(),x+width*0.5,0);
+        for(const sz of [-1,1]){
+          const rim=new THREE.RingGeometry(1.0,1.055,8,1,0,PI);
+          rim.scale(vArchRx,vArchRy,1);
+          if(sz<0) rim.rotateY(PI);
+          bay(caps,rim,x+width*0.5,vArchSpring,sz*4.94);
+        }
+        bay(caps,new THREE.BoxGeometry(1.6,0.34,10.1),x+width*0.5,-1.28);
+      }
+      const isPavilion=(i===N/2 || i===6 || i===N-6);
+      if(!isPavilion){
+        /* Massive double-banded rectangular marble pier + twin gold spandrel diamonds */
+        bay(spans,new THREE.BoxGeometry(3.8,15.0,10.2),x,-8.0);
+        bay(caps,new THREE.BoxGeometry(4.15,0.55,10.55),x,-1.55);
+        bay(caps,new THREE.BoxGeometry(4.15,0.55,10.55),x,-8.40);
+        for(const sz of [-1,1]){
+          const dia=new THREE.OctahedronGeometry(0.95,0);
+          dia.scale(0.65,1.25,0.14);
+          bay(caps,dia,x,-4.2,sz*4.98);
+        }
+      }
+      if(isPavilion){
+        const h=(i===N/2?32:16);
         for(const j of [-1,0,1]){
-          const r=j?4:10,z=x+j*14,top=height+h*(j?.67:1);
+          const r=j?4:10,z=x+j*14,top=deckTop+h*(j?.67:1);
           const portalH = j ? 7.6 : 10.2;
           const baseTop = deckTop - 0.55;
-          const baseH = Math.max(4, baseTop + 13);
+          const baseH = Math.max(4, baseTop + 14.5);
           /* Sub-deck foundation pier rising from the Crystal Sea */
-          bay(spans,new THREE.CylinderGeometry(r*0.95,r+2,baseH,8),z,-13 + baseH*0.5);
+          bay(spans,new THREE.CylinderGeometry(r*0.95,r+2,baseH,8),z,-14.5 + baseH*0.5);
           /* Open walk-through portal at roadway level: 4 flanking columns outside the 11m deck */
           const colR = j ? 0.95 : 1.55;
           const dxCol = j ? r*0.55 : r*0.64;
@@ -4583,13 +4621,14 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       }
     }
   }
-  add('viaducts',safeMerge(spans),new THREE.MeshStandardMaterial({color:0xf3dfbc,roughness:.9}));
+  add('viaducts',safeMerge(spans),MAT.white);
   add('cupolas',safeMerge(caps),MAT.goldSt);
   // Lantern galleries at the outer crossings. Wave 4: roadway doorway bays left open for walk-through.
   const galleries=[],finials=[],glass=[];
   for(const a of [3.02,.72]){
     const r=a===3.02?580:690;
-    const top=Math.sqrt(R*R-r*r)/(a===3.02?40:34)*3.1;
+    const top=32.0;
+    const baseY=-3.4;
     function putBay(pool,g,x,y,z=0,rot=0){
       pool.push(xf(g,Math.cos(a)*x+Math.sin(a)*(r+z),y,Math.cos(a)*(r+z)-Math.sin(a)*x,a+rot));
     }
@@ -4614,7 +4653,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     }
     for(const h of [-18,-16,-1,1])putBay(finials,new THREE.CylinderGeometry(12,12,.58,24),0,top+h);
     for(const side of [-1,1]){
-      const y=top/3.1;
+      const y=baseY;
       for(const h of [0,-2.5])putBay(finials,new THREE.BoxGeometry(123,.68,.7),0,y+2.5+h,side*5.1);
       if(side===1)for(const j of [-1,1])for(let n=0;n<8;n++){
         const theta=n*PI/4;
@@ -4623,7 +4662,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       }
     }
     for(const sign of [-1,1])for(let j=0;j<5;j++){
-      const x=sign*(22+j*8),y=top/3.1+3.4;
+      const x=sign*(22+j*8),y=baseY+3.4;
       for(const side of [-4.7,4.7]){
         putBay(galleries,new THREE.CylinderGeometry(.62,.97,8,6),x,y+4,side);
         putBay(finials,new THREE.ConeGeometry(1.1,5,6),x,y+10.5,side);
@@ -5113,6 +5152,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     const entrance=new THREE.Group();
     entrance.name='SHORE.'+(east?'east':'west')+'.entrance';
     entrance.rotation.y=angle;
+    entrance.position.y=-SHORE_DROP;
     scene.add(entrance);
     const pivotZ=835.36, deckY=22.015;
     const leaves=[];
@@ -5166,6 +5206,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     ocean.uniforms[east?'eastLine':'westLine']={value:coastFace};
     const pavingMesh=add((east?'east.':'west.')+'paving',safeMerge(paving),inlay);
     pavingMesh.rotation.y=angle;
+    pavingMesh.position.y=-SHORE_DROP;
     const batches=[{body:pavingMesh,detail:false}];
     for(const [tag,parts,mat,detail] of [
       ['quays',stone,east?eastQuayMat:westQuayMat,false],
@@ -5178,6 +5219,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
       ['roses',roses,east?eastRoseMat:westRoseMat,true]]){
       const body=add((east?'east.':'west.')+tag,safeMerge(parts),mat);
       body.rotation.y=angle;
+      body.position.y=-SHORE_DROP;
       batches.push({body,detail});
     }
     port.entry.batches=batches;
@@ -5324,6 +5366,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     WEST_SACRED_INTERIOR=new THREE.Group();
     WEST_SACRED_INTERIOR.name='WEST_SACRED_INTERIOR';
     WEST_SACRED_INTERIOR.rotation.y=-.96;
+    WEST_SACRED_INTERIOR.position.y=-SHORE_DROP;
     WEST_SACRED_INTERIOR.visible=false;
     {
       const wm=[], wg=[], wgs=[], wf=[], wc=[], wgl=[];
@@ -5605,6 +5648,7 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
     EAST_SACRED_INTERIOR=new THREE.Group();
     EAST_SACRED_INTERIOR.name='EAST_SACRED_INTERIOR';
     EAST_SACRED_INTERIOR.rotation.y=2;
+    EAST_SACRED_INTERIOR.position.y=-SHORE_DROP;
     EAST_SACRED_INTERIOR.visible=false;
     {
       const em=[], es=[], eg=[], egs=[], ec=[], ep=[], ef=[], ed=[], egl=[];
@@ -15318,8 +15362,7 @@ const OUTER_VIADUCTS = [
   { name: 'Western Kingdom Viaduct',   angle: 4.82, offset: 766, N: 28 },
 ].map(v => {
   const halfLen = Math.sqrt(900 * 900 - v.offset * v.offset);
-  const width = (2 * halfLen) / v.N;
-  const deckY = width * 0.5 + 3.55;
+  const deckY = 0.0;
   return { ...v, halfLen, deckY, halfW: 5.5, cs: Math.cos(v.angle), sn: Math.sin(v.angle) };
 });
 function viaductLocal(v, x, z){
@@ -15344,16 +15387,16 @@ function portWorld(port, lx, lz){
 
 const GRAND_BRIDGES = [
   { k:  0, r0: 159.5, r1: 898.0, y1:  0.00, halfW: 5.4, dest: 'Southern Kingdom Shore',     openEnd: 'shore' },
-  { k:  1, r0: 185.0, r1: 703.5, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'Southeast Viaduct Ring',     openEnd: 'viaduct' },
-  { k:  2, r0: 185.0, r1: 728.7, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'East-Southeast Viaduct Ring', openEnd: 'viaduct' },
+  { k:  1, r0: 185.0, r1: 703.5, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'Southeast Viaduct Ring',     openEnd: 'viaduct', viaductIdx: 0 },
+  { k:  2, r0: 185.0, r1: 728.7, y1: OUTER_VIADUCTS[0].deckY, halfW: 3.9, dest: 'East-Southeast Viaduct Ring', openEnd: 'viaduct', viaductIdx: 0 },
   { k:  3, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'Eastern Kingdom Shore',      openEnd: 'shore' },
-  { k:  4, r0: 185.0, r1: 719.0, y1:  4.02, halfW: 3.9, dest: 'Eastern Sister City Quay',   openEnd: 'port' },
-  { k:  5, r0: 185.0, r1: 630.2, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northeast Viaduct Ring',     openEnd: 'viaduct' },
-  { k:  6, r0: 185.0, r1: 584.3, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northern Viaduct Ring',      openEnd: 'viaduct' },
-  { k:  7, r0: 185.0, r1: 725.9, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northwest Viaduct Ring',     openEnd: 'viaduct' },
+  { k:  4, r0: 185.0, r1: 719.0, y1:  0.00, halfW: 3.9, dest: 'Eastern Sister City Quay',   openEnd: 'port', portAngle: 2.0 },
+  { k:  5, r0: 185.0, r1: 630.2, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northeast Viaduct Ring',     openEnd: 'viaduct', viaductIdx: 1 },
+  { k:  6, r0: 185.0, r1: 584.3, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northern Viaduct Ring',      openEnd: 'viaduct', viaductIdx: 1 },
+  { k:  7, r0: 185.0, r1: 725.9, y1: OUTER_VIADUCTS[1].deckY, halfW: 3.9, dest: 'Northwest Viaduct Ring',     openEnd: 'viaduct', viaductIdx: 1 },
   { k:  8, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'West-Northwest Kingdom Shore', openEnd: 'shore' },
-  { k:  9, r0: 185.0, r1: 770.5, y1: OUTER_VIADUCTS[2].deckY, halfW: 3.9, dest: 'Western Viaduct Ring',       openEnd: 'viaduct' },
-  { k: 10, r0: 185.0, r1: 719.0, y1:  4.02, halfW: 3.9, dest: 'Western Sister City Quay',   openEnd: 'port' },
+  { k:  9, r0: 185.0, r1: 770.5, y1: OUTER_VIADUCTS[2].deckY, halfW: 3.9, dest: 'Western Viaduct Ring',       openEnd: 'viaduct', viaductIdx: 2 },
+  { k: 10, r0: 185.0, r1: 719.0, y1:  0.00, halfW: 3.9, dest: 'Western Sister City Quay',   openEnd: 'port', portAngle: -0.96 },
   { k: 11, r0: 185.0, r1: 898.0, y1:  0.00, halfW: 3.9, dest: 'Southwest Kingdom Shore',    openEnd: 'shore' },
 ];
 function grandBridgeY(b, along){
@@ -15391,71 +15434,80 @@ function grandBridgeY(b, along){
     const W = (al, cr, y)=> [sn*al + cs*cr, y, cs*al - sn*cr];
     const hw = b.halfW;
 
-    /* 1. Continuous curved marble deck + side skirts + twin curbs + gold handrails + openwork balustrade */
-    const knots = [];
-    const rampLen = b.y1 > 10 ? 180 : (b.y1 > 0 ? 90 : 0);
-    const rFlatEnd = rampLen > 0 ? Math.max(b.r0, b.r1 - rampLen) : b.r1;
-    knots.push(b.r0);
-    if (rFlatEnd > b.r0 + 1) knots.push(rFlatEnd);
-    if (rampLen > 0){
-      const steps = b.y1 > 10 ? 7 : 4;
-      for (let i = 1; i <= steps; i++) knots.push(rFlatEnd + rampLen * (i / steps));
-    }
-
-    for (let i = 0; i < knots.length - 1; i++){
-      const rA = knots[i], rB = knots[i + 1];
-      const yA = grandBridgeY(b, rA), yB = grandBridgeY(b, rB);
-      const segL = rB - rA;
-      /* Top marble deck surface (winding verified +Y upward normal!) */
-      pushQuad(deckParts, W(rA,-hw,yA), W(rB,-hw,yB), W(rB,hw,yB), W(rA,hw,yA), 0, 1, 0, segL/12);
-      /* Flush 24k golden center processional runner (+Y upward normal) */
-      pushQuad(goldParts, W(rA,-.48,yA+.025), W(rB,-.48,yB+.025), W(rB,.48,yB+.025), W(rA,.48,yA+.025), 0, 1, 0, segL/10);
-      /* Left & right side fascia skirts, beveled curbs, gold handrails & pierced openwork balustrades */
-      for (const s of [-1, 1]){
-        const cx = s * hw, ci = s * (hw - .38);
-        if (s > 0){
-          /* Right outer fascia skirt (+cross outward normal) */
-          pushQuad(deckParts, W(rA,cx,yA-1.08), W(rA,cx,yA+.44), W(rB,cx,yB+.44), W(rB,cx,yB-1.08), 0, 1, 0, segL/12);
-          /* Right curb bevel (upward & inward normal) */
-          pushQuad(deckParts, W(rA,ci,yA), W(rB,ci,yB), W(rB,cx,yB+.44), W(rA,cx,yA+.44), 0, 1, 0, segL/12);
-        } else {
-          /* Left outer fascia skirt (-cross outward normal) */
-          pushQuad(deckParts, W(rA,cx,yA-1.08), W(rB,cx,yB-1.08), W(rB,cx,yB+.44), W(rA,cx,yA+.44), 0, segL/12, 0, 1);
-          /* Left curb bevel (upward & inward normal) */
-          pushQuad(deckParts, W(rA,cx,yA+.44), W(rB,cx,yB+.44), W(rB,ci,yB), W(rA,ci,yA), 0, 1, 0, segL/12);
-        }
-        /* Openwork golden balustrade ribbon (y+.44 .. y+1.26, DoubleSide material) */
-        const rx = s * (hw - .18);
-        pushQuad(balParts, W(rA,rx,yA+.44), W(rB,rx,yB+.44), W(rB,rx,yB+1.26), W(rA,rx,yA+1.26), 0, segL/3.4, 0, 1);
-        /* Continuous 24k gold top handrail ribbon (+Y upward normal) */
-        pushQuad(goldParts, W(rA,rx-.15,yA+1.28), W(rB,rx-.15,yB+1.28), W(rB,rx+.15,yB+1.28), W(rA,rx+.15,yA+1.28), 0, 1, 0, segL/10);
+    /* Exact oblique intersection radius for a given cross-bridge offset cr so decks,
+       curbs, handrails & balustrades terminate razor-flush at viaduct/quay inner faces
+       with zero overhanging railings or protruding corners. */
+    const rStop = (cr)=>{
+      if (b.openEnd === 'viaduct' && b.viaductIdx !== undefined){
+        const v = OUTER_VIADUCTS[b.viaductIdx];
+        const dA = ga - v.angle;
+        return (v.offset - 5.26 + cr * Math.sin(dA)) / Math.cos(dA);
       }
+      if (b.openEnd === 'port' && b.portAngle !== undefined){
+        const dA = ga - b.portAngle;
+        return (714.05 + cr * Math.sin(dA)) / Math.cos(dA);
+      }
+      return b.r1;
+    };
+
+    /* 1. Flush flat marble deck + mitered outer landing + side skirts + twin curbs + gold handrails + openwork balustrade */
+    const rDeckL = rStop(-hw), rDeckR = rStop(hw);
+    const rRunL = rStop(-.48), rRunR = rStop(.48);
+    const segDeck = Math.max(1, ((rDeckL + rDeckR) * 0.5) - b.r0);
+    /* Top marble deck surface (mitered flush at outer edge, +Y upward normal) */
+    pushQuad(deckParts, W(b.r0,-hw,0), W(rDeckL,-hw,0), W(rDeckR,hw,0), W(b.r0,hw,0), 0, 1, 0, segDeck/12);
+    /* Flush 24k golden center processional runner (+Y upward normal) */
+    pushQuad(goldParts, W(b.r0,-.48,.025), W(rRunL,-.48,.025), W(rRunR,.48,.025), W(b.r0,.48,.025), 0, 1, 0, segDeck/10);
+    /* Left & right side fascia skirts, beveled curbs, gold handrails & pierced openwork balustrades */
+    for (const s of [-1, 1]){
+      const cx = s * hw, ci = s * (hw - .38), rx = s * (hw - .18);
+      const rCx = rStop(cx), rCi = rStop(ci), rRx = rStop(rx);
+      const rHrL = rStop(rx - .15), rHrR = rStop(rx + .15);
+      const segS = Math.max(1, rRx - b.r0);
+      if (s > 0){
+        /* Right outer fascia skirt (+cross outward normal) */
+        pushQuad(deckParts, W(b.r0,cx,-1.08), W(b.r0,cx,.44), W(rCx,cx,.44), W(rCx,cx,-1.08), 0, 1, 0, segS/12);
+        /* Right curb bevel (upward & inward normal) */
+        pushQuad(deckParts, W(b.r0,ci,0), W(rCi,ci,0), W(rCx,cx,.44), W(b.r0,cx,.44), 0, 1, 0, segS/12);
+      } else {
+        /* Left outer fascia skirt (-cross outward normal) */
+        pushQuad(deckParts, W(b.r0,cx,-1.08), W(rCx,cx,-1.08), W(rCx,cx,.44), W(b.r0,cx,.44), 0, segS/12, 0, 1);
+        /* Left curb bevel (upward & inward normal) */
+        pushQuad(deckParts, W(b.r0,cx,.44), W(rCx,cx,.44), W(rCi,ci,0), W(b.r0,ci,0), 0, 1, 0, segS/12);
+      }
+      /* Openwork golden balustrade ribbon (0.44 .. 1.26, DoubleSide material) */
+      pushQuad(balParts, W(b.r0,rx,.44), W(rRx,rx,.44), W(rRx,rx,1.26), W(b.r0,rx,1.26), 0, segS/3.4, 0, 1);
+      /* Continuous 24k gold top handrail ribbon (+Y upward normal) */
+      pushQuad(goldParts, W(b.r0,rx-.15,1.28), W(rHrL,rx-.15,1.28), W(rHrR,rx+.15,1.28), W(b.r0,rx+.15,1.28), 0, 1, 0, segS/10);
     }
 
     /* 2. Classical vaulted marble spandrel bays + banded piers + gold archivolts & finials */
-    const totalLen = b.r1 - b.r0;
+    const rArchEnd = Math.min(rDeckL, rDeckR);
+    const totalLen = rArchEnd - b.r0;
     const nBays = Math.max(6, Math.round(totalLen / 48));
     const bayLen = totalLen / nBays;
     for (let j = 0; j < nBays; j++){
       const rA = b.r0 + j * bayLen, rB = rA + bayLen, rM = (rA + rB) * 0.5;
-      const yA = grandBridgeY(b, rA), yB = grandBridgeY(b, rB), yM = grandBridgeY(b, rM);
-      const pitch = Math.atan2(yB - yA, bayLen);
-      /* Classical marble spandrel vault seated flush at yM - 0.44m beneath roadbed */
-      archXforms.push({ x: sn*rM, y: yM, z: cs*rM, ry: ga, pitch, sx: bayLen / 48.0, sy: 1.0, sz: hw / 3.9 });
+      /* Classical marble spandrel vault seated flush at -0.44m beneath flat roadbed */
+      archXforms.push({ x: sn*rM, y: 0, z: cs*rM, ry: ga, pitch: 0, sx: bayLen / 48.0, sy: 1.0, sz: hw / 3.9 });
       if (j < nBays - 1){
-        const colTop = yB - 0.44, colBot = -15.5, colH = colTop - colBot;
+        const colTop = -0.44, colBot = -15.5, colH = colTop - colBot;
         colXforms.push({ x: sn*rB, y: (colTop + colBot)*0.5, z: cs*rB, ry: ga, h: colH, rad: hw / 3.9 });
         for (const s of [-1, 1]){
-          const px = sn*rB + cs*(s*(hw - .18)), pz = cs*rB - sn*(s*(hw - .18));
-          postXforms.push({ x: px, y: yB, z: pz, ry: ga });
+          const rx = s * (hw - .18);
+          if (rB < rStop(rx) - 2.5){
+            const px = sn*rB + cs*rx, pz = cs*rB - sn*rx;
+            postXforms.push({ x: px, y: 0, z: pz, ry: ga });
+          }
         }
       }
     }
-    /* Ceremonial landing pier twin terminus beacons at outer landing r1 */
-    const yEnd = grandBridgeY(b, b.r1);
+    /* Ceremonial landing pier twin terminus beacons flush at each side's exact rail termination */
     for (const s of [-1, 1]){
-      const px = sn*(b.r1 - 1.5) + cs*(s*(hw - .18)), pz = cs*(b.r1 - 1.5) - sn*(s*(hw - .18));
-      postXforms.push({ x: px, y: yEnd, z: pz, ry: ga, scale: 1.48 });
+      const rx = s * (hw - .18);
+      const rTerm = rStop(rx) - 0.45;
+      const px = sn*rTerm + cs*rx, pz = cs*rTerm - sn*rx;
+      postXforms.push({ x: px, y: 0, z: pz, ry: ga, scale: 1.48 });
     }
   }
 
@@ -15588,13 +15640,13 @@ function grandBridgeY(b, along){
       const ra = rA + j * bL, rb = ra + bL, rm = (ra + rb) * 0.5;
       const ya = tailY(j / nB), yb = tailY((j + 1) / nB), ym = tailY((j + 0.5) / nB);
       const ag = archGeo.clone();
-      ag.scale(hw / 3.9, 1.0, bL / 58.0);
+      ag.scale(hw / 3.9, 1.0, bL / 48.0);
       ag.rotateX(-Math.atan2(yb - ya, bL));
       ag.rotateY(ga);
-      ag.translate(sn*rm, ym - 13.55, cs*rm);
+      ag.translate(sn*rm, ym, cs*rm);
       parts.push(ag);
       if (j < nB - 1){
-        const cTop = yb - 0.65, cH = cTop + 15.5;
+        const cTop = yb - 0.44, cH = cTop + 15.5;
         const cg = colGeo.clone();
         cg.scale(hw / 3.9, cH, hw / 3.9);
         cg.rotateY(ga);
@@ -15607,8 +15659,8 @@ function grandBridgeY(b, along){
     gbGroup.add(m);
     return m;
   };
-  const extEast = buildAerialTail(4, 718.0, 898.0, 4.02, 4.02, 3.9, 'BRIDGES.aerialTailEast');
-  const extWest = buildAerialTail(10, 718.0, 838.5, 4.02, 19.60, 3.9, 'BRIDGES.aerialTailWest');
+  const extEast = buildAerialTail(4, 714.0, 898.0, 0.00, 0.00, 3.9, 'BRIDGES.aerialTailEast');
+  const extWest = buildAerialTail(10, 714.0, 838.5, 0.00, 0.00, 3.9, 'BRIDGES.aerialTailWest');
   tickers.push(()=>{
     const eastVis = !!(shorePorts[1] && shorePorts[1].entry && shorePorts[1].entry.batches[0] && shorePorts[1].entry.batches[0].body.visible);
     const westVis = !!(shorePorts[0] && shorePorts[0].entry && shorePorts[0].entry.batches[0] && shorePorts[0].entry.batches[0].body.visible);
@@ -15637,7 +15689,7 @@ function grandBridgeY(b, along){
 
   /* Wave 4: Walkable floor platforms across all 3 sweeping Outer Viaducts (walk past every kingdom & through every hollowed light tower) */
   platforms.push((x, z, feetY)=>{
-    if (feetY < 14.0) return -Infinity;
+    if (feetY < -2.0) return -Infinity;
     for (const v of OUTER_VIADUCTS){
       const [al, ac] = viaductLocal(v, x, z);
       if (Math.abs(al) <= v.halfLen + 1.5 && Math.abs(ac) <= v.halfW + 0.8){
@@ -15910,8 +15962,8 @@ function resolveCollisions(px, pz, prevR, pvx = player.pos.x, pvz = player.pos.z
        guard/light towers along the outer viaducts past every kingdom, and onto both Sister City quays. */
     let onHighway = false;
 
-    /* A. Check if pilgrim is on any of the 3 sweeping Outer Viaducts (y ≈ 20.4–20.8m) */
-    if (feetY >= 15.0){
+    /* A. Check if pilgrim is on any of the 3 sweeping Outer Viaducts (y = 0.0m, flush with radial bridges) */
+    if (feetY >= -2.0 && feetY <= 6.0){
       for (const v of OUTER_VIADUCTS){
         const [al, ac] = viaductLocal(v, px, pz);
         if (Math.abs(al) <= v.halfLen + 2 && Math.abs(ac) <= v.halfW + 2.8){
@@ -16644,14 +16696,14 @@ const voyages=(()=>{
         [p(8,153.5,-8,0),p(8,154,-9,18),p(8,172,-3,32),p(8,189,6,13),p(8,166,6,0),p(8,116,13)],-.026)),
     film('kingdoms','The Outer Kingdoms','Across the bays to the gilded towers of the outer viaducts',
       shot(24,'The outer crossing','Across the water to the far arcade',
-        [v(-93,7,243),v(-88,6,326),v(-77,10,411),v(-67,16,484),v(-60,25,533)],
-        [v(5,33,580),v(0,42,580),v(-5,42,580),v(-8,39,580),v(0,44,580)]),
+        [v(-93,5,243),v(-88,4,326),v(-77,6,411),v(-67,10,484),v(-60,14,533)],
+        [v(5,16,580),v(0,22,580),v(-5,22,580),v(-8,20,580),v(0,24,580)]),
       shot(27,'Above the domes','The crown of the viaduct',
-        [v(-61,30,538),v(-42,48,555),v(-33,69,588),v(-8,85,621),v(24,72,625),v(53,47,603),v(72,36,577)],
-        [v(-3,44,580),v(0,48,580),v(0,53,580),v(0,55,580),v(0,47,580),v(0,35,580),v(12,31,567)],-.034),
+        [v(-61,16,538),v(-42,32,555),v(-33,52,588),v(-8,68,621),v(24,56,625),v(53,32,603),v(72,20,577)],
+        [v(-3,24,580),v(0,28,580),v(0,33,580),v(0,35,580),v(0,27,580),v(0,18,580),v(12,14,567)],-.034),
       shot(21,'A bridge of light','A second crossing above the eastern waters',
-        [-140,-88,-40,0,46,103].map((x,i)=>p(.72*6/PI,642,24+23*Math.sin(i*PI/5),x)),
-        [-67,-32,0,20,58,134].map(x=>p(.72*6/PI,690,31,x)),.017)),
+        [-140,-88,-40,0,46,103].map((x,i)=>p(.72*6/PI,642,8+20*Math.sin(i*PI/5),x)),
+        [-67,-32,0,20,58,134].map(x=>p(.72*6/PI,690,14,x)),.017)),
     film('walking','Walking Upon the Waters','Follow the shoals or take control and walk freely',
       shot(33,'Steps of light','Follow the rings across the living sea',
         arc(6.79,7.27,200,-10.32),arc(6.86,7.34,200,-15.4)),
@@ -16868,8 +16920,8 @@ function hallLevel(port,x,z){
   const c=port.entry.layout.walkableCollision, d=c.dais;
   const r=Math.hypot(x-d.x,z-d.z);
   for(let i=d.stepHeights.length-1;i>=0;i--)
-    if(r<=d.r-.75*i)return d.stepHeights[i];
-  return port.entry.layout.floorY;
+    if(r<=d.r-.75*i)return d.stepHeights[i]-SHORE_DROP;
+  return port.entry.layout.floorY-SHORE_DROP;
 }
 
 const doorGuide=document.getElementById('doorGuide');
@@ -16971,9 +17023,9 @@ function shoreFloor(x,z){
   const a=Math.abs(x);
   if(a<=14.75)for(const stair of shoreStairs){
     if(z>=stair.from && z<stair.to)
-      return stair.y+9*(z-stair.from)/(stair.to-stair.from);
+      return stair.y+9*(z-stair.from)/(stair.to-stair.from)-SHORE_DROP;
   }
-  return z>=819.6?22.015:z>=766.6?13.015:4.015;
+  return (z>=819.6?22.015:z>=766.6?13.015:4.015)-SHORE_DROP;
 }
 function shoreSafe(port,x,z,planning=false,inHall=false){
   if(inHall && port.entry.layout && z>=841.9)return hallSpace(port,x,z);
@@ -22178,7 +22230,7 @@ function skyMapGo(dest, k){
     const p = shorePorts[k];
     if (!p) return;
     const ga = (p.east ? 4 : 10) * PI / 6;             /* land on the quay's own bridge threshold */
-    skyMapFlyTo({ x:Math.sin(ga) * 715, z:Math.cos(ga) * 715, y:4.02 + 1.7, yaw:ga, pitch:.1,
+    skyMapFlyTo({ x:Math.sin(ga) * 715, z:Math.cos(ga) * 715, y:1.7, yaw:ga, pitch:.1,
                   look:[Math.sin(ga) * 560, 12, Math.cos(ga) * 560] });
     showToast((p.east ? 'Eastern' : 'Western') + ' Sister City Quay — the waterfront greets you');
   }
@@ -22284,7 +22336,7 @@ let wave10StarMesh = null;
       bridgePt(bEast, snE, csE, 480, 2.2),
       bridgePt(bEast, snE, csE, 635, 2.4),
       bridgePt(bEast, snE, csE, 712, 2.6),
-      [+ePortPt[0].toFixed(2), 9.5, +ePortPt[1].toFixed(2)],
+      [+ePortPt[0].toFixed(2), 5.5, +ePortPt[1].toFixed(2)],
       [+(ePortPt[0] * 0.65 + vSEMid[0] * 0.35).toFixed(2), 28, +(ePortPt[1] * 0.65 + vSEMid[1] * 0.35).toFixed(2)],
       [+vSEMid[0].toFixed(2), +(vSE.deckY + 5.0).toFixed(2), +vSEMid[1].toFixed(2)],
       bridgePt(bSE, snS, csS, 680, 2.6),
@@ -22332,7 +22384,7 @@ let wave10StarMesh = null;
       vN( spanN * 0.65, 0.4),
       vN( spanN * 0.92, 6.0),
       [+(wPortPt[0] * 0.78).toFixed(2), 34, +(wPortPt[1] * 0.78).toFixed(2)],
-      [+wPortPt[0].toFixed(2), 10.5, +wPortPt[1].toFixed(2)],
+      [+wPortPt[0].toFixed(2), 6.5, +wPortPt[1].toFixed(2)],
       bridgePt(bWest, snW, csW, 690, 2.4),
       bridgePt(bWest, snW, csW, 470, 2.2),
       bridgePt(bWest, snW, csW, 240, 3.2),
