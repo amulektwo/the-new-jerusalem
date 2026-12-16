@@ -1963,7 +1963,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'336f98e0d29a6be0f9a7b0e352d0995c6dc4851d305fccc1150f1d56ee23950c';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'2d01e123b3aa96d3a6517c505e98dcc61e0fe6e0b5af54a7983e541a37ee3612';
 
 try {
 
@@ -6528,8 +6528,8 @@ async function initSlots(){
    6.6  THE TRANSFIGURATION — real light, real stone
    The quarried CC0 assets (assets/LICENSES.md) become the city's
    master light and materials at runtime:
-     assets/hdri/golden_sky_{2k|1k}.hdr → PMREM → scene.environment
-       (2k on the high tier, 1k feeds mobile)
+     assets/hdri/golden_sky_1k.hdr → PMREM → scene.environment
+       (1k feeds every tier since Wave 12; the 2k master stays on disk)
      assets/textures/marble/*           → MAT.white, city-wide
      assets/textures/gold/*             → MAT.gold + MAT.goldSt
    Every element falls back to the procedural canvas version on any
@@ -6541,7 +6541,7 @@ async function initTransfiguration(){
   /* real HDRI environment light */
   try {
     const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
-    const res = HIGH ? '2k' : '1k';
+    const res = '1k';
     const hdr = await new RGBELoader().loadAsync(`assets/hdri/golden_sky_${res}.hdr`);
     /* L-5 THE EVEN HEAVEN — the golden heaven remains; the baked sun
        does not. Forensic (2026-08-11, cos-weighted, solid-angle true):
