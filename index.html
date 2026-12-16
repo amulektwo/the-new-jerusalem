@@ -441,9 +441,26 @@
     box-shadow:0 10px 28px rgba(42,31,20,.10), inset 0 1px 0 rgba(255,255,255,.9);
     opacity:0; transition:opacity 1.6s ease; max-width:86vw; }
   #whisper.show { opacity:.96; }
+  /* WAVE 13 — GATE THRESHOLD WHISPER: translucent alabaster-and-gold
+     nameplate that gently fades in when passing through a pearly gate. */
+  #gateWhisper { position:fixed; left:50%; top:21%; transform:translate(-50%, -8px);
+    z-index:11; pointer-events:none; text-align:center;
+    font-family:'Cinzel', serif; color:#3a2a10;
+    padding:.72rem 1.9rem .64rem; max-width:88vw;
+    background:linear-gradient(135deg, rgba(255,252,244,.86), rgba(247,236,214,.72));
+    -webkit-backdrop-filter:blur(16px) saturate(130%); backdrop-filter:blur(16px) saturate(130%);
+    border:1px solid rgba(196,158,82,.62); border-radius:6px;
+    box-shadow:0 12px 34px rgba(42,31,20,.14), inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,245,220,.35);
+    opacity:0; transition:opacity .55s ease, transform .55s ease; }
+  #gateWhisper.show { opacity:.97; transform:translate(-50%, 0); }
+  #gateWhisper .gwName { font-size:.94rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
+  #gateWhisper .gwRef { font-family:'EB Garamond', Georgia, serif; font-style:italic;
+    font-size:.86rem; letter-spacing:.06em; color:#7a5a24; margin-top:.18rem; }
+  @media (max-width:780px){ #gateWhisper { top:28%; padding:.62rem 1.3rem .55rem; } }
   @media (prefers-reduced-motion: reduce){
     #invite { transition:none; }
     #whisper { transition:opacity .3s linear; }
+    #gateWhisper { transition:none; transform:translate(-50%, 0); }
   }
   #vig { position:fixed; inset:0; z-index:5; pointer-events:none;
     background:radial-gradient(ellipse at center, transparent 66%, rgba(255,196,110,.10) 100%); }
@@ -1051,7 +1068,7 @@
 #tourBox h3{position:sticky;top:0;background:#142d39}
 #tourClose{position:sticky;top:7px;z-index:1}
 #flightCtl button:focus-visible{outline:2px solid white}
-.onRide #whisper,.onSea #whisper,.onRide #stick,.onRide #petal,.onSea #petal{visibility:hidden}
+.onRide #whisper,.onSea #whisper,.onRide #gateWhisper,.onSea #gateWhisper,.onRide #stick,.onRide #petal,.onSea #petal{visibility:hidden}
 #tourBox .tourRow time{font-variant-numeric:tabular-nums}
 /* ---------- CYCLE 14B · UNIFIED $100M FROSTED ALABASTER LUXURY SYSTEM ---------- */
 #hudRail { padding:5px 7px; background:rgba(253,249,240,.86); border-color:rgba(184,142,60,.58); max-width:calc(100vw - 24px); box-sizing:border-box; }
@@ -1453,6 +1470,7 @@ body.postcard-capture #dot,
 body.postcard-capture #fps,
 body.postcard-capture #invite,
 body.postcard-capture #whisper,
+body.postcard-capture #gateWhisper,
 body.postcard-capture #approach,
 body.postcard-capture #tourCap,
 body.postcard-capture #pilgrimageCaption,
@@ -1676,6 +1694,7 @@ body.onFreeFly #flyTouchCtl {
 <div id="fps"></div>
 <div id="invite"><div class="t"></div><div class="s"></div></div>
 <div id="whisper">The twelve fruits of the Tree hold the Scriptures — draw near and touch one.</div>
+<div id="gateWhisper" role="status" aria-live="polite" aria-atomic="true"><div class="gwName"></div><div class="gwRef"></div></div>
 <div id="hudRail">
 <button id="soundBtn" aria-label="Toggle city soundtrack" aria-pressed="false" title="City soundtrack">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1967,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'91fb679c11cecc64d8ce1ffb5320ad5aff18cf1810b7d0915400514a93af9fa8';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'0df3506c03f6221c50ec40e121598d1819a3aa46c63a8159f8002b551e836c98';
 
 try {
 
@@ -2210,11 +2229,14 @@ const gradePass = new ShaderPass({
     uAmt:     { value: qs.get('grade') === '0' ? 0 : 1 },
     uWarm:    { value: 1.0 },   /* GOAL 5 — the hour scales the warm cast (inside the chroma gate, Law 30) */
     uZone:    { value: 0.0 },   /* V-6 — interior body: deeper luma contrast under a roof (luma-only, Law 30) */
+    uAerial:  { value: 0.0 },   /* WAVE 13 — golden aerial-perspective depth toward the Throne */
+    uThrone:  { value: new THREE.Vector2(0.5, 0.52) },
   },
   vertexShader: `varying vec2 vUv;
     void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uAmt; uniform float uWarm; uniform float uZone; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float uAmt; uniform float uWarm; uniform float uZone;
+    uniform float uAerial; uniform vec2 uThrone; varying vec2 vUv;
     void main(){
       vec4 tex = texture2D(tDiffuse, vUv);
       vec3 c = tex.rgb;
@@ -2261,6 +2283,14 @@ const gradePass = new ShaderPass({
       /* a breath of saturation, fully held where pigment already sings */
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = mix(vec3(l), c, mix(1.10, 1.00, sat));
+      /* WAVE 13 — ATMOSPHERIC WARMTH: subtle golden aerial-perspective
+         depth toward the Throne for long vistas, held inside the chroma
+         guard (warm the light, never the pigments; no red on the Tree). */
+      vec2 tdv = (vUv - uThrone) * vec2(1.0, 1.25);
+      float aRad = exp(-dot(tdv, tdv) * 2.7);
+      float aVeil = uAerial * (0.40 + 0.60 * aRad) * (1.0 - 0.86 * sat);
+      c += vec3(0.055, 0.044, 0.016) * aVeil;
+      c *= mix(vec3(1.0), vec3(1.026, 1.008, 0.962), aVeil * 0.55);
       gl_FragColor = vec4(mix(tex.rgb, clamp(c, 0.0, 1.0), uAmt), tex.a);
     }`
 });
@@ -2286,6 +2316,11 @@ const NACRE = { t: { value: 0 }, amp: { value: .12 } };
 const RIVER = { time: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) }, mats: [],
                 mirTex: { value: null }, mirMat: { value: new THREE.Matrix4() }, mirAmp: { value: 0 },
                 qual: { value: 2.0 } };
+/* WAVE 13 — LUMINOUS SANCTUARY & JEWEL FOUNDATIONS: one shared shader
+   clock (procedural only — no textures, no extra draws, no new casters). */
+const W13 = { time: { value: 0 }, foundationShader: null };
+const _w13Throne = new THREE.Vector3(), _w13Dir = new THREE.Vector3(),
+      _w13Fwd = new THREE.Vector3(), _w13Proj = new THREE.Vector3();
 /* Phase 7A: shared crystalline living-water GLSL core (world-anchored multi-scale waves,
    analytic perturbed normals, dielectric Fresnel, depth-tinted clarity & sunlit glints) */
 const WATER_GLSL = `
@@ -2357,8 +2392,26 @@ function riverMat(flowX, flowZ, alpha, perVertexFlow){
         vec3 col = mix(shallowCol, deepCol, edgeDepth * 0.66);
         col = mix(col, skyGold, clamp(fres * 0.58 + ripple * 0.28 + caustic * 0.16, 0.0, 0.84));
         col += vec3(1.0, 0.96, 0.84) * (spec + caustic * 0.14 * (1.0 - edgeDepth * 0.35));
+        /* WAVE 13 — RIVER OF LIFE & CRYSTAL FLOW: a pure-shader scrolling
+           crystal-gold light ribbon down the flowing course, with a soft
+           golden shoreline glow at the living-water banks. */
+        vec2 wFlow = vF; float wFlowLen = length(wFlow);
+        wFlow = wFlowLen > 1e-4 ? wFlow / wFlowLen : vec2(0.0, 1.0);
+        float wAcross = vUv.x - 0.5;
+        float wRibbonCore = exp(-wAcross * wAcross * 52.0);
+        float wRibbonHalo = exp(-wAcross * wAcross * 8.0);
+        float wS = dot(vW.xz, wFlow);
+        float wScroll = wS * 0.82 - uTime * 1.18;
+        float wWave = 0.62 + 0.38 * sin(wScroll * 1.35 + h * 3.2);
+        float wGlint = pow(0.5 + 0.5 * sin(wScroll * 2.7 + wAcross * 9.0 + h * 4.0), 8.0);
+        col += vec3(1.00, 0.87, 0.55) * wRibbonCore * wWave * 0.52;
+        col += vec3(1.00, 0.95, 0.78) * wRibbonCore * wGlint * 0.34;
+        float wBank = smoothstep(0.30, 0.49, abs(wAcross));
+        float wBankPulse = 0.75 + 0.25 * sin(wS * 0.7 - uTime * 0.85 + h * 2.0);
+        col += vec3(1.00, 0.88, 0.60) * wBank * wBankPulse * 0.10;
         col *= uTint;
         float aOut = clamp(uAlpha * (0.68 + 0.32 * edgeDepth) + fres * 0.34 + spec * 0.45 + ripple * 0.14, 0.14, 0.88);
+        aOut = min(0.92, aOut + wRibbonCore * wWave * 0.20 + wBank * 0.05);
         /* LAW 31 — shared planar mirror rippled by analytic water normal */
         vec4 mp = vM; mp.xy += N.xz * 0.055 * mp.w;
         vec3 refl = texture2DProj(uMirror, mp).rgb;
@@ -2369,6 +2422,11 @@ function riverMat(flowX, flowZ, alpha, perVertexFlow){
         if (mp.w <= 0.0) mw = 0.0;
         col = mix(col, refl * vec3(1.0, 0.99, 0.96), mw);
         aOut = mix(aOut, max(aOut, 0.82), mw);
+        /* WAVE 13 — the crystal-gold ribbon & bank glow ride atop the
+           mirror blend so they remain legible through every reflection. */
+        col += vec3(1.00, 0.82, 0.44) * wRibbonCore * wWave * 0.26;
+        col += vec3(1.00, 0.94, 0.74) * wRibbonCore * wGlint * 0.30;
+        col += vec3(1.00, 0.86, 0.56) * wBank * wBankPulse * 0.06;
         gl_FragColor = vec4(col, aOut);
       }`
   });
@@ -4164,6 +4222,18 @@ const shoreStairs=[{from:749,to:766.6,y:4.015},{from:800.5,to:819.6,y:13.015}];
         float bead=smoothstep(1.04,1.50,abs(fine.x*2.+rolls.y*1.65));
         c+=vec3(1.52,1.28,.80)*seaSpec*bead*(.30+lace)*(.36+.64*shallow);
         c+=vec3(.42,.82,.90)*focus*.09*max(0.,waves.y);
+        /* WAVE 13 — CRYSTAL SEA SPECULAR FLOW: a pure-shader scrolling
+           crystal-gold light ribbon across the living water, plus a soft
+           golden shoreline glow where the sea meets the City's rim. */
+        vec2 wRibP = p * vec2(.011, .017) + waves * .055;
+        float wRibField = sin(wRibP.x * 1.72 + wRibP.y * 2.26 - t * .46 + 1.55 * sin(wRibP.y * 1.12 + t * .12));
+        float wRibbon = pow(.5 + .5 * wRibField, 10.0);
+        float wRibFine = smoothstep(.58, .95, bead + .35 * wRibbon);
+        c += vec3(1.00, .86, .54) * wRibbon * (.085 + .13 * shallow) * (.72 + .28 * shoal);
+        c += vec3(1.00, .95, .78) * wRibbon * wRibFine * .20 * seaSpec;
+        float shoreGlow = 1.0 - smoothstep(0.0, 88.0, rim + swell * 4.0);
+        float shoreBreath = .78 + .22 * sin(p.x * .07 - p.y * .05 + t * .58);
+        c += vec3(1.00, .87, .58) * shoreGlow * (.052 + .050 * shoal) * shoreBreath;
         float foam=1.-smoothstep(1.,5.4,rim+swell+.4*waves.x);
         c=mix(c,vec3(.82,1.,.96),foam*(.40+.34*caustic));
         c=mix(c,reflected,1.-smoothstep(0.,36.,ray));
@@ -6751,6 +6821,8 @@ let groundMat = null;
   const footing=.24, blockHeight=.56, sillY=footing+2*blockHeight;
   const wallMat = MAT.white.clone();
   wallMat.onBeforeCompile = (sh)=>{
+    sh.uniforms.uW13Time = W13.time;
+    W13.foundationShader = sh;
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying float vWallY;\nvarying float vWallU;\nvarying vec3 vWallP;')
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -6764,6 +6836,7 @@ let groundMat = null;
   vWallP = wwp.xyz;`);   /* arc-length along the ring, seamless across segments */
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
+uniform float uW13Time;
 varying float vWallY;
 varying float vWallU;
 varying vec3 vWallP;
@@ -6914,7 +6987,22 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       gWallFadeG = detailFade;
       /* fresnel edge-light on the cluster silhouette — a jewel whisper, not a wash (Astra 6.3 luster) */
       float fres = pow(1.0 - abs(vN), 3.6);
-      fcol += jewels[k] * fres * gemC[k].y * 0.56 * (1.0 - detailFade * 0.55);
+      /* WAVE 13 — REV 21:19-20 TWELVE FOUNDATION JEWELS LUMINANCE:
+         procedural Fresnel gemstone shimmer across the twelve courses
+         (jasper through amethyst) — a slow living breath per jewel,
+         per-stone phase offset, per-facet twinkling catches at the
+         hearts, all inside this one existing instanced wall shader
+         (1 draw call, 0 extra textures, 0 shadow casters). */
+      float gemPhase = float(k) * 1.37 + rnd * 6.2831 + fh * 2.4;
+      float shimmerBreath = 0.5 + 0.5 * sin(uW13Time * 0.72 + gemPhase + wAng * 4.0);
+      float shimmerTwinkle = pow(0.5 + 0.5 * sin(uW13Time * 1.65 + gemPhase * 2.3 + fu * 6.0), 6.0);
+      float shimmerPulse = 0.5 + 0.5 * sin(uW13Time * 0.95 - wAng * 3.0 + float(k) * 0.9);
+      float fresS = pow(1.0 - abs(vN), 2.8);
+      float shimmerOn = (1.0 - detailFade * 0.65) * stone;
+      fcol += jewels[k] * (shimmerBreath * 0.22 + shimmerTwinkle * 0.34) * (0.40 + 0.60 * gemC[k].y)
+            * (0.42 + 0.58 * fresS) * shimmerOn;
+      fcol += vec3(1.00, 0.93, 0.74) * shimmerTwinkle * heart * 0.26 * shimmerOn;
+      fcol += jewels[k] * fres * gemC[k].y * 0.56 * (1.0 - detailFade * 0.55) * (0.86 + 0.14 * shimmerPulse);
       float bevel = (smoothstep(0.0,0.30,fy)-0.5)*0.5 + (0.5-smoothstep(0.70,1.0,fu))*0.5;
       fcol *= 1.0 + bevel*0.22;                         /* the cut-block read stays */
       fcol = min(fcol, vec3(1.38));                     /* bloom-safe ceiling */
@@ -19763,6 +19851,60 @@ function checkArea(){
     }
   }
 }
+/* WAVE 13 — GATE THRESHOLD WHISPER: when the pilgrim walks through any of
+   the twelve pearly gates, an alabaster-and-gold nameplate (tribe +
+   Revelation 21:21) gently fades in for 2.6s. It hides itself the moment
+   a modal opens, or when the Sanctuary / Hall interior holds the eye,
+   and honours prefers-reduced-motion (CSS transition off, same timing). */
+const gateWhisperEl = document.getElementById('gateWhisper');
+const gateWhisperNameEl = gateWhisperEl ? gateWhisperEl.querySelector('.gwName') : null;
+const gateWhisperRefEl = gateWhisperEl ? gateWhisperEl.querySelector('.gwRef') : null;
+const GATE_WHISPER = { until: 0, prevR: null };
+const GATE_WHISPER_ORD = ['FIRST','SECOND','THIRD','FOURTH','FIFTH','SIXTH',
+                          'SEVENTH','EIGHTH','NINTH','TENTH','ELEVENTH','TWELFTH'];
+function showGateWhisper(k, now){
+  if (!gateWhisperEl) return;
+  if (gateWhisperNameEl) gateWhisperNameEl.textContent = 'THE GATE OF ' + TRIBES[k];
+  if (gateWhisperRefEl) gateWhisperRefEl.textContent = 'THE ' + GATE_WHISPER_ORD[k] + ' PEARL · REVELATION 21:21';
+  gateWhisperEl.classList.add('show');
+  GATE_WHISPER.until = now + 2.6;
+}
+function hideGateWhisper(){
+  if (gateWhisperEl) gateWhisperEl.classList.remove('show');
+  GATE_WHISPER.until = 0;
+}
+function gateWhisperBlocked(){
+  if (!started || paused || glide.active) return true;
+  if (readerOpen || seekOpen || scriptureCardOpen || guideOpen || ATLAS.open) return true;
+  if (typeof WAVE8 !== 'undefined' && WAVE8.mapOpen) return true;
+  if (!gatePanelEl.hidden || !tourPanelEl.hidden) return true;
+  if (FLIGHT.mode !== 'none') return true;
+  if (HALL.inside || (typeof shoreWalk !== 'undefined' && shoreWalk.inHall)) return true;
+  const cx = camera.position.x, cz = camera.position.z, cy = camera.position.y;
+  if (cx > 41 && cx < 87 && cz > -22 && cz < 10 && cy < 18) return true;  /* Great Sanctuary */
+  return false;
+}
+function updateGateWhisper(t){
+  if (!gateWhisperEl) return;
+  if (gateWhisperBlocked()){
+    GATE_WHISPER.prevR = null;
+    hideGateWhisper();
+    return;
+  }
+  const r = Math.hypot(player.pos.x, player.pos.z);
+  const prev = GATE_WHISPER.prevR;
+  GATE_WHISPER.prevR = r;
+  if (prev === null) return;
+  if (player.pos.y - 1.7 > 8.0) return;                 /* rampart walk, not threshold */
+  if (Math.abs(r - prev) > 3.0) return;                 /* ignore snaps/teleports */
+  if ((prev < WALL_R && r >= WALL_R) || (prev > WALL_R && r <= WALL_R)){
+    const a = angOf(player.pos.x, player.pos.z);
+    let k = Math.round(a / (PI/6));
+    k = ((k % 12) + 12) % 12;
+    if (angDiff(a, k * PI / 6) < GATE_HALF + 0.006) showGateWhisper(k, t);
+  }
+  if (GATE_WHISPER.until && t >= GATE_WHISPER.until) hideGateWhisper();
+}
 function showOverlay(isPause){
   ovEl.classList.toggle('paused', !!isPause);
   ovEl.classList.remove('hide'); ovEl.inert=false;
@@ -21182,6 +21324,7 @@ function animate(){
   applyFlight(t, dt);
   applyPilgrimage(dt);
   updateAtlasCompass(false);
+  updateGateWhisper(t);
 
   /* Rev 21:23 / 22:5. The sun does not travel or cast a shadow.
      Keep the clock for water, clouds, motes and glints. */
@@ -21206,8 +21349,27 @@ function animate(){
   INTZ.z += (((HALL.inside || _inSanct) ? 1 : 0) - INTZ.z) * Math.min(1, dt*2.4);
   gradePass.uniforms.uZone.value = INTZ.z * .64;
   gradePass.uniforms.uWarm.value = SKY_REALM_STATE.idx === 0 ? .95 : SKY_REALM_STATE.warm;
+  /* WAVE 13 — atmospheric warmth: golden aerial-perspective depth toward
+     the Throne (0, 26, -72). Strength follows how far and how squarely
+     the eye looks at the Throne; zero inside interiors or looking away. */
+  {
+    camera.updateMatrixWorld();
+    _w13Throne.set(0, 26, -72);
+    const tDist = camera.position.distanceTo(_w13Throne);
+    camera.getWorldDirection(_w13Fwd);
+    _w13Dir.copy(_w13Throne).sub(camera.position).normalize();
+    const tFace = Math.max(0, _w13Fwd.dot(_w13Dir));
+    _w13Proj.copy(_w13Throne).project(camera);
+    gradePass.uniforms.uThrone.value.set(_w13Proj.x * 0.5 + 0.5, _w13Proj.y * 0.5 + 0.5);
+    const tAerial = (tFace > 0 && _w13Proj.z < 1)
+      ? Math.pow(tFace, 3.0) * Math.min(1, Math.max(0, (tDist - 55) / 220)) * (1 - Math.min(1, INTZ.z * 1.25))
+      : 0;
+    const curAerial = gradePass.uniforms.uAerial.value;
+    gradePass.uniforms.uAerial.value = curAerial + (tAerial - curAerial) * Math.min(1, dt * 2.0);
+  }
   if (HOUR.rayMat) HOUR.rayMat.uniforms.uLen.value = (.62 - .28*h + .10*v);
   NACRE.t.value = t;
+  W13.time.value = t;
   RIVER.time.value = t;
   RIVER.tint.value.setRGB(1 + .05*(1-h) - .05*v,
                           1 + .012*(1-h) + .01*v,
@@ -22475,6 +22637,7 @@ tickers.push((t) => {
 
 window.__CITY = {
   get wave10(){ return { tours: WAVE10.tourKeys.slice(), ambientLoop: WAVE10.ambientLoop, setAmbientLoop, triggerShootingStar, shootingStars: wave10StarMesh ? { count: wave10StarMesh.count, triangles: WAVE10.stars.triangles, drawCalls: 1, visible: wave10StarMesh.visible, castShadow: wave10StarMesh.castShadow, activeCount: WAVE10.stars.activeCount } : null, newCasters: (wave10StarMesh && wave10StarMesh.castShadow) ? 1 : 0 }; },
+  get wave13(){ return { time:+W13.time.value.toFixed(3), foundationActive:!!W13.foundationShader, gateWhisperVisible:!!(gateWhisperEl && gateWhisperEl.classList.contains('show')), gateWhisperUntil:+GATE_WHISPER.until.toFixed(2), aerial:+gradePass.uniforms.uAerial.value.toFixed(3), riverMats:RIVER.mats.length }; },
 
   THREE, scene, camera, player, keys, fruits,
   shoreWalk, shoreSafe, shoreFloor, advanceShore, shorePorts, entryRoute,
