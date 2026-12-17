@@ -337,7 +337,7 @@
   #readerTools { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; align-items:center;
     width:100%; }
   #readerTools .rGrp { display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; align-items:center; }
-  #readerTools button { min-height:44px; min-width:40px; padding:.5rem .85rem;
+  #readerTools button { min-height:44px; min-width:44px; padding:.5rem .85rem;
     font-family:'Cinzel', serif; font-size:.58rem; letter-spacing:.14em; text-indent:.14em;
     color:#5a4718; background:rgba(233,222,193,.55); border:1px solid rgba(184,145,47,.55);
     border-radius:999px; cursor:pointer; transition:all .2s ease; touch-action:manipulation;
@@ -2049,7 +2049,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d91124b135287b92e3d695b9bd9d38523c6e8db271094cf95dfc4c19a602e74f';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8f4837fc17c5f31b23e2fe7e442bb446941b5e28416aaeabf8ec44df96d35169';
 
 try {
 
@@ -3383,7 +3383,7 @@ function districtAtlasRect(x,y,w,h){ return [x/1024,1-(y+h)/1024,w/1024,h/1024];
 
 const DISTRICT_MAT = (()=>{
   /* Pure vanilla Three.js MeshStandardMaterial per (family, kind).
-     ZERO custom GLSL / onBeforeCompile -> 100% WebGL2 & iPad Safari safe,
+     ZERO custom GLSL / onBeforeCompile on palace facades -> 100% WebGL2 & iPad Safari safe,
      native RepeatWrapping + hardware mipmaps, solid walls from every distance. */
   const PAL = [
     /* 0 Cathedral: Royal Sapphire & 24k Gold */
@@ -22599,7 +22599,7 @@ addEventListener('keydown', (e)=>{
 
 /* ================================================================
    WAVE 10 — GRAND BRIDGE & VIADUCT TOURS + CELESTIAL SHOOTING STARS
-   Drop-in module for The New Jerusalem (and portable to Eternal City).
+   Drop-in module for The New Jerusalem.
    - 3 new native GRAND_TOURS entries rendered into #tourList:
        1. 'bridges'  — THE GRAND BRIDGES WALK (78s)
        2. 'viaducts' — VIADUCTS & GUARD TOWERS (82s)
