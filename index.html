@@ -424,6 +424,30 @@
   #readerPanel.candlelight #readerJumpResults .jmBtn:hover { background:#cfa042; color:#1a1308; }
   #readerPanel.candlelight #readerActions button { color:#f3d689; border-color:rgba(212,175,55,.65); }
   #readerPanel.candlelight #readerActions button:hover { background:#cfa042; color:#1a1308; }
+  /* WAVE 7 — PERSONAL STUDY JOURNAL & READ-ALOUD SPEED */
+  #readerRateBtn[hidden], #readerNotePanel[hidden] { display:none; }
+  #readerTools button.hasNote { background:#b8912f; color:#fff; border-color:#b8912f; }
+  #readerNotePanel { width:100%; border:1px solid rgba(184,145,47,.5); border-radius:10px;
+    background:rgba(250,245,232,.97); padding:.55rem; box-sizing:border-box;
+    display:flex; flex-direction:column; gap:.4rem; }
+  #readerNoteHead { display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+    font-family:'Cinzel', serif; font-size:.56rem; letter-spacing:.16em; color:#8a6d2f; }
+  #readerNoteInput { width:100%; min-height:84px; padding:.55rem .75rem; box-sizing:border-box;
+    font-family:'EB Garamond', Georgia, serif; font-size:1.05rem; line-height:1.5; color:#2A1F14;
+    background:#fffdf7; border:1px solid rgba(184,145,47,.55); border-radius:8px; resize:vertical; outline:none; }
+  #readerNoteInput:focus { border-color:#b8912f; box-shadow:0 0 0 2px rgba(184,145,47,.25); }
+  #readerNoteActions { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; align-items:center; }
+  #readerNoteActions button { min-height:44px; min-width:44px; padding:.45rem .85rem;
+    font-family:'Cinzel', serif; font-size:.56rem; letter-spacing:.14em; color:#5a4718;
+    background:rgba(233,222,193,.55); border:1px solid rgba(184,145,47,.5); border-radius:8px;
+    cursor:pointer; touch-action:manipulation; }
+  #readerNoteActions button:hover { background:#b8912f; color:#fff; }
+  #readerPanel.candlelight #readerTools button.hasNote { background:#cfa042; color:#1a1308; border-color:#e2c672; }
+  #readerPanel.candlelight #readerNotePanel { background:rgba(26,20,13,.96); border-color:rgba(212,175,55,.48); }
+  #readerPanel.candlelight #readerNoteHead { color:#d8b24c; }
+  #readerPanel.candlelight #readerNoteInput { background:#120e08; color:#efe4cb; border-color:rgba(212,175,55,.5); }
+  #readerPanel.candlelight #readerNoteActions button { color:#edd9a8; background:rgba(42,32,19,.88); border-color:rgba(212,175,55,.48); }
+  #readerPanel.candlelight #readerNoteActions button:hover { background:#cfa042; color:#1a1308; }
   #readerActions { display:flex; gap:.8rem; justify-content:center; align-items:center; }
   /* THE MARK (SEALED Option A, 2026-07-11) — the © colophon in the reader's
      CHROME, below the foot; never a character of the scripture above it. */
@@ -1805,6 +1829,8 @@ body.onFreeFly #flyTouchCtl {
           <button id="readerBookmark" type="button" aria-pressed="false" aria-label="Bookmark chapter">☆ Bookmark</button>
           <button id="readerSavedBtn" type="button" hidden aria-expanded="false" aria-controls="readerBmShelf" aria-label="View saved bookmarks">Saved (0)</button>
           <button id="readerListen" type="button" aria-pressed="false" aria-label="Listen to chapter">🔊 Listen</button>
+          <button id="readerRateBtn" type="button" aria-label="Change read-aloud speed">1.0×</button>
+          <button id="readerNoteBtn" type="button" aria-expanded="false" aria-controls="readerNotePanel" aria-label="Open private chapter reflection notes">✎ Note</button>
           <button id="readerJumpBtn" type="button" aria-expanded="false" aria-controls="readerJumpPanel" aria-label="Jump to any Bible chapter">⌕ Jump</button>
           <button id="readerThemeBtn" type="button" aria-pressed="false" aria-label="Toggle Candlelight reading theme">☾ Candlelight</button>
           <button id="readerShareBtn" type="button" aria-label="Share direct link to this chapter">⤴ Share</button>
@@ -1815,6 +1841,17 @@ body.onFreeFly #flyTouchCtl {
       <div id="readerJumpPanel" hidden role="region" aria-label="Jump to Bible chapter">
         <input id="readerJumpInput" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to chapter (e.g. Psalm 23, John 3, Rev 21)…" aria-label="Search Bible chapters" />
         <div id="readerJumpResults"></div>
+      </div>
+      <div id="readerNotePanel" hidden role="region" aria-label="Private chapter reflections">
+        <div id="readerNoteHead">
+          <span>CHAPTER REFLECTION</span>
+          <span id="readerNoteStatus">Saved locally</span>
+        </div>
+        <textarea id="readerNoteInput" rows="3" placeholder="Write a private reflection or prayer on this chapter…" aria-label="Private reflection on this chapter"></textarea>
+        <div id="readerNoteActions">
+          <button id="readerNoteClear" type="button">Clear Note</button>
+          <button id="readerNoteExport" type="button">Export Study Journal (.txt)</button>
+        </div>
       </div>
       <div id="readerActions">
         <button id="readerWalk" hidden>WALK THERE</button>
@@ -2141,7 +2178,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'413c50ccd817f024572c34e08d8915d53ed75dc6161f35af2aa3f7f1e122578b';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'412128ade49906fbdec313e00f71590f5da7fd55b19d85ee88bcd335c1a2bc89';
 
 try {
 
@@ -6956,6 +6993,121 @@ let motesMat, motes;
     if (typeof window._godRaysTargetOpacity === 'number'){
       godRaysMat4.opacity = window._godRaysTargetOpacity * breath;
     }
+  });
+
+  /* WAVE 7 — 3D ATMOSPHERE: GOLDEN SANCTUARY CROWN HALO + RIVER-OF-LIFE SHIMMER MOTES
+     Pure vanilla Three.js Sprite & PointsMaterial (0 custom shaders, +2 draws, 0 red, reduced-motion safe) */
+  const crownTex7 = canvasTex(256, (g, w, h) => {
+    const gr = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2);
+    gr.addColorStop(0.00, 'rgba(255,254,248,0.92)');
+    gr.addColorStop(0.18, 'rgba(255,248,224,0.68)');
+    gr.addColorStop(0.42, 'rgba(248,228,166,0.28)');
+    gr.addColorStop(0.64, 'rgba(255,244,206,0.16)');
+    gr.addColorStop(0.78, 'rgba(245,222,158,0.06)');
+    gr.addColorStop(1.00, 'rgba(245,222,158,0.0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  });
+  const crownMat7 = new THREE.SpriteMaterial({
+    map: crownTex7, color: 0xfff8e2, transparent: true, opacity: 0.22,
+    depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+  });
+  const sanctuaryCrown7 = new THREE.Sprite(crownMat7);
+  sanctuaryCrown7.name = 'LIGHT.sanctuaryCrown';
+  sanctuaryCrown7.position.set(0, 68, 0);
+  sanctuaryCrown7.scale.set(68, 68, 1);
+  sanctuaryCrown7.castShadow = false;
+  sanctuaryCrown7.receiveShadow = false;
+  sanctuaryCrown7.userData.extOnly = true;
+  scene.add(sanctuaryCrown7);
+  window._sanctuaryCrown = sanctuaryCrown7;
+  window._sanctuaryCrownMat = crownMat7;
+
+  const riverLegs7 = [
+    [ 2.12, -55.4,  2.12, -34.0 ],
+    [ 2.33, -34.0, -34.0, -34.0 ],
+    [-34.0, -34.21,-34.0,   2.2 ],
+    [-33.79,  2.2, -72.6,   2.2 ],
+  ];
+  const RM_N = 180;
+  const rmRng = mulberry32(7722);
+  const rmPos = new Float32Array(RM_N * 3);
+  const rmCol = new Float32Array(RM_N * 3);
+  const rmLegIdx = new Uint8Array(RM_N);
+  const rmU0 = new Float32Array(RM_N);
+  const rmSpd = new Float32Array(RM_N);
+  const rmOff = new Float32Array(RM_N);
+  const rmPhase = new Float32Array(RM_N);
+  for (let i = 0; i < RM_N; i++){
+    const li = i % riverLegs7.length;
+    rmLegIdx[i] = li;
+    const u = rmRng();
+    rmU0[i] = u;
+    rmSpd[i] = 0.018 + rmRng() * 0.024;
+    rmOff[i] = (rmRng() - 0.5) * 0.65;
+    rmPhase[i] = rmRng() * TAU;
+    const [x0, z0, x1, z1] = riverLegs7[li];
+    rmPos[i*3]   = x0 + (x1 - x0) * u + rmOff[i] * 0.4;
+    rmPos[i*3+1] = 0.35 + rmRng() * 2.2;
+    rmPos[i*3+2] = z0 + (z1 - z0) * u + rmOff[i] * 0.4;
+    /* Alternate crystal-aqua (#dff9ff) and warm champagne-gold (#fff2c8) — zero red */
+    if (i % 2 === 0){
+      rmCol[i*3] = 0.87; rmCol[i*3+1] = 0.98; rmCol[i*3+2] = 1.00;
+    } else {
+      rmCol[i*3] = 1.00; rmCol[i*3+1] = 0.95; rmCol[i*3+2] = 0.78;
+    }
+  }
+  const rmGeo7 = new THREE.BufferGeometry();
+  rmGeo7.setAttribute('position', new THREE.BufferAttribute(rmPos, 3));
+  rmGeo7.setAttribute('color', new THREE.BufferAttribute(rmCol, 3));
+  const rmTex7 = canvasTex(64, (g, w, h) => {
+    const gr = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2);
+    gr.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+    gr.addColorStop(0.35, 'rgba(242,252,255,0.78)');
+    gr.addColorStop(0.72, 'rgba(248,236,196,0.22)');
+    gr.addColorStop(1.0, 'rgba(248,236,196,0.0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  });
+  const rmMat7 = new THREE.PointsMaterial({
+    map: rmTex7, size: 0.46, sizeAttenuation: true, vertexColors: true,
+    transparent: true, opacity: 0.68, depthWrite: false,
+    blending: THREE.AdditiveBlending, fog: false
+  });
+  const riverMotes7 = new THREE.Points(rmGeo7, rmMat7);
+  riverMotes7.name = 'LIGHT.riverMotes';
+  riverMotes7.castShadow = false;
+  riverMotes7.receiveShadow = false;
+  riverMotes7.frustumCulled = false;
+  riverMotes7.userData.extOnly = true;
+  scene.add(riverMotes7);
+  particleMeshes.push(riverMotes7);
+  window._riverMotes = riverMotes7;
+  window._riverMotesMat = rmMat7;
+
+  tickers.push(t => {
+    if (PREFERS_STATIC) return;
+    const sc = 68 * (0.97 + 0.03 * Math.sin(t * 0.34));
+    sanctuaryCrown7.scale.set(sc, sc, 1);
+    const cBreath = 0.93 + 0.07 * Math.sin(t * 0.38);
+    if (typeof window._crownTargetOpacity === 'number'){
+      crownMat7.opacity = window._crownTargetOpacity * cBreath;
+    }
+    const rBreath = 0.90 + 0.10 * Math.sin(t * 0.65);
+    if (typeof window._riverMotesTargetOpacity === 'number'){
+      rmMat7.opacity = window._riverMotesTargetOpacity * rBreath;
+    }
+    const posAttr = rmGeo7.attributes.position;
+    const arr = posAttr.array;
+    for (let i = 0; i < RM_N; i++){
+      const [x0, z0, x1, z1] = riverLegs7[rmLegIdx[i]];
+      const u = (rmU0[i] + t * rmSpd[i]) % 1.0;
+      const sway = Math.sin(t * 0.8 + rmPhase[i]) * 0.24;
+      arr[i*3]   = x0 + (x1 - x0) * u + rmOff[i] * 0.35 + sway * 0.3;
+      arr[i*3+1] = 0.28 + 2.25 * (0.5 + 0.5 * Math.sin(u * PI + rmPhase[i] * 0.35));
+      arr[i*3+2] = z0 + (z1 - z0) * u + rmOff[i] * 0.35 + sway * 0.3;
+    }
+    posAttr.needsUpdate = true;
   });
 
   /* (c) Greater atmospheric depth: feather-soft golden horizon aerial veil between city & distant spires */
@@ -16588,6 +16740,13 @@ const readerJumpInput = document.getElementById('readerJumpInput');
 const readerJumpResults = document.getElementById('readerJumpResults');
 const readerThemeBtn = document.getElementById('readerThemeBtn');
 const readerShareBtn = document.getElementById('readerShareBtn');
+const readerRateBtn = document.getElementById('readerRateBtn');
+const readerNoteBtn = document.getElementById('readerNoteBtn');
+const readerNotePanel = document.getElementById('readerNotePanel');
+const readerNoteInput = document.getElementById('readerNoteInput');
+const readerNoteStatus = document.getElementById('readerNoteStatus');
+const readerNoteClear = document.getElementById('readerNoteClear');
+const readerNoteExport = document.getElementById('readerNoteExport');
 
 /* WAVE 9 — Scripture Card elements */
 const scriptureCardEl      = document.getElementById('scriptureCard');
@@ -18276,7 +18435,7 @@ function startReaderSpeech(){
     }
     const u = new SpeechSynthesisUtterance(chunks[idx++]);
     u.lang = 'en-US';
-    u.rate = 0.94;
+    u.rate = (typeof getReaderSpeechRate === 'function') ? getReaderSpeechRate() : 1.0;
     u.pitch = 1.0;
     u.onend = ()=>{ if (mySeq === speechSeq) speakNext(); };
     u.onerror = ()=>{ if (mySeq === speechSeq){ speechActive = false; syncListenBtn(); } };
@@ -18554,6 +18713,216 @@ window.__njWave6 = {
   getReadChapters: readJourneyList,
   getReadCount: ()=> readJourneyList().length
 };
+/* WAVE 7 — PERSONAL STUDY JOURNAL (REFLECTIONS + EXPORT) & READ-ALOUD SPEED */
+const READER_NOTES_KEY = 'nj_chapter_notes';
+const READER_RATE_KEY = 'nj_speech_rate';
+const SPEECH_RATES = [0.8, 1.0, 1.2];
+
+function getReaderSpeechRate(){
+  try {
+    const v = parseFloat(localStorage.getItem(READER_RATE_KEY));
+    if (SPEECH_RATES.includes(v)) return v;
+  } catch(err){}
+  return 1.0;
+}
+function syncRateBtn(){
+  if (!readerRateBtn) return;
+  readerRateBtn.hidden = !SPEECH_OK;
+  const r = getReaderSpeechRate();
+  readerRateBtn.textContent = r.toFixed(1) + '×';
+  readerRateBtn.setAttribute('aria-label', 'Read-aloud speed ' + r.toFixed(1) + 'x');
+}
+function setReaderSpeechRate(rate){
+  const r = SPEECH_RATES.includes(Number(rate)) ? Number(rate) : 1.0;
+  try { localStorage.setItem(READER_RATE_KEY, String(r)); } catch(err){}
+  syncRateBtn();
+  if (speechActive && typeof startReaderSpeech === 'function') startReaderSpeech();
+  return r;
+}
+function cycleReaderSpeechRate(){
+  const cur = getReaderSpeechRate();
+  const idx = SPEECH_RATES.indexOf(cur);
+  return setReaderSpeechRate(SPEECH_RATES[(idx + 1) % SPEECH_RATES.length]);
+}
+
+function readAllChapterNotes(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(READER_NOTES_KEY) || '{}');
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  } catch { return {}; }
+}
+function writeAllChapterNotes(map){
+  try { localStorage.setItem(READER_NOTES_KEY, JSON.stringify(map)); } catch(err){}
+}
+function getChapterNote(id){
+  const sid = id ? String(id) : (readerScrollId ? String(readerScrollId) : '');
+  if (!sid) return '';
+  const all = readAllChapterNotes();
+  return typeof all[sid] === 'string' ? all[sid] : '';
+}
+function setChapterNote(id, text){
+  const sid = id ? String(id) : (readerScrollId ? String(readerScrollId) : '');
+  if (!sid) return '';
+  const clean = String(text || '').trim();
+  const all = readAllChapterNotes();
+  if (clean) all[sid] = clean;
+  else delete all[sid];
+  writeAllChapterNotes(all);
+  syncNoteUI();
+  return clean;
+}
+function syncNoteUI(){
+  const sid = readerScrollId ? String(readerScrollId) : '';
+  const txt = sid ? getChapterNote(sid) : '';
+  if (readerNoteBtn){
+    const has = !!txt;
+    readerNoteBtn.classList.toggle('hasNote', has);
+    readerNoteBtn.textContent = has ? '✎ Note ●' : '✎ Note';
+    readerNoteBtn.disabled = !sid;
+  }
+  if (readerNoteInput && document.activeElement !== readerNoteInput){
+    readerNoteInput.value = txt;
+  }
+  if (readerNoteStatus){
+    readerNoteStatus.textContent = txt ? 'Saved locally' : 'No note yet';
+  }
+}
+function toggleNotePanel(force){
+  if (!readerNotePanel || !readerNoteBtn) return;
+  const open = typeof force === 'boolean' ? force : readerNotePanel.hidden;
+  if (open){
+    if (readerBmShelf && !readerBmShelf.hidden){
+      readerBmShelf.hidden = true;
+      if (readerSavedBtn) readerSavedBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (readerJumpPanel && !readerJumpPanel.hidden) toggleJumpPanel(false);
+    if (readerNoteInput) readerNoteInput.value = getChapterNote();
+  }
+  readerNotePanel.hidden = !open;
+  readerNoteBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open && readerNoteInput){
+    setTimeout(()=>{ try { readerNoteInput.focus(); } catch(err){} }, 30);
+  }
+}
+
+/* Keep Notes, Jump, and Saved Bookmarks drawers mutually exclusive */
+const _wave6ToggleShelf = toggleBookmarkShelf;
+toggleBookmarkShelf = function(force){
+  const willOpen = typeof force === 'boolean' ? force : (readerBmShelf ? readerBmShelf.hidden : false);
+  if (willOpen && readerNotePanel && !readerNotePanel.hidden) toggleNotePanel(false);
+  return _wave6ToggleShelf(force);
+};
+const _wave6ToggleJump = toggleJumpPanel;
+toggleJumpPanel = function(force){
+  const willOpen = typeof force === 'boolean' ? force : (readerJumpPanel ? readerJumpPanel.hidden : false);
+  if (willOpen && readerNotePanel && !readerNotePanel.hidden) toggleNotePanel(false);
+  return _wave6ToggleJump(force);
+};
+
+function buildStudyJournalText(){
+  const lines = [
+    'THE NEW JERUSALEM — PERSONAL STUDY JOURNAL',
+    'Exported: ' + new Date().toLocaleString(),
+    'Chapters Read: ' + readJourneyList().length + ' / ' + TOTAL_BIBLE_CHAPTERS,
+    ''
+  ];
+  const notes = readAllChapterNotes();
+  const noteKeys = Object.keys(notes);
+  lines.push('=== CHAPTER REFLECTIONS (' + noteKeys.length + ') ===');
+  if (!noteKeys.length){
+    lines.push('(No reflections saved yet)');
+  } else {
+    for (const id of noteKeys){
+      lines.push('');
+      lines.push('[' + resolveBookmarkTitle(id) + ']');
+      lines.push(notes[id]);
+    }
+  }
+  const bms = getSavedBookmarksList();
+  lines.push('');
+  lines.push('=== SAVED BOOKMARKS (' + bms.length + ') ===');
+  if (!bms.length){
+    lines.push('(No bookmarks saved yet)');
+  } else {
+    for (const b of bms) lines.push('- ' + b.title);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+function exportStudyJournal(){
+  const txt = buildStudyJournalText();
+  try {
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'new-jerusalem-study-journal.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 1500);
+    if (typeof showToast === 'function') showToast('Study journal exported');
+    return true;
+  } catch(err){
+    return false;
+  }
+}
+
+const _wave6SyncBmUI = syncReaderBookmarkUI;
+syncReaderBookmarkUI = function(){
+  _wave6SyncBmUI();
+  syncNoteUI();
+};
+
+if (readerRateBtn) readerRateBtn.addEventListener('click', cycleReaderSpeechRate);
+if (readerNoteBtn) readerNoteBtn.addEventListener('click', ()=> toggleNotePanel());
+if (readerNoteInput){
+  let noteSaveTimer = 0;
+  readerNoteInput.addEventListener('input', ()=>{
+    if (readerNoteStatus) readerNoteStatus.textContent = 'Saving…';
+    if (noteSaveTimer) clearTimeout(noteSaveTimer);
+    noteSaveTimer = setTimeout(()=>{
+      setChapterNote(readerScrollId, readerNoteInput.value);
+    }, 250);
+  });
+  readerNoteInput.addEventListener('blur', ()=>{
+    if (noteSaveTimer){ clearTimeout(noteSaveTimer); noteSaveTimer = 0; }
+    setChapterNote(readerScrollId, readerNoteInput.value);
+  });
+  readerNoteInput.addEventListener('keydown', e=>{
+    if (e.key === 'Escape'){
+      e.preventDefault();
+      e.stopPropagation();
+      toggleNotePanel(false);
+    }
+  });
+}
+if (readerNoteClear){
+  readerNoteClear.addEventListener('click', ()=>{
+    if (readerNoteInput) readerNoteInput.value = '';
+    setChapterNote(readerScrollId, '');
+    if (typeof showToast === 'function') showToast('Chapter note cleared');
+  });
+}
+if (readerNoteExport) readerNoteExport.addEventListener('click', exportStudyJournal);
+
+window.__njWave7 = {
+  get sanctuaryCrown(){ return window._sanctuaryCrown || null; },
+  get sanctuaryCrownMat(){ return window._sanctuaryCrownMat || null; },
+  get riverMotes(){ return window._riverMotes || null; },
+  get riverMotesMat(){ return window._riverMotesMat || null; },
+  getNote: getChapterNote,
+  setNote: setChapterNote,
+  getAllNotes: readAllChapterNotes,
+  toggleNotes: toggleNotePanel,
+  buildJournalText: buildStudyJournalText,
+  exportJournal: exportStudyJournal,
+  getSpeechRate: getReaderSpeechRate,
+  setSpeechRate: setReaderSpeechRate,
+  cycleSpeechRate: cycleReaderSpeechRate
+};
+syncRateBtn();
+syncNoteUI();
 applyReaderTheme(getReaderTheme());
 syncJourneyUI();
 syncListenBtn();
@@ -19032,6 +19401,8 @@ function closeReader(){
   if (readerSavedBtn) readerSavedBtn.setAttribute('aria-expanded', 'false');
   if (readerJumpPanel) readerJumpPanel.hidden = true;
   if (readerJumpBtn) readerJumpBtn.setAttribute('aria-expanded', 'false');
+  if (readerNotePanel) readerNotePanel.hidden = true;
+  if (readerNoteBtn) readerNoteBtn.setAttribute('aria-expanded', 'false');
   if (!readerOpen) return;
   readerOpen = false; readerScrollId = null; readerDoc = null;
   releaseFocus(readerEl);
@@ -22055,6 +22426,22 @@ function _applySkyRealm(r, alpha){
     const next = a >= 1 ? tr : (cur + (tr - cur) * a);
     window._godRaysTargetOpacity = next;
     if (PREFERS_STATIC || a >= 1) gr.opacity = next;
+    const cm = window._sanctuaryCrownMat;
+    if (cm){
+      const tc = Math.min(0.42, tr * 1.45);
+      const cc = typeof window._crownTargetOpacity === 'number' ? window._crownTargetOpacity : cm.opacity;
+      const nc = a >= 1 ? tc : (cc + (tc - cc) * a);
+      window._crownTargetOpacity = nc;
+      if (PREFERS_STATIC || a >= 1) cm.opacity = nc;
+    }
+    const rm = window._riverMotesMat;
+    if (rm){
+      const trm = Math.min(0.92, 0.36 + tr * 2.1);
+      const crm = typeof window._riverMotesTargetOpacity === 'number' ? window._riverMotesTargetOpacity : rm.opacity;
+      const nrm = a >= 1 ? trm : (crm + (trm - crm) * a);
+      window._riverMotesTargetOpacity = nrm;
+      if (PREFERS_STATIC || a >= 1) rm.opacity = nrm;
+    }
   }
 }
 function _syncSkyRealmUI(){
