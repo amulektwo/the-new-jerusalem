@@ -178,7 +178,27 @@
   #tourCap .cl { font-family:'EB Garamond',serif; font-style:italic; color:#efe3c2;
     font-size:1.02rem; letter-spacing:.03em; margin-top:.16rem;
     text-shadow:0 1px 2px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.6); }
-  @media (pointer:coarse){ #tourCap { bottom:174px; } }
+  #tourCap .cn:empty, #tourCap .cl:empty { display:none; }
+  #tourCapBar { height:2px; margin:.48rem auto .44rem; border-radius:2px;
+    background:rgba(184,145,47,.22); overflow:hidden; }
+  #tourCapBar[hidden], #tourCapCtl[hidden] { display:none !important; }
+  #tourCapFill { display:block; height:100%; width:0%; border-radius:2px;
+    background:linear-gradient(90deg,#b8912f,#f3d98b); transition:width .12s linear; }
+  #tourCapCtl { display:flex; justify-content:center; align-items:center; gap:.4rem;
+    pointer-events:auto; }
+  #tourCapCtl button { min-height:36px; min-width:44px; padding:.4rem .75rem;
+    font-family:'Cinzel',serif; font-size:.58rem; font-weight:700; letter-spacing:.12em;
+    color:#5a4718; background:rgba(255,252,245,.72); border:1px solid rgba(184,145,47,.55);
+    border-radius:999px; cursor:pointer; touch-action:manipulation; transition:all .2s ease;
+    display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; }
+  #tourCapCtl button:hover:not(:disabled) { background:#b8912f; color:#fff; }
+  #tourCapCtl button:disabled { opacity:.38; cursor:default; }
+  #tourCapCtl button.paused { background:linear-gradient(135deg,#f3d689,#cfa042);
+    color:#201505; border-color:rgba(176,132,42,.62); }
+  @media (pointer:coarse){
+    #tourCap { bottom:174px; }
+    #tourCapCtl button { min-height:44px; min-width:44px; padding:.45rem .8rem; }
+  }
   #gatePanel { position:fixed; inset:0; z-index:32; display:flex; align-items:flex-start;
     justify-content:center; padding-top:11vh; }
   #gatePanel[hidden] { display:none; }
@@ -1060,6 +1080,9 @@
 #freeSea{width:100%;font:16px Georgia;color:#fff4cf;background:#22757a66;border:0;border-bottom:1px solid #eacd8844;text-align:left;padding:14px 22px;cursor:pointer}
 #tourFoot{color:#dfcea8}
 #voyageShade{position:fixed;inset:0;z-index:9;background:#fff4d9;pointer-events:none;opacity:0}
+#teleportVeil{position:fixed;inset:0;z-index:33;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 45%,#fffaf0 0%,#f6ead0 55%,#e8d2a6 100%);
+  transition:opacity 220ms ease}
 #voyageCtl:not([hidden]){display:flex;position:relative;gap:5px;padding-bottom:7px}
 #voyageProgress{position:absolute;height:2px;bottom:0;left:0;background:#ffdb88;pointer-events:none}
 #flightCtl{align-items:center}
@@ -1083,6 +1106,7 @@
 #tourClose{position:sticky;top:7px;z-index:1}
 #flightCtl button:focus-visible{outline:2px solid white}
 .onRide #whisper,.onSea #whisper,.onRide #gateWhisper,.onSea #gateWhisper,.onRide #stick,.onRide #petal,.onSea #petal{visibility:hidden}
+body.onRide #flyTouchCtl,body.onSea #flyTouchCtl{visibility:hidden;pointer-events:none}
 #tourBox .tourRow time{font-variant-numeric:tabular-nums}
 /* ---------- CYCLE 14B · UNIFIED $100M FROSTED ALABASTER LUXURY SYSTEM ---------- */
 #hudRail { padding:5px 7px; background:rgba(253,249,240,.86); border-color:rgba(184,142,60,.58); max-width:calc(100vw - 24px); box-sizing:border-box; }
@@ -1497,7 +1521,8 @@ body.postcard-capture #ov,
 body.postcard-capture #petal,
 body.postcard-capture #compassWhisper,
 body.postcard-capture #scriptureCard,
-body.postcard-capture #voyageShade {
+body.postcard-capture #voyageShade,
+body.postcard-capture #teleportVeil {
   visibility:hidden !important;
 }
 /* Free-Flight ("Wings of Light") Touch & Altitude Dock */
@@ -1903,7 +1928,7 @@ body.onFreeFly #flyTouchCtl {
     <p id="skyMapHint">Tap a gate, viaduct, or quay to travel &middot; <b>M</b> folds it away</p>
   </div>
 </div>
-<div id="voyageShade"></div><div id="tourPanel" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+<div id="voyageShade"></div><div id="teleportVeil" aria-hidden="true"></div><div id="tourPanel" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div id="tourVeil"></div>
   <div id="tourBox">
     <button id="tourClose" aria-label="Close tours">×</button><h3 id="tourTitle">Celestial Voyages</h3>
@@ -1913,7 +1938,16 @@ body.onFreeFly #flyTouchCtl {
     <div id="tourFoot">Tap the sky to pause · Return brings you home</div>
   </div>
 </div>
-<div id="tourCap"><div class="cn"></div><div class="cl"></div></div>
+<div id="tourCap">
+  <div class="cn"></div>
+  <div class="cl"></div>
+  <div id="tourCapBar" role="progressbar" aria-label="Tour progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i id="tourCapFill"></i></div>
+  <div id="tourCapCtl" role="group" aria-label="Tour controls" hidden>
+    <button id="tourPrev" type="button" aria-label="Previous tour stop">‹ Prev</button>
+    <button id="tourPause" type="button" aria-label="Pause tour">Pause</button>
+    <button id="tourNext" type="button" aria-label="Next tour stop">Next ›</button>
+  </div>
+</div>
 <div id="seek" hidden role="dialog" aria-modal="true" aria-labelledby="seekTitle">
   <div id="seekVeil"></div>
   <div id="seekBox">
@@ -2015,7 +2049,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'19af5d5b3a0aa2740f83c90a803e1c879a0e90df3a667f75fc8375ce67712837';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d91124b135287b92e3d695b9bd9d38523c6e8db271094cf95dfc4c19a602e74f';
 
 try {
 
@@ -6744,8 +6778,9 @@ let motesMat, motes;
   });
   const moteMat5 = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uSprite: { value: moteSprite5 } },
-    vertexShader: `attribute float aSeed; attribute float aSize; uniform float uTime; varying float vA; varying float vTint;
+    uniforms: { uTime: { value: 0 }, uSprite: { value: moteSprite5 },
+      uMoteGlow: { value: 0.72 }, uMoteSize: { value: 0.9 } },
+    vertexShader: `attribute float aSeed; attribute float aSize; uniform float uTime; uniform float uMoteGlow; uniform float uMoteSize; varying float vA; varying float vTint;
       void main(){
         vec3 p = position;
         p.x += sin(uTime * 0.24 + aSeed) * 1.75;
@@ -6753,13 +6788,14 @@ let motesMat, motes;
         p.z += cos(uTime * 0.21 + aSeed * 1.3) * 1.75;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         float dist = max(-mv.z, 2.0);
-        gl_PointSize = clamp((42.0 * aSize) / dist, 1.8, 16.0);
+        gl_PointSize = clamp((42.0 * aSize * uMoteSize) / dist, 1.8, 20.0);
         float hFade = smoothstep(1.6, 4.8, p.y) * smoothstep(35.6, 28.0, p.y);
         float dFade = smoothstep(155.0, 32.0, dist);
-        vA = hFade * dFade * (0.30 + 0.24 * sin(uTime * 0.92 + aSeed * 2.7));
+        vA = hFade * dFade * uMoteGlow * (0.30 + 0.24 * sin(uTime * 0.92 + aSeed * 2.7));
         vTint = 0.5 + 0.5 * sin(aSeed * 3.1 + uTime * 0.45);
         gl_Position = projectionMatrix * mv;
       }`,
+    /* tuned per Sky Realm in _applySkyRealm(); zero extra draws. */
     fragmentShader: `uniform sampler2D uSprite; varying float vA; varying float vTint;
       void main(){
         vec4 sp = texture2D(uSprite, gl_PointCoord);
@@ -6768,6 +6804,7 @@ let motesMat, motes;
         gl_FragColor = vec4(col * sp.rgb, sp.a * vA);
       }`
   });
+  window._sanctuaryMotesMat = moteMat5;
   const eternalMotes = new THREE.Points(pg5, moteMat5);
   eternalMotes.name = 'LIGHT.eternalMotes';
   eternalMotes.frustumCulled = false;
@@ -16309,6 +16346,33 @@ let readerOpen = false, readerScrollId = null, readerCloseTimer = null;
 let scriptureCardOpen = false, scriptureCardFruitIdx = -1, scriptureCardCloseTimer = null;
 const PREFERS_STATIC = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* 220ms warm-pearl veil for atlas / sky-map teleports (off under reduced motion). */
+const teleportVeilEl = document.getElementById('teleportVeil');
+let teleportVeilTimer = 0;
+let teleportVeilSeq = 0;
+function teleportWithVeil(run){
+  if (!teleportVeilEl || PREFERS_STATIC){
+    if (teleportVeilEl) teleportVeilEl.style.opacity = '0';
+    run();
+    return;
+  }
+  const seq = ++teleportVeilSeq;
+  clearTimeout(teleportVeilTimer);
+  teleportVeilEl.style.opacity = '1';
+  teleportVeilTimer = setTimeout(()=>{
+    if (seq !== teleportVeilSeq) return;
+    try { run(); }
+    finally {
+      requestAnimationFrame(()=>{
+        if (seq !== teleportVeilSeq) return;
+        teleportVeilTimer = setTimeout(()=>{
+          if (seq === teleportVeilSeq) teleportVeilEl.style.opacity = '0';
+        }, 40);
+      });
+    }
+  }, 220);
+}
+
 /* Shared modal focus trap: saves the opener, keeps Tab / Shift+Tab inside the
    visible focusables of the active dialog, and restores focus on close. */
 const FOCUS_TRAPS = new Map();
@@ -16760,15 +16824,95 @@ function tourCurve(T){
 const tourCapEl = document.getElementById('tourCap');
 const tourCapN = tourCapEl.querySelector('.cn');
 const tourCapL = tourCapEl.querySelector('.cl');
+const tourCapBarEl = document.getElementById('tourCapBar');
+const tourCapFillEl = document.getElementById('tourCapFill');
+const tourCapCtlEl = document.getElementById('tourCapCtl');
+const tourCapPrevBtn = document.getElementById('tourPrev');
+const tourCapPauseBtn = document.getElementById('tourPause');
+const tourCapNextBtn = document.getElementById('tourNext');
 let tourCapKey = '';
+let voyageRate=1, held=false, voyageEnd=false;
+const _tourStopVec = new THREE.Vector3();
+function isTourRiding(){
+  return !!(FLIGHT.tour && (FLIGHT.mode === 'tour' || (FLIGHT.mode === 'blend' && FLIGHT.next === 'tour')));
+}
+function tourStops(T){
+  if (!T) return [];
+  if (T._stops) return T._stops;
+  let stops = [];
+  if (T.shots && T.shots.length){
+    let acc = 0;
+    for (const q of T.shots){
+      stops.push({ u: Math.max(0, Math.min(1, acc / T.dur)), n: q.title || T.name, l: q.sub || '' });
+      acc += q.sec;
+    }
+  } else {
+    const cv = tourCurve(T);
+    for (const c of (T.caps || [])){
+      let u = null;
+      if (typeof c.a === 'number') u = c.a;
+      else if (typeof c.x === 'number' && typeof c.z === 'number'){
+        let bestD = Infinity;
+        for (let i = 0; i <= 320; i++){
+          const uu = i / 320;
+          cv.getPointAt(uu, _tourStopVec);
+          const d2 = (_tourStopVec.x - c.x) ** 2 + (_tourStopVec.z - c.z) ** 2;
+          if (d2 < bestD){ bestD = d2; u = uu; }
+        }
+      }
+      if (u !== null) stops.push({ u: Math.max(0, Math.min(1, u)), n: c.n || T.name, l: c.l || '' });
+    }
+  }
+  stops.sort((a,b)=> a.u - b.u);
+  const out = [];
+  for (const s of stops){
+    if (!out.length || s.u - out[out.length - 1].u > .008) out.push(s);
+  }
+  if (out.length && out[0].u > .02) out.unshift({ u: 0, n: T.name, l: T.line || '' });
+  if (!out.length) out.push({ u: 0, n: T.name, l: T.line || '' });
+  T._stops = out;
+  return out;
+}
+function syncTourCapProgress(u){
+  const val = Math.max(0, Math.min(1, u === undefined ? (FLIGHT.tourU || 0) : u));
+  if (tourCapFillEl) tourCapFillEl.style.width = (val * 100).toFixed(1) + '%';
+  if (tourCapBarEl) tourCapBarEl.setAttribute('aria-valuenow', String(Math.round(val * 100)));
+  const canStep = isTourRiding() && FLIGHT.mode === 'tour' && FLIGHT.tour;
+  if (canStep){
+    const stops = tourStops(FLIGHT.tour);
+    if (tourCapPrevBtn) tourCapPrevBtn.disabled = !stops.some(s => s.u < val - .012);
+    if (tourCapNextBtn) tourCapNextBtn.disabled = !stops.some(s => s.u > val + .012);
+  } else {
+    if (tourCapPrevBtn) tourCapPrevBtn.disabled = true;
+    if (tourCapNextBtn) tourCapNextBtn.disabled = true;
+  }
+}
+function syncTourCapVisibility(){
+  const riding = isTourRiding();
+  const hasText = !!tourCapKey;
+  tourCapEl.classList.toggle('show', riding || hasText);
+  if (tourCapBarEl) tourCapBarEl.hidden = !riding;
+  if (tourCapCtlEl) tourCapCtlEl.hidden = !riding;
+  if (riding){
+    if (tourCapPauseBtn){
+      const label = voyageEnd ? 'Replay' : (held ? 'Resume' : 'Pause');
+      tourCapPauseBtn.textContent = label;
+      tourCapPauseBtn.setAttribute('aria-label', voyageEnd ? 'Replay tour' : (held ? 'Resume tour' : 'Pause tour'));
+      tourCapPauseBtn.classList.toggle('paused', held || voyageEnd);
+    }
+    syncTourCapProgress(FLIGHT.tourU || 0);
+  } else {
+    if (tourCapPrevBtn) tourCapPrevBtn.disabled = true;
+    if (tourCapNextBtn) tourCapNextBtn.disabled = true;
+  }
+}
 function setTourCap(cap){
-  const k = cap ? cap.n : '';
-  if (tourCapKey === k) return;
+  const k = cap ? (cap.n + '|' + (cap.l || '')) : '';
+  if (tourCapKey === k){ syncTourCapVisibility(); return; }
   tourCapKey = k;
-  if (!cap){ tourCapEl.classList.remove('show'); return; }
-  tourCapN.textContent = cap.n;
-  tourCapL.textContent = cap.l;
-  tourCapEl.classList.add('show');
+  tourCapN.textContent = cap ? (cap.n || '') : '';
+  tourCapL.textContent = cap ? (cap.l || '') : '';
+  syncTourCapVisibility();
 }
 function tourHerald(T, u){
   if (u < .035){ setTourCap({ n:T.name, l:T.line }); return; }   /* the title card */
@@ -16788,7 +16932,6 @@ const voyageWalk=document.getElementById('voyageWalk');
 const voyageSpeed=document.getElementById('voyageSpeed');
 const voyageProgress=document.getElementById('voyageProgress');
 const voyageCtl=document.getElementById('voyageCtl');
-let voyageRate=1, held=false, voyageEnd=false;
 function syncVoyage(){
   const ride=FLIGHT.tour && (FLIGHT.mode==='tour'||FLIGHT.next==='tour');
   const free=FLIGHT.mode==='water';
@@ -16804,12 +16947,21 @@ function syncVoyage(){
   document.body.classList.toggle('onSea',free||ashore);
   document.body.classList.toggle('onRide',!!ride);
   if(!ride){held=false;voyageEnd=false;voyageShade.style.opacity='0';}
+  syncTourCapVisibility();
 }
 function toggleVoyage(){
   if(voyageEnd){startGrandTour(FLIGHT.tour.key);return;}
   held=!held;syncVoyage();
 }
 voyagePause.onclick=toggleVoyage;
+if (tourCapPauseBtn) tourCapPauseBtn.addEventListener('click', (e)=>{
+  e.stopPropagation();
+  if (FLIGHT.mode !== 'tour' || !FLIGHT.tour) return;
+  toggleVoyage();
+  syncTourCapVisibility();
+});
+if (tourCapPrevBtn) tourCapPrevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); stepTourStop(-1); });
+if (tourCapNextBtn) tourCapNextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); stepTourStop(1); });
 document.getElementById('voyageAgain').onclick=()=>startGrandTour(FLIGHT.tour.key);
 voyageSpeed.onclick=()=>{
   voyageRate=voyageRate===1?1.5:voyageRate===1.5?2:voyageRate===2?.5:1;
@@ -17200,6 +17352,48 @@ function flightTap(){
   if (FLIGHT.mode==='tour' || FLIGHT.mode==='orbit' ||
       (FLIGHT.mode==='blend' && (FLIGHT.next==='tour'||FLIGHT.next==='orbit'))) flightPauseHere();
 }
+function applyTourPose(T, u, dt, snapLook){
+  if (T.shots){ showShot(T, u); return; }
+  const cv = tourCurve(T);
+  cv.getPointAt(u, camera.position);
+  let gz = null;
+  if (T.gaze) for (const g of T.gaze) if (u >= g.a && u < g.b){ gz = g; break; }
+  if (gz) _fv1.set(gz.x, gz.y, gz.z);
+  else cv.getPointAt(T.closed ? (u + T.ahead) % 1 : Math.min(1, u + T.ahead), _fv1);
+  if (T.key === 'stones'){
+    const scale=(WALL_R+1.1)/Math.hypot(_fv1.x,_fv1.z);
+    _fv1.set(_fv1.x*scale, .80, _fv1.z*scale);
+  }
+  if (snapLook || FLIGHT.lookSm.distanceTo(_fv1) > 30) FLIGHT.lookSm.copy(_fv1);
+  else FLIGHT.lookSm.lerp(_fv1, 1 - Math.exp(-dt*2.4));
+  camera.lookAt(FLIGHT.lookSm);
+  tourHerald(T, u);
+}
+function stepTourStop(dir){
+  const T = FLIGHT.tour;
+  if (!T || FLIGHT.mode !== 'tour') return false;
+  const stops = tourStops(T);
+  if (!stops.length) return false;
+  const cur = FLIGHT.tourU || 0;
+  let target = null;
+  if (dir > 0){
+    target = stops.find(s => s.u > cur + .012) || null;
+  } else {
+    const before = stops.filter(s => s.u < cur - .012);
+    target = before.length ? before[before.length - 1] : null;
+  }
+  if (!target) return false;
+  voyageEnd = false;
+  FLIGHT.tourU = Math.max(0, Math.min(1, target.u));
+  if (FLIGHT.tourU >= 1){ held = true; voyageEnd = true; }
+  applyTourPose(T, FLIGHT.tourU, 0, true);
+  voyageProgress.style.width = (FLIGHT.tourU * 100) + '%';
+  syncTourCapProgress(FLIGHT.tourU);
+  if (target.n) setTourCap({ n: target.n, l: target.l || '' });
+  syncVoyage();
+  syncTourCapVisibility();
+  return true;
+}
 function applyFlight(t, dt){
   if (FLIGHT.mode === 'none' || paused) return;
   const userIn = keys['KeyW']||keys['KeyS']||keys['KeyA']||keys['KeyD']||
@@ -17249,29 +17443,8 @@ function applyFlight(t, dt){
       FLIGHT.tourU = Math.min(1, FLIGHT.tourU + dt/dur);
       const u=FLIGHT.tourU;
       voyageProgress.style.width=(u*100)+'%';
-      if(T.shots){
-        showShot(T,u);
-        if(u>=1){held=voyageEnd=true;syncVoyage();}
-        break;
-      }
-      const cv=tourCurve(T);
-      cv.getPointAt(u, camera.position);
-      /* the desired gaze: an authored target inside a gaze window,
-         else the road ahead — always through the smoothing lerp */
-      let gz = null;
-      if (T.gaze) for (const g of T.gaze) if (u >= g.a && u < g.b){ gz = g; break; }
-      if (gz) _fv1.set(gz.x, gz.y, gz.z);
-      else cv.getPointAt(T.closed ? (u + T.ahead) % 1 : Math.min(1, u + T.ahead), _fv1);
-      // Follow the low masonry from the existing flight path.
-      if (T.key === 'stones'){
-        const scale=(WALL_R+1.1)/Math.hypot(_fv1.x,_fv1.z);
-        _fv1.set(_fv1.x*scale, .80, _fv1.z*scale);
-      }
-      /* smooth the gaze; a discontinuity (harness jump, mode hand-off) snaps */
-      if (FLIGHT.lookSm.distanceTo(_fv1) > 30) FLIGHT.lookSm.copy(_fv1);
-      else FLIGHT.lookSm.lerp(_fv1, 1 - Math.exp(-dt*2.4));
-      camera.lookAt(FLIGHT.lookSm);
-      tourHerald(T, u);
+      syncTourCapProgress(u);
+      applyTourPose(T, u, dt, false);
       /* THE PILGRIM'S WAY spends the arrival moment honestly — the veil
          parts ahead of the eye if the walker has not yet crossed on foot */
       if (T.key === 'pilgrim' && APPROACH.active && !APPROACH.crossed &&
@@ -17375,6 +17548,7 @@ function startGrandTour(key){
     dotEl.style.display = 'none';
   }
   held=voyageEnd=false;voyageProgress.style.width='0%';
+  syncTourCapProgress(0);
   FLIGHT.tour = T;
   if(T.shots){
     FLIGHT.mode='tour';FLIGHT.next=null;FLIGHT.tourU=0;
@@ -18090,14 +18264,14 @@ function atlasFlyTo(end){
 }
 function atlasGo(kind, key, k){
   closeAtlas();                                   /* the drawer closes cleanly, always */
-  if (kind === 'gate'){ flyToGate(+k); return; }
+  if (kind === 'gate'){ teleportWithVeil(()=> flyToGate(+k)); return; }
   const L = kind === 'lectern' ? ATLAS_LECTERNS.find(l => l.key === key) : null;
   if (L){
-    atlasFlyTo({ x:L.x, z:L.z + (L.dz || 7), yaw:0, pitch:.02, look:[L.x, 2.2, L.z] });
+    teleportWithVeil(()=> atlasFlyTo({ x:L.x, z:L.z + (L.dz || 7), yaw:0, pitch:.02, look:[L.x, 2.2, L.z] }));
     return;
   }
   const M = ATLAS_MARKS.find(m => m.key === key);
-  if (M) atlasFlyTo(M);
+  if (M) teleportWithVeil(()=> atlasFlyTo(M));
 }
 buildAtlasSvg();
 buildAtlasSide();
@@ -19562,7 +19736,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#proving,#petal,#scriptureCard';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#tourCap,#proving,#petal,#scriptureCard';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
@@ -21075,7 +21249,7 @@ const SKY_REALMS = [
     seaHor: [1.00, 0.86, 0.64], seaZen: [0.28, 0.61, 1.00], seaAur: [0.00, 0.00, 0.00],
     sunHex: _sunBaseHex, hemiSky: 0xfff6e6, hemiGnd: 0xffebce, fillHex: 0xfff4df,
     fogHex: 0xd8bd94, cloudSpr: 0xfffdf6, warm: 0.95, coverBias: 0.055,
-    palaceGlow: 0.28,
+    palaceGlow: 0.28, moteGlow: 0.72, moteSize: 0.90,
   },
   {
     key: 'sapphire', name: 'Sapphire Aurora',
@@ -21088,7 +21262,7 @@ const SKY_REALMS = [
     seaHor: [0.90, 0.94, 0.88], seaZen: [0.10, 0.56, 1.06], seaAur: [0.04, 0.36, 0.40],
     sunHex: 0xf4f0e4, hemiSky: 0xf0f8ff, hemiGnd: 0xedf2f5, fillHex: 0xe6f4ff,
     fogHex: 0xc2d6e8, cloudSpr: 0xf4fbff, warm: 0.50, coverBias: 0.065,
-    palaceGlow: 0.72,
+    palaceGlow: 0.72, moteGlow: 1.35, moteSize: 1.18,
   },
   {
     key: 'golden', name: 'Golden Sovereign',
@@ -21101,7 +21275,7 @@ const SKY_REALMS = [
     seaHor: [1.14, 0.84, 0.36], seaZen: [0.48, 0.62, 0.80], seaAur: [0.38, 0.24, 0.02],
     sunHex: 0xffe4b0, hemiSky: 0xfff6dc, hemiGnd: 0xffebd0, fillHex: 0xfff0cc,
     fogHex: 0xe6c382, cloudSpr: 0xfff4d2, warm: 1.12, coverBias: 0.042,
-    palaceGlow: 0.58,
+    palaceGlow: 0.58, moteGlow: 1.05, moteSize: 1.02,
   },
   {
     key: 'rose', name: 'Rose Alabaster Dawn',
@@ -21115,7 +21289,7 @@ const SKY_REALMS = [
     /* Keep scene lighting in pure champagne-pearl ivory so Tree canopy stays 0 red pixels */
     sunHex: 0xfff5e8, hemiSky: 0xfffaf4, hemiGnd: 0xfff2e8, fillHex: 0xfcf4f2,
     fogHex: 0xe2c4c6, cloudSpr: 0xfff2f6, warm: 0.32, coverBias: 0.048,
-    palaceGlow: 0.48,
+    palaceGlow: 0.48, moteGlow: 1.00, moteSize: 1.00,
   },
   {
     key: 'emerald', name: 'Emerald Prism',
@@ -21128,7 +21302,7 @@ const SKY_REALMS = [
     seaHor: [0.88, 0.98, 0.84], seaZen: [0.12, 0.72, 0.76], seaAur: [0.04, 0.38, 0.25],
     sunHex: 0xf3f7e8, hemiSky: 0xf2fff8, hemiGnd: 0xecf6ee, fillHex: 0xe8fbf2,
     fogHex: 0xc4ddd4, cloudSpr: 0xf2fff9, warm: 0.48, coverBias: 0.060,
-    palaceGlow: 0.68,
+    palaceGlow: 0.68, moteGlow: 1.30, moteSize: 1.16,
   },
   {
     key: 'starlit', name: 'Starlit Radiant Noon',
@@ -21141,7 +21315,7 @@ const SKY_REALMS = [
     seaHor: [0.94, 0.92, 0.82], seaZen: [0.14, 0.52, 1.06], seaAur: [0.08, 0.16, 0.32],
     sunHex: 0xfbf4e4, hemiSky: 0xf6f9ff, hemiGnd: 0xf4f1e8, fillHex: 0xedf4ff,
     fogHex: 0xc8d8e8, cloudSpr: 0xf7faff, warm: 0.62, coverBias: 0.115,
-    palaceGlow: 0.82,
+    palaceGlow: 0.82, moteGlow: 1.50, moteSize: 1.28,
   },
 ];
 const SKY_REALM_STATE = {
@@ -21181,6 +21355,13 @@ function _applySkyRealm(r, alpha){
       if (!m) continue;
       m.emissiveIntensity = a >= 1 ? glow : (m.emissiveIntensity + (glow - m.emissiveIntensity) * a);
     }
+  }
+  const mm = window._sanctuaryMotesMat;
+  if (mm && mm.uniforms){
+    const ug = mm.uniforms.uMoteGlow, us = mm.uniforms.uMoteSize;
+    const tg = r.moteGlow ?? 1, ts = r.moteSize ?? 1;
+    if (ug) ug.value = a >= 1 ? tg : ug.value + (tg - ug.value) * a;
+    if (us) us.value = a >= 1 ? ts : us.value + (ts - us.value) * a;
   }
 }
 function _syncSkyRealmUI(){
@@ -21463,7 +21644,7 @@ function downloadPostcard(blob){
   const a = document.createElement('a');
   const url = URL.createObjectURL(blob);
   a.href = url;
-  a.download = 'the-new-jerusalem.png';
+  a.download = 'new-jerusalem-postcard.png';
   a.rel = 'noopener';
   document.body.appendChild(a);
   a.click();
@@ -21473,7 +21654,6 @@ function downloadPostcard(blob){
 async function capturePostcard(){
   if (postcardBusy) return { ok: false, shared: false, cancelled: false, downloaded: false };
   postcardBusy = true;
-  document.body.classList.add('postcard-capture');
   try {
     /* Await a font load only when the engraved faces are not already
        ready. A needless await drops Safari's transient user activation
@@ -21483,11 +21663,20 @@ async function capturePostcard(){
       await fonts.load('600 32px Cinzel');
       await fonts.load('italic 20px "EB Garamond"');
     }
-    renderCleanFrame();
-    const snap = composePostcard(renderer.domElement);
+    let snap;
+    document.body.classList.add('postcard-capture');
+    try {
+      /* Explicit final frame: renderCleanFrame() ends in composer.render().
+         Capture in the same task so no preserveDrawingBuffer is needed. */
+      renderCleanFrame();
+      snap = composePostcard(renderer.domElement);
+    } finally {
+      /* HUD returns immediately, before blob/async/share work. */
+      document.body.classList.remove('postcard-capture');
+    }
     const blob = await new Promise((resolve)=> snap.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('postcard');
-    const file = new File([blob], 'the-new-jerusalem.png', { type: 'image/png' });
+    const file = new File([blob], 'new-jerusalem-postcard.png', { type: 'image/png' });
     const payload = { files: [file], title: 'The New Jerusalem' };
     let shareOK = false;
     if (isAppleTouchShare() && navigator.canShare){
@@ -21497,6 +21686,7 @@ async function capturePostcard(){
     if (shareOK && navigator.share){
       try {
         await navigator.share(payload);
+        showToast('Postcard saved');
         return { ok: true, shared: true, cancelled: false, downloaded: false };
       } catch (err) {
         /* Dismissing the sheet is not a failure. A download here would
@@ -21507,6 +21697,7 @@ async function capturePostcard(){
       }
     }
     downloadPostcard(blob);
+    showToast('Postcard saved');
     return { ok: true, shared: false, cancelled: false, downloaded: true };
   } catch (err){
     console.error(err);
@@ -22323,13 +22514,17 @@ function skyMapFlyTo(end){
 function skyMapGo(dest, k){
   closeSkyMap();
   if (dest === 'gate'){
-    flyToGate(k);
-    if (typeof TRIBES !== 'undefined') showToast(TRIBES[k] + ' GATE — the pearl arch rises before you');
+    teleportWithVeil(()=>{
+      flyToGate(k);
+      if (typeof TRIBES !== 'undefined') showToast(TRIBES[k] + ' GATE — the pearl arch rises before you');
+    });
     return;
   }
   if (dest === 'tree'){
-    skyMapFlyTo({ x:0, z:24, y:1.7, yaw:0, pitch:.14, look:[0, 11, 0] });
-    showToast('The Tree of Life — twelve fruits, one river of life');
+    teleportWithVeil(()=>{
+      skyMapFlyTo({ x:0, z:24, y:1.7, yaw:0, pitch:.14, look:[0, 11, 0] });
+      showToast('The Tree of Life — twelve fruits, one river of life');
+    });
     return;
   }
   if (dest === 'viaduct'){
@@ -22337,18 +22532,22 @@ function skyMapGo(dest, k){
     if (!v) return;
     const w = viaductWorld(v, 0, 0);
     const yaw = Math.atan2(w[0], w[1]);                /* eyes toward the city */
-    skyMapFlyTo({ x:w[0], z:w[1], y:v.deckY + 1.7, yaw, pitch:.1,
-                  look:[w[0] * .12, v.deckY + 10, w[1] * .12] });
-    showToast(v.name + ' — deck underfoot, the kingdom spread wide');
+    teleportWithVeil(()=>{
+      skyMapFlyTo({ x:w[0], z:w[1], y:v.deckY + 1.7, yaw, pitch:.1,
+                    look:[w[0] * .12, v.deckY + 10, w[1] * .12] });
+      showToast(v.name + ' — deck underfoot, the kingdom spread wide');
+    });
     return;
   }
   if (dest === 'quay'){
     const p = shorePorts[k];
     if (!p) return;
     const ga = (p.east ? 4 : 10) * PI / 6;             /* land on the quay's own bridge threshold */
-    skyMapFlyTo({ x:Math.sin(ga) * 715, z:Math.cos(ga) * 715, y:1.7, yaw:ga, pitch:.1,
-                  look:[Math.sin(ga) * 560, 12, Math.cos(ga) * 560] });
-    showToast((p.east ? 'Eastern' : 'Western') + ' Sister City Quay — the waterfront greets you');
+    teleportWithVeil(()=>{
+      skyMapFlyTo({ x:Math.sin(ga) * 715, z:Math.cos(ga) * 715, y:1.7, yaw:ga, pitch:.1,
+                    look:[Math.sin(ga) * 560, 12, Math.cos(ga) * 560] });
+      showToast((p.east ? 'Eastern' : 'Western') + ' Sister City Quay — the waterfront greets you');
+    });
   }
 }
 
