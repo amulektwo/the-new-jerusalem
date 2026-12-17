@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'397584ac06524b886fe4febdb95c752834d0a5fd6c1b75ca84f5649e1f406f14';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8655d4bfa055736c0ed0bd7fbd14c3868d7db09e652cc74f7e8f0e9fd868323a';
 
 try {
 
@@ -3379,7 +3379,7 @@ const DISTRICT_MAT = (()=>{
       archPath(g,style,cx,top,ww,hh);
       if(mode==='albedo'){
         const wg=g.createLinearGradient(0,top,0,top+hh);
-        wg.addColorStop(0,'#79664a');wg.addColorStop(.48,'#d3ac60');wg.addColorStop(1,'#fff0b4');
+        wg.addColorStop(0,'#b8e0f8');wg.addColorStop(.52,'#e8f6ff');wg.addColorStop(1,'#fffdf6');
         g.fillStyle=wg;
       } else if(mode==='height')g.fillStyle='#242424';
       else g.fillStyle='rgb(70,150,0)';
@@ -3388,7 +3388,7 @@ const DISTRICT_MAT = (()=>{
     const bands=mode==='height'
       ? [[38,'#dedede'],[27,'#ffffff'],[17,'#b8b8b8'],[7,'#f4f4f4']]
       : mode==='albedo'
-      ? [[38,'#9d7735'],[27,'#f0dfba'],[17,'#c99b43'],[7,'#ffe390']]
+      ? [[38,'#ddd2be'],[27,'#fffaf0'],[17,'#e8c97e'],[7,'#fff1c4']]
       : mode==='orm'
       ? [[38,'rgb(230,125,40)'],[27,'rgb(245,145,10)'],[17,'rgb(210,105,190)'],[7,'rgb(235,90,220)']]
       : [[38,'#000000'],[27,'#000000'],[17,'#000000'],[7,'#000000']];
@@ -3396,7 +3396,7 @@ const DISTRICT_MAT = (()=>{
     /* Real raised mullions and tracery, shared by albedo and the heightfield. */
     const line=(x1,y1,x2,y2,lw)=>{
       g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=lw;
-      g.strokeStyle=mode==='height'?'#f5f5f5':mode==='albedo'?'#e8bc5f':mode==='orm'?'rgb(220,95,210)':'#000000';g.stroke();
+      g.strokeStyle=mode==='height'?'#f5f5f5':mode==='albedo'?'#f0d693':mode==='orm'?'rgb(220,95,210)':'#000000';g.stroke();
     };
     line(cx,top+104,cx,top+hh-4,7);
     line(cx-ww*.40,top+176,cx+ww*.40,top+176,5);
@@ -3404,10 +3404,10 @@ const DISTRICT_MAT = (()=>{
     if(fam===0 || fam===3){
       for(const sg of [-1,1]){
         g.beginPath();g.arc(cx+sg*ww*.19,top+125,ww*.18,PI,0,false);
-        g.strokeStyle=mode==='height'?'#ededed':mode==='albedo'?'#f3ce78':mode==='orm'?'rgb(220,100,210)':'#000000';g.lineWidth=5;g.stroke();
+        g.strokeStyle=mode==='height'?'#ededed':mode==='albedo'?'#f7e2a8':mode==='orm'?'rgb(220,100,210)':'#000000';g.lineWidth=5;g.stroke();
       }
       g.beginPath();g.arc(cx,top+58,23,0,TAU);
-      g.strokeStyle=mode==='height'?'#ffffff':mode==='albedo'?'#ffe09a':mode==='orm'?'rgb(225,85,220)':'#000000';g.lineWidth=6;g.stroke();
+      g.strokeStyle=mode==='height'?'#ffffff':mode==='albedo'?'#fff4cb':mode==='orm'?'rgb(225,85,220)':'#000000';g.lineWidth=6;g.stroke();
       for(let k=0;k<8;k++){
         const a=k*TAU/8;line(cx+Math.cos(a)*7,top+58+Math.sin(a)*7,cx+Math.cos(a)*20,top+58+Math.sin(a)*20,3);
       }
@@ -3486,7 +3486,7 @@ const DISTRICT_MAT = (()=>{
     name:'DISTRICT.marbleGoldFacade',color:0xffffff,map:albedo,
     normalMap:normal,normalScale:new THREE.Vector2(.88,.88),
     roughness:.72,roughnessMap:orm,metalness:.82,metalnessMap:orm,
-    aoMap:orm,aoMapIntensity:.62,emissive:0xffd882,emissiveMap:emissive,emissiveIntensity:.62,
+    aoMap:orm,aoMapIntensity:.52,emissive:0xe8f4ff,emissiveMap:emissive,emissiveIntensity:.54,
     envMapIntensity:.48,alphaTest:.45,transparent:false,side:THREE.DoubleSide,depthWrite:true,
   });
   facade.customProgramCacheKey=()=> 'districtFacadeAtlas:v1';
@@ -8273,7 +8273,7 @@ function addBuilding(x,z,ry,big,enter){
 
 /* Keep all four crown passes on the same foundations. The three outer
    sites clear district walls and the northwestern rotunda entrance. */
-const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
+const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's visual review */
 {
   const rows = [ [70,45,false], [86,50,false], [103,34,true] ];
   for (const [R,slots,outer] of rows){
@@ -8343,10 +8343,12 @@ const northCrownSites = [[158,112],[166,112],[174,101],[186,101],[194,112]];
         sc.push(xf(mRib, x + Math.sin(b)*1.32, h + 8.8, z + Math.cos(b)*1.32, b));
       }
     }
-    const crownMesh = new THREE.Mesh(mergeGeometries(sc.map(g=> g.index ? g.toNonIndexed() : g)), MAT.gold);
-    crownMesh.name = 'SKYLINE.crownCraft';
-    crownMesh.userData.extOnly = true;
-    scene.add(crownMesh);
+    if (sc.length){
+      const crownMesh = new THREE.Mesh(mergeGeometries(sc.map(g=> g.index ? g.toNonIndexed() : g)), MAT.gold);
+      crownMesh.name = 'SKYLINE.crownCraft';
+      crownMesh.userData.extOnly = true;
+      scene.add(crownMesh);
+    }
   }
   /* ========== PHASE 17 · SCULTA MODULAR GOTHIC CATHEDRAL KIT (Inner Plaza Ring) ==========
      InstancedMesh rollout of 2 watertight Sculta .glb Gothic Cathedral facade variants
