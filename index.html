@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'316ce1c2a7de3c2a40d12f6f98f455fc2a94b10b638bddf7448b6b3e75cc3ed8';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'e471da20ad68e13aa639a7a82ca18f30bbf6fb9b98a995798e42c8dc621bb074';
 
 try {
 
@@ -3373,25 +3373,46 @@ const DISTRICT_MAT = (()=>{
     if(mode==='emissive'){
       archPath(g,style,cx,top,ww,hh);
       const eg=g.createLinearGradient(0,top,0,top+hh);
-      eg.addColorStop(0,'#8b8b8b');eg.addColorStop(.52,'#ffffff');eg.addColorStop(1,'#d8d8d8');
+      eg.addColorStop(0,'#7cb8f0');eg.addColorStop(.50,'#dcf2ff');eg.addColorStop(1,'#fff3cf');
       g.fillStyle=eg;g.fill();
     } else {
       archPath(g,style,cx,top,ww,hh);
       if(mode==='albedo'){
         const wg=g.createLinearGradient(0,top,0,top+hh);
-        wg.addColorStop(0,'#b8e0f8');wg.addColorStop(.52,'#e8f6ff');wg.addColorStop(1,'#fffdf6');
+        wg.addColorStop(0,'#5e9ed4');wg.addColorStop(.44,'#a8d7f5');wg.addColorStop(.78,'#e5f4ff');wg.addColorStop(1,'#fff6dc');
         g.fillStyle=wg;
       } else if(mode==='height')g.fillStyle='#242424';
-      else g.fillStyle='rgb(255,38,20)';
+      else g.fillStyle='rgb(255,34,24)';
       g.fill();
     }
+    /* Delicate diamond leaded-glass lattice inside the arch */
+    if(mode==='albedo' || mode==='emissive'){
+      g.save();archPath(g,style,cx,top,ww,hh);g.clip();
+      g.strokeStyle=mode==='albedo'?'rgba(248,224,158,.58)':'rgba(255,244,210,.22)';
+      g.lineWidth=1.8;
+      for(let d=-hh;d<=hh;d+=26){
+        g.beginPath();g.moveTo(cx-ww*.6,top+d);g.lineTo(cx+ww*.6,top+d+ww*1.1);g.stroke();
+        g.beginPath();g.moveTo(cx+ww*.6,top+d);g.lineTo(cx-ww*.6,top+d+ww*1.1);g.stroke();
+      }
+      g.restore();
+    }
+    /* Royal lapis spandrel accent medallions flanking the upper arch */
+    if(mode==='albedo' || mode==='height'){
+      for(const sg of [-1,1]){
+        g.beginPath();g.arc(cx+sg*(ww*.58),top+34,15,0,TAU);
+        g.fillStyle=mode==='albedo'?'#3b6ea5':'#d8d8d8';g.fill();
+        g.lineWidth=4;g.strokeStyle=mode==='albedo'?'#e7be62':'#ffffff';g.stroke();
+        g.beginPath();g.arc(cx+sg*(ww*.58),top+34,5,0,TAU);
+        g.fillStyle=mode==='albedo'?'#fff2c6':'#f8f8f8';g.fill();
+      }
+    }
     const bands=mode==='height'
-      ? [[38,'#dedede'],[27,'#ffffff'],[17,'#b8b8b8'],[7,'#f4f4f4']]
+      ? [[40,'#d4d4d4'],[28,'#ffffff'],[18,'#b4b4b4'],[8,'#f8f8f8']]
       : mode==='albedo'
-      ? [[38,'#ddd2be'],[27,'#fffaf0'],[17,'#e8c97e'],[7,'#fff1c4']]
+      ? [[40,'#cbbd9f'],[28,'#fffaf0'],[18,'#c99c43'],[8,'#f5d27b']]
       : mode==='orm'
-      ? [[38,'rgb(255,135,20)'],[27,'rgb(255,145,0)'],[17,'rgb(255,95,180)'],[7,'rgb(255,80,210)']]
-      : [[38,'#000000'],[27,'#000000'],[17,'#000000'],[7,'#000000']];
+      ? [[40,'rgb(255,140,20)'],[28,'rgb(255,150,0)'],[18,'rgb(255,90,190)'],[8,'rgb(255,75,215)']]
+      : [[40,'#000000'],[28,'#000000'],[18,'#000000'],[8,'#000000']];
     for(const [lw,col] of bands){archPath(g,style,cx,top,ww,hh);g.lineWidth=lw;g.strokeStyle=col;g.stroke();}
     /* Real raised mullions and tracery, shared by albedo and the heightfield. */
     const line=(x1,y1,x2,y2,lw)=>{
@@ -3431,9 +3452,24 @@ const DISTRICT_MAT = (()=>{
         g.fillStyle=mode==='albedo'?'#d9ae55':mode==='height'?'#f8f8f8':mode==='orm'?'rgb(230,105,210)':'#000000';
         g.fillRect(px-5,oy+34,54,16);g.fillRect(px-5,oy+354,54,14);
       }
-      /* Plinth, water table, stringcourse and gilded dentil frieze. */
-      for(const [yy,hh,colA,colH] of [[344,14,'#dfd5c3','#a0a0a0'],[358,18,'#faf3e5','#e8e8e8'],[20,12,'#d4a44a','#f6f6f6'],[36,8,'#fff0c9','#d8d8d8']]){
-        g.fillStyle=mode==='albedo'?colA:mode==='height'?colH:mode==='orm'?'rgb(240,140,80)':'#000000';
+      /* Subtle carved ashlar marble stone coursing across the facade wall */
+      if(mode==='albedo' || mode==='height'){
+        g.save();g.beginPath();g.rect(ox+58,oy+44,TILE-116,300);g.clip();
+        g.strokeStyle=mode==='albedo'?'rgba(176,162,138,.28)':'rgba(105,105,105,.55)';
+        g.lineWidth=1.5;
+        for(let row=0;row<9;row++){
+          const yy=oy+48+row*34;
+          g.beginPath();g.moveTo(ox+58,yy);g.lineTo(ox+TILE-58,yy);g.stroke();
+          const off=(row&1)*32;
+          for(let bx=ox+64+off;bx<ox+TILE-58;bx+=64){
+            g.beginPath();g.moveTo(bx,yy);g.lineTo(bx,yy+34);g.stroke();
+          }
+        }
+        g.restore();
+      }
+      /* Plinth, water table, lapis inlay frieze, stringcourse & gilded dentil band */
+      for(const [yy,hh,colA,colH] of [[344,14,'#d8ccb6','#a0a0a0'],[358,26,'#ede4d2','#e8e8e8'],[20,14,'#3c6fa6','#f2f2f2'],[34,8,'#e8be60','#f6f6f6'],[42,6,'#fff4d4','#d8d8d8']]){
+        g.fillStyle=mode==='albedo'?colA:mode==='height'?colH:mode==='orm'?'rgb(255,140,80)':'#000000';
         g.fillRect(ox,oy+yy,TILE,hh);
       }
       for(let x=0;x<TILE;x+=24){
@@ -3486,27 +3522,65 @@ const DISTRICT_MAT = (()=>{
     name:'DISTRICT.marbleGoldFacade',color:0xffffff,map:albedo,
     normalMap:normal,normalScale:new THREE.Vector2(.88,.88),
     roughness:.72,roughnessMap:orm,metalness:.82,metalnessMap:orm,
-    aoMap:orm,aoMapIntensity:.24,emissive:0xeef7ff,emissiveMap:emissive,emissiveIntensity:.58,
+    aoMap:orm,aoMapIntensity:.28,emissive:0xffffff,emissiveMap:emissive,emissiveIntensity:.46,
     envMapIntensity:.48,alphaTest:.45,transparent:false,side:THREE.DoubleSide,depthWrite:true,
   });
-  facade.customProgramCacheKey=()=> 'districtFacadeAtlas:v1';
+  facade.customProgramCacheKey=()=> 'districtFacadeAtlas:v2';
   facade.onBeforeCompile=sh=>{
     sh.vertexShader=sh.vertexShader.replace('#include <uv_pars_vertex>',`#include <uv_pars_vertex>
       attribute vec4 aDistrictRect;
-      attribute vec2 aDistrictRepeat;`);
+      attribute vec2 aDistrictRepeat;
+      varying vec2 vDistrictLocalUv;
+      varying vec4 vDistrictRect;
+      varying vec2 vDistrictRepeat;`);
     sh.vertexShader=sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
-      vec2 districtSampleUv = aDistrictRect.xy + clamp(fract(vMapUv * aDistrictRepeat), 0.004, 0.996) * aDistrictRect.zw;
-      vMapUv = districtSampleUv;
-      vNormalMapUv = districtSampleUv;
-      vRoughnessMapUv = districtSampleUv;
-      vMetalnessMapUv = districtSampleUv;
-      vAoMapUv = districtSampleUv;
-      vEmissiveMapUv = districtSampleUv;`);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+      vDistrictLocalUv = uv;
+      vDistrictRect = aDistrictRect;
+      vDistrictRepeat = aDistrictRepeat;`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <uv_pars_fragment>',`#include <uv_pars_fragment>
+      varying vec2 vDistrictLocalUv;
+      varying vec4 vDistrictRect;
+      varying vec2 vDistrictRepeat;
+      vec2 districtTileUv() {
+        return vDistrictRect.xy + clamp(fract(vDistrictLocalUv * vDistrictRepeat), 0.004, 0.996) * vDistrictRect.zw;
+      }`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`
+      #ifdef USE_MAP
+        vec4 sampledDiffuseColor = texture2D( map, districtTileUv() );
+        diffuseColor *= sampledDiffuseColor;
+      #endif`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`
+      float roughnessFactor = roughness;
+      #ifdef USE_ROUGHNESSMAP
+        vec4 texelRoughness = texture2D( roughnessMap, districtTileUv() );
+        roughnessFactor *= texelRoughness.g;
+      #endif`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <metalnessmap_fragment>',`
+      float metalnessFactor = metalness;
+      #ifdef USE_METALNESSMAP
+        vec4 texelMetalness = texture2D( metalnessMap, districtTileUv() );
+        metalnessFactor *= texelMetalness.b;
+      #endif`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <aomap_fragment>',`
+      #ifdef USE_AOMAP
+        float ambientOcclusion = ( texture2D( aoMap, districtTileUv() ).r - 1.0 ) * aoMapIntensity + 1.0;
+        reflectedLight.indirectDiffuse *= ambientOcclusion;
+      #endif`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #ifdef USE_EMISSIVEMAP
+        vec4 emissiveColor = texture2D( emissiveMap, districtTileUv() );
+        totalEmissiveRadiance *= emissiveColor.rgb;
+      #endif
       {
         float districtRim = 1.0 - clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);
         totalEmissiveRadiance += vec3(1.0,.96,.86) * (.07 * pow(districtRim,3.2));
       }`);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',`
+      #ifdef USE_NORMALMAP_TANGENTSPACE
+        vec3 mapN = texture2D( normalMap, districtTileUv() ).xyz * 2.0 - 1.0;
+        mapN.xy *= normalScale;
+        normal = perturbNormal2Arb( - vViewPosition, normal, mapN, faceDirection );
+      #endif`);
   };
   return {facade,rects,albedo,normal,orm,emissive};
 })();
