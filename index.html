@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8655d4bfa055736c0ed0bd7fbd14c3868d7db09e652cc74f7e8f0e9fd868323a';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'316ce1c2a7de3c2a40d12f6f98f455fc2a94b10b638bddf7448b6b3e75cc3ed8';
 
 try {
 
@@ -3382,7 +3382,7 @@ const DISTRICT_MAT = (()=>{
         wg.addColorStop(0,'#b8e0f8');wg.addColorStop(.52,'#e8f6ff');wg.addColorStop(1,'#fffdf6');
         g.fillStyle=wg;
       } else if(mode==='height')g.fillStyle='#242424';
-      else g.fillStyle='rgb(70,150,0)';
+      else g.fillStyle='rgb(255,38,20)';
       g.fill();
     }
     const bands=mode==='height'
@@ -3390,13 +3390,13 @@ const DISTRICT_MAT = (()=>{
       : mode==='albedo'
       ? [[38,'#ddd2be'],[27,'#fffaf0'],[17,'#e8c97e'],[7,'#fff1c4']]
       : mode==='orm'
-      ? [[38,'rgb(230,125,40)'],[27,'rgb(245,145,10)'],[17,'rgb(210,105,190)'],[7,'rgb(235,90,220)']]
+      ? [[38,'rgb(255,135,20)'],[27,'rgb(255,145,0)'],[17,'rgb(255,95,180)'],[7,'rgb(255,80,210)']]
       : [[38,'#000000'],[27,'#000000'],[17,'#000000'],[7,'#000000']];
     for(const [lw,col] of bands){archPath(g,style,cx,top,ww,hh);g.lineWidth=lw;g.strokeStyle=col;g.stroke();}
     /* Real raised mullions and tracery, shared by albedo and the heightfield. */
     const line=(x1,y1,x2,y2,lw)=>{
       g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=lw;
-      g.strokeStyle=mode==='height'?'#f5f5f5':mode==='albedo'?'#f0d693':mode==='orm'?'rgb(220,95,210)':'#000000';g.stroke();
+      g.strokeStyle=mode==='height'?'#f5f5f5':mode==='albedo'?'#f0d693':mode==='orm'?'rgb(255,88,205)':'#000000';g.stroke();
     };
     line(cx,top+104,cx,top+hh-4,7);
     line(cx-ww*.40,top+176,cx+ww*.40,top+176,5);
@@ -3404,10 +3404,10 @@ const DISTRICT_MAT = (()=>{
     if(fam===0 || fam===3){
       for(const sg of [-1,1]){
         g.beginPath();g.arc(cx+sg*ww*.19,top+125,ww*.18,PI,0,false);
-        g.strokeStyle=mode==='height'?'#ededed':mode==='albedo'?'#f7e2a8':mode==='orm'?'rgb(220,100,210)':'#000000';g.lineWidth=5;g.stroke();
+        g.strokeStyle=mode==='height'?'#ededed':mode==='albedo'?'#f7e2a8':mode==='orm'?'rgb(255,92,205)':'#000000';g.lineWidth=5;g.stroke();
       }
       g.beginPath();g.arc(cx,top+58,23,0,TAU);
-      g.strokeStyle=mode==='height'?'#ffffff':mode==='albedo'?'#fff4cb':mode==='orm'?'rgb(225,85,220)':'#000000';g.lineWidth=6;g.stroke();
+      g.strokeStyle=mode==='height'?'#ffffff':mode==='albedo'?'#fff4cb':mode==='orm'?'rgb(255,80,215)':'#000000';g.lineWidth=6;g.stroke();
       for(let k=0;k<8;k++){
         const a=k*TAU/8;line(cx+Math.cos(a)*7,top+58+Math.sin(a)*7,cx+Math.cos(a)*20,top+58+Math.sin(a)*20,3);
       }
@@ -3437,7 +3437,7 @@ const DISTRICT_MAT = (()=>{
         g.fillRect(ox,oy+yy,TILE,hh);
       }
       for(let x=0;x<TILE;x+=24){
-        g.fillStyle=mode==='albedo'?'#c79538':mode==='height'?'#ffffff':mode==='orm'?'rgb(220,100,210)':'#000000';
+        g.fillStyle=mode==='albedo'?'#c79538':mode==='height'?'#ffffff':mode==='orm'?'rgb(255,92,205)':'#000000';
         g.fillRect(ox+x+4,oy+5,10,15);
       }
       paintWindow(g,mode,fam,ox,oy);
@@ -3486,7 +3486,7 @@ const DISTRICT_MAT = (()=>{
     name:'DISTRICT.marbleGoldFacade',color:0xffffff,map:albedo,
     normalMap:normal,normalScale:new THREE.Vector2(.88,.88),
     roughness:.72,roughnessMap:orm,metalness:.82,metalnessMap:orm,
-    aoMap:orm,aoMapIntensity:.52,emissive:0xe8f4ff,emissiveMap:emissive,emissiveIntensity:.54,
+    aoMap:orm,aoMapIntensity:.24,emissive:0xeef7ff,emissiveMap:emissive,emissiveIntensity:.58,
     envMapIntensity:.48,alphaTest:.45,transparent:false,side:THREE.DoubleSide,depthWrite:true,
   });
   facade.customProgramCacheKey=()=> 'districtFacadeAtlas:v1';
@@ -3495,7 +3495,7 @@ const DISTRICT_MAT = (()=>{
       attribute vec4 aDistrictRect;
       attribute vec2 aDistrictRepeat;`);
     sh.vertexShader=sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
-      vec2 districtSampleUv = aDistrictRect.xy + fract(vMapUv * aDistrictRepeat) * aDistrictRect.zw;
+      vec2 districtSampleUv = aDistrictRect.xy + clamp(fract(vMapUv * aDistrictRepeat), 0.004, 0.996) * aDistrictRect.zw;
       vMapUv = districtSampleUv;
       vNormalMapUv = districtSampleUv;
       vRoughnessMapUv = districtSampleUv;
@@ -3594,7 +3594,7 @@ function districtBakeFacades(){
     const p=DISTRICT_FACADE_PANELS[i],r=DISTRICT_MAT.rects[p.fam][p.kind];
     d.position.set(p.x,p.y,p.z);d.rotation.set(0,p.ry,0);d.scale.set(p.w,p.h,1);d.updateMatrix();im.setMatrixAt(i,d.matrix);
     rects.set(r,i*4);
-    const rep=p.kind==='wall'?[p.w/5.2,p.h/5.6]:p.kind==='parapet'||p.kind==='frieze'?[Math.max(1,p.w/2.8),1]:[1,1];
+    const rep=p.kind==='wall'?[Math.max(1,Math.round(p.w/5.2)),Math.max(1,Math.round(p.h/5.6))]:p.kind==='parapet'||p.kind==='frieze'?[Math.max(1,Math.round(p.w/2.8)),1]:[1,1];
     repeats.set(rep,i*2);
   }
   geo.setAttribute('aDistrictRect',new THREE.InstancedBufferAttribute(rects,4));
@@ -14676,9 +14676,13 @@ laceGold.onBeforeCompile = softenPaving;
         }
       }
       /* Eligible palaces keep a supported balcony, now with lean open balusters. */
-      if(detail>0 && !kit && b.h>=12.2 && b.w>=7.6){
-        const balY=Math.max(DH+2.35,b.h*.54,roseFace===0?b.h*.52+Math.min(1.55,b.w*.16)+1.2:0);
-        if(balY<=b.h-2.6){
+      const _balStories=Math.max(1,Math.round(b.h/5.6));
+      if(detail>0 && !kit && _balStories>=2 && b.h>=12.2 && b.w>=7.6){
+        const _midStory=Math.max(1,Math.floor(_balStories/2));
+        const balY=b.h*(_midStory/_balStories);
+        if(balY>=DH+1.2 && balY<=b.h-3.0){
+          addBox(B.stone,b.w+.18,.26,.22,0,balY,hd+.27);
+          addBox(B.gold,b.w+.24,.09,.28,0,balY+.15,hd+.29);
           const bw=Math.min(b.w*.62,5.2),bd=1.04,zMid=hd+.25+bd*.5,zOut=hd+.25+bd;
           addBox(B.stone,bw,.20,bd,0,balY,zMid);
           addBox(B.gold,bw+.12,.08,bd+.08,0,balY+.13,zMid);
