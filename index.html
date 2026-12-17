@@ -345,6 +345,8 @@
   #readerTools button:hover:not(:disabled) { background:#b8912f; color:#fff; }
   #readerTools button:disabled { opacity:.38; cursor:default; }
   #readerTools button.copied { background:#b8912f; color:#fff; }
+  #readerTools button.bookmarked { background:#b8912f; color:#fff; border-color:#b8912f; }
+  #readerResume[hidden] { display:none; }
   #readerActions { display:flex; gap:.8rem; justify-content:center; align-items:center; }
   /* THE MARK (SEALED Option A, 2026-07-11) — the © colophon in the reader's
      CHROME, below the foot; never a character of the scripture above it. */
@@ -1722,6 +1724,8 @@ body.onFreeFly #flyTouchCtl {
           <button id="readerFontDown" type="button" aria-label="Decrease scripture text size">A-</button>
           <button id="readerFontUp" type="button" aria-label="Increase scripture text size">A+</button>
           <button id="readerCopy" type="button">Copy Passage</button>
+          <button id="readerBookmark" type="button" aria-pressed="false" aria-label="Bookmark chapter">☆ Bookmark</button>
+          <button id="readerResume" type="button" hidden aria-label="Resume last read chapter">Resume</button>
         </div>
       </div>
       <div id="readerActions">
@@ -2049,7 +2053,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'8f4837fc17c5f31b23e2fe7e442bb446941b5e28416aaeabf8ec44df96d35169';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'826d927c9e142a20d3f7f1d5b0612e783613210f79d662f34c51c2b3ba8b1913';
 
 try {
 
@@ -6812,6 +6816,59 @@ let motesMat, motes;
   scene.add(eternalMotes);
   particleMeshes.push(eternalMotes);
   tickers.push(t => { moteMat5.uniforms.uTime.value = t; });
+
+  /* WAVE 4 — Luminous Tree-of-Life God-Rays (pure vanilla Three.js MeshBasicMaterial,
+     0 custom GLSL, 0 shadow casters, 1 shared geometry/material, 12 total triangles,
+     warm pearl/champagne-gold only — ZERO red near the Tree of Life, Law 3 / 29). */
+  const rayTex4 = canvasTex(256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const hg = g.createLinearGradient(0, 0, w, 0);
+    hg.addColorStop(0.0, 'rgba(255,250,235,0.0)');
+    hg.addColorStop(0.28, 'rgba(255,248,224,0.34)');
+    hg.addColorStop(0.50, 'rgba(255,253,244,0.92)');
+    hg.addColorStop(0.72, 'rgba(255,248,224,0.34)');
+    hg.addColorStop(1.0, 'rgba(255,250,235,0.0)');
+    g.fillStyle = hg;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'destination-in';
+    const vg = g.createLinearGradient(0, 0, 0, h);
+    vg.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+    vg.addColorStop(0.18, 'rgba(255,255,255,0.92)');
+    vg.addColorStop(0.72, 'rgba(255,255,255,0.42)');
+    vg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    g.fillStyle = vg;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
+  });
+  const godRaysMat4 = new THREE.MeshBasicMaterial({
+    map: rayTex4, color: 0xfff6dc, transparent: true, opacity: 0.15,
+    depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false
+  });
+  const godRaysGeo4 = new THREE.PlaneGeometry(18, 92);
+  const godRaysGroup4 = new THREE.Group();
+  godRaysGroup4.name = 'LIGHT.godRays';
+  const RAY_COUNT_4 = 6;
+  for (let i = 0; i < RAY_COUNT_4; i++){
+    const a = (i / RAY_COUNT_4) * TAU + 0.24;
+    const m = new THREE.Mesh(godRaysGeo4, godRaysMat4);
+    m.name = 'LIGHT.godRay.' + i;
+    m.position.set(Math.sin(a) * 14.5, 48, Math.cos(a) * 14.5);
+    m.rotation.set(-0.20, a + Math.PI * 0.5, (i % 2 === 0 ? 1 : -1) * 0.16);
+    m.castShadow = false; m.receiveShadow = false;
+    m.frustumCulled = true;
+    godRaysGroup4.add(m);
+  }
+  scene.add(godRaysGroup4);
+  window._godRaysMat = godRaysMat4;
+  window._godRaysGroup = godRaysGroup4;
+  tickers.push(t => {
+    if (PREFERS_STATIC) return;
+    godRaysGroup4.rotation.y = t * 0.018;
+    const breath = 0.92 + 0.08 * Math.sin(t * 0.42);
+    if (typeof window._godRaysTargetOpacity === 'number'){
+      godRaysMat4.opacity = window._godRaysTargetOpacity * breath;
+    }
+  });
 
   /* (c) Greater atmospheric depth: feather-soft golden horizon aerial veil between city & distant spires */
   const veilMat5 = new THREE.ShaderMaterial({
@@ -16428,6 +16485,8 @@ const readerNextBtn = document.getElementById('readerNext');
 const readerFontDownBtn = document.getElementById('readerFontDown');
 const readerFontUpBtn = document.getElementById('readerFontUp');
 const readerCopyBtn = document.getElementById('readerCopy');
+const readerBookmarkBtn = document.getElementById('readerBookmark');
+const readerResumeBtn = document.getElementById('readerResume');
 
 /* WAVE 9 — Scripture Card elements */
 const scriptureCardEl      = document.getElementById('scriptureCard');
@@ -17756,6 +17815,8 @@ function applyReaderDoc(doc, id){
   readerEl.classList.remove('loading');
   restoreReaderPlace(id);
   updateReaderChapterNav();
+  saveLastRead(id, doc);
+  syncReaderBookmarkUI();
   if (!PREFERS_STATIC){
     void readerPanel.offsetWidth;
     readerPanel.classList.add('animate-unfurl');
@@ -17882,7 +17943,98 @@ if (readerPrevBtn) readerPrevBtn.addEventListener('click', ()=> navigateReader(-
 if (readerNextBtn) readerNextBtn.addEventListener('click', ()=> navigateReader(1));
 if (readerFontDownBtn) readerFontDownBtn.addEventListener('click', ()=> stepReaderFont(-1));
 if (readerFontUpBtn) readerFontUpBtn.addEventListener('click', ()=> stepReaderFont(1));
+/* WAVE 4 — SCRIPTURE BOOKMARKS & RESUME LAST READ */
+const READER_BM_KEY = 'nj_bookmarks';
+const READER_LAST_KEY = 'nj_last_read';
+function readBookmarks(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(READER_BM_KEY) || '[]');
+    return Array.isArray(raw) ? raw.map(String) : [];
+  } catch { return []; }
+}
+function writeBookmarks(list){
+  try { localStorage.setItem(READER_BM_KEY, JSON.stringify(list)); } catch(err){}
+}
+function readLastRead(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(READER_LAST_KEY) || 'null');
+    return (raw && raw.id) ? raw : null;
+  } catch { return null; }
+}
+let readerPrevRead = readLastRead();
+function saveLastRead(id, doc){
+  if (!id) return;
+  const sid = String(id);
+  const existing = readLastRead();
+  if (existing && existing.id && existing.id !== sid) readerPrevRead = existing;
+  const label = (doc && (doc.title || ((doc.book || '') + (doc.chapter ? ' ' + doc.chapter : '')).trim())) || sid;
+  try {
+    localStorage.setItem(READER_LAST_KEY, JSON.stringify({
+      id: sid,
+      title: String(label).slice(0, 64),
+      trans: normTrans(readerTrans)
+    }));
+  } catch(err){}
+}
+function syncReaderBookmarkUI(){
+  const curId = readerScrollId ? String(readerScrollId) : '';
+  if (readerBookmarkBtn){
+    const saved = !!curId && readBookmarks().includes(curId);
+    readerBookmarkBtn.classList.toggle('bookmarked', saved);
+    readerBookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    readerBookmarkBtn.textContent = saved ? '★ Bookmarked' : '☆ Bookmark';
+    readerBookmarkBtn.disabled = !curId;
+  }
+  if (readerResumeBtn){
+    const last = (readerPrevRead && readerPrevRead.id && readerPrevRead.id !== curId) ? readerPrevRead : readLastRead();
+    const show = !!(last && last.id && last.id !== curId);
+    readerResumeBtn.hidden = !show;
+    if (show){
+      readerResumeBtn.textContent = 'Resume: ' + (last.title || last.id);
+      readerResumeBtn.dataset.scrollId = last.id;
+      readerResumeBtn.dataset.trans = last.trans || 'kjv';
+    }
+  }
+}
+function toggleReaderBookmark(){
+  const curId = readerScrollId ? String(readerScrollId) : '';
+  if (!curId) return;
+  const list = readBookmarks();
+  const idx = list.indexOf(curId);
+  if (idx >= 0){
+    list.splice(idx, 1);
+    if (typeof showToast === 'function') showToast('Bookmark removed');
+  } else {
+    list.push(curId);
+    if (typeof showToast === 'function') showToast('Chapter bookmarked ★');
+  }
+  writeBookmarks(list);
+  syncReaderBookmarkUI();
+}
+function resumeLastRead(){
+  const curId = readerScrollId ? String(readerScrollId) : '';
+  const last = (readerPrevRead && readerPrevRead.id && readerPrevRead.id !== curId) ? readerPrevRead : readLastRead();
+  if (!last || !last.id) return;
+  if (last.trans){
+    readerTrans = normTrans(last.trans);
+    try { localStorage.setItem(TRANS_KEY, readerTrans); } catch(err){}
+    syncTransButtons();
+  }
+  if (typeof openReader === 'function') openReader(last.id);
+  else if (typeof openScroll === 'function') openScroll(last.id);
+}
 if (readerCopyBtn) readerCopyBtn.addEventListener('click', copyReaderPassage);
+if (readerBookmarkBtn) readerBookmarkBtn.addEventListener('click', toggleReaderBookmark);
+if (readerResumeBtn) readerResumeBtn.addEventListener('click', resumeLastRead);
+window.__njWave4 = {
+  get godRaysMat(){ return window._godRaysMat || null; },
+  get godRaysGroup(){ return window._godRaysGroup || null; },
+  getBookmarks: readBookmarks,
+  getLastRead: readLastRead,
+  toggleBookmark: toggleReaderBookmark,
+  syncBookmarkUI: syncReaderBookmarkUI
+};
+syncReaderBookmarkUI();
 applyReaderFont();
 
 /* ================================================================
@@ -21249,7 +21401,7 @@ const SKY_REALMS = [
     seaHor: [1.00, 0.86, 0.64], seaZen: [0.28, 0.61, 1.00], seaAur: [0.00, 0.00, 0.00],
     sunHex: _sunBaseHex, hemiSky: 0xfff6e6, hemiGnd: 0xffebce, fillHex: 0xfff4df,
     fogHex: 0xd8bd94, cloudSpr: 0xfffdf6, warm: 0.95, coverBias: 0.055,
-    palaceGlow: 0.28, moteGlow: 0.72, moteSize: 0.90,
+    palaceGlow: 0.28, moteGlow: 0.72, moteSize: 0.90, rayOpacity: 0.15,
   },
   {
     key: 'sapphire', name: 'Sapphire Aurora',
@@ -21262,7 +21414,7 @@ const SKY_REALMS = [
     seaHor: [0.90, 0.94, 0.88], seaZen: [0.10, 0.56, 1.06], seaAur: [0.04, 0.36, 0.40],
     sunHex: 0xf4f0e4, hemiSky: 0xf0f8ff, hemiGnd: 0xedf2f5, fillHex: 0xe6f4ff,
     fogHex: 0xc2d6e8, cloudSpr: 0xf4fbff, warm: 0.50, coverBias: 0.065,
-    palaceGlow: 0.72, moteGlow: 1.35, moteSize: 1.18,
+    palaceGlow: 0.72, moteGlow: 1.35, moteSize: 1.18, rayOpacity: 0.21,
   },
   {
     key: 'golden', name: 'Golden Sovereign',
@@ -21275,7 +21427,7 @@ const SKY_REALMS = [
     seaHor: [1.14, 0.84, 0.36], seaZen: [0.48, 0.62, 0.80], seaAur: [0.38, 0.24, 0.02],
     sunHex: 0xffe4b0, hemiSky: 0xfff6dc, hemiGnd: 0xffebd0, fillHex: 0xfff0cc,
     fogHex: 0xe6c382, cloudSpr: 0xfff4d2, warm: 1.12, coverBias: 0.042,
-    palaceGlow: 0.58, moteGlow: 1.05, moteSize: 1.02,
+    palaceGlow: 0.58, moteGlow: 1.05, moteSize: 1.02, rayOpacity: 0.26,
   },
   {
     key: 'rose', name: 'Rose Alabaster Dawn',
@@ -21289,7 +21441,7 @@ const SKY_REALMS = [
     /* Keep scene lighting in pure champagne-pearl ivory so Tree canopy stays 0 red pixels */
     sunHex: 0xfff5e8, hemiSky: 0xfffaf4, hemiGnd: 0xfff2e8, fillHex: 0xfcf4f2,
     fogHex: 0xe2c4c6, cloudSpr: 0xfff2f6, warm: 0.32, coverBias: 0.048,
-    palaceGlow: 0.48, moteGlow: 1.00, moteSize: 1.00,
+    palaceGlow: 0.48, moteGlow: 1.00, moteSize: 1.00, rayOpacity: 0.18,
   },
   {
     key: 'emerald', name: 'Emerald Prism',
@@ -21302,7 +21454,7 @@ const SKY_REALMS = [
     seaHor: [0.88, 0.98, 0.84], seaZen: [0.12, 0.72, 0.76], seaAur: [0.04, 0.38, 0.25],
     sunHex: 0xf3f7e8, hemiSky: 0xf2fff8, hemiGnd: 0xecf6ee, fillHex: 0xe8fbf2,
     fogHex: 0xc4ddd4, cloudSpr: 0xf2fff9, warm: 0.48, coverBias: 0.060,
-    palaceGlow: 0.68, moteGlow: 1.30, moteSize: 1.16,
+    palaceGlow: 0.68, moteGlow: 1.30, moteSize: 1.16, rayOpacity: 0.21,
   },
   {
     key: 'starlit', name: 'Starlit Radiant Noon',
@@ -21315,7 +21467,7 @@ const SKY_REALMS = [
     seaHor: [0.94, 0.92, 0.82], seaZen: [0.14, 0.52, 1.06], seaAur: [0.08, 0.16, 0.32],
     sunHex: 0xfbf4e4, hemiSky: 0xf6f9ff, hemiGnd: 0xf4f1e8, fillHex: 0xedf4ff,
     fogHex: 0xc8d8e8, cloudSpr: 0xf7faff, warm: 0.62, coverBias: 0.115,
-    palaceGlow: 0.82, moteGlow: 1.50, moteSize: 1.28,
+    palaceGlow: 0.82, moteGlow: 1.50, moteSize: 1.28, rayOpacity: 0.24,
   },
 ];
 const SKY_REALM_STATE = {
@@ -21362,6 +21514,14 @@ function _applySkyRealm(r, alpha){
     const tg = r.moteGlow ?? 1, ts = r.moteSize ?? 1;
     if (ug) ug.value = a >= 1 ? tg : ug.value + (tg - ug.value) * a;
     if (us) us.value = a >= 1 ? ts : us.value + (ts - us.value) * a;
+  }
+  const gr = window._godRaysMat;
+  if (gr){
+    const tr = r.rayOpacity ?? 0.15;
+    const cur = typeof window._godRaysTargetOpacity === 'number' ? window._godRaysTargetOpacity : gr.opacity;
+    const next = a >= 1 ? tr : (cur + (tr - cur) * a);
+    window._godRaysTargetOpacity = next;
+    if (PREFERS_STATIC || a >= 1) gr.opacity = next;
   }
 }
 function _syncSkyRealmUI(){
