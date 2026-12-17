@@ -2053,7 +2053,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'826d927c9e142a20d3f7f1d5b0612e783613210f79d662f34c51c2b3ba8b1913';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'86e7a6cbcddeb27655715b033846b3e380086694c7771cdb18089ac1fb2d2bf4';
 
 try {
 
@@ -17826,9 +17826,9 @@ function applyReaderDoc(doc, id){
   }
 }
 let readerNavToken = 0;
-async function navigateReader(delta){
+async function navigateReader(delta, directTarget){
   if (!readerOpen) return;
-  const target = delta < 0 ? readerNeighbors.prev : readerNeighbors.next;
+  const target = directTarget || (delta < 0 ? readerNeighbors.prev : readerNeighbors.next);
   if (!target || !target.id) return;
   const id = String(target.id);
   if (readerCloseTimer){ clearTimeout(readerCloseTimer); readerCloseTimer = null; }
@@ -18020,7 +18020,7 @@ function resumeLastRead(){
     try { localStorage.setItem(TRANS_KEY, readerTrans); } catch(err){}
     syncTransButtons();
   }
-  if (typeof openReader === 'function') openReader(last.id);
+  if (readerOpen && typeof navigateReader === 'function') navigateReader(0, { id: last.id, t: last.title || '' });
   else if (typeof openScroll === 'function') openScroll(last.id);
 }
 if (readerCopyBtn) readerCopyBtn.addEventListener('click', copyReaderPassage);
