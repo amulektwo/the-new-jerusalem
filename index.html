@@ -1986,7 +1986,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'67b26ffff905bc03908e0fb73460731884550307f7f47abb046a2d00124785e1';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'397584ac06524b886fe4febdb95c752834d0a5fd6c1b75ca84f5649e1f406f14';
 
 try {
 
@@ -7919,7 +7919,6 @@ function buildEnterable(x,z,ry,w,dpt,h){
   const threshold=new THREE.PlaneGeometry(DW,T).rotateX(-PI/2);
   II.ivory.push(xf(threshold,ds[0],.018,ds[1],ry));
 
-  const II = { districtGlass:[], white:[], gold:[], glow:[], goldSt:[], ivory:[], crimson:[], soffit:[] };
   II.ivory.push(xf(new THREE.BoxGeometry(w-T, .3, dpt-T), x, h-.15, z, ry));   /* interior ceiling */
   /* THE SOFFITS OF GOLD — the room's ceiling gets no key and almost no
      IBL; every chapel, hall, shrine and feast hall stood under a slab of
