@@ -2141,7 +2141,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'5b053fe8b46fa383adcef76685edc7f7acc2c4baf918ef1c8edc07db3542b0f0';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'413c50ccd817f024572c34e08d8915d53ed75dc6161f35af2aa3f7f1e122578b';
 
 try {
 
@@ -16283,6 +16283,9 @@ addEventListener('keydown', e=>{
   }
   /* browser/OS modifier combos are never single-key city shortcuts ([BUG-M2]) */
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  /* typing in a form field (e.g. the reader's Jump search) must never drive the city or swallow keys */
+  const typingTag = e.target && e.target.tagName;
+  if (typingTag === 'INPUT' || typingTag === 'TEXTAREA' || typingTag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
   keys[e.code]=true;
   if (PILGRIMAGE.active && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
       e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
