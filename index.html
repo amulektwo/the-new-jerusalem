@@ -347,6 +347,22 @@
   #readerTools button.copied { background:#b8912f; color:#fff; }
   #readerTools button.bookmarked { background:#b8912f; color:#fff; border-color:#b8912f; }
   #readerResume[hidden] { display:none; }
+  #readerTools button.speaking { background:#b8912f; color:#fff; border-color:#b8912f; }
+  #readerSavedBtn[hidden], #readerListen[hidden], #readerBmShelf[hidden] { display:none; }
+  #readerBmShelf { width:100%; max-height:210px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    border:1px solid rgba(184,145,47,.48); border-radius:10px; background:rgba(250,245,232,.96);
+    padding:.35rem; box-sizing:border-box; display:flex; flex-direction:column; gap:.25rem; }
+  #readerBmShelf .bmRow { display:flex; align-items:center; gap:.35rem; }
+  #readerBmShelf .bmJump { flex:1; min-height:44px; text-align:left; padding:.45rem .75rem;
+    font-family:'EB Garamond', Georgia, serif; font-size:.95rem; color:#3d2f0e;
+    background:rgba(233,222,193,.42); border:1px solid rgba(184,145,47,.32); border-radius:8px;
+    cursor:pointer; touch-action:manipulation; }
+  #readerBmShelf .bmJump:hover { background:#b8912f; color:#fff; }
+  #readerBmShelf .bmDel { min-width:44px; min-height:44px; padding:0; font-size:1.1rem; line-height:1;
+    color:#7a5a18; background:rgba(233,222,193,.35); border:1px solid rgba(184,145,47,.32);
+    border-radius:8px; cursor:pointer; touch-action:manipulation; display:inline-flex;
+    align-items:center; justify-content:center; }
+  #readerBmShelf .bmDel:hover { background:#9a3b1e; color:#fff; border-color:#9a3b1e; }
   #readerActions { display:flex; gap:.8rem; justify-content:center; align-items:center; }
   /* THE MARK (SEALED Option A, 2026-07-11) — the © colophon in the reader's
      CHROME, below the foot; never a character of the scripture above it. */
@@ -1725,9 +1741,12 @@ body.onFreeFly #flyTouchCtl {
           <button id="readerFontUp" type="button" aria-label="Increase scripture text size">A+</button>
           <button id="readerCopy" type="button">Copy Passage</button>
           <button id="readerBookmark" type="button" aria-pressed="false" aria-label="Bookmark chapter">☆ Bookmark</button>
+          <button id="readerSavedBtn" type="button" hidden aria-expanded="false" aria-controls="readerBmShelf" aria-label="View saved bookmarks">Saved (0)</button>
+          <button id="readerListen" type="button" aria-pressed="false" aria-label="Listen to chapter">🔊 Listen</button>
           <button id="readerResume" type="button" hidden aria-label="Resume last read chapter">Resume</button>
         </div>
       </div>
+      <div id="readerBmShelf" hidden role="region" aria-label="Saved bookmarked chapters"></div>
       <div id="readerActions">
         <button id="readerWalk" hidden>WALK THERE</button>
         <button id="readerClose">CLOSE SCRIPTURE</button>
@@ -2053,7 +2072,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'86e7a6cbcddeb27655715b033846b3e380086694c7771cdb18089ac1fb2d2bf4';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'fe539060d736329f5435969620ebe985c96b7eb337fa2359ea64121dbc79f473';
 
 try {
 
@@ -16487,6 +16506,9 @@ const readerFontUpBtn = document.getElementById('readerFontUp');
 const readerCopyBtn = document.getElementById('readerCopy');
 const readerBookmarkBtn = document.getElementById('readerBookmark');
 const readerResumeBtn = document.getElementById('readerResume');
+const readerSavedBtn = document.getElementById('readerSavedBtn');
+const readerListenBtn = document.getElementById('readerListen');
+const readerBmShelf = document.getElementById('readerBmShelf');
 
 /* WAVE 9 — Scripture Card elements */
 const scriptureCardEl      = document.getElementById('scriptureCard');
@@ -17828,6 +17850,7 @@ function applyReaderDoc(doc, id){
 let readerNavToken = 0;
 async function navigateReader(delta, directTarget){
   if (!readerOpen) return;
+  if (typeof stopReaderSpeech === 'function') stopReaderSpeech();
   const target = directTarget || (delta < 0 ? readerNeighbors.prev : readerNeighbors.next);
   if (!target || !target.id) return;
   const id = String(target.id);
@@ -17936,6 +17959,7 @@ if (readerTransEl){
     if (next === readerTrans) return;
     readerTrans = next;
     try { localStorage.setItem(TRANS_KEY, readerTrans); } catch(err){}
+    if (typeof stopReaderSpeech === 'function') stopReaderSpeech();
     renderReaderBody();
   });
 }
@@ -18034,6 +18058,219 @@ window.__njWave4 = {
   toggleBookmark: toggleReaderBookmark,
   syncBookmarkUI: syncReaderBookmarkUI
 };
+/* WAVE 5 — LIVING SCRIPTURE: CHUNKED READ-ALOUD, SAVED BOOKMARKS SHELF, KEYBOARD & SWIPE FLOW */
+const READER_BM_META_KEY = 'nj_bookmarks_meta';
+function readBookmarkMeta(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(READER_BM_META_KEY) || '{}');
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  } catch { return {}; }
+}
+function writeBookmarkMeta(map){
+  try { localStorage.setItem(READER_BM_META_KEY, JSON.stringify(map)); } catch(err){}
+}
+function resolveBookmarkTitle(id){
+  const sid = String(id);
+  const meta = readBookmarkMeta();
+  if (meta[sid]) return meta[sid];
+  if (Array.isArray(seekIndex)){
+    const hit = seekIndex.find(r => String(r.id) === sid);
+    if (hit && hit.t) return hit.t;
+  }
+  return sid.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+function getSavedBookmarksList(){
+  return readBookmarks().map(id => ({ id, title: resolveBookmarkTitle(id) }));
+}
+function renderBookmarkShelf(){
+  const items = getSavedBookmarksList();
+  if (readerSavedBtn){
+    readerSavedBtn.hidden = items.length === 0;
+    readerSavedBtn.textContent = 'Saved (' + items.length + ')';
+    if (items.length === 0 && readerBmShelf){
+      readerBmShelf.hidden = true;
+      readerSavedBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  if (!readerBmShelf) return;
+  readerBmShelf.textContent = '';
+  for (const item of items){
+    const row = document.createElement('div');
+    row.className = 'bmRow';
+    const jump = document.createElement('button');
+    jump.type = 'button';
+    jump.className = 'bmJump';
+    jump.textContent = item.title;
+    jump.addEventListener('click', ()=>{
+      if (readerBmShelf) readerBmShelf.hidden = true;
+      if (readerSavedBtn) readerSavedBtn.setAttribute('aria-expanded', 'false');
+      if (String(readerScrollId) === item.id) return;
+      if (readerOpen && typeof navigateReader === 'function') navigateReader(0, { id: item.id, t: item.title });
+      else if (typeof openScroll === 'function') openScroll(item.id);
+    });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'bmDel';
+    del.setAttribute('aria-label', 'Remove ' + item.title + ' bookmark');
+    del.textContent = '×';
+    del.addEventListener('click', ()=>{
+      const list = readBookmarks().filter(x => x !== item.id);
+      writeBookmarks(list);
+      const m = readBookmarkMeta();
+      delete m[item.id];
+      writeBookmarkMeta(m);
+      syncReaderBookmarkUI();
+      if (typeof showToast === 'function') showToast('Bookmark removed');
+    });
+    row.appendChild(jump);
+    row.appendChild(del);
+    readerBmShelf.appendChild(row);
+  }
+}
+function toggleBookmarkShelf(force){
+  if (!readerBmShelf || !readerSavedBtn) return;
+  const open = typeof force === 'boolean' ? force : readerBmShelf.hidden;
+  if (open) renderBookmarkShelf();
+  readerBmShelf.hidden = !open;
+  readerSavedBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+/* Native Web Speech Read-Aloud (sentence-chunked for iPad Safari stability) */
+const SPEECH_OK = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let speechSeq = 0;
+let speechActive = false;
+function syncListenBtn(){
+  if (!readerListenBtn) return;
+  readerListenBtn.hidden = !SPEECH_OK;
+  readerListenBtn.classList.toggle('speaking', speechActive);
+  readerListenBtn.setAttribute('aria-pressed', speechActive ? 'true' : 'false');
+  readerListenBtn.textContent = speechActive ? '⏹ Stop' : '🔊 Listen';
+}
+function stopReaderSpeech(){
+  speechSeq++;
+  speechActive = false;
+  if (SPEECH_OK){
+    try { window.speechSynthesis.cancel(); } catch(err){}
+  }
+  syncListenBtn();
+}
+function chunkSpeechText(text){
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const raw = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+  const chunks = [];
+  let buf = '';
+  for (const part of raw){
+    const p = part.trim();
+    if (!p) continue;
+    if ((buf + ' ' + p).trim().length <= 210){
+      buf = (buf ? buf + ' ' : '') + p;
+    } else {
+      if (buf) chunks.push(buf);
+      if (p.length <= 210){ buf = p; }
+      else {
+        for (let k = 0; k < p.length; k += 200) chunks.push(p.slice(k, k + 200));
+        buf = '';
+      }
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks;
+}
+function startReaderSpeech(){
+  if (!SPEECH_OK || !readerBody) return false;
+  const title = readerTitle ? readerTitle.textContent.trim() : '';
+  const bodyTxt = (readerBody.innerText || readerBody.textContent || '').trim();
+  const chunks = chunkSpeechText((title ? title + '. ' : '') + bodyTxt);
+  if (!chunks.length) return false;
+  const mySeq = ++speechSeq;
+  try { window.speechSynthesis.cancel(); } catch(err){}
+  speechActive = true;
+  syncListenBtn();
+  let idx = 0;
+  const speakNext = ()=>{
+    if (mySeq !== speechSeq || !speechActive) return;
+    if (idx >= chunks.length){
+      speechActive = false;
+      syncListenBtn();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(chunks[idx++]);
+    u.lang = 'en-US';
+    u.rate = 0.94;
+    u.pitch = 1.0;
+    u.onend = ()=>{ if (mySeq === speechSeq) speakNext(); };
+    u.onerror = ()=>{ if (mySeq === speechSeq){ speechActive = false; syncListenBtn(); } };
+    try { window.speechSynthesis.speak(u); }
+    catch(err){ speechActive = false; syncListenBtn(); }
+  };
+  speakNext();
+  return true;
+}
+function toggleReaderSpeech(){
+  if (speechActive) stopReaderSpeech();
+  else startReaderSpeech();
+}
+
+/* Save bookmark title metadata + render shelf whenever bookmark UI syncs */
+const _baseSyncBookmarkUI = syncReaderBookmarkUI;
+syncReaderBookmarkUI = function(){
+  _baseSyncBookmarkUI();
+  const curId = readerScrollId ? String(readerScrollId) : '';
+  if (curId && readBookmarks().includes(curId) && readerTitle && readerTitle.textContent.trim()){
+    const m = readBookmarkMeta();
+    const t = readerTitle.textContent.trim().slice(0, 64);
+    if (m[curId] !== t){ m[curId] = t; writeBookmarkMeta(m); }
+  }
+  renderBookmarkShelf();
+};
+
+if (readerSavedBtn) readerSavedBtn.addEventListener('click', ()=> toggleBookmarkShelf());
+if (readerListenBtn) readerListenBtn.addEventListener('click', toggleReaderSpeech);
+
+/* Keyboard ArrowLeft/ArrowRight chapter turning while reader is open */
+document.addEventListener('keydown', e=>{
+  if (!readerOpen) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowLeft' && readerPrevBtn && !readerPrevBtn.disabled){
+    e.preventDefault(); navigateReader(-1);
+  } else if (e.key === 'ArrowRight' && readerNextBtn && !readerNextBtn.disabled){
+    e.preventDefault(); navigateReader(1);
+  }
+});
+
+/* iPad / touch horizontal swipe chapter turning on #readerBody */
+if (readerBody){
+  let swX = 0, swY = 0, swT = 0;
+  readerBody.addEventListener('touchstart', e=>{
+    if (!readerOpen || !e.touches || e.touches.length !== 1) return;
+    swX = e.touches[0].clientX; swY = e.touches[0].clientY; swT = performance.now();
+  }, { passive: true });
+  readerBody.addEventListener('touchend', e=>{
+    if (!readerOpen || !swT || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swX;
+    const dy = e.changedTouches[0].clientY - swY;
+    const dt = performance.now() - swT;
+    swT = 0;
+    if (dt < 650 && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 2.1){
+      if (dx < 0 && readerNextBtn && !readerNextBtn.disabled) navigateReader(1);
+      else if (dx > 0 && readerPrevBtn && !readerPrevBtn.disabled) navigateReader(-1);
+    }
+  }, { passive: true });
+}
+window.addEventListener('beforeunload', ()=>{ if (speechActive) stopReaderSpeech(); });
+window.__njWave5 = {
+  speechSupported: SPEECH_OK,
+  isSpeaking: ()=> speechActive,
+  startSpeak: startReaderSpeech,
+  stopSpeak: stopReaderSpeech,
+  toggleShelf: toggleBookmarkShelf,
+  getSavedList: getSavedBookmarksList,
+  renderShelf: renderBookmarkShelf
+};
+syncListenBtn();
 syncReaderBookmarkUI();
 applyReaderFont();
 
@@ -18504,6 +18741,9 @@ async function openScroll(id, fromPos){
 }
 function closeReader(){
   if (readerCloseTimer){ clearTimeout(readerCloseTimer); readerCloseTimer = null; }
+  if (typeof stopReaderSpeech === 'function') stopReaderSpeech();
+  if (readerBmShelf) readerBmShelf.hidden = true;
+  if (readerSavedBtn) readerSavedBtn.setAttribute('aria-expanded', 'false');
   if (!readerOpen) return;
   readerOpen = false; readerScrollId = null; readerDoc = null;
   releaseFocus(readerEl);
