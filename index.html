@@ -2273,7 +2273,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'26ea9eb706223f4d40da642926ee3c13674d972e75ba31feb3d74cfc2a3613a9';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'80145d3d6e7d55371b26feffd84d85385ecd1079e441b579dda18c10cd5b0a70';
 
 try {
 
@@ -13980,12 +13980,8 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
     P.gold.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, .05, 5));
   }
 
-  /* ========== ASCENT PASS 2 — the sunlit golden avenue ==========
-     (2) THE STRING-COURSES — continuous gilded architrave rails along
-         both facade lines at two heights, catching the low sun. Pushed
-         into P.gold: ZERO new draw calls. */
-  for (const sx of [-8.2, 8.2]) for (const sy of [4.2, 8.4])
-    P.gold.push(xf(new THREE.BoxGeometry(.18, .18, 52), sx, sy, 59));
+  /* ASCENT PASS 2 (2) THE STRING-COURSES (4 unsupported floating rails at
+     x=±8.2, y=4.2/8.4, z=33..85) REMOVED — jutted past the ±6.5 colonnade. */
 
   /* ========== ASCENT PASS 3·II — THE NEEDLE FOREST (board 01) ==========
      Board 01's skyline bristles with slender golden needle-spires; the
