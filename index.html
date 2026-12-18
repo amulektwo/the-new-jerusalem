@@ -1984,6 +1984,56 @@ body.onFreeFly #flyTouchCtl {
   <div class="pcTop"><span class="pcTitle"></span><span class="pcStep"></span></div>
   <div class="pcBeat"></div>
 </div>
+<style>
+  /* WAVE 9 — SANCTUARY COMPASS: brass and parchment print, flat, no glass */
+  #sanctuaryMapBtn { position:fixed; left:16px; top:76px; z-index:12;
+    width:48px; height:48px; padding:0; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:#f5f2ea; border:1.5px solid #a07c2c;
+    color:#7a5410; cursor:pointer; touch-action:manipulation; }
+  #sanctuaryMapBtn svg { width:26px; height:26px; }
+  #sanctuaryMapBtn:hover { border-color:#7a5410; }
+  #sanctuaryMapBtn:focus-visible { outline:3px solid #9a5b12; outline-offset:2px; }
+  #sanctuaryMapPanel { position:fixed; left:16px; top:132px; z-index:12;
+    width:min(324px, calc(100vw - 24px));
+    background:#f5f2ea; border:1.5px solid #a07c2c; outline:1px solid #d8c493; outline-offset:3px;
+    color:#3a2a10; padding:10px 12px 8px;
+    font-family:Georgia, 'Times New Roman', serif; }
+  #sanctuaryMapPanel h3 { margin:0 0 6px; font-size:.86rem; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:600; text-align:center; }
+  #sanctuaryMapWrap { position:relative; }
+  #sanctuaryMapWrap svg { display:block; width:100%; height:auto; }
+  .smGateBtn { position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px;
+    padding:0; background:transparent; border:0; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; touch-action:manipulation; }
+  .smGateBtn .smDot { display:block; width:15px; height:15px; border-radius:50%;
+    background:#f5f2ea; border:2px solid #8a5a20; }
+  .smGateBtn.is-read .smDot { background:#c9a227; border-color:#7a5410;
+    box-shadow:0 0 0 3px rgba(201,162,39,.35); }
+  .smGateBtn:focus-visible { outline:3px solid #9a5b12; outline-offset:1px; border-radius:50%; }
+  .smGateBtn:focus-visible .smDot { border-color:#9a5b12; }
+  #sanctuaryMapHint { margin:6px 2px 2px; font-size:.78rem; font-style:italic;
+    text-align:center; color:#6b4d16; }
+  body.hud-folded #sanctuaryMapBtn, body.hud-folded #sanctuaryMapPanel { opacity:0; pointer-events:none; }
+  body.hud-folded #gateWhisper { opacity:0; }
+  body.sky-map-open #sanctuaryMapBtn, body.sky-map-open #sanctuaryMapPanel,
+  body.sky-map-open #gateWhisper { visibility:hidden; }
+  body.postcard-capture #sanctuaryMapBtn, body.postcard-capture #sanctuaryMapPanel { visibility:hidden !important; }
+  #gateWhisper.show { pointer-events:auto; cursor:pointer; min-height:44px; }
+  #gateWhisper:focus-visible { outline:3px solid #9a5b12; outline-offset:2px; }
+  @media (max-width:780px){
+    #sanctuaryMapBtn { left:10px; top:66px; }
+    #sanctuaryMapPanel { left:10px; top:170px; width:min(324px, calc(100vw - 20px)); }
+  }
+</style>
+<button id="sanctuaryMapBtn" type="button" aria-expanded="false" aria-controls="sanctuaryMapPanel" aria-label="Open sanctuary compass map">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><polygon points="12,5 14,12 12,10 10,12" fill="currentColor" stroke="none"/></svg>
+</button>
+<div id="sanctuaryMapPanel" hidden role="region" aria-label="Sanctuary compass, twelve gates">
+  <h3>Sanctuary Compass</h3>
+  <div id="sanctuaryMapWrap"></div>
+  <p id="sanctuaryMapHint">Choose a gate, or the Tree, to travel. Gold marks a gate whose chapter you have read.</p>
+</div>
 <button id="pearlMenuBtn" type="button" aria-label="Fold or unfold toolbar into Single Pearl" aria-expanded="true" title="Fold / Unfold Toolbar (Single Pearl)">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="7.5"/>
@@ -2223,7 +2273,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'442abf735b92f43140d24439d0b07ed76a4a37ac78581af538316c8ce2548b84';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'43fbd13e5c18b86f1096251d732bed5594224d726126562e1d88675e8f71fa03';
 
 try {
 
@@ -2301,6 +2351,13 @@ const FRUIT_SCRIPTURES = [
   { theme: 'Mount Zion', ref: 'Revelation 21:1–5', chapterId: 'revelation-21', vStart: 1, vEnd: 5 }
 ];
 
+/* WAVE 9 FOUNDATIONS — the twelve foundation stones in canonical order
+   (Rev 21:19-20), paired by gate with its tribe (Rev 21:12) above, and the
+   paired opening chapter read from each gate's vault. */
+const FOUNDATION_STONES = ['JASPER','SAPPHIRE','CHALCEDONY','EMERALD','SARDONYX','SARDIUS',
+                           'CHRYSOLITE','BERYL','TOPAZ','CHRYSOPRASE','JACINTH','AMETHYST'];
+const GATE9_CHAPTERS = ['genesis-1','leviticus-1','joshua-1','2-kings-1','job-1','isaiah-1',
+                        'lamentations-1','hosea-1','matthew-1','acts-1','galatians-1','revelation-21'];
 /* the twelve gate vaults, chapter for chapter — 1,189 in all */
 const GATE_CHAPTERS = [90, 97, 126, 123, 243, 118, 65, 67, 89, 73, 76, 22];
 const GATE_CHAPTER_TOTAL = GATE_CHAPTERS.reduce((n, c)=> n + c, 0);
@@ -17846,7 +17903,7 @@ function flyToGate(k){
   const a = k*PI/6, gx = Math.sin(a), gz = Math.cos(a);
   if (FLIGHT.mode === 'none'){ FLIGHT.savedYaw = player.yaw; FLIGHT.savedPitch = player.pitch; }
   WAYWALK.active = false;
-  syncVoyage();FLIGHT.gateEnd = { x:gx*106, z:gz*106, yaw:a+PI };
+  syncVoyage();FLIGHT.gateEnd = { x:gx*106, z:gz*106, yaw:a+PI, k:k };
   FLIGHT.a.copy(camera.position);
   camera.getWorldDirection(_fdir);
   FLIGHT.la.copy(camera.position).addScaledVector(_fdir, 40);
@@ -17870,6 +17927,7 @@ function landGate(){
   player.velY = 0; player.onGround = true;
   if (started && !paused) dotEl.style.display = 'block';
   setFlightChips();
+  if (typeof ge.k === 'number' && ge.k >= 0 && ge.k < 12) showGateWhisper(ge.k, clock.elapsedTime);
 }
 aerialBtnEl.addEventListener('click', enterAerial);
 document.getElementById('gateBtn').addEventListener('click', ()=>{
@@ -20882,7 +20940,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#tourCap,#proving,#petal,#scriptureCard';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#tourCap,#proving,#petal,#scriptureCard,#sanctuaryMapBtn,#sanctuaryMapPanel';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
@@ -21481,7 +21539,7 @@ function showGateWhisper(k, now){
   const wEl = document.getElementById('whisper');
   if (wEl) wEl.classList.remove('show');
   if (gateWhisperNameEl) gateWhisperNameEl.textContent = 'THE GATE OF ' + TRIBES[k];
-  if (gateWhisperRefEl) gateWhisperRefEl.textContent = 'THE ' + GATE_WHISPER_ORD[k] + ' PEARL · REVELATION 21:21';
+  if (gateWhisperRefEl) gateWhisperRefEl.textContent = 'THE ' + GATE_WHISPER_ORD[k] + ' PEARL · ' + FOUNDATION_STONES[k] + ' · REVELATION 21:19-20';
   gateWhisperEl.classList.add('show');
   GATE_WHISPER.until = now + 2.6;
 }
@@ -24394,6 +24452,247 @@ window.__CITY = {
 
 };
 
+/* ================================================================
+   WAVE 9 FOUNDATIONS — twelve jewel foundation plinths (Rev 21:19-20)
+   and carved gold tribe plaques above the pearl gates (Rev 21:12).
+   MeshStandardMaterial only; shared geometries; shadows follow SHADOWS.
+================================================================ */
+const WAVE9 = {
+  state: { open:false },
+  plinthCaps: [],
+  plaqueMeshes: [],
+  gateBtns: [],
+  whisperK: null,
+  shownK: null,
+  nextCheck: 0,
+  tickCount: 0
+};
+const W9_STONE_COLORS = [0xb5452f,0x2e4d8f,0xb9c4c9,0x1f7a4d,0x9c5a38,0xb03a2a,
+                         0x7d8f35,0x5f9377,0xd9a441,0x4f9e6b,0x96506e,0x6d4c9f];
+const W9_GX = [], W9_GZ = [];
+const w9StoneParts = [], w9GoldParts = [];
+const w9CapGeo = new THREE.CylinderGeometry(1.02, 1.24, .44, 8);
+const w9PlaqueGeo = new THREE.PlaneGeometry(7.6, 1.9);
+for (let k = 0; k < 12; k++){
+  const a = k * PI / 6, s = Math.sin(a), c = Math.cos(a);
+  W9_GX.push(s * WALL_R); W9_GZ.push(c * WALL_R);
+  /* stepped stone plinth flanking the gate approach, inside the wall */
+  const px = s * 110 - c * 6.4, pz = c * 110 + s * 6.4;
+  w9StoneParts.push(
+    xf(new THREE.BoxGeometry(3.4, .34, 3.4), px, .17, pz, a),
+    xf(new THREE.BoxGeometry(2.8, .34, 2.8), px, .51, pz, a),
+    xf(new THREE.BoxGeometry(2.2, .9, 2.2), px, 1.13, pz, a));
+  w9GoldParts.push(
+    xf(new THREE.BoxGeometry(2.9, .10, 2.9), px, .72, pz, a),
+    xf(new THREE.BoxGeometry(2.35, .08, 2.35), px, 1.62, pz, a));
+  addCircle(px, pz, 2.0);
+  /* the foundation stone itself: a distinct jewel-cut cap per gate */
+  const capMat = new THREE.MeshStandardMaterial({ color:W9_STONE_COLORS[k], roughness:.24,
+    metalness:.08, envMapIntensity:.85, emissive:W9_STONE_COLORS[k], emissiveIntensity:.07 });
+  const cap = new THREE.Mesh(w9CapGeo, capMat);
+  cap.position.set(px, 1.9, pz); cap.rotation.y = a;
+  cap.scale.y = .88 + ((k * 37) % 5) * .09;
+  cap.castShadow = SHADOWS; cap.receiveShadow = SHADOWS;
+  cap.name = 'wave9PlinthCap' + k;
+  cap.userData = { gate:k, stone:FOUNDATION_STONES[k], tribe:TRIBES[k] };
+  scene.add(cap); WAVE9.plinthCaps.push(cap);
+  /* carved gold plaque above the gate: tribe over foundation stone */
+  const pr = WALL_R - 3;
+  w9GoldParts.push(xf(new THREE.BoxGeometry(8.0, 2.3, .12), s * pr, 18.6, c * pr, a));
+  const tex = canvasTex(128, (ctx, W, H) => {
+    ctx.fillStyle = '#c39a2e'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#7c5c0e'; ctx.lineWidth = 6; ctx.strokeRect(7, 7, W - 14, H - 14);
+    ctx.fillStyle = '#8a6a14';
+    const screws = [[22, 22], [W - 22, 22], [22, H - 22], [W - 22, H - 22]];
+    for (let i = 0; i < screws.length; i++){
+      ctx.beginPath(); ctx.arc(screws[i][0], screws[i][1], 5, 0, TAU); ctx.fill();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let fs = 52; ctx.font = '600 ' + fs + 'px Georgia, serif';
+    while (ctx.measureText(TRIBES[k]).width > W - 90 && fs > 20){
+      fs -= 2; ctx.font = '600 ' + fs + 'px Georgia, serif';
+    }
+    ctx.fillStyle = 'rgba(255,240,200,.55)'; ctx.fillText(TRIBES[k], W / 2, H / 2 - 12);
+    ctx.fillStyle = '#33200a'; ctx.fillText(TRIBES[k], W / 2, H / 2 - 14);
+    ctx.font = '600 21px Georgia, serif'; ctx.fillStyle = '#4a3208';
+    ctx.fillText(FOUNDATION_STONES[k], W / 2, H / 2 + 36);
+  }, 512);
+  const pMat = new THREE.MeshStandardMaterial({ map:tex, metalness:.68, roughness:.4,
+    envMapIntensity:.65, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:.16 });
+  const plqF = new THREE.Mesh(w9PlaqueGeo, pMat);
+  plqF.position.set(s * (pr + .08), 18.6, c * (pr + .08)); plqF.rotation.y = a;
+  plqF.castShadow = SHADOWS; plqF.receiveShadow = SHADOWS;
+  plqF.name = 'wave9Plaque' + k;
+  const plqB = new THREE.Mesh(w9PlaqueGeo, pMat);
+  plqB.position.set(s * (pr - .08), 18.6, c * (pr - .08)); plqB.rotation.y = a + PI;
+  plqB.castShadow = SHADOWS; plqB.receiveShadow = SHADOWS;
+  plqB.name = 'wave9PlaqueBack' + k;
+  scene.add(plqF, plqB);
+  WAVE9.plaqueMeshes.push(plqF, plqB);
+}
+const w9ToNI = g => g.index ? g.toNonIndexed() : g;
+const w9StoneMesh = new THREE.Mesh(mergeGeometries(w9StoneParts.map(w9ToNI)), MAT.white);
+w9StoneMesh.name = 'wave9PlinthSteps';
+w9StoneMesh.castShadow = SHADOWS; w9StoneMesh.receiveShadow = SHADOWS;
+const w9GoldMesh = new THREE.Mesh(mergeGeometries(w9GoldParts.map(w9ToNI)), MAT.gold);
+w9GoldMesh.name = 'wave9PlinthTrim';
+w9GoldMesh.castShadow = SHADOWS; w9GoldMesh.receiveShadow = SHADOWS;
+scene.add(w9StoneMesh, w9GoldMesh);
+/* ================================================================
+   WAVE 9 COMPASS — collapsible brass and parchment sanctuary map.
+   Live player projection on a throttled ticker (no per-frame work);
+   gate travel rides the existing teleportWithVeil + flyToGate covenant.
+================================================================ */
+const w9MapBtn = document.getElementById('sanctuaryMapBtn');
+const w9MapPanel = document.getElementById('sanctuaryMapPanel');
+const w9MapWrap = document.getElementById('sanctuaryMapWrap');
+const _w9Fdir = new THREE.Vector3();
+let w9PlayerG = null;
+
+function w9RefreshReadMarks(){
+  let list = [];
+  try { list = readJourneyList(); } catch(e){ list = []; }
+  for (let k = 0; k < 12; k++){
+    const b = WAVE9.gateBtns[k];
+    if (b) b.classList.toggle('is-read', list.indexOf(GATE9_CHAPTERS[k]) >= 0);
+  }
+  if (WAVE9.treeBtn) WAVE9.treeBtn.classList.toggle('is-read', list.indexOf('revelation-21') >= 0);
+}
+function w9TeleportToGate(idx){
+  const k = idx | 0;
+  if (k < 0 || k > 11) return;
+  teleportWithVeil(() => flyToGate(k));
+}
+function w9OpenMap(){
+  if (!w9MapPanel) return;
+  w9MapPanel.hidden = false;
+  WAVE9.state.open = true;
+  if (w9MapBtn) w9MapBtn.setAttribute('aria-expanded', 'true');
+  w9RefreshReadMarks();
+}
+function w9CloseMap(){
+  if (!w9MapPanel) return;
+  w9MapPanel.hidden = true;
+  WAVE9.state.open = false;
+  if (w9MapBtn) w9MapBtn.setAttribute('aria-expanded', 'false');
+}
+function w9ToggleMap(){ WAVE9.state.open ? w9CloseMap() : w9OpenMap(); }
+
+if (w9MapWrap){
+  let svg = '<svg viewBox="-152 -152 304 304" role="img" aria-label="Plan of the city wall with twelve gates and the Tree of Life at the centre">';
+  svg += '<circle cx="0" cy="0" r="130" fill="none" stroke="#c9a227" stroke-width="1" stroke-dasharray="3 4"/>';
+  svg += '<circle cx="0" cy="0" r="118.5" fill="none" stroke="#8a5a20" stroke-width="1.6"/>';
+  svg += '<rect x="42" y="-21" width="44" height="30" fill="none" stroke="#8a5a20" stroke-width="1.2"/>';
+  svg += '<text x="64" y="-26" font-family="Georgia, serif" font-size="8.5" fill="#7a5410" text-anchor="middle">SANCTUARY</text>';
+  svg += '<circle cx="0" cy="0" r="3.5" fill="#7a5410"/>';
+  svg += '<text x="0" y="15" font-family="Georgia, serif" font-size="8.5" fill="#7a5410" text-anchor="middle">TREE OF LIFE</text>';
+  svg += '<text x="0" y="-138" font-family="Georgia, serif" font-size="12" font-weight="600" fill="#7a5410" text-anchor="middle">N</text>';
+  for (let k = 0; k < 12; k++){
+    svg += '<circle cx="' + W9_GX[k].toFixed(1) + '" cy="' + W9_GZ[k].toFixed(1) + '" r="2.4" fill="#f5f2ea" stroke="#8a5a20" stroke-width="1.2"/>';
+  }
+  svg += '<g id="smPlayer" transform="translate(0 30)"><polygon points="0,-12 5,4 0,1 -5,4" fill="#8a3b12"/><circle cx="0" cy="0" r="3" fill="#8a3b12"/></g>';
+  svg += '</svg>';
+  w9MapWrap.innerHTML = svg;
+  w9PlayerG = w9MapWrap.querySelector('#smPlayer');
+  for (let k = 0; k < 12; k++){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'smGateBtn';
+    b.style.left = ((W9_GX[k] + 152) / 304 * 100) + '%';
+    b.style.top = ((W9_GZ[k] + 152) / 304 * 100) + '%';
+    b.setAttribute('aria-label', 'Travel to the gate of ' + TRIBES[k] + ', foundation ' + FOUNDATION_STONES[k]);
+    const dot = document.createElement('span'); dot.className = 'smDot'; dot.setAttribute('aria-hidden', 'true');
+    b.appendChild(dot);
+    b.addEventListener('click', () => w9TeleportToGate(k));
+    w9MapWrap.appendChild(b);
+    WAVE9.gateBtns.push(b);
+  }
+  const tb = document.createElement('button');
+  tb.type = 'button'; tb.className = 'smGateBtn';
+  tb.style.left = '50%'; tb.style.top = '50%';
+  tb.setAttribute('aria-label', 'Travel to the Tree of Life');
+  const tdot = document.createElement('span'); tdot.className = 'smDot'; tdot.setAttribute('aria-hidden', 'true');
+  tb.appendChild(tdot);
+  tb.addEventListener('click', () => teleportWithVeil(() => atlasFlyTo({ x:0, z:30, yaw:0, pitch:.04, look:[0,7,0] })));
+  w9MapWrap.appendChild(tb);
+  WAVE9.treeBtn = tb;
+}
+if (w9MapBtn) w9MapBtn.addEventListener('click', w9ToggleMap);
+
+/* gate whisper tap: a 44px target rides the existing caption, no second overlay */
+function w9WhisperActivate(){
+  const k = WAVE9.whisperK;
+  if (k === null || k === undefined) return;
+  openScroll(GATE9_CHAPTERS[k], null);
+}
+if (gateWhisperEl){
+  gateWhisperEl.setAttribute('tabindex', '0');
+  gateWhisperEl.addEventListener('click', w9WhisperActivate);
+  gateWhisperEl.addEventListener('keydown', (e) => {
+    if (e.code === 'Enter' || e.code === 'Space'){ e.preventDefault(); w9WhisperActivate(); }
+  });
+}
+
+/* ESC folds the sanctuary compass before it may pause the city */
+addEventListener('keydown', (e) => {
+  if (WAVE9.state.open && e.code === 'Escape'){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    w9CloseMap();
+    if (w9MapBtn) w9MapBtn.focus();
+  }
+}, { capture:true });
+
+tickers.push((t) => {
+  if (t < WAVE9.nextCheck) return;
+  WAVE9.nextCheck = t + .25;
+  /* proximity whisper: nearest gate within approach range, shown once per gate */
+  if (!gateWhisperBlocked()){
+    const px = player.pos.x, pz = player.pos.z;
+    let bestK = -1, bestD2 = Infinity;
+    for (let k = 0; k < 12; k++){
+      const dx = px - W9_GX[k], dz = pz - W9_GZ[k];
+      const d2 = dx * dx + dz * dz;
+      if (d2 < bestD2){ bestD2 = d2; bestK = k; }
+    }
+    if (bestD2 < 676){
+      WAVE9.whisperK = bestK;
+      if (WAVE9.shownK !== bestK){
+        showGateWhisper(bestK, t);
+        WAVE9.shownK = bestK;
+        if (gateWhisperEl) gateWhisperEl.setAttribute('aria-label',
+          'Gate of ' + TRIBES[bestK] + ', foundation ' + FOUNDATION_STONES[bestK] + '. Activate to read ' + GATE9_CHAPTERS[bestK].replace('-', ' '));
+      }
+    } else {
+      WAVE9.whisperK = null;
+    }
+    if (GATE_WHISPER.until && t >= GATE_WHISPER.until) WAVE9.shownK = null;
+  } else {
+    WAVE9.whisperK = null; WAVE9.shownK = null;
+  }
+  /* live compass projection, panel open only */
+  if (WAVE9.state.open && w9PlayerG && started){
+    camera.getWorldDirection(_w9Fdir);
+    const deg = Math.atan2(_w9Fdir.x, -_w9Fdir.z) * 180 / PI;
+    w9PlayerG.setAttribute('transform',
+      'translate(' + player.pos.x.toFixed(1) + ' ' + player.pos.z.toFixed(1) + ') rotate(' + deg.toFixed(1) + ')');
+    if ((++WAVE9.tickCount & 7) === 0) w9RefreshReadMarks();
+  }
+});
+
+window.__njWave9 = {
+  foundations: WAVE9.plinthCaps,
+  foundationCount: WAVE9.plinthCaps.length,
+  foundationStones: FOUNDATION_STONES,
+  plaques: WAVE9.plaqueMeshes,
+  plaqueCount: 12,
+  plaqueMeshCount: WAVE9.plaqueMeshes.length,
+  compass: WAVE9.state,
+  whisperGate: WAVE9,
+  openMap: w9OpenMap,
+  closeMap: w9CloseMap,
+  toggleMap: w9ToggleMap,
+  teleportToGate: w9TeleportToGate
+};
 } catch(err){
   const e = document.getElementById('err');
   e.style.display = 'block';
