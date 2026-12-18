@@ -448,6 +448,37 @@
   #readerPanel.candlelight #readerNoteInput { background:#120e08; color:#efe4cb; border-color:rgba(212,175,55,.5); }
   #readerPanel.candlelight #readerNoteActions button { color:#edd9a8; background:rgba(42,32,19,.88); border-color:rgba(212,175,55,.48); }
   #readerPanel.candlelight #readerNoteActions button:hover { background:#cfa042; color:#1a1308; }
+  /* Wave 8: One-tap Focus Reading toggle (top-left corner inside #readerPanel) */
+  #readerFocusBtn { position:absolute; top:12px; left:12px; z-index:8;
+    width:44px; height:44px; min-width:44px; min-height:44px; padding:0;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:10px; cursor:pointer; touch-action:manipulation;
+    color:#5a4718; background:rgba(248,242,226,.92);
+    border:1px solid rgba(184,145,47,.55);
+    box-shadow:0 2px 10px rgba(42,31,20,.14);
+    transition:background .2s ease, color .2s ease, border-color .2s ease, transform .18s ease; }
+  #readerFocusBtn:hover { background:#b8912f; color:#fff; border-color:#b8912f; }
+  #readerFocusBtn:focus-visible { outline:2px solid #b8912f; outline-offset:2px; }
+  #readerFocusBtn .ic-compress { display:none; }
+  #readerPanel.focus-read #readerFocusBtn .ic-expand { display:none; }
+  #readerPanel.focus-read #readerFocusBtn .ic-compress { display:block; }
+  #readerPanel.candlelight #readerFocusBtn { color:#edd9a8; background:rgba(36,28,17,.92);
+    border-color:rgba(212,175,55,.55); box-shadow:0 2px 12px rgba(0,0,0,.42); }
+  #readerPanel.candlelight #readerFocusBtn:hover { background:#cfa042; color:#1a1308; border-color:#e2c672; }
+  #readerPanel.focus-read { max-height:94vh; padding-top:clamp(1.1rem,2.4vw,1.7rem); padding-bottom:clamp(1rem,2vw,1.5rem); }
+  #readerPanel.focus-read #readerSeal,
+  #readerPanel.focus-read #readerLabel,
+  #readerPanel.focus-read #readerTheme,
+  #readerPanel.focus-read #readerMeta,
+  #readerPanel.focus-read #readerJourney,
+  #readerPanel.focus-read #readerFoot,
+  #readerPanel.focus-read #readerMark { display:none !important; }
+  #readerPanel.focus-read #readerTitle { font-size:clamp(1.1rem,2.3vw,1.4rem); margin:.15rem 0 .6rem; padding:0 48px; }
+  #readerPanel.focus-read #readerBody { flex:1 1 auto; max-height:none; }
+  @media (prefers-reduced-motion: reduce){
+    #readerFocusBtn { transition:none; }
+  }
+  #readerPanel.focus-read #readerTrans { display:none !important; }
   #readerActions { display:flex; gap:.8rem; justify-content:center; align-items:center; }
   /* THE MARK (SEALED Option A, 2026-07-11) — the © colophon in the reader's
      CHROME, below the foot; never a character of the scripture above it. */
@@ -1797,6 +1828,20 @@ body.onFreeFly #flyTouchCtl {
   <div id="readerVeil"></div>
   <div id="readerPanel">
     <div id="readerThread" aria-hidden="true"><i></i></div>
+    <button id="readerFocusBtn" type="button" aria-pressed="false" aria-label="Enter focus reading mode" title="Focus Reading Mode">
+      <svg class="ic-expand" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 4 4 4 4 9"/><line x1="4" y1="4" x2="10" y2="10"/>
+        <polyline points="15 4 20 4 20 9"/><line x1="20" y1="4" x2="14" y2="10"/>
+        <polyline points="9 20 4 20 4 15"/><line x1="4" y1="20" x2="10" y2="14"/>
+        <polyline points="15 20 20 20 20 15"/><line x1="20" y1="20" x2="14" y2="14"/>
+      </svg>
+      <svg class="ic-compress" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 10 10 10 10 4"/><line x1="4" y1="4" x2="10" y2="10"/>
+        <polyline points="20 10 14 10 14 4"/><line x1="20" y1="4" x2="14" y2="10"/>
+        <polyline points="4 14 10 14 10 20"/><line x1="4" y1="20" x2="10" y2="14"/>
+        <polyline points="20 14 14 14 14 20"/><line x1="20" y1="20" x2="14" y2="14"/>
+      </svg>
+    </button>
     <svg id="readerSeal" viewBox="0 0 52 52" aria-hidden="true">
       <circle cx="26" cy="26" r="24" fill="#b8912f"/>
       <circle cx="26" cy="26" r="18" fill="none" stroke="#f3ead3" stroke-width="2"/>
@@ -2178,7 +2223,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'412128ade49906fbdec313e00f71590f5da7fd55b19d85ee88bcd335c1a2bc89';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'442abf735b92f43140d24439d0b07ed76a4a37ac78581af538316c8ce2548b84';
 
 try {
 
@@ -18928,6 +18973,56 @@ syncJourneyUI();
 syncListenBtn();
 syncReaderBookmarkUI();
 applyReaderFont();
+
+/* Wave 8: One-tap Focus Reading toggle (hides/restores reader chrome & tools) */
+const READER_FOCUS_KEY = 'nj_reader_focus';
+const readerFocusBtn = document.getElementById('readerFocusBtn');
+function getReaderFocus(){
+  try { return localStorage.getItem(READER_FOCUS_KEY) === '1'; } catch(e){ return false; }
+}
+function applyReaderFocus(on, persist){
+  const isOn = !!on;
+  if (readerPanel) readerPanel.classList.toggle('focus-read', isOn);
+  if (readerFocusBtn){
+    readerFocusBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    readerFocusBtn.setAttribute('aria-label', isOn ? 'Exit focus reading mode' : 'Enter focus reading mode');
+    readerFocusBtn.title = isOn ? 'Show reader controls' : 'Focus reading mode';
+  }
+  if (isOn){
+    if (readerBmShelf && !readerBmShelf.hidden){
+      readerBmShelf.hidden = true;
+      if (readerSavedBtn) readerSavedBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (typeof toggleJumpPanel === 'function') toggleJumpPanel(false);
+    if (typeof toggleNotePanel === 'function') toggleNotePanel(false);
+  }
+  if (persist !== false){
+    try { localStorage.setItem(READER_FOCUS_KEY, isOn ? '1' : '0'); } catch(e){}
+  }
+  return isOn;
+}
+function toggleReaderFocus(){
+  const next = !(readerPanel && readerPanel.classList.contains('focus-read'));
+  applyReaderFocus(next, true);
+  if (typeof showToast === 'function'){
+    showToast(next ? 'Focus reading mode — tap corner to show controls' : 'Reader controls shown');
+  }
+  return next;
+}
+if (readerFocusBtn) readerFocusBtn.addEventListener('click', toggleReaderFocus);
+const _wave8ToggleJump = toggleJumpPanel;
+toggleJumpPanel = function(force){
+  if (force === true && readerPanel && readerPanel.classList.contains('focus-read')){
+    applyReaderFocus(false, true);
+  }
+  return _wave8ToggleJump(force);
+};
+window.__njWave8 = {
+  isFocus: ()=> !!(readerPanel && readerPanel.classList.contains('focus-read')),
+  setFocus: (on)=> applyReaderFocus(!!on, true),
+  toggleFocus: toggleReaderFocus
+};
+applyReaderFocus(getReaderFocus(), false);
 
 /* ================================================================
    18.4c  ONE-TAP CINEMATIC PILGRIMAGE — 6-stop Revelation 21-22
