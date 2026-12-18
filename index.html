@@ -2273,7 +2273,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'43fbd13e5c18b86f1096251d732bed5594224d726126562e1d88675e8f71fa03';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'26ea9eb706223f4d40da642926ee3c13674d972e75ba31feb3d74cfc2a3613a9';
 
 try {
 
@@ -8220,6 +8220,7 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     sp.position.set(sx*(WALL_R-2.5), 25.4, cz*(WALL_R-2.5));
     sp.scale.set(13, 3.25, 1);
     sp.userData.baseY = 25.4;
+    sp.visible = false;  /* WAVE 9 RULING: the carved gold plaque at y=18.6 is each gate's only tribe label */
     scene.add(sp);
     nameplates.push(sp);
   }
@@ -20940,7 +20941,7 @@ if (IS_TOUCH){
   /* the HUD chrome keeps its taps — a global preventDefault on touchstart
      suppresses the synthetic click, so every fixed button dies to the finger
      (THE FREED HAND: iPad touch found lamp/aerial/gates blocked) */
-  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#tourCap,#proving,#petal,#scriptureCard,#sanctuaryMapBtn,#sanctuaryMapPanel';
+  const UI_CHROME = '#hudRail,#lampBtn,#aerialBtn,#gateBtn,#tourBtn,#soundBtn,#atlasBtn,#flyBtn,#guideBtn,#postcardBtn,#pearlMenuBtn,#skyRealmWrap,#flyTouchCtl,#guidePanel,#cityAtlas,#skyMap,#flightCtl,#gatePanel,#tourPanel,#tourCap,#proving,#petal,#scriptureCard,#sanctuaryMapBtn,#sanctuaryMapPanel,#gateWhisper';
   addEventListener('touchstart', e=>{
     if (!started || readerOpen || seekOpen) return;   /* the reader (or the lamp) owns the screen */
     let claimed = false;
