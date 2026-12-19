@@ -2277,7 +2277,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d4d7ac77c75fb1417f65bb7ebf14be53cd313ef24f59d2e4d75267f9a8c1e034';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'73e12e85f53903516c1c99299aedee51dcec798fa5e4af079cad7b1d9ed99ec8';
 
 try {
 
@@ -10127,6 +10127,7 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
     ];
     const cascMat = new THREE.ShaderMaterial({
       transparent:true, depthWrite:false, side:THREE.DoubleSide,
+      polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4,
       uniforms:{ uTime:{value:0} },
       vertexShader:`varying vec2 vUv;
         void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
@@ -10171,7 +10172,7 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
       P.crimson.push(xf(new THREE.BoxGeometry(c.w + .12, c.h + .2, bedDepth),
         c.x + nx*bedOff, (c.h + .2)/2 + .3, c.z + nz*bedOff, c.ry));
       /* the sheet (merged into one mesh below) */
-      sheetParts.push(xf(new THREE.PlaneGeometry(c.w, c.h, 1, 1), c.x + nx*.15, c.h/2 + .5, c.z + nz*.15, c.ry));
+      sheetParts.push(xf(new THREE.PlaneGeometry(c.w, c.h, 1, 1), c.x + nx*.22, c.h/2 + .5, c.z + nz*.22, c.ry));
       /* the basin */
       P.white.push(xf(new THREE.CylinderGeometry(2.6, 2.9, .7, 22), c.x + nx*1.2, .35, c.z + nz*1.2));
       addCircle(c.x + nx*1.2, c.z + nz*1.2, 3.0);
@@ -19325,7 +19326,7 @@ const PILGRIMAGE_POS_CURVE = new THREE.CatmullRomCurve3([
   new THREE.Vector3(  0,  5.4, 126),
   new THREE.Vector3(  0,  4.8,  96),
   new THREE.Vector3(  0,  4.4,  66),
-  new THREE.Vector3(  0,  4.0,  36),
+  new THREE.Vector3(  0,  3.6,  36),
   new THREE.Vector3(-24,  4.8,  20),
   new THREE.Vector3(-34,  4.0,   0.0),
   new THREE.Vector3(-34,  3.8, -24.0),
@@ -22400,31 +22401,27 @@ function renderMirror(){
   for (const o of MIRROR.meshes) o.visible = true;
 }
 
-/* Merge direct-scene static non-shadow-casting architectural accent meshes sharing
-   identical base materials (MAT.white/gold/goldSt/pearl) into 1 draw per (material, extOnly)
-   bucket before HALL.cull collection — cuts ~20 draws with identical visuals & culling. */
+/* Merge direct-scene static non-shadow-casting opaque meshes sharing an identical
+   material instance into 1 draw per (material, extOnly) bucket before HALL.cull
+   collection — cuts ~25-30 draws with identical visuals & culling. */
 {
-  const batchMats = [
-    ['white', MAT.white],
-    ['gold', MAT.gold],
-    ['goldSt', MAT.goldSt],
-    ['pearl', MAT.pearl],
-  ];
   const keepNameRe = /^(HORIZON\.|SHORE\.|P\.|LACE\.|RAMPART\.|CITY\.|GATES\.monument|TREE\.plazaCraft|SKYLINE\.crownCraft|wave9)/;
   const buckets = new Map();
   const toRemove = [];
+  let bi = 0;
   for (const o of scene.children){
     if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible) continue;
     if (o.castShadow || o.receiveShadow) continue;
     if (o.name && keepNameRe.test(o.name)) continue;
-    const hit = batchMats.find(([, mat]) => mat === o.material);
-    if (!hit) continue;
+    const mat = o.material;
+    if (!mat || Array.isArray(mat) || mat.isShaderMaterial || mat.transparent) continue;
+    if (typeof flames !== 'undefined' && flames.includes(o)) continue;
     const g = o.geometry;
     if (!g || !g.attributes?.position || !g.attributes?.normal || !g.attributes?.uv) continue;
     const ext = !!o.userData.extOnly;
-    const key = hit[0] + '|' + (ext ? '1' : '0');
+    const key = mat.uuid + '|' + (ext ? '1' : '0');
     let b = buckets.get(key);
-    if (!b){ b = { label: hit[0], mat: hit[1], ext, meshes: [] }; buckets.set(key, b); }
+    if (!b){ b = { label: 'm' + (bi++), mat, ext, meshes: [] }; buckets.set(key, b); }
     b.meshes.push(o);
   }
   for (const b of buckets.values()){
