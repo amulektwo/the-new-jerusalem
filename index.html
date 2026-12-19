@@ -2277,7 +2277,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'bbdfc9ad73e1b8673c190c130bc24064e2314340092f112d9aa8061be7d2f122';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'a2e441afd21eabe49a97d56415a5fae98805fed1c6efaefa023287868f443bf0';
 
 try {
 
@@ -8257,10 +8257,107 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     /* Sculpted white marble temple plinth footing toe (y=0..0.24) with crisp top contact shadow */
     float toeAO = mix(0.82, 1.0, smoothstep(-0.02, -0.14, localY));
     diffuseColor.rgb *= toeAO;
-  } else if (localY > 3.0*stoneH){
-    // Cool the sunlit marble locally without increasing the scene exposure.
-    diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.97,0.99,1.0),0.24);
-    gWallFire = vec3(0.23,0.34,0.48);
+  } else if (localY >= 3.0*stoneH){
+    /* WAVE 15 — MONUMENTAL WHITE JASPER ASHLAR & CARVED FRIEZE (Rev 21:18, y = 3.52..12.00 m):
+       Zero-triangle analytical 45-degree beveled white-jasper ashlar masonry, milky-quartz
+       translucent mineral veining with soft warm sunlight bounce, recessed warm-gold/alabaster
+       mortar seams with subtle AO, and an analytical sculpted relief frieze band inside the
+       upper entablature (y = 10.96..11.64 m). ACES-calibrated with zero harsh glare. */
+    float jY = vWallY - 3.52;
+    float jDistFade = smoothstep(32.0, 108.0, wDist);
+    float jDetail = 1.0 - jDistFade;
+    const float jH = 0.62;
+    const float jW = ${(TAU*WALL_R/(segN*4)).toFixed(7)};
+    float jRow = floor(max(0.0, jY) / jH);
+    float ju = vWallU / jW + mod(jRow, 2.0) * 0.5;
+    float jCol = floor(ju);
+    float jfu = fract(ju), jfy = fract(max(0.0, jY) / jH);
+    vec2 jAA = clamp(fwidth(vec2(ju, jY / jH)), vec2(0.002), vec2(0.22));
+    vec2 jEdge = min(vec2(jfu, jfy), 1.0 - vec2(jfu, jfy));
+    vec2 jMask = smoothstep(vec2(0.012, 0.018), vec2(0.028, 0.040) + jAA, jEdge);
+    float jFace = jMask.x * jMask.y;
+    float jRnd = hash21(vec2(jCol, jRow * 1.37 + 19.1));
+    /* Analytical 45-degree beveled ashlar block edges + subtle recessed seam AO */
+    float jBx = (1.0 - smoothstep(0.020, 0.088, jfu)) - (1.0 - smoothstep(0.020, 0.088, 1.0 - jfu));
+    float jBy = (1.0 - smoothstep(0.028, 0.115, jfy)) - (1.0 - smoothstep(0.028, 0.115, 1.0 - jfy));
+    vec2 jTilt = vec2(-jBx, -jBy) * 0.56 * jFace * jDetail;
+    float jEdgeDist = min(jEdge.x / 0.085, jEdge.y / 0.110);
+    float jSeamAO = mix(0.80, 1.0, smoothstep(0.16, 0.92, jEdgeDist));
+    /* Architectural contact AO beneath projecting cornice (11.64), dado ledge (5.46), & above Wave 14 sill (3.52) */
+    float jArchAO = mix(0.76, 1.0, smoothstep(0.0, 0.28, 11.64 - vWallY))
+                  * mix(0.85, 1.0, smoothstep(0.0, 0.26, abs(vWallY - 5.34)))
+                  * mix(0.84, 1.0, smoothstep(0.0, 0.28, vWallY - 3.48));
+    /* Natural translucent milky-white jasper mineral veining + subtle warm pearl stone variance */
+    float vWarp = sin(vWallU * 0.72 + jRnd * 6.2831) * 0.95 + cos(vWallY * 1.15 - vWallU * 0.31) * 0.65;
+    float jVein1 = sin((vWallY * 2.65 + vWallU * 0.52 + vWarp * 1.45) + jRnd * 4.5);
+    float jVein2 = sin((vWallY * 5.80 - vWallU * 1.12 + vWarp * 0.95) + jRnd * 9.2);
+    float veinSilk = smoothstep(0.25, 0.92, jVein1 * 0.60 + jVein2 * 0.40) * (0.40 + 0.60 * jDetail);
+    float veinTrace = smoothstep(0.78, 0.97, abs(jVein2)) * jDetail;
+    vec3 jasperBase = mix(vec3(0.928, 0.908, 0.872), vec3(0.980, 0.968, 0.942), jRnd);
+    /* Translucent milky-quartz clouds + delicate champagne-gold jasper mineral ribbons */
+    jasperBase = mix(jasperBase, vec3(0.995, 0.990, 0.976), veinSilk * 0.44);
+    jasperBase = mix(jasperBase, vec3(0.845, 0.795, 0.705), veinTrace * 0.28);
+    float jBevelShade = (smoothstep(0.0, 0.11, jfy) - smoothstep(0.89, 1.0, jfy)) * 0.11
+                      + (smoothstep(0.0, 0.08, jfu) - smoothstep(0.92, 1.0, jfu)) * 0.06;
+    jasperBase *= (1.0 + jBevelShade * jDetail) * mix(1.0, jSeamAO, jDetail * 0.84) * jArchAO;
+    /* Fine recessed warm-gold / alabaster mortar grooves (refined monumental stone, never bricky) */
+    float jGroove = smoothstep(0.0, 0.022, min(jEdge.x, jEdge.y));
+    vec3 jMortar = mix(vec3(0.66, 0.57, 0.40), vec3(0.86, 0.78, 0.62), jGroove) * jArchAO;
+    vec3 wCol = mix(jMortar, jasperBase, mix(1.0, jFace, 0.82 - 0.54 * jDistFade));
+    float wRough = mix(0.50, 0.30 + 0.08 * jRnd, jFace);
+    float wMetal = mix(0.32, 0.04, jFace);
+    vec2 wTilt = jTilt;
+    /* Soft crystalline translucency & warm sunlight subsurface bounce (ACES-safe, zero glare) */
+    float jFres = pow(1.0 - abs(vN), 2.5);
+    vec3 wFire = vec3(0.062, 0.058, 0.050) * jArchAO + vec3(0.068, 0.064, 0.052) * jFres;
+
+    /* Zero-triangle analytical carved relief frieze inside the crown entablature (y = 10.96..11.64 m) */
+    if (vWallY >= 10.94 && vWallY <= 11.66){
+      float fz = clamp((vWallY - 10.96) / 0.68, 0.0, 1.0);
+      const float fPitch = ${(TAU*WALL_R/(segN*12)).toFixed(7)};
+      float frU = fract(vWallU / fPitch);
+      float fAA = clamp(fwidth(vWallU / fPitch), 0.004, 0.25);
+      float fVis = 1.0 - smoothstep(42.0, 118.0, wDist);
+      /* Upper & lower carved bead-and-fillet border moldings + recessed classical coffer panel */
+      float borderBand = (1.0 - smoothstep(0.06, 0.14, fz)) + smoothstep(0.86, 0.94, fz);
+      float inField = smoothstep(0.11, 0.17, fz) * (1.0 - smoothstep(0.83, 0.89, fz));
+      /* Alternating fluted triglyph (frU < 0.38) and carved diamond-rosette metope (frU >= 0.38) */
+      float inTrig = smoothstep(0.03, 0.08, frU) * (1.0 - smoothstep(0.32, 0.37, frU)) * inField;
+      float flPhase = (frU - 0.06) / 0.28 * 3.0;
+      float flute = sin(flPhase * 6.2831853);
+      float fluteGrad = cos(flPhase * 6.2831853);
+      /* Metope carved diamond medallion + recessed concentric gold frame */
+      vec2 mp = vec2((frU - 0.685) / 0.24, (fz - 0.50) / 0.32);
+      float md = abs(mp.x) + abs(mp.y);
+      float boss = 1.0 - smoothstep(0.28, 0.68 + fAA, md);
+      float ring = (1.0 - smoothstep(0.06, 0.18 + fAA, abs(md - 0.82))) * inField;
+      float recessGold = inField * clamp((1.0 - inTrig) * (1.0 - boss * 0.85) * (1.0 - ring) * 0.72 + inTrig * max(0.0, -flute) * 0.55, 0.0, 1.0);
+      /* Analytical relief surface gradients driving real directional sunlight catches */
+      float fGradX = inTrig * fluteGrad * 0.62
+                   + (1.0 - inTrig) * inField * sign(mp.x + 0.0001) * (smoothstep(0.26, 0.66, md) * (1.0 - smoothstep(0.66, 0.78, md)) * 0.68);
+      float fGradY = (smoothstep(0.06, 0.14, fz) * (1.0 - smoothstep(0.14, 0.22, fz)) - smoothstep(0.78, 0.86, fz) * (1.0 - smoothstep(0.86, 0.94, fz))) * 0.72
+                   + (1.0 - inTrig) * inField * sign(mp.y + 0.0001) * (smoothstep(0.26, 0.66, md) * (1.0 - smoothstep(0.66, 0.78, md)) * 0.68);
+      float corniceShadow = mix(0.64, 1.0, smoothstep(0.98, 0.52, fz));
+      vec3 carvedStone = mix(vec3(0.92, 0.89, 0.83), vec3(0.98, 0.96, 0.91), clamp(borderBand + boss * 0.75 + ring * 0.65, 0.0, 1.0));
+      vec3 friezeGold = vec3(0.80, 0.62, 0.25);
+      vec3 fCol = mix(carvedStone, friezeGold, recessGold * (0.68 * fVis + 0.22)) * corniceShadow;
+      /* Soft blend into frieze zone so seams at 10.96 / 11.64 never hard-clip */
+      float fZone = smoothstep(10.94, 10.99, vWallY) * (1.0 - smoothstep(11.61, 11.66, vWallY));
+      wCol = mix(wCol, fCol, fZone);
+      wTilt = mix(wTilt, vec2(-fGradX, -fGradY) * 0.65 * fVis, fZone);
+      wRough = mix(wRough, mix(0.36, 0.23, recessGold), fZone);
+      wMetal = mix(wMetal, mix(0.06, 0.78, recessGold), fZone);
+      wFire = mix(wFire, mix(vec3(0.048, 0.044, 0.036), vec3(0.075, 0.056, 0.020), recessGold) * corniceShadow, fZone);
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, wCol, 0.96);
+    gWallZone = 1.0;
+    gWallRest = 1.0;
+    gWallFadeG = jDistFade * 0.45;
+    gWallTilt = wTilt;
+    gWallRough = wRough;
+    gWallMetal = wMetal;
+    gWallAng = wAng;
+    gWallFire = wFire;
   }
 }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
@@ -8345,8 +8442,10 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     scene.add(span);
   }
 
-  /* Blind pointed arches frame the gemstone courses. Each pair of
-     neighboring jambs forms a single pier at the radial seam. */
+  /* Wave 15: Sculpted 3D monumental white-jasper Great Wall relief (+0 draw calls, ~+8.6k tris net).
+     Projecting vertical pilasters with stepped base transitions & classical capitals, recessed
+     coffered blind-arcade bays with dado relief ledges & inner sub-jambs, and a sculpted
+     projecting crown entablature & cornice (y = 10.60..12.50 m) cleanly tucked into gate pylons. */
   const stoneFrame=[],goldFrame=[];
   function mould(parts,x,y,w,h,z,d,angle=0){
     const profile=new THREE.BoxGeometry(w,h,d);
@@ -8357,24 +8456,47 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
   }
   for(const sign of [-1,1]){
     const x=sign*((WALL_R+1.1)*halfSpan-.20);
-    mould(stoneFrame,x,5.95,.42,11.9,1.22,.32);
-    /* Stepped marble pilaster plinth base wrapping proudly around all 3 foundation courses */
+    /* Bold projecting outer pilaster shaft (z_outer = 1.45 m, casts crisp directional shadow) */
+    mould(stoneFrame,x,7.06,.48,7.08,1.26,.38);
+    /* Wave 14 stepped marble pilaster plinth base wrapping proudly around all 3 foundation courses */
     mould(stoneFrame,x,1.72,.52,3.44,1.34,.48);
-    mould(goldFrame,x,5.60,.080,4.72,1.404,.06);
+    /* Stepped marble pilaster base transition seated cleanly atop Wave 14 cap cornice (y = 3.44..3.84) */
+    mould(stoneFrame,x,3.64,.56,.40,1.30,.44);
+    /* Sculpted stepped classical marble pilaster capital beneath the crown entablature (y = 10.18..10.56) */
+    mould(stoneFrame,x,10.37,.64,.38,1.32,.48);
+    /* Vertical gilded shaft flute seated flush from stepped base to spring collar (y = 3.84..7.90) */
+    mould(goldFrame,x,5.87,.085,4.06,1.465,.055);
+    /* Wave 14 base & cap collars (untouched) */
     mould(goldFrame,x-sign*.045,.34,.58,.18,1.38,.56);
     mould(goldFrame,x-sign*.045,sillY+.14,.56,.16,1.36,.52);
-    for(const y of [7.98, 11.74]) mould(goldFrame,x-sign*.045,y,.49,.16,1.24,.45);
+    /* Spring-line gilded impost collar (y = 7.98) & gilded capital abacus crown (y = 10.58) */
+    mould(goldFrame,x-sign*.045,7.98,.56,.16,1.29,.46);
+    mould(goldFrame,x-sign*.045,10.58,.70,.14,1.35,.52);
+    /* Stepped compound-pier blind-arcade reveal jamb tucked cleanly into arch soffit (y = 3.52..8.82) */
+    mould(stoneFrame,sign*2.86,6.17,.32,5.30,1.19,.20);
+    /* Pointed blind-arcade arch ribs crowning cleanly beneath the y = 10.60 entablature */
     for(let j=0;j<6;j++){
-      const point=t=>[x*(1-t*t),8.06+3.42*t];
+      const point=t=>[x*(1-t*t),8.00+2.42*t];
       const [u,v]=point(j/6),[w,h]=point((j+1)/6);
       const angle=Math.atan2(h-v,w-u), length=Math.hypot(h-v,w-u);
-      mould(stoneFrame,(u+w)/2,(v+h)/2,length+.065,.32,1.175,.21,angle);
-      mould(goldFrame,(u+w)/2,(v+h)/2,length+.018,.088,1.307,.075,angle);
+      mould(stoneFrame,(u+w)/2,(v+h)/2,length+.065,.32,1.19,.22,angle);
+      mould(goldFrame,(u+w)/2,(v+h)/2,length+.018,.088,1.318,.075,angle);
     }
   }
-  mould(goldFrame,0,11.48,.40,.40,1.36,.13,PI/4);
-  mould(stoneFrame,0,11.81,segLen+.06,.40,1.15,.24);
-  mould(goldFrame,0,11.65,segLen+.06,.080,1.29,.08);
+  /* Recessed bay dado relief ledge + gilded cap fillet dividing lower pedestal dado from upper arcade */
+  mould(stoneFrame,0,5.46,segLen-.92,.24,1.19,.20);
+  mould(goldFrame,0,5.60,segLen-.92,.075,1.295,.06);
+  /* Keystone gilded diamond crowning each blind arch cleanly below the entablature */
+  mould(goldFrame,0,10.42,.38,.38,1.36,.13,PI/4);
+  /* Sculpted projecting crown entablature (y = 10.60..12.02 m): lower architrave, gilded taenia,
+     recessed carved frieze reveal (10.98..11.64 m), and bold 45-degree corbeled cornice overhang */
+  stoneFrame.push(
+    bevelBand(WALL_R, 10.60, 10.88, 2.38, 2.54),
+    bevelBand(WALL_R, 11.64, 12.02, 2.42, 2.90),
+  );
+  goldFrame.push(
+    bevelBand(WALL_R, 10.88, 10.98, 2.54, 2.64),
+  );
   /* Monumental 3D stepped temple plinth (Course 1 +0.34m, Course 2 +0.22m, Course 3 +0.12m proud of wall)
      + 45-degree beveled gold molding ledges + sculpted marble-and-gold cap cornice (+0 draw calls). */
   const plinthGeo = mergeGeometries([
@@ -8397,12 +8519,13 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
   ];
   const parapet=rampartBay(WALL_R+parapetOffset,.49,.16).translate(0,12.745,parapetOffset);
   const lip=rampartBay(WALL_R+parapetOffset,.065,.21).translate(0,13.0,parapetOffset);
-  const trimDeck = rampartBay(WALL_R, .5, 2.7).translate(0, 12.25, 0);
+  const trimDeckLower = bevelBand(WALL_R, 12.00, 12.16, 2.94, 2.78);
+  const trimDeckUpper = bevelBand(WALL_R, 12.16, 12.50, 2.76, 2.70);
   for(const [parts,mat,sites,label] of [
       [[...stoneFrame, ...sill], MAT.white, keep, 'arcade'],
       [[...goldFrame, ...edging], MAT.gold, keep, 'tracery'],
       [[parapet], MAT.white, deck, 'parapet'],
-      [[lip, trimDeck], MAT.gold, deck, 'coping']]){
+      [[lip, trimDeckLower, trimDeckUpper], MAT.gold, deck, 'coping']]){
     const mesh=new THREE.InstancedMesh(mergeGeometries(parts),mat,sites.length);
     sites.forEach((a,i)=>{
       d.position.set(Math.sin(a)*WALL_R,0,Math.cos(a)*WALL_R);
