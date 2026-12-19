@@ -2285,7 +2285,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d9edc2216fd21b9955d6dcdb7de1d54a6566a4c878bd70ac53fb1f3ea326b0bc';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'837ed51188d62bc9f612daf849ddb12b8899dbca2e010dd8d2ce1e9ff830076a';
 
 try {
 
@@ -9488,7 +9488,7 @@ function addBuilding(x,z,ry,big,enter){
 
 /* Keep all four crown passes on the same foundations. The three outer
    sites clear district walls and the northwestern rotunda entrance. */
-const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's visual review */
+const northCrownSites = []; /* Tall north-gate mega-spires omitted to preserve skyline proportion */
 {
   const rows = [ [70,45,false], [86,50,false], [103,34,true] ];
   for (const [R,slots,outer] of rows){
@@ -14083,10 +14083,8 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
     const ia = i*PI/6;
     P.goldSt.push(xf(new THREE.BoxGeometry(.14,.02,.86), DX+Math.sin(ia)*3.14, 1.815, DZ+Math.cos(ia)*3.14, ia));
   }
-  /* WO 008-A — THE STEPS READ: gold nosing on the two lower dais steps,
-     matching the r4.1 ring the top step already wears. Rides P.gold —
-     zero new draws. (Built and measured under WO 007; ordered on its
-     own merit by Seat 0.) */
+  /* Gold nosing on the two lower dais steps, matching the r4.1 ring
+     the top step already wears. Rides P.gold — zero new draws. */
   P.gold.push(xf(new THREE.TorusGeometry(6.5,.085,6,44).rotateX(PI/2), DX,.62,DZ));
   P.gold.push(xf(new THREE.TorusGeometry(5.3,.085,6,40).rotateX(PI/2), DX,1.22,DZ));
   /* ========== LOOP S-1 — THE HOLY OF HOLIES (Rev 4) ==========
