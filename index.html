@@ -2277,7 +2277,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'92567c877cd808d187e645aa77f314c90b0527658c266c01ab237955e323fec9';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'ad301ed09d2f928ec33d8802d3038d1ac21700797fd2b721a9bbed07d8cad6fa';
 
 try {
 
@@ -16878,9 +16878,15 @@ addEventListener('keydown', e=>{
       e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
     stopPilgrimage(true);
   }
+  if (typeof isWave12TourActive === 'function' && isWave12TourActive() && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
+      e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
+    handoffWave12Tour();
+  }
   if (e.code==='Space') e.preventDefault();
   /* Esc re-furls an open scroll BEFORE it may pause the city */
   if (e.code==='Escape' && WAYWALK.active){ skipWayWalk(); return; }
+  if (e.code==='Escape' && typeof isWave12TourActive === 'function' && isWave12TourActive()){ handoffWave12Tour(); return; }
+  if (e.code==='Escape' && typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active){ stopPilgrimage(true); return; }
   if (e.code==='KeyC' && started && !paused && !readerOpen && !seekOpen){
     toggleCandle(); return;
   }
@@ -16914,6 +16920,7 @@ addEventListener('mousemove', e=>{
   if (!started || paused || readerOpen || seekOpen) return;
   if (document.pointerLockElement === canvasEl){
     if (PILGRIMAGE.active) stopPilgrimage(true);
+    if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
     player.yaw   -= e.movementX * .0022;
     player.pitch -= e.movementY * .0022;
   } else if (dragLook){
@@ -16923,15 +16930,22 @@ addEventListener('mousemove', e=>{
       lastX = e.clientX; lastY = e.clientY;
       return;
     }
+    if (typeof isWave12TourActive === 'function' && isWave12TourActive() && (Math.abs(dx) + Math.abs(dy) > 2)){
+      handoffWave12Tour();
+      lastX = e.clientX; lastY = e.clientY;
+      return;
+    }
     player.yaw   -= dx * .004;
     player.pitch -= dy * .004;
     lastX = e.clientX; lastY = e.clientY;
   }
   player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch));
 });
-canvasEl.addEventListener('wheel', e=>{
+addEventListener('wheel', e=>{
   if (!started || paused || readerOpen || seekOpen) return;
+  if (!tourPanelEl.hidden || !gatePanelEl.hidden) return;
   if (PILGRIMAGE.active) stopPilgrimage(true);
+  if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
 }, { passive:true });
 canvasEl.addEventListener('mousedown', e=>{
   if (!started || paused) return;
@@ -17560,7 +17574,114 @@ const voyages=(()=>{
 })();
 GRAND_TOURS.unshift(...voyages);
 
+/* ================================================================
+   WAVE 12 — TWO SIGNATURE CINEMATIC TOURS (Rev 21–22)
+   Pre-allocated THREE.CatmullRomCurve3 splines + scratch vectors:
+   +0 triangles, +0 draw calls, zero per-frame allocations, clean HUD
+   start, and exact 0.0000m snap-back handoff on any user takeover.
+================================================================ */
+const _w12Pos = new THREE.Vector3();
+const _w12Look = new THREE.Vector3();
+const WAVE12_TOURS = (() => {
+  /* Tour 1: Crown of the Twelve Gates — smooth 360° perimeter glide at ALT 22–28m,
+     r=144–148m (15m+ clear of rim spire towers at r=126.5m & 25m Pearl Gates at r=118.5m). */
+  const crownPts = [];
+  const crownLooks = [];
+  for (let k = 0; k < 12; k++){
+    const a = k * PI / 6;
+    const m = a + PI / 12;
+    const yGate = 23.0 + (k % 2 ? 2.4 : 0.0);
+    const yMid  = 25.4 + (k % 2 ? 2.4 : 0.8);
+    crownPts.push(new THREE.Vector3(Math.sin(a) * 144.0, yGate, Math.cos(a) * 144.0));
+    crownPts.push(new THREE.Vector3(Math.sin(m) * 148.0, yMid,  Math.cos(m) * 148.0));
+    const la1 = a + 24 * D2R;
+    const la2 = m + 24 * D2R;
+    crownLooks.push(new THREE.Vector3(Math.sin(la1) * 112.0, 12.8, Math.cos(la1) * 112.0));
+    crownLooks.push(new THREE.Vector3(Math.sin(la2) * 110.0, 14.2, Math.cos(la2) * 110.0));
+  }
+  const crownPosCurve = new THREE.CatmullRomCurve3(crownPts, true, 'centripetal', 0.5);
+  crownPosCurve.arcLengthDivisions = 600;
+  const crownLookCurve = new THREE.CatmullRomCurve3(crownLooks, true, 'centripetal', 0.5);
+  crownLookCurve.arcLengthDivisions = 600;
+
+  /* Tour 2: The Pilgrim's Bridge Arrival — eye-level ALT 2.2m glide along the Southern
+     Grand Radial Bridge (z=252..160), H1 Arrival Causeway (160..127), flush threshold
+     (y=0), directly beneath the Gate of Reuben Pearl Arch (z=118.5), and straight down
+     the Street of Gold into the Tree of Life courtyard (z=24). */
+  const arrivalPts = [
+    new THREE.Vector3(0, 2.2, 252),
+    new THREE.Vector3(0, 2.2, 214),
+    new THREE.Vector3(0, 2.2, 176),
+    new THREE.Vector3(0, 2.2, 150),
+    new THREE.Vector3(0, 2.2, 129),
+    new THREE.Vector3(0, 2.2, 118.5),
+    new THREE.Vector3(0, 2.2, 100),
+    new THREE.Vector3(0, 2.2,  76),
+    new THREE.Vector3(0, 2.2,  52),
+    new THREE.Vector3(0, 2.2,  34),
+    new THREE.Vector3(0, 2.2,  24),
+  ];
+  const arrivalLooks = [
+    new THREE.Vector3(0, 10.5, 118.5),
+    new THREE.Vector3(0, 11.2, 118.5),
+    new THREE.Vector3(0, 11.8, 118.5),
+    new THREE.Vector3(0, 12.6, 118.5),
+    new THREE.Vector3(0, 12.0, 114.0),
+    new THREE.Vector3(0,  9.2,  82.0),
+    new THREE.Vector3(0,  8.2,  52.0),
+    new THREE.Vector3(0,  8.6,  24.0),
+    new THREE.Vector3(0, 10.4,   4.0),
+    new THREE.Vector3(0, 12.4,   0.0),
+    new THREE.Vector3(0, 13.8,   0.0),
+  ];
+  const arrivalPosCurve = new THREE.CatmullRomCurve3(arrivalPts, false, 'centripetal', 0.5);
+  arrivalPosCurve.arcLengthDivisions = 600;
+  const arrivalLookCurve = new THREE.CatmullRomCurve3(arrivalLooks, false, 'centripetal', 0.5);
+  arrivalLookCurve.arcLengthDivisions = 600;
+
+  return [
+    {
+      key: 'crown',
+      name: 'CROWN OF THE TWELVE GATES',
+      dur: 52,
+      closed: true,
+      wave12: true,
+      airborne: true,
+      line: 'parapet ring glide past the twelve pearl gates, jeweled foundations, and skyline',
+      posCurve: crownPosCurve,
+      lookCurve: crownLookCurve,
+      pts: crownPts.map(v => [v.x, v.y, v.z]),
+      caps: [
+        { a: 0.00, b: 0.25, n: 'A WALL GREAT AND HIGH',                  l: 'And had a wall great and high, and had twelve gates · Revelation 21:12' },
+        { a: 0.25, b: 0.50, n: 'TWELVE FOUNDATIONS OF PRECIOUS STONES',  l: 'Garnished with all manner of precious stones · Revelation 21:19–20' },
+        { a: 0.50, b: 0.75, n: 'TWELVE GATES OF SINGLE PEARL',           l: 'Every several gate was of one pearl · Revelation 21:21' },
+        { a: 0.75, b: 1.01, n: 'THE GLORY OF GOD LIGHTENS IT',           l: 'For the glory of God did lighten it, and the Lamb is the light thereof · Revelation 21:23' },
+      ],
+    },
+    {
+      key: 'bridgeArrival',
+      name: "THE PILGRIM'S BRIDGE ARRIVAL",
+      dur: 42,
+      closed: false,
+      wave12: true,
+      airborne: false,
+      line: 'eye-level walk-in from the Sea of Glass through the Pearl Gate to the Tree of Life',
+      posCurve: arrivalPosCurve,
+      lookCurve: arrivalLookCurve,
+      pts: arrivalPts.map(v => [v.x, v.y, v.z]),
+      caps: [
+        { a: 0.00, b: 0.27, n: 'THE SEA OF GLASS',        l: 'Before the throne there was a sea of glass like unto crystal · Revelation 4:6' },
+        { a: 0.27, b: 0.54, n: 'ENTERING THE PEARL GATE', l: 'Every several gate was of one pearl; and the gates shall not be shut · Revelation 21:21, 25' },
+        { a: 0.54, b: 0.78, n: 'THE STREET OF GOLD',      l: 'The street of the city was pure gold, as it were transparent glass · Revelation 21:21' },
+        { a: 0.78, b: 1.01, n: 'THE TREE OF LIFE',        l: 'In the midst of the street of it was there the tree of life · Revelation 22:2' },
+      ],
+    },
+  ];
+})();
+GRAND_TOURS.unshift(...WAVE12_TOURS);
+
 function tourCurve(T){
+  if (T.posCurve) return T.posCurve;
   if (!T.curve){
     T.curve = new THREE.CatmullRomCurve3(
       T.pts.map(p=> new THREE.Vector3(p[0], p[1], p[2])),
@@ -17668,7 +17789,7 @@ function setTourCap(cap){
   syncTourCapVisibility();
 }
 function tourHerald(T, u){
-  if (u < .035){ setTourCap({ n:T.name, l:T.line }); return; }   /* the title card */
+  if (!T.wave12 && u < .035){ setTourCap({ n:T.name, l:T.line }); return; }   /* the title card */
   let best = null, bd = 1e9;
   for (const c of T.caps || []){
     if (c.r !== undefined){
@@ -18000,10 +18121,10 @@ function walkShore(dt){
   if(shoreFoot.textContent!==label)shoreFoot.textContent=label;
 }
 function clearApproachBanner(){
+  if (APPROACH.el) APPROACH.el.classList.remove('show');
+  if (APPROACH.veilMesh) APPROACH.veilMesh.visible = false;
   if (APPROACH.active){
     APPROACH.active = false; APPROACH.crossed = true; APPROACH.done = true;
-    if (APPROACH.el) APPROACH.el.classList.remove('show');
-    if (APPROACH.veilMesh) APPROACH.veilMesh.visible = false;
   }
 }
 function landShore(east){
@@ -18105,8 +18226,48 @@ function flightTap(){
   if (FLIGHT.mode==='tour' || FLIGHT.mode==='orbit' ||
       (FLIGHT.mode==='blend' && (FLIGHT.next==='tour'||FLIGHT.next==='orbit'))) flightPauseHere();
 }
+function isWave12TourActive(){
+  return !!(FLIGHT.tour && FLIGHT.tour.wave12 && (FLIGHT.mode === 'tour' || (FLIGHT.mode === 'blend' && FLIGHT.next === 'tour')));
+}
+function handoffWave12Tour(){
+  if (!isWave12TourActive()) return false;
+  const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
+  syncCameraToPlayerPose();
+  FLIGHT.mode = 'none';
+  FLIGHT.next = null;
+  FLIGHT.tour = null;
+  held = false;
+  voyageEnd = false;
+  setTourCap(null);
+  aerialBtnEl.classList.remove('on');
+  setFlightChips();
+  if (started && !paused) dotEl.style.display = 'block';
+  const gH = groundAt(cx, cz, cy - 1.7);
+  const needAir = (gH < -1e7) || (cy > gH + 2.5);
+  if (needAir && typeof setFreeFly === 'function'){
+    setFreeFly(true, { silent: true, keepAirPos: true });
+    player.pos.set(cx, cy, cz);
+    camera.position.set(cx, cy, cz);
+    FREEFLY.vel.set(0, 0, 0);
+  } else {
+    player.pos.set(cx, cy, cz);
+    camera.position.set(cx, cy, cz);
+    player.velY = 0;
+  }
+  return true;
+}
 function applyTourPose(T, u, dt, snapLook){
   if (T.shots){ showShot(T, u); return; }
+  if (T.wave12 && T.posCurve && T.lookCurve){
+    T.posCurve.getPointAt(u, _w12Pos);
+    T.lookCurve.getPointAt(u, _w12Look);
+    camera.position.copy(_w12Pos);
+    if (snapLook || FLIGHT.lookSm.distanceTo(_w12Look) > 35) FLIGHT.lookSm.copy(_w12Look);
+    else FLIGHT.lookSm.lerp(_w12Look, 1 - Math.exp(-dt * 3.2));
+    camera.lookAt(FLIGHT.lookSm);
+    tourHerald(T, u);
+    return;
+  }
   const cv = tourCurve(T);
   cv.getPointAt(u, camera.position);
   let gz = null;
@@ -18152,6 +18313,7 @@ function applyFlight(t, dt){
   const userIn = keys['KeyW']||keys['KeyS']||keys['KeyA']||keys['KeyD']||
     keys['ArrowUp']||keys['ArrowDown']||keys['ArrowLeft']||keys['ArrowRight']||
     Math.hypot(touchMove.x, touchMove.y) > .08;
+  if (userIn && isWave12TourActive()){ handoffWave12Tour(); return; }
   if (userIn && FLIGHT.mode==='tour' && !held) toggleVoyage();
   else if(userIn && FLIGHT.mode==='orbit')flightPauseHere();
   if(FLIGHT.mode==='shore'){if(tourPanelEl.hidden && gatePanelEl.hidden)walkShore(dt);return;}
@@ -18205,7 +18367,10 @@ function applyFlight(t, dt){
         APPROACH.crossed = true;
         if (APPROACH.el) APPROACH.el.classList.remove('show');
       }
-      if(u>=1){held=voyageEnd=true;setTourCap(null);syncVoyage();}
+      if(u>=1){
+        if (T.wave12 && !T.closed){ handoffWave12Tour(); break; }
+        held=voyageEnd=true;setTourCap(null);syncVoyage();
+      }
       break; }
   }
 }
@@ -18294,8 +18459,14 @@ function startGrandTour(key){
   const T = GRAND_TOURS.find(t=> t.key === key);
   closeTourScroll();
   if (!T || !started || readerOpen || seekOpen || glide.active) return;
+  if (typeof FREEFLY !== 'undefined' && FREEFLY.active) setFreeFly(false, { silent: true, keepAirPos: true });
   stopPilgrimage(false);
+  closeGatePanel();
   clearApproachBanner();
+  invite.until = 0; invite.text = ''; invite.sub = '';
+  inviteEl.classList.remove('show');
+  if (typeof hideGateWhisper === 'function') hideGateWhisper();
+  if (toastEl) toastEl.classList.remove('on');
   if (FLIGHT.mode === 'none'){          /* rising from the feet — same covenant as the wing */
     FLIGHT.savedYaw = player.yaw; FLIGHT.savedPitch = player.pitch;
     WAYWALK.active = false;
@@ -18304,6 +18475,15 @@ function startGrandTour(key){
   held=voyageEnd=false;voyageProgress.style.width='0%';
   syncTourCapProgress(0);
   FLIGHT.tour = T;
+  if (T.wave12){
+    FLIGHT.mode = 'tour'; FLIGHT.next = null; FLIGHT.tourU = 0;
+    setFlightChips();
+    applyTourPose(T, 0, 0, true);
+    syncTourCapProgress(0);
+    aerialBtnEl.classList.add('on');
+    if (document.pointerLockElement) document.exitPointerLock();
+    return;
+  }
   if(T.shots){
     FLIGHT.mode='tour';FLIGHT.next=null;FLIGHT.tourU=0;
     setFlightChips();showShot(T,0);aerialBtnEl.classList.add('on');
@@ -18355,6 +18535,7 @@ addEventListener('keydown', e=>{
   if (e.code==='Escape' && guideOpen){ closeGuide(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && ATLAS.open){ closeAtlas(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && PILGRIMAGE.active){ stopPilgrimage(true); e.stopImmediatePropagation(); return; }
+  if (e.code==='Escape' && isWave12TourActive()){ handoffWave12Tour(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && !gatePanelEl.hidden){ closeGatePanel(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && !tourPanelEl.hidden){ closeTourScroll(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && FLIGHT.mode!=='none' && FLIGHT.next!=='landed'){
@@ -19831,6 +20012,7 @@ atlasEl.addEventListener('keydown', e=>{
 async function openScroll(id, fromPos){
   if (readerOpen) return;
   if (PILGRIMAGE.active) stopPilgrimage(true);
+  if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
   if (readerCloseTimer){ clearTimeout(readerCloseTimer); readerCloseTimer = null; }
   readerOpen = true; readerScrollId = id;
   if (document.pointerLockElement) document.exitPointerLock();
@@ -21305,6 +21487,7 @@ if (IS_TOUCH){
       if (t.identifier === moveTouchId){
         claimed = true;
         if (PILGRIMAGE.active) stopPilgrimage(true);
+        if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
         moveMoved = Math.max(moveMoved, Math.hypot(t.clientX-stickCX, t.clientY-stickCY));
         let dx = (t.clientX-stickCX)/48, dy = (t.clientY-stickCY)/48;
         const m = Math.hypot(dx,dy);
@@ -21315,6 +21498,11 @@ if (IS_TOUCH){
         claimed = true;
         if (PILGRIMAGE.active && (Math.abs(t.clientX-lookLX) + Math.abs(t.clientY-lookLY) > 2)){
           stopPilgrimage(true);
+          lookLX = t.clientX; lookLY = t.clientY;
+          continue;
+        }
+        if (typeof isWave12TourActive === 'function' && isWave12TourActive() && (Math.abs(t.clientX-lookLX) + Math.abs(t.clientY-lookLY) > 2)){
+          handoffWave12Tour();
           lookLX = t.clientX; lookLY = t.clientY;
           continue;
         }
@@ -25106,6 +25294,36 @@ window.__njWave9 = {
   closeMap: w9CloseMap,
   toggleMap: w9ToggleMap,
   teleportToGate: w9TeleportToGate
+};
+window.__njWave12 = {
+  list: () => WAVE12_TOURS.map(t => ({ key: t.key, name: t.name, dur: t.dur, closed: !!t.closed, stops: t.caps.length })),
+  start: (key) => { startGrandTour(key); return isWave12TourActive(); },
+  seek: (key, u) => {
+    const T = WAVE12_TOURS.find(t => t.key === key);
+    if (!T) return false;
+    if (!FLIGHT.tour || FLIGHT.tour.key !== key) startGrandTour(key);
+    const uu = Math.max(0, Math.min(1, +u || 0));
+    FLIGHT.tourU = uu;
+    applyTourPose(T, uu, 0, true);
+    syncTourCapProgress(uu);
+    return { u: uu, pos: camera.position.toArray(), cap: { n: tourCapN.textContent, l: tourCapL.textContent } };
+  },
+  handoff: () => handoffWave12Tour(),
+  get active(){ return isWave12TourActive(); },
+  get tourKey(){ return FLIGHT.tour ? FLIGHT.tour.key : null; },
+  sample: (key, n = 201) => {
+    const T = WAVE12_TOURS.find(t => t.key === key);
+    if (!T) return [];
+    const pts = [];
+    for (let i = 0; i < n; i++){
+      const u = i / (n - 1);
+      T.posCurve.getPointAt(u, _w12Pos);
+      T.lookCurve.getPointAt(u, _w12Look);
+      pts.push({ i, u, x: _w12Pos.x, y: _w12Pos.y, z: _w12Pos.z, lx: _w12Look.x, ly: _w12Look.y, lz: _w12Look.z });
+    }
+    return pts;
+  },
+  colliders: () => ({ circles: colCircles.slice(), boxes: colBoxes.slice() })
 };
 } catch(err){
   const e = document.getElementById('err');
