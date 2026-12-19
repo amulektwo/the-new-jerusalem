@@ -2277,7 +2277,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'ad301ed09d2f928ec33d8802d3038d1ac21700797fd2b721a9bbed07d8cad6fa';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'bbdfc9ad73e1b8673c190c130bc24064e2314340092f112d9aa8061be7d2f122';
 
 try {
 
@@ -8002,6 +8002,21 @@ let groundMat = null;
     geo.computeVertexNormals();
     return geo;
   }
+  function bevelBand(radius, yBot, yTop, depthBot, depthTop, overlap=0){
+    const h = yTop - yBot, ym = (yBot + yTop) * 0.5;
+    const geo = new THREE.BoxGeometry(1, h, 1);
+    const p = geo.attributes.position;
+    for (let i=0; i<p.count; i++){
+      const top = p.getY(i) > 0;
+      const d = top ? depthTop : depthBot;
+      const z = Math.sign(p.getZ(i)) * d * 0.5;
+      p.setZ(i, z);
+      p.setX(i, Math.sign(p.getX(i)) * ((radius + z) * halfSpan + overlap));
+      p.setY(i, ym + (top ? h * 0.5 : -h * 0.5));
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }
   const keep = [];
   for (let i=0;i<segN;i++){
     const a = (i+.5)/segN*TAU;
@@ -8048,6 +8063,7 @@ vec2 wallVoro(vec2 vp, out vec2 bid){
   return vec2(sqrt(F1), sqrt(F2));
 }
 float gWallStone = 0.0; vec2 gWallTilt = vec2(0.0); float gWallRough = 1.0; float gWallAng = 0.0;
+float gWallMetal = 0.0; float gWallZone = 0.0;
 vec3 gWallFire = vec3(0.0);
 float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fade that SURVIVE the detail rest */`)
       .replace('#include <map_fragment>', `#include <map_fragment>
@@ -8116,10 +8132,19 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       float bay = floor(colId/6.0);
       float shift = 2.0*mod(5.0*bay,6.0);
       int k = int(mod(5.0*(2.0*colId+row)+shift,12.0));
+      /* Recessed burnished-gold mortar groove + crisp 45-degree beveled cut-gemstone ashlar edges */
       vec2 edge = min(vec2(fu,fy),1.0-vec2(fu,fy));
-      vec2 face = smoothstep(vec2(.009,.022),vec2(.025,.055)+jointAA,edge);
+      vec2 face = smoothstep(vec2(.022,.028),vec2(.040,.052)+jointAA,edge);
       float stone = face.x*face.y;
       float rnd = hash21(vec2(colId, row + float(k)*8.0));
+      /* Analytical 3D chamfer frame around each jewel block (catches directional sunlight & IBL glints) */
+      float chamFade = 1.0 - smoothstep(28.0, 72.0, wDist);
+      float bevelX = (1.0 - smoothstep(0.032, 0.118, fu)) - (1.0 - smoothstep(0.032, 0.118, 1.0 - fu));
+      float bevelY = (1.0 - smoothstep(0.038, 0.132, fy)) - (1.0 - smoothstep(0.038, 0.132, 1.0 - fy));
+      vec2 chamferTilt = vec2(-bevelX, -bevelY) * 0.72 * stone * chamFade;
+      /* Subtle ambient occlusion right inside the recessed gold bezel seam */
+      float bezelDist = min(edge.x / 0.11, edge.y / 0.13);
+      float bezelAO = mix(0.68, 1.0, smoothstep(0.24, 0.95, bezelDist));
       /* THE CLUSTER — facets in the stone's own local frame: every stone a
          distinct crystal cluster, and hash coords stay small (precision) */
       vec2 fs = vec2(fu * stoneW, fy * stoneH);
@@ -8127,16 +8152,20 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       vec2 fid;
       vec2 vr = wallVoro(fs * vec2(gemA[k].x, gemA[k].y) + sSeed, fid);
       float fh = hash21(fid * 1.13 + vec2(colId * 3.7, row * 5.1) + float(k));
-      vec3 fcol = jewels[k] * (0.42 + gemA[k].z * (fh - 0.35));
-      fcol *= 0.85 + rnd * 0.30;                        /* whole-stone identity — the bond stays a masonry */
+      vec3 fcol = jewels[k] * (0.44 + gemA[k].z * (fh - 0.35));
+      fcol *= 0.86 + rnd * 0.28;                        /* whole-stone identity — the bond stays a masonry */
       /* facet detail rests when cells go sub-pixel (grazing/afar) or by 90m */
       float cellPix = arcPixel * gemA[k].x;
       float detailFade = max(farFade, smoothstep(0.30, 0.75, cellPix));
-      /* the inner layer, view-shifted — light entering the stone */
+      /* Two-depth view-parallax internal refraction + family-specific mineral veining (GPU-lean) */
       vec2 did;
-      vec2 dr = wallVoro((fs + wPar * gemB[k].y * 0.12) * vec2(gemA[k].x, gemA[k].y) * 0.55 + sSeed + 71.3, did);
+      vec2 dr = wallVoro((fs + wPar * gemB[k].y * 0.14) * vec2(gemA[k].x, gemA[k].y) * 0.55 + sSeed + 71.3, did);
       float dh = hash21(did * 1.77 + float(k));
-      fcol *= mix(1.0, 0.72 + 0.56 * dh, gemB[k].y);
+      vec2 p2 = (fs + wPar * gemB[k].y * 0.28) * 5.2 + sSeed * 0.4;
+      float dh2 = 0.5 + 0.5 * sin(p2.x * 1.7 + sin(p2.y * 1.3 + float(k))) * cos(p2.y * 1.9 - p2.x * 0.8);
+      float innerCaustic = (1.0 - smoothstep(0.0, 0.20, dr.y - dr.x)) * (0.45 + 0.55 * dh2) * gemB[k].y * (1.0 - detailFade);
+      fcol *= mix(1.0, 0.70 + 0.58 * dh, gemB[k].y);
+      fcol += jewels[k] * (0.24 * dh2 + 0.36 * innerCaustic) * gemB[k].y;
       /* geode tips and sparse sparkle at facet hearts (max, never sum) */
       float heart = 1.0 - smoothstep(0.0, 0.32, vr.x);
       float gOn = step(1.0 - gemB[k].z, fract(fh * 9.37));
@@ -8146,12 +8175,16 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       float jShadow = 1.0 - smoothstep(0.0, 0.10, ej);
       float jCatch = (1.0 - smoothstep(0.0, 0.045, ej)) * step(0.60, fract(fh * 7.31)) * gemC[k].x * (1.0 - detailFade);
       fcol *= 1.0 - jShadow * 0.34;
-      fcol *= 1.0 + gemC[k].z * sin(localY * 34.0 + fh * 2.1 + fu * 3.0);   /* waxy banding */
+      /* Authentic undulating mineral banding/veining for Jasper, Chalcedony, Sardonyx, Chrysoprase */
+      float veinWave = sin(localY * 26.0 + sin(vWallU * 4.2 + rnd * 14.0) * 1.65 + fh * 1.8);
+      fcol *= 1.0 + gemC[k].z * 1.15 * veinWave;
+      float whiteVein = smoothstep(0.76, 0.96, veinWave) * gemC[k].z * (1.0 - detailFade * 0.7);
+      fcol = mix(fcol, vec3(0.95, 0.91, 0.84), whiteVein * 0.42);
       fcol = mix(vec3(dot(fcol, vec3(0.333))), fcol, gemC[k].w);            /* body vs the IBL wash */
-      fcol += vec3(1.0, 0.98, 0.90) * jCatch * 0.62;
-      fcol += vec3(1.0, 0.97, 0.86) * spark * 0.64;
+      fcol += vec3(1.0, 0.98, 0.90) * jCatch * 0.56;
+      fcol += vec3(1.0, 0.97, 0.86) * spark * 0.58;
       /* detail rests at range and at grazing: the causeway reads clean deep courses */
-      fcol = mix(fcol, jewels[k] * 0.52 * (0.85 + rnd * 0.30), detailFade * 0.85);
+      fcol = mix(fcol, jewels[k] * 0.54 * (0.86 + rnd * 0.28), detailFade * 0.82);
       /* Keep the mineral variation legible at grazing angles. */
       float ck2 = float(k);
       float flowPix = arcPixel;
@@ -8195,28 +8228,35 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
             * (0.42 + 0.58 * fresS) * shimmerOn;
       fcol += vec3(1.00, 0.93, 0.74) * shimmerTwinkle * heart * 0.26 * shimmerOn;
       fcol += jewels[k] * fres * gemC[k].y * 0.56 * (1.0 - detailFade * 0.55) * (0.86 + 0.14 * shimmerPulse);
-      float bevel = (smoothstep(0.0,0.30,fy)-0.5)*0.5 + (0.5-smoothstep(0.70,1.0,fu))*0.5;
-      fcol *= 1.0 + bevel*0.22;                         /* the cut-block read stays */
-      fcol = min(fcol, vec3(1.38));                     /* bloom-safe ceiling */
+      float bevel = (smoothstep(0.0,0.14,fy)-smoothstep(0.86,1.0,fy))*0.35 + (smoothstep(0.0,0.12,fu)-smoothstep(0.88,1.0,fu))*0.20;
+      fcol *= (1.0 + bevel*0.26) * bezelAO;             /* crisp 3D beveled cut-block read + bezel AO */
+      fcol = min(fcol, vec3(1.28));                     /* ACES bloom-safe ceiling */
       // Blend distant, subpixel facets toward their own luminance.
       // The low footing recedes into haze beyond the central plaza.
-      float haze = .44*smoothstep(62.0,100.0,wDist);
+      float haze = .38*smoothstep(65.0,108.0,wDist);
       fcol = mix(fcol,vec3(dot(fcol,vec3(.2126,.7152,.0722))),haze);
-      vec3 mortarCol = vec3(0.76,0.58,0.22);
-      diffuseColor.rgb = mix(diffuseColor.rgb, mix(mortarCol, fcol, stone), 0.96);
-      /* hand the facet to the lighting stage: per-facet tilt + crystal gloss */
+      /* Deep recessed burnished 24k metallic-gold mortar joints */
+      float grooveDepth = smoothstep(0.0, 0.028, min(edge.x, edge.y));
+      vec3 mortarCol = mix(vec3(0.46, 0.33, 0.11), vec3(0.84, 0.64, 0.24), grooveDepth);
+      diffuseColor.rgb = mix(diffuseColor.rgb, mix(mortarCol, fcol, stone), 0.97);
+      /* hand the facet + 45-degree block chamfer to the lighting stage */
+      gWallZone = 1.0;
+      gWallRest = 1.0;
       gWallStone = stone * (1.0 - detailFade);
-      gWallTilt = (hash22(fid * 3.3 + float(k)) - 0.5) * 2.0 * gemB[k].x * gWallStone
-        /* PASS B: at the rest a per-BLOCK tilt takes over — each strata
-           segment catches the light its own way, breaking the long vinyl
-           specular streak into stone (block values are alias-safe) */
+      gWallTilt = chamferTilt
+        + (hash22(fid * 3.3 + float(k)) - 0.5) * 2.0 * gemB[k].x * gWallStone
         + vec2((mh - 0.5)*0.85, flowB*0.15*flowBFade) * stone * detailFade;
-      gWallRough = gemA[k].w;
+      gWallRough = mix(0.26, gemA[k].w, stone);
+      gWallMetal = mix(0.90, 0.06, stone);
       gWallAng = wAng;
       /* L-1 rev 2 — THE INNER FIRE: a precious stone is never dead in
          shadow. A quiet self-luminance floor in the stone's own color
          keeps the shadowed faces alive (far beneath the 1.8 bloom line). */
-      gWallFire = fcol * stone * 0.30;
+      gWallFire = mix(vec3(0.10, 0.075, 0.025), fcol * 0.26 * bezelAO, stone);
+  } else if (localY < 0.0){
+    /* Sculpted white marble temple plinth footing toe (y=0..0.24) with crisp top contact shadow */
+    float toeAO = mix(0.82, 1.0, smoothstep(-0.02, -0.14, localY));
+    diffuseColor.rgb *= toeAO;
   } else if (localY > 3.0*stoneH){
     // Cool the sunlit marble locally without increasing the scene exposure.
     diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.97,0.99,1.0),0.24);
@@ -8226,7 +8266,9 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
   /* PASS B: the crystal gloss rests to ROUGH STONE as the facets rest —
      a grazing course reads as banded strata, never a glossy vinyl tube */
-  roughnessFactor = mix(roughnessFactor, mix(gWallRough, 0.70, gWallFadeG), gWallRest);`)
+  roughnessFactor = mix(roughnessFactor, mix(gWallRough, 0.68, gWallFadeG * (1.0 - gWallMetal)), gWallRest);`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  metalnessFactor = mix(metalnessFactor, gWallMetal, gWallZone);`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   totalEmissiveRadiance += gWallFire;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -8316,8 +8358,12 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
   for(const sign of [-1,1]){
     const x=sign*((WALL_R+1.1)*halfSpan-.20);
     mould(stoneFrame,x,5.95,.42,11.9,1.22,.32);
+    /* Stepped marble pilaster plinth base wrapping proudly around all 3 foundation courses */
+    mould(stoneFrame,x,1.72,.52,3.44,1.34,.48);
     mould(goldFrame,x,5.60,.080,4.72,1.404,.06);
-    for(const y of [.4, sillY+.06, 7.98, 11.74]) mould(goldFrame,x-sign*.045,y,.49,.16,1.24,.45);
+    mould(goldFrame,x-sign*.045,.34,.58,.18,1.38,.56);
+    mould(goldFrame,x-sign*.045,sillY+.14,.56,.16,1.36,.52);
+    for(const y of [7.98, 11.74]) mould(goldFrame,x-sign*.045,y,.49,.16,1.24,.45);
     for(let j=0;j<6;j++){
       const point=t=>[x*(1-t*t),8.06+3.42*t];
       const [u,v]=point(j/6),[w,h]=point((j+1)/6);
@@ -8329,18 +8375,31 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
   mould(goldFrame,0,11.48,.40,.40,1.36,.13,PI/4);
   mould(stoneFrame,0,11.81,segLen+.06,.40,1.15,.24);
   mould(goldFrame,0,11.65,segLen+.06,.080,1.29,.08);
-  // Projecting marble sill, proud 0.15m 3-course jeweled foundation plinth, plinth cap molding, and 3-course gold mortar fillets inside the collision band.
-  const wallPlinth = new THREE.InstancedMesh(rampartBay(WALL_R, 3 * blockHeight, 2.50, .001), wallMat, keep.length);
-  const sill = rampartBay(WALL_R,.20,2.62).translate(0,sillY+.10,0);
-  const edging = [rampartBay(WALL_R,.075,2.68).translate(0,sillY,0),
-                  rampartBay(WALL_R,.050,2.56).translate(0,footing+2*blockHeight,0),
-                  rampartBay(WALL_R,.050,2.56).translate(0,footing+blockHeight,0),
-                  rampartBay(WALL_R,.060,2.58).translate(0,footing,0)];
+  /* Monumental 3D stepped temple plinth (Course 1 +0.34m, Course 2 +0.22m, Course 3 +0.12m proud of wall)
+     + 45-degree beveled gold molding ledges + sculpted marble-and-gold cap cornice (+0 draw calls). */
+  const plinthGeo = mergeGeometries([
+    rampartBay(WALL_R, footing,     3.00, .001).translate(0, footing * 0.5, 0),
+    rampartBay(WALL_R, blockHeight, 2.88, .001).translate(0, footing + 0.5 * blockHeight, 0),
+    rampartBay(WALL_R, blockHeight, 2.64, .001).translate(0, footing + 1.5 * blockHeight, 0),
+    rampartBay(WALL_R, blockHeight, 2.44, .001).translate(0, footing + 2.5 * blockHeight, 0),
+  ]);
+  const wallPlinth = new THREE.InstancedMesh(plinthGeo, wallMat, keep.length);
+  const sill = [
+    bevelBand(WALL_R, sillY + .04, sillY + .18, 2.66, 2.66),
+    bevelBand(WALL_R, sillY + .18, sillY + .26, 2.66, 2.30),
+  ];
+  const edging = [
+    bevelBand(WALL_R, sillY + .16, sillY + .22, 2.70, 2.56),
+    bevelBand(WALL_R, sillY - .04, sillY + .04, 2.48, 2.68),
+    bevelBand(WALL_R, footing + 2*blockHeight - .05, footing + 2*blockHeight + .05, 2.70, 2.48),
+    bevelBand(WALL_R, footing + blockHeight - .05,   footing + blockHeight + .05,   2.94, 2.70),
+    bevelBand(WALL_R, footing - .06,                 footing + .04,                 3.06, 2.94),
+  ];
   const parapet=rampartBay(WALL_R+parapetOffset,.49,.16).translate(0,12.745,parapetOffset);
   const lip=rampartBay(WALL_R+parapetOffset,.065,.21).translate(0,13.0,parapetOffset);
   const trimDeck = rampartBay(WALL_R, .5, 2.7).translate(0, 12.25, 0);
   for(const [parts,mat,sites,label] of [
-      [[...stoneFrame, sill], MAT.white, keep, 'arcade'],
+      [[...stoneFrame, ...sill], MAT.white, keep, 'arcade'],
       [[...goldFrame, ...edging], MAT.gold, keep, 'tracery'],
       [[parapet], MAT.white, deck, 'parapet'],
       [[lip, trimDeck], MAT.gold, deck, 'coping']]){
@@ -8357,7 +8416,7 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     d.rotation.set(0, a, 0);
     d.updateMatrix();
     wall.setMatrixAt(i, d.matrix);
-    d.position.y = footing + 1.5 * blockHeight; d.updateMatrix();
+    d.position.y = 0; d.updateMatrix();
     wallPlinth.setMatrixAt(i, d.matrix);
   });
   wall.castShadow = SHADOWS; wall.receiveShadow = SHADOWS;
