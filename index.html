@@ -2277,7 +2277,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'73e12e85f53903516c1c99299aedee51dcec798fa5e4af079cad7b1d9ed99ec8';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'92567c877cd808d187e645aa77f314c90b0527658c266c01ab237955e323fec9';
 
 try {
 
@@ -3120,6 +3120,101 @@ const MAT = {
             clearcoat:.96, clearcoatRoughness:.13, iridescence:.62, iridescenceIOR:1.42,
             iridescenceThicknessRange:[190,520], sheen:.34, sheenRoughness:.28,
             sheenColor:new THREE.Color(0xfff6e5), envMapIntensity:1.18 }),
+  /* Wave 11 — Sacred Mother-of-Pearl Nacre materials for the 12 Pearl Gates (Rev 21:21):
+     luminous warm cream-pearl core with refined ACES-calibrated Fresnel nacre shift
+     (pale opal-rose, champagne gold, soft sky-pearl at grazing angles) — zero glare, zero neon. */
+  gatePearl: (() => {
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xf1eae1, roughness: .14, metalness: .10,
+      clearcoat: 1.0, clearcoatRoughness: .10,
+      iridescence: .95, iridescenceIOR: 1.38, iridescenceThicknessRange: [230, 560],
+      sheen: .55, sheenRoughness: .22, sheenColor: new THREE.Color(0xfce4ee),
+      envMapIntensity: 1.15
+    });
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uNacreT = NACRE.t;
+      sh.uniforms.uNacreA = NACRE.amp;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vNacreW;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+#ifdef USE_INSTANCING
+  vNacreW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+#else
+  vNacreW = (modelMatrix * vec4(transformed, 1.0)).xyz;
+#endif`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vNacreW;\nuniform float uNacreT;\nuniform float uNacreA;')
+        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+{
+  vec3 nDir = normalize(normal);
+  vec3 vDir = normalize(vViewPosition);
+  float facing = clamp(abs(dot(nDir, vDir)), 0.0, 1.0);
+  float nf = pow(1.0 - facing, 1.45);
+  float orient = 0.5 + 0.5 * sin(vNacreW.y * 0.62 + (vNacreW.x - vNacreW.z) * 0.32 + uNacreT * 0.24);
+  float phase = clamp(nf * 1.15 + orient * 0.45, 0.0, 1.0);
+  /* Three-stop regal South-Sea & Akoya nacre ramp (ACES-calibrated so pastels survive daylight) */
+  vec3 opalRose  = vec3(0.95, 0.69, 0.80);
+  vec3 champagne = vec3(0.98, 0.86, 0.60);
+  vec3 skyPearl  = vec3(0.62, 0.83, 0.96);
+  vec3 nacreCol  = phase < 0.5
+    ? mix(opalRose, champagne, phase * 2.0)
+    : mix(champagne, skyPearl, (phase - 0.5) * 2.0);
+  /* Cream-pearl center core transitioning smoothly into silky nacre orient along curved faces */
+  vec3 coreCream = vec3(0.96, 0.93, 0.88);
+  vec3 tint = mix(coreCream, nacreCol, 0.22 + 0.72 * nf);
+  reflectedLight.directDiffuse *= tint;
+  reflectedLight.indirectDiffuse *= tint;
+  /* Subtle orient highlight in grazing specular without pushing into bloom glare */
+  reflectedLight.directSpecular *= mix(vec3(1.0), nacreCol * 1.08, 0.55 * nf);
+  /* Gentle inner pearlescent glow (capped low — zero blown-out white) */
+  totalEmissiveRadiance += mix(coreCream, nacreCol, 0.78) * (0.045 + 0.16 * nf) * (0.85 + 0.55 * uNacreA);
+}`);
+    };
+    return m;
+  })(),
+  gatePearlStone: (() => {
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xf4eee5, roughness: .22, metalness: .06,
+      clearcoat: .82, clearcoatRoughness: .16,
+      iridescence: .68, iridescenceIOR: 1.36, iridescenceThicknessRange: [210, 500],
+      sheen: .38, sheenRoughness: .28, sheenColor: new THREE.Color(0xfbe8f0),
+      envMapIntensity: 1.08
+    });
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uNacreT = NACRE.t;
+      sh.uniforms.uNacreA = NACRE.amp;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vNacreW;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+#ifdef USE_INSTANCING
+  vNacreW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+#else
+  vNacreW = (modelMatrix * vec4(transformed, 1.0)).xyz;
+#endif`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vNacreW;\nuniform float uNacreT;\nuniform float uNacreA;')
+        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+{
+  vec3 nDir = normalize(normal);
+  vec3 vDir = normalize(vViewPosition);
+  float facing = clamp(abs(dot(nDir, vDir)), 0.0, 1.0);
+  float nf = pow(1.0 - facing, 1.75);
+  float orient = 0.5 + 0.5 * sin(vNacreW.y * 0.44 + (vNacreW.x + vNacreW.z) * 0.22 + uNacreT * 0.18);
+  float phase = clamp(nf * 1.10 + orient * 0.40, 0.0, 1.0);
+  vec3 opalRose  = vec3(0.95, 0.75, 0.84);
+  vec3 champagne = vec3(0.98, 0.88, 0.66);
+  vec3 skyPearl  = vec3(0.68, 0.86, 0.96);
+  vec3 nacreCol  = phase < 0.5
+    ? mix(opalRose, champagne, phase * 2.0)
+    : mix(champagne, skyPearl, (phase - 0.5) * 2.0);
+  vec3 tint = mix(vec3(0.98, 0.96, 0.93), nacreCol, 0.12 + 0.52 * nf);
+  reflectedLight.directDiffuse *= tint;
+  reflectedLight.indirectDiffuse *= tint;
+  totalEmissiveRadiance += mix(vec3(0.98, 0.95, 0.90), nacreCol, 0.65) * (0.025 + 0.095 * nf) * (0.85 + 0.45 * uNacreA);
+}`);
+    };
+    return m;
+  })(),
   glow:   new THREE.MeshStandardMaterial({ color:0xfff3d2, emissive:0xffd98a, emissiveIntensity:2.1, roughness:.4 }),
   glowHot:new THREE.MeshStandardMaterial({ color:0xfff8e8, emissive:0xffe9b0, emissiveIntensity:3.4, roughness:.3 }),
   crimson:new THREE.MeshStandardMaterial({ color:0x365b94, emissive:0x365b94, emissiveIntensity:.32, roughness:.7, metalness:0,   /* royal blue since THE PURGE */
@@ -7554,7 +7649,7 @@ async function initSlots(){
             root.traverse(o => {
               if (!o.isMesh) return;
               const nm = (o.name || o.material?.name || '').toLowerCase();
-              o.material = nm.includes('gold') ? MAT.gold : nm.includes('pearl') ? MAT.pearl : MAT.white;
+              o.material = nm.includes('gold') ? MAT.gold : nm.includes('pearl') ? MAT.gatePearl : MAT.gatePearlStone;
               o.castShadow = o.receiveShadow = false;
             });
           } else {
@@ -8433,11 +8528,11 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
         for (const by of [7.2, 14.2]){
           gp.push(xf(new THREE.BoxGeometry(3.28, .26, 3.28), px, by, pz, a));
         }
-        /* outward & inward sunburst medallions at y=16.8 */
-        for (const face of [-1.56, 1.56]){
+        /* outward & inward sunburst medallions at y=16.8 (Wave 11 enlarged gold bezels framing South-Sea pearl cabochons) */
+        for (const face of [-1.58, 1.58]){
           const mx = px + sx * face, mz = pz + cz * face;
-          gp.push(xf(new THREE.TorusGeometry(.78, .08, 4, 10), mx, 16.8, mz, a));
-          gp.push(xf(new THREE.OctahedronGeometry(.26, 0), mx, 16.8, mz, a));
+          gp.push(xf(new THREE.TorusGeometry(.96, .11, 5, 14), mx, 16.8, mz, a));
+          gp.push(xf(new THREE.TorusGeometry(.80, .055, 4, 12), mx + sx * (face > 0 ? .06 : -.06), 16.8, mz + cz * (face > 0 ? .06 : -.06), a));
         }
         /* crowning finial orb & gothic needle spire */
         gp.push(xf(new THREE.OctahedronGeometry(.28, 0), px, 23.9, pz, a));
@@ -8471,21 +8566,34 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
         /* marble wall-integration buttress pier tying each gate pylon cleanly into the outer wall */
         const bx = gx + rx * side * 7.25, bz = gz + rz * side * 7.25;
         gSt.push(xf(new THREE.BoxGeometry(.95, 15.8, 2.35), bx, 7.9, bz, a));
-        /* engraved spring-line gilded capital block supporting the pearl arch */
+        /* engraved spring-line gilded capital block + luminous pearl cabochon drop supporting the pearl arch */
         const spx = gx + rx * side * 4.18, spz = gz + rz * side * 4.18;
         gGd.push(xf(new THREE.BoxGeometry(.52, .48, 2.86), spx, 11.1, spz, a));
-        /* iridescent pearl cabochons nestled inside the outward & inward pylon sunburst medallions */
-        for (const face of [-1.58, 1.58]){
+        gPr.push(xf(new THREE.SphereGeometry(.46, 10, 8), spx - rx * side * .12, 10.48, spz - rz * side * .12, a, .85, 1.15, 1.0));
+        /* Wave 11: enlarged domed mother-of-pearl cabochons nestled cleanly inside outward & inward pylon gold bezels */
+        for (const face of [-1.60, 1.60]){
           const mx = px + sx * face, mz = pz + cz * face;
-          gPr.push(xf(new THREE.SphereGeometry(.56, 8, 6), mx, 16.8, mz, a, 1, 1, .45));
+          gPr.push(xf(new THREE.SphereGeometry(.82, 12, 9), mx, 16.8, mz, a, 1, 1, .46));
         }
-        /* golden ornamental open door leaf folded back along inner pylon reveal (clear of +/-3.92m) */
+        /* golden ornamental open door leaf folded back along inner pylon reveal + inset mother-of-pearl door panels (clear of +/-3.85m) */
         const dx = gx + rx * side * 4.02, dz = gz + rz * side * 4.02;
         gGd.push(xf(new THREE.BoxGeometry(.16, 10.2, 2.52), dx, 5.35, dz, a));
         for (const ryY of [1.6, 5.35, 9.1]){
           gGd.push(xf(new THREE.BoxGeometry(.24, .22, 2.62), dx, ryY, dz, a));
         }
-        gGd.push(xf(new THREE.OctahedronGeometry(.34, 0), dx - rx * side * .12, 5.35, dz - rz * side * .12, a));
+        const dpX = dx - rx * side * .10, dpZ = dz - rz * side * .10;
+        gPr.push(xf(new THREE.BoxGeometry(.09, 3.25, 1.96), dpX, 3.45, dpZ, a));
+        gPr.push(xf(new THREE.BoxGeometry(.09, 3.25, 1.96), dpX, 7.25, dpZ, a));
+        gPr.push(xf(new THREE.SphereGeometry(.44, 10, 8), dpX - rx * side * .04, 5.35, dpZ - rz * side * .04, a, .48, 1.0, 1.0));
+      }
+
+      /* Wave 11: luminous mother-of-pearl rose backdrop recessed BEHIND the 8 golden wheel spokes
+         + a raised central pearl boss at the hub (y=21.12, both faces — spokes gleam cleanly in front!) */
+      for (const rFace of [-1.36, 1.36]){
+        gPr.push(xf(new THREE.SphereGeometry(1.24, 14, 10), gx + sx * rFace, 21.12, gz + cz * rFace, a, 1.0, 1.26, .16));
+      }
+      for (const hFace of [-1.64, 1.64]){
+        gPr.push(xf(new THREE.SphereGeometry(.50, 12, 9), gx + sx * hFace, 21.12, gz + cz * hFace, a, 1.0, 1.22, .52));
       }
 
       /* heavenly light emanating from within each gateway (soft radial additive veil, non-blocking) */
@@ -8496,7 +8604,7 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     mSt.name = 'GATES.monumentStone'; mSt.receiveShadow = SHADOWS; mSt.userData.extOnly = true;
     const mGd = new THREE.Mesh(mergeGeometries(gGd.map(g=> g.index ? g.toNonIndexed() : g)), MAT.gold);
     mGd.name = 'GATES.monumentGold'; mGd.receiveShadow = SHADOWS; mGd.userData.extOnly = true;
-    const mPr = new THREE.Mesh(mergeGeometries(gPr.map(g=> g.index ? g.toNonIndexed() : g)), MAT.pearl);
+    const mPr = new THREE.Mesh(mergeGeometries(gPr.map(g=> g.index ? g.toNonIndexed() : g)), MAT.gatePearl);
     mPr.name = 'GATES.monumentPearl'; mPr.receiveShadow = SHADOWS; mPr.userData.extOnly = true;
 
     const radMat = new THREE.ShaderMaterial({
