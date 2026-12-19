@@ -186,7 +186,7 @@
     background:linear-gradient(90deg,#b8912f,#f3d98b); transition:width .12s linear; }
   #tourCapCtl { display:flex; justify-content:center; align-items:center; gap:.4rem;
     pointer-events:auto; }
-  #tourCapCtl button { min-height:36px; min-width:44px; padding:.4rem .75rem;
+  #tourCapCtl button { min-height:44px; min-width:44px; padding:.4rem .75rem;
     font-family:'Cinzel',serif; font-size:.58rem; font-weight:700; letter-spacing:.12em;
     color:#5a4718; background:rgba(255,252,245,.72); border:1px solid rgba(184,145,47,.55);
     border-radius:999px; cursor:pointer; touch-action:manipulation; transition:all .2s ease;
@@ -1326,7 +1326,9 @@ body.onRide #flyTouchCtl,body.onSea #flyTouchCtl{visibility:hidden;pointer-event
 #flightCtl button, .onRide #flightCtl button, .ashore #flightCtl button {
   background:transparent !important; color:#1f1506 !important; font-weight:700 !important;
   border:1px solid rgba(188,148,66,.35) !important; border-radius:999px !important;
-  padding:9px 14px !important; font-size:.70rem !important; touch-action:manipulation; }
+  padding:9px 14px !important; font-size:.70rem !important; touch-action:manipulation;
+  min-height:44px !important; box-sizing:border-box; }
+#voyageSpeed { min-width:44px !important; min-height:44px !important; display:inline-flex; align-items:center; justify-content:center; }
 #flightCtl button.on, #flightCtl #shoreLand, #flightCtl #shoreOther, .ashore #flightCtl #shoreOther {
   background:linear-gradient(135deg,#f3d689,#cfa042) !important; color:#1c1205 !important;
   border-color:rgba(172,128,42,.7) !important; box-shadow:0 3px 12px rgba(196,150,52,.32) !important; }
@@ -1339,8 +1341,14 @@ body.onRide #flyTouchCtl,body.onSea #flyTouchCtl{visibility:hidden;pointer-event
   -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
 #tourCap .cn { color:#7c5a18 !important; font-weight:700 !important; text-shadow:none !important; }
 #tourCap .cl { color:#1f1506 !important; text-shadow:none !important; }
-.onRide #tourCap { bottom:92px !important; }
-@media (pointer:coarse){ .onRide #tourCap { bottom:108px !important; } }
+.onRide #tourCap { bottom:96px !important; }
+@media (pointer:coarse){ .onRide #flightCtl { bottom:18px !important; } .onRide #tourCap { bottom:108px !important; } }
+@media (max-width:690px){
+  .onRide #flightCtl { border-radius:22px !important; bottom:14px !important; width:min(94vw, 370px) !important; padding:6px 8px !important; box-sizing:border-box; }
+  .onRide #flightCtl button { padding:8px 11px !important; }
+  #voyageCtl:not([hidden]) { flex-wrap:nowrap; justify-content:center; max-width:100%; }
+  .onRide #tourCap { bottom:152px !important; width:min(90vw, 360px); max-width:min(90vw, 360px); box-sizing:border-box; }
+}
 /* Force WebGL canvas full-viewport even when iPad Safari changes DPR or tier */
 canvas { position:fixed; inset:0; width:100vw !important; height:100vh !important; display:block; }
 
@@ -2277,7 +2285,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
    LAW: restamp after EVERY source change and BEFORE capturing
    evidence. A frame from stale-witness bytes is not Law-41 proof.
 ================================================================ */
-const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'5dec474d959f1cbfd9fb7167beaaa4b0cefc813bfa7325439d34b4cd0d2fc841';
+const BUILD_WITNESS_SHA256 = /*@BUILD_WITNESS@*/'d9edc2216fd21b9955d6dcdb7de1d54a6566a4c878bd70ac53fb1f3ea326b0bc';
 
 try {
 
@@ -2702,18 +2710,21 @@ function riverMat(flowX, flowZ, alpha, perVertexFlow){
       void main(){
         float h;
         vec3 N = waterSample(vW.xz, vF, uTime, uQual, h);
-        vec3 V = normalize(cameraPosition - vW);
+        vec3 camDiff = cameraPosition - vW;
+        float camDist = length(camDiff);
+        vec3 V = camDiff / max(camDist, 1e-4);
         vec3 L = normalize(vec3(-0.63, 0.56, -0.49));
         vec3 H = normalize(L + V);
         float ndv = clamp(dot(N, V), 0.0, 1.0);
         /* Wave 16 — Optical "Clear as Crystal" River of Life (Rev 22:1):
            depth-graded aquamarine-cerulean translucency, Schlick dielectric Fresnel,
-           silk-current micro-ripples & dual-layer animated diamond caustics. */
+           silk-current micro-ripples & distance-culled dual-layer diamond caustics. */
         float fres = 0.03 + 0.97 * pow(1.0 - ndv, 3.6);
         float spec = pow(max(dot(N, H), 0.0), 64.0) * 0.58;
         float edgeDepth = smoothstep(0.0, 0.28, vUv.x) * (1.0 - smoothstep(0.72, 1.0, vUv.x));
         float ripple = smoothstep(0.46, 0.90, h);
-        vec2 cPair = crystalCaustics(vW.xz, vF, uTime, uQual, h);
+        float cFade = 1.0 - smoothstep(48.0, 78.0, camDist);
+        vec2 cPair = (cFade > 0.002) ? crystalCaustics(vW.xz, vF, uTime, uQual, h) * cFade : vec2(0.0);
         float caustic = clamp(cPair.x * 0.58 + cPair.y * 0.48, 0.0, 1.0);
         /* crystal-clear luminous shallows at marble rim -> serene aquamarine-cerulean center */
         vec3 shallowCol = vec3(0.76, 0.97, 0.96);
@@ -8050,61 +8061,71 @@ float g16Seam = 0.0;
 vec2  g16Tilt = vec2(0.0);`)
       .replace('#include <map_fragment>', `#include <map_fragment>
 {
-  float r = length(vGroundW.xz);
-  float distFade = 1.0 - smoothstep(42.0, 96.0, length(cameraPosition - vGroundW));
-  float cMask = smoothstep(46.0, 35.0, r) * smoothstep(8.7, 10.35, r);
-  g16Mask = cMask;
-  if (cMask > 0.002){
-    float ang = atan(vGroundW.x, vGroundW.z);
-    /* Concentric honed-alabaster stone courses around the Tree sanctuary */
-    float ringFreq = 0.245;
-    float ringCoord = (r - 10.4) * ringFreq;
-    float ringIdx = floor(ringCoord);
-    float ringF = fract(ringCoord);
-    float ringEdge = min(ringF, 1.0 - ringF) / ringFreq;   /* meters to concentric seam */
-    /* Staggered radial stone joints (24 inner, 48 outer) */
-    float segCount = (r < 21.0) ? 24.0 : 48.0;
-    float angShift = mod(ringIdx, 2.0) * (3.14159265 / segCount);
-    float radCoord = ((ang + angShift) / 6.2831853 + 1.0) * segCount;
-    float radIdx = floor(radCoord);
-    float radF = fract(radCoord);
-    float arcPerSeg = (6.2831853 * max(r, 10.0)) / segCount;
-    float radEdge = min(radF, 1.0 - radF) * arcPerSeg;     /* meters to radial seam */
-    float seamD = min(ringEdge, radEdge);
-    float seam = (1.0 - smoothstep(0.015, 0.055, seamD)) * distFade;
-    g16Seam = seam * cMask;
-    /* Subtle honed alabaster stone block variation + warm sandstone vein */
-    float bh = fract(sin(dot(vec2(ringIdx + 7.1, radIdx + 13.7), vec2(127.1, 311.7))) * 43758.5453);
-    float vein = 0.5 + 0.5 * sin(vGroundW.x * 0.42 + vGroundW.z * 0.36 + sin(vGroundW.x * 0.19 - vGroundW.z * 0.27) * 2.4);
-    vec3 alabaster = mix(vec3(0.955, 0.935, 0.892), vec3(0.985, 0.968, 0.932), bh * 0.65 + vein * 0.35);
-    alabaster *= 1.0 - seam * 0.16;
-    /* Brushed-satin-gold concentric sanctuary bands + 12 radial compass inlays */
-    float dR1 = abs(r - 14.35);
-    float dR2 = abs(r - 22.65);
-    float dR3 = abs(r - 33.40);
-    float goldRing = max(1.0 - smoothstep(0.055, 0.115, min(dR1, min(dR2, dR3))),
-                         0.85 * (1.0 - smoothstep(0.025, 0.065, abs(r - 14.78))));
-    float goldRing2 = 0.85 * (1.0 - smoothstep(0.025, 0.065, abs(r - 23.10)));
-    float rayPhase = abs(fract((ang / 6.2831853 + 1.0) * 12.0 + 0.5) - 0.5) * (6.2831853 * max(r, 10.0) / 12.0);
-    float goldRay = (1.0 - smoothstep(0.045, 0.095, rayPhase)) * smoothstep(10.5, 11.4, r) * smoothstep(34.2, 33.0, r);
-    /* Chamfered diamond lozenges where the 12 rays cross the mid sanctuary ring */
-    float loz = (1.0 - smoothstep(0.28, 0.38, abs(r - 22.65) + rayPhase * 1.15));
-    float goldInlay = clamp(max(max(goldRing, goldRing2), max(goldRay, loz)), 0.0, 1.0);
-    g16Gold = goldInlay * cMask;
-    /* Brushed-satin gold color with subtle directional brush grain */
-    float brush = 0.94 + 0.08 * sin(r * 14.0 + ang * 24.0);
-    vec3 satinGold = vec3(0.90, 0.72, 0.34) * brush;
-    vec3 courtCol = mix(alabaster, satinGold, goldInlay * 0.92);
-    /* Preserve subtle underlying paving pattern harmony while delivering crisp honed sanctuary craft */
-    diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * 0.35 + courtCol * 0.65, courtCol, 0.78), cMask);
-    /* Analytical bevel normal tilt along stone grooves & gold inlay borders */
-    vec2 radDir = vGroundW.xz / max(r, 0.01);
-    vec2 tanDir = vec2(-radDir.y, radDir.x);
-    float rSign = ringF < 0.5 ? -1.0 : 1.0;
-    float tSign = radF < 0.5 ? -1.0 : 1.0;
-    float rBevel = (1.0 - smoothstep(0.015, 0.07, ringEdge)) * rSign;
-    float tBevel = (1.0 - smoothstep(0.015, 0.07, radEdge)) * tSign;
-    g16Tilt = (radDir * rBevel + tanDir * tBevel) * 0.16 * cMask * distFade;
+  float r2 = dot(vGroundW.xz, vGroundW.xz);
+  if (r2 > 75.69 && r2 < 2116.0){
+    vec3 camDiffG = cameraPosition - vGroundW;
+    float camDist2 = dot(camDiffG, camDiffG);
+    if (camDist2 < 10000.0){
+      float r = sqrt(r2);
+      float camDist = sqrt(camDist2);
+      float distFade = 1.0 - smoothstep(42.0, 96.0, camDist);
+      float cMask = smoothstep(46.0, 35.0, r) * smoothstep(8.7, 10.35, r) * (1.0 - smoothstep(74.0, 100.0, camDist));
+      g16Mask = cMask;
+      if (cMask > 0.002){
+        float ang = atan(vGroundW.x, vGroundW.z);
+        /* Concentric honed-alabaster stone courses around the Tree sanctuary */
+        float ringFreq = 0.245;
+        float ringCoord = (r - 10.4) * ringFreq;
+        float ringIdx = floor(ringCoord);
+        float ringF = fract(ringCoord);
+        float ringEdge = min(ringF, 1.0 - ringF) / ringFreq;   /* meters to concentric seam */
+        /* Staggered radial stone joints (24 inner, 48 outer) */
+        float segCount = (r < 21.0) ? 24.0 : 48.0;
+        float angShift = mod(ringIdx, 2.0) * (3.14159265 / segCount);
+        float radCoord = ((ang + angShift) / 6.2831853 + 1.0) * segCount;
+        float radIdx = floor(radCoord);
+        float radF = fract(radCoord);
+        float arcPerSeg = (6.2831853 * max(r, 10.0)) / segCount;
+        float radEdge = min(radF, 1.0 - radF) * arcPerSeg;     /* meters to radial seam */
+        float seamD = min(ringEdge, radEdge);
+        float seam = (1.0 - smoothstep(0.015, 0.055, seamD)) * distFade;
+        g16Seam = seam * cMask;
+        /* Subtle honed alabaster stone block variation + warm sandstone vein */
+        float bh = fract(sin(dot(vec2(ringIdx + 7.1, radIdx + 13.7), vec2(127.1, 311.7))) * 43758.5453);
+        float vein = 0.5 + 0.5 * sin(vGroundW.x * 0.42 + vGroundW.z * 0.36 + sin(vGroundW.x * 0.19 - vGroundW.z * 0.27) * 2.4);
+        vec3 alabaster = mix(vec3(0.955, 0.935, 0.892), vec3(0.985, 0.968, 0.932), bh * 0.65 + vein * 0.35);
+        alabaster *= 1.0 - seam * 0.16;
+        /* Brushed-satin-gold concentric sanctuary bands + 12 radial compass inlays */
+        float dR1 = abs(r - 14.35);
+        float dR2 = abs(r - 22.65);
+        float dR3 = abs(r - 33.40);
+        float goldRing = max(1.0 - smoothstep(0.055, 0.115, min(dR1, min(dR2, dR3))),
+                             0.85 * (1.0 - smoothstep(0.025, 0.065, abs(r - 14.78))));
+        float goldRing2 = 0.85 * (1.0 - smoothstep(0.025, 0.065, abs(r - 23.10)));
+        float rayPhase = abs(fract((ang / 6.2831853 + 1.0) * 12.0 + 0.5) - 0.5) * (6.2831853 * max(r, 10.0) / 12.0);
+        float goldRay = (1.0 - smoothstep(0.045, 0.095, rayPhase)) * smoothstep(10.5, 11.4, r) * smoothstep(34.2, 33.0, r);
+        /* Chamfered diamond lozenges where the 12 rays cross the mid sanctuary ring */
+        float loz = (1.0 - smoothstep(0.28, 0.38, abs(r - 22.65) + rayPhase * 1.15));
+        float goldInlay = clamp(max(max(goldRing, goldRing2), max(goldRay, loz)), 0.0, 1.0);
+        g16Gold = goldInlay * cMask;
+        /* Brushed-satin gold color with subtle directional brush grain */
+        float brush = 0.94 + 0.08 * sin(r * 14.0 + ang * 24.0);
+        vec3 satinGold = vec3(0.90, 0.72, 0.34) * brush;
+        vec3 courtCol = mix(alabaster, satinGold, goldInlay * 0.92);
+        /* Preserve subtle underlying paving pattern harmony while delivering crisp honed sanctuary craft */
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * 0.35 + courtCol * 0.65, courtCol, 0.78), cMask);
+        /* Analytical bevel normal tilt along stone grooves & gold inlay borders */
+        if (distFade > 0.01){
+          vec2 radDir = vGroundW.xz / max(r, 0.01);
+          vec2 tanDir = vec2(-radDir.y, radDir.x);
+          float rSign = ringF < 0.5 ? -1.0 : 1.0;
+          float tSign = radF < 0.5 ? -1.0 : 1.0;
+          float rBevel = (1.0 - smoothstep(0.015, 0.07, ringEdge)) * rSign;
+          float tBevel = (1.0 - smoothstep(0.015, 0.07, radEdge)) * tSign;
+          g16Tilt = (radDir * rBevel + tanDir * tBevel) * 0.16 * cMask * distFade;
+        }
+      }
+    }
   }
 }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -8119,7 +8140,7 @@ vec2  g16Tilt = vec2(0.0);`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
   metalnessFactor = mix(metalnessFactor, mix(0.03, 0.86, g16Gold), g16Mask * 0.90);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  if (g16Mask > 0.002){
+  if (g16Mask > 0.002 && dot(g16Tilt, g16Tilt) > 1e-6){
     vec3 nG = normalize(normal + (viewMatrix * vec4(g16Tilt.x, 0.0, g16Tilt.y, 0.0)).xyz);
     normal = nG;
   }`)
@@ -8422,12 +8443,12 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     float toeAO = mix(0.82, 1.0, smoothstep(-0.02, -0.14, localY));
     diffuseColor.rgb *= toeAO;
   } else if (localY >= 3.0*stoneH){
-    /* WAVE 15 — MONUMENTAL WHITE JASPER ASHLAR & CARVED FRIEZE (Rev 21:18, y = 3.52..12.00 m):
+    /* WAVE 15 — MONUMENTAL WHITE JASPER ASHLAR & CARVED FRIEZE (Rev 21:18, y = sillY 3.24..12.00 m):
        Zero-triangle analytical 45-degree beveled white-jasper ashlar masonry, milky-quartz
        translucent mineral veining with soft warm sunlight bounce, recessed warm-gold/alabaster
        mortar seams with subtle AO, and an analytical sculpted relief frieze band inside the
        upper entablature (y = 10.96..11.64 m). ACES-calibrated with zero harsh glare. */
-    float jY = vWallY - 3.52;
+    float jY = vWallY - ${sillY.toFixed(3)};
     float jDistFade = smoothstep(32.0, 108.0, wDist);
     float jDetail = 1.0 - jDistFade;
     const float jH = 0.62;
@@ -8447,10 +8468,10 @@ float gWallRest = 0.0; float gWallFadeG = 0.0;   /* PASS B: stone presence + fad
     vec2 jTilt = vec2(-jBx, -jBy) * 0.56 * jFace * jDetail;
     float jEdgeDist = min(jEdge.x / 0.085, jEdge.y / 0.110);
     float jSeamAO = mix(0.80, 1.0, smoothstep(0.16, 0.92, jEdgeDist));
-    /* Architectural contact AO beneath projecting cornice (11.64), dado ledge (5.46), & above Wave 14 sill (3.52) */
+    /* Architectural contact AO beneath projecting cornice (11.64), dado ledge (5.46), & above Wave 14 sill (3.24) */
     float jArchAO = mix(0.76, 1.0, smoothstep(0.0, 0.28, 11.64 - vWallY))
                   * mix(0.85, 1.0, smoothstep(0.0, 0.26, abs(vWallY - 5.34)))
-                  * mix(0.84, 1.0, smoothstep(0.0, 0.28, vWallY - 3.48));
+                  * mix(0.84, 1.0, smoothstep(0.0, 0.28, vWallY - ${sillY.toFixed(3)}));
     /* Natural translucent milky-white jasper mineral veining + subtle warm pearl stone variance */
     float vWarp = sin(vWallU * 0.72 + jRnd * 6.2831) * 0.95 + cos(vWallY * 1.15 - vWallU * 0.31) * 0.65;
     float jVein1 = sin((vWallY * 2.65 + vWallU * 0.52 + vWarp * 1.45) + jRnd * 4.5);
@@ -10692,8 +10713,12 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
       /* flush gilded coping inlay line + inner bevel edge along both marble banks (within curb footprint) */
       waterTrim.gold.push(xf(new THREE.BoxGeometry(LEN, .025, .085), (SX+EX)/2, .355, cz));
       waterTrim.gold.push(xf(new THREE.BoxGeometry(LEN, .04, .04), (SX+EX)/2, .33, SZC + s*(SW/2 + .13)));
-      /* Wave 16 — stepped alabaster-and-gold river bank apron ledges along unobstructed canal reaches (+0 draws) */
-      for (const [rx0, rx1] of [[-75.2, -72.5], [-108.7, -78.8]]){
+      /* Wave 16 — stepped alabaster-and-gold river bank apron ledges along unobstructed canal reaches (+0 draws);
+         north bank (s === 1) splits cleanly around building (-86.36, 8.43) with >= 0.50 m SAT clearance. */
+      const apronReaches = (s === 1)
+        ? [[-75.2, -72.5], [-81.8, -78.8], [-108.7, -88.2]]
+        : [[-75.2, -72.5], [-108.7, -78.8]];
+      for (const [rx0, rx1] of apronReaches){
         const rLen = rx1 - rx0, rMid = (rx0 + rx1) * 0.5;
         const apZ = SZC + s * (SW/2 + 0.70);
         waterTrim.white.push(xf(new THREE.BoxGeometry(rLen, .14, .28), rMid, .07, apZ));
@@ -10733,18 +10758,21 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
           float h;
           vec2 flowDir = vec2(-0.68, 0.0);
           vec3 N = waterSample(vW.xz, flowDir, uTime, uQual, h);
-          vec3 V = normalize(cameraPosition - vW);
+          vec3 camDiff = cameraPosition - vW;
+          float camDist = length(camDiff);
+          vec3 V = camDiff / max(camDist, 1e-4);
           vec3 L = normalize(vec3(-0.63, 0.56, -0.49));
           vec3 H = normalize(L + V);
           float ndv = clamp(dot(N, V), 0.0, 1.0);
           /* Wave 16 — Optical "Clear as Crystal" River canal: crystal-clear shallows at marble
-             banks transitioning to serene aquamarine-cerulean depth + dual-layer diamond caustics */
+             banks transitioning to serene aquamarine-cerulean depth + distance-culled diamond caustics */
           float fres = 0.03 + 0.97 * pow(1.0 - ndv, 3.6);
           float spec = pow(max(dot(N, H), 0.0), 64.0) * 0.62;
           float edge = smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.82, 1.0, vUv.y));
           float bankRipple = (1.0 - smoothstep(0.02, 0.20, min(vUv.y, 1.0 - vUv.y))) * smoothstep(0.40, 0.88, h) * 0.24;
           float confFoam = smoothstep(0.92, 1.0, vUv.x) * (0.45 + 0.55 * smoothstep(0.35, 0.85, h)) * 0.36;
-          vec2 cPair = crystalCaustics(vW.xz, flowDir, uTime, uQual, h);
+          float cFade = 1.0 - smoothstep(48.0, 78.0, camDist);
+          vec2 cPair = (cFade > 0.002) ? crystalCaustics(vW.xz, flowDir, uTime, uQual, h) * cFade : vec2(0.0);
           float caustic = clamp(cPair.x * 0.60 + cPair.y * 0.52, 0.0, 1.0);
           float fineSpark = pow(cPair.y, 1.7);
           vec3 shallowCol = vec3(0.76, 0.98, 0.96);
@@ -11152,7 +11180,9 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
         /* concentric basin ripples radiating from falling stream zones */
         float ringWave = sin(dist * 11.0 - uTime * 3.1 + h * 3.4) * 0.5 + 0.5;
         N = normalize(N + vec3(radDir.x, 0.0, radDir.y) * (ringWave - 0.5) * 0.14);
-        vec3 V = normalize(cameraPosition - vW);
+        vec3 camDiff = cameraPosition - vW;
+        float camDist = length(camDiff);
+        vec3 V = camDiff / max(camDist, 1e-4);
         vec3 L = normalize(vec3(-0.63, 0.56, -0.49));
         vec3 H = normalize(L + V);
         float ndv = clamp(dot(N, V), 0.0, 1.0);
@@ -11160,7 +11190,8 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
         float spec = pow(max(dot(N, H), 0.0), 62.0) * 0.66;
         float uvR = length(vUv - vec2(0.5)) * 2.0;   /* 0 center -> 1 rim */
         float depthF = (1.0 - smoothstep(0.22, 1.0, uvR));    /* shallow luminous rim, deeper center */
-        vec2 cPair = crystalCaustics(rel * 1.1, radDir * 0.32, uTime, uQual, h);
+        float cFade = 1.0 - smoothstep(44.0, 74.0, camDist);
+        vec2 cPair = (cFade > 0.002) ? crystalCaustics(rel * 1.1, radDir * 0.32, uTime, uQual, h) * cFade : vec2(0.0);
         float caustic = clamp(cPair.x * 0.55 + cPair.y * 0.45, 0.0, 1.0);
         vec3 shallowCol = vec3(0.84, 0.97, 0.98);
         vec3 midAqua    = vec3(0.22, 0.72, 0.80);
@@ -12303,9 +12334,12 @@ const northCrownSites = []; /* Removed tall missile-like mega-spires per Jason's
           const ot1 = [cx + s1 * (rOut - 0.03), yTop, cz + c1 * (rOut - 0.03)];
           const it0 = [cx + s0 * rIn,  yTop, cz + c0 * rIn];
           const it1 = [cx + s1 * rIn,  yTop, cz + c1 * rIn];
-          /* outward chamfered riser + flat top tread (omits buried bottom/inner faces for crisp low tris) */
+          const ib0 = [cx + s0 * rIn,  yBot, cz + c0 * rIn];
+          const ib1 = [cx + s1 * rIn,  yBot, cz + c1 * rIn];
+          /* outward chamfered riser + flat top tread + closed inward riser (zero open backfaces) */
           addQuad(ob0, ob1, ot1, ot0);
           addQuad(ot0, ot1, it1, it0);
+          addQuad(it0, it1, ib1, ib0);
         }
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -17140,6 +17174,7 @@ const player = {
   pitch: 0,
   velY: 0,
   onGround: true,
+  handoffY: null,
 };
 const keys = {};
 let started = false, paused = false;
@@ -17379,19 +17414,19 @@ addEventListener('keydown', e=>{
   /* typing in a form field (e.g. the reader's Jump search) must never drive the city or swallow keys */
   const typingTag = e.target && e.target.tagName;
   if (typingTag === 'INPUT' || typingTag === 'TEXTAREA' || typingTag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-  keys[e.code]=true;
-  if (PILGRIMAGE.active && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
+  if (!e.metaKey && !e.ctrlKey && !e.altKey) keys[e.code]=true;
+  if (!e.metaKey && !e.ctrlKey && !e.altKey && PILGRIMAGE.active && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
       e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
     stopPilgrimage(true);
   }
-  if (typeof isWave12TourActive === 'function' && isWave12TourActive() && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
+  if (!e.metaKey && !e.ctrlKey && !e.altKey && typeof isWave12TourActive === 'function' && isWave12TourActive() && (e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'||
       e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')){
     handoffWave12Tour();
   }
-  if (e.code==='Space') e.preventDefault();
+  if (e.code==='Space' && !e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault();
   /* Esc re-furls an open scroll BEFORE it may pause the city */
   if (e.code==='Escape' && WAYWALK.active){ skipWayWalk(); return; }
-  if (e.code==='Escape' && typeof isWave12TourActive === 'function' && isWave12TourActive()){ handoffWave12Tour(); return; }
+  if (e.code==='Escape' && typeof isWave12TourActive === 'function' && isWave12TourActive()){ handoffWave12Tour(); e.stopImmediatePropagation(); return; }
   if (e.code==='Escape' && typeof PILGRIMAGE !== 'undefined' && PILGRIMAGE.active){ stopPilgrimage(true); return; }
   if (e.code==='KeyC' && started && !paused && !readerOpen && !seekOpen){
     toggleCandle(); return;
@@ -17450,6 +17485,11 @@ addEventListener('mousemove', e=>{
 addEventListener('wheel', e=>{
   if (!started || paused || readerOpen || seekOpen) return;
   if (!tourPanelEl.hidden || !gatePanelEl.hidden) return;
+  if (PILGRIMAGE.active) stopPilgrimage(true);
+  if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
+}, { passive:true });
+canvasEl.addEventListener('touchstart', ()=>{
+  if (!started || paused || readerOpen || seekOpen) return;
   if (PILGRIMAGE.active) stopPilgrimage(true);
   if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
 }, { passive:true });
@@ -18751,6 +18791,7 @@ function handoffWave12Tour(){
   const gH = groundAt(cx, cz, cy - 1.7);
   const needAir = (gH < -1e7) || (cy > gH + 2.5);
   if (needAir && typeof setFreeFly === 'function'){
+    player.handoffY = null;
     setFreeFly(true, { silent: true, keepAirPos: true });
     player.pos.set(cx, cy, cz);
     camera.position.set(cx, cy, cz);
@@ -18759,6 +18800,8 @@ function handoffWave12Tour(){
     player.pos.set(cx, cy, cz);
     camera.position.set(cx, cy, cz);
     player.velY = 0;
+    player.onGround = true;
+    player.handoffY = cy;
   }
   return true;
 }
@@ -18979,6 +19022,7 @@ function startGrandTour(key){
     dotEl.style.display = 'none';
   }
   held=voyageEnd=false;voyageProgress.style.width='0%';
+  player.handoffY = null;
   syncTourCapProgress(0);
   FLIGHT.tour = T;
   if (T.wave12){
@@ -21973,6 +22017,7 @@ if (IS_TOUCH){
     let claimed = false;
     for (const t of e.changedTouches){
       if (t.target && t.target.closest && t.target.closest(UI_CHROME)) continue;
+      if (typeof isWave12TourActive === 'function' && isWave12TourActive()) handoffWave12Tour();
       if (t.clientX < innerWidth*.45 && moveTouchId===null){
         moveTouchId = t.identifier;
         stickCX = t.clientX; stickCY = t.clientY;
@@ -22103,11 +22148,20 @@ function setFreeFly(enable, opts){
       stopPilgrimage({ keepPose: false });
       FLIGHT.mode = 'none';
     }
+    const fromWave12 = typeof isWave12TourActive === 'function' && isWave12TourActive();
+    player.handoffY = null;
     if (FLIGHT.mode !== 'none'){
-      player.pos.copy(camera.position);
-      camera.getWorldDirection(_ffFwd);
-      player.yaw = Math.atan2(-_ffFwd.x, -_ffFwd.z);
-      player.pitch = Math.max(-1.42, Math.min(1.42, Math.asin(Math.max(-1, Math.min(1, _ffFwd.y)))));
+      if (fromWave12){
+        syncCameraToPlayerPose();
+        held = false; voyageEnd = false;
+        aerialBtnEl.classList.remove('on');
+        if (started && !paused) dotEl.style.display = 'block';
+      } else {
+        player.pos.copy(camera.position);
+        camera.getWorldDirection(_ffFwd);
+        player.yaw = Math.atan2(-_ffFwd.x, -_ffFwd.z);
+        player.pitch = Math.max(-1.42, Math.min(1.42, Math.asin(Math.max(-1, Math.min(1, _ffFwd.y)))));
+      }
       FLIGHT.mode = 'none'; FLIGHT.next = null; FLIGHT.tour = null;
       setTourCap(null); setFlightChips();
     }
@@ -22118,7 +22172,7 @@ function setFreeFly(enable, opts){
     FREEFLY.lastAltInt = -999;
     player.velY = 0; player.onGround = false;
     const gH = groundAt(player.pos.x, player.pos.z, player.pos.y - 1.7);
-    if (gH > -1e8 && player.pos.y < gH + 3.8){
+    if (!keepAirPos && !fromWave12 && gH > -1e8 && player.pos.y < gH + 3.8){
       player.pos.y = gH + 4.2;
     }
     document.body.classList.add('onFreeFly');
@@ -22496,16 +22550,27 @@ function stepPlayer(dt){
   [nx,nz] = resolveCollisions(nx,nz,prevR,player.pos.x,player.pos.z,player.pos.y-1.7);
   const gH = groundAt(nx,nz,player.pos.y-1.7);
   const feet = player.pos.y - 1.7;
-  if (player.onGround && keys['Space']){ player.velY = 8.2; player.onGround = false; }
+  if (player.onGround && keys['Space']){ player.handoffY = null; player.velY = 8.2; player.onGround = false; }
   player.velY -= 23 * dt;
   let ny = player.pos.y + player.velY * dt;
   if (gH > -1e8){
-    if (player.onGround && gH - feet <= .62 && gH >= feet - .62 && player.velY <= 0){
-      ny = gH + 1.7; player.velY = 0;
+    if (player.handoffY !== null && !keys['Space']){
+      if (m <= 0.05 && Math.hypot(nx - player.pos.x, nz - player.pos.z) < 1e-4){
+        ny = player.handoffY; player.velY = 0; player.onGround = true;
+      } else {
+        player.handoffY += (gH + 1.7 - player.handoffY) * (1 - Math.exp(-5 * dt));
+        if (Math.abs(player.handoffY - (gH + 1.7)) < 0.005){ ny = gH + 1.7; player.handoffY = null; }
+        else ny = player.handoffY;
+        player.velY = 0; player.onGround = true;
+      }
+    } else {
+      if (player.onGround && gH - feet <= .62 && gH >= feet - .62 && player.velY <= 0){
+        ny = gH + 1.7; player.velY = 0;
+      }
+      if (ny - 1.7 <= gH){
+        ny = gH + 1.7; player.velY = 0; player.onGround = true;
+      } else if (ny - 1.7 > gH + .05) player.onGround = false;
     }
-    if (ny - 1.7 <= gH){
-      ny = gH + 1.7; player.velY = 0; player.onGround = true;
-    } else if (ny - 1.7 > gH + .05) player.onGround = false;
   }
   if (ny < -18){ nx=0; nz=108; ny=1.7; player.velY=0; }
   /* GOAL 6 — crossing the great portal fires the arrival moment, once */
