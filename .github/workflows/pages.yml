@@ -27,6 +27,9 @@ jobs:
           mkdir -p _site/data
           cp index.html atlas.html CNAME manifest.webmanifest robots.txt sitemap.xml _site/
           cp -R assets _site/assets
+          cp -R src _site/src
+          cp -R styles _site/styles
+          cp -R content-pack _site/content-pack
           # publish only runtime assets: drop the unreferenced source JPG textures
           # (og-share.jpg is the social preview image and stays)
           find _site/assets -type f -name '*.jpg' ! -name 'og-share.jpg' -delete
