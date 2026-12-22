@@ -1,0 +1,23 @@
+{
+  "speechRates": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "defaultSpeechRate": 1.0,
+  "proceduralAtmosphereBands": [
+    {
+      "id": "sky_shimmer",
+      "label": "High-Altitude Shimmer"
+    },
+    {
+      "id": "sea_resonance",
+      "label": "Crystal Sea Resonance"
+    },
+    {
+      "id": "sanctuary_swell",
+      "label": "Sanctuary Harmonic Swell"
+    }
+  ],
+  "externalAudioFiles": []
+}

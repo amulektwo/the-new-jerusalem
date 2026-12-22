@@ -1,0 +1,435 @@
+{
+  "contractVersion": "v8-stepb-nav-tours-1.0",
+  "spawn": {
+    "position": [
+      0,
+      2.2,
+      78
+    ],
+    "lookAt": [
+      0,
+      12,
+      0
+    ],
+    "eyeHeightM": 1.75
+  },
+  "walkableZones": [
+    {
+      "id": "causeway_approach",
+      "xRange": [
+        -14,
+        14
+      ],
+      "zRange": [
+        45,
+        140
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "gate_plaza",
+      "xRange": [
+        -36,
+        36
+      ],
+      "zRange": [
+        -25,
+        45
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "grand_boulevard",
+      "xRange": [
+        -26,
+        26
+      ],
+      "zRange": [
+        -210,
+        -25
+      ],
+      "elevationY": 0.35
+    },
+    {
+      "id": "districts_terrace",
+      "xRange": [
+        -185,
+        185
+      ],
+      "zRange": [
+        -250,
+        20
+      ],
+      "elevationY": 0.3
+    },
+    {
+      "id": "crown_sanctuary",
+      "xRange": [
+        -62,
+        62
+      ],
+      "zRange": [
+        -315,
+        -210
+      ],
+      "elevationY": 24.5
+    },
+    {
+      "id": "reuben_gate_library_approach",
+      "xRange": [
+        26,
+        40
+      ],
+      "zRange": [
+        -42,
+        -26
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "reuben_gate_library_interior",
+      "xRange": [
+        40,
+        57
+      ],
+      "zRange": [
+        -43,
+        -25
+      ],
+      "elevationY": 0.33
+    },
+    {
+      "id": "throne_court_stairs",
+      "xRange": [
+        -40,
+        40
+      ],
+      "zRange": [
+        -355,
+        -315
+      ],
+      "elevationY": 14.5
+    },
+    {
+      "id": "throne_court_plaza",
+      "xRange": [
+        -52,
+        52
+      ],
+      "zRange": [
+        -428,
+        -355
+      ],
+      "elevationY": 25.6
+    },
+    {
+      "id": "throne_dais_apron",
+      "xRange": [
+        -15,
+        15
+      ],
+      "zRange": [
+        -424,
+        -402
+      ],
+      "elevationY": 28.15
+    },
+    {
+      "id": "tree_of_life_sanctuary",
+      "xRange": [
+        -68,
+        68
+      ],
+      "zRange": [
+        -485,
+        -428
+      ],
+      "elevationY": 25.16
+    }
+  ],
+  "cameras": {
+    "CAM_WorldV4_Hero": {
+      "position": [
+        72,
+        78,
+        225
+      ],
+      "lookAt": [
+        63.7998,
+        72.0776,
+        181.1516
+      ],
+      "fovDeg": 49.55
+    },
+    "CAM_WorldV4_GateClose": {
+      "position": [
+        0,
+        16,
+        62
+      ],
+      "lookAt": [
+        0,
+        18.4289,
+        17.0656
+      ],
+      "fovDeg": 46.4
+    },
+    "CAM_Crown_Audit": {
+      "position": [
+        185,
+        145,
+        -215
+      ],
+      "lookAt": [
+        151.8235,
+        121.8661,
+        -234.7266
+      ],
+      "fovDeg": 46.4
+    },
+    "CAM_Crown_TreeHero": {
+      "position": [
+        38,
+        58,
+        -315
+      ],
+      "lookAt": [
+        25.379,
+        67.2997,
+        -357.1808
+      ],
+      "fovDeg": 49.55
+    },
+    "CAM_Tree_MacroFruits": {
+      "position": [
+        14.5958,
+        63.1241,
+        -399.4176
+      ],
+      "lookAt": [
+        38.0465,
+        58.752,
+        -437.5745
+      ],
+      "fovDeg": 31.89
+    },
+    "CAM_ReubenLibrary_Interior": {
+      "position": [
+        38.0,
+        2.55,
+        -34
+      ],
+      "lookAt": [
+        50.5,
+        2.45,
+        -34
+      ],
+      "fovDeg": 68
+    },
+    "CAM_ThroneCourt_Hero": {
+      "position": [
+        0,
+        28.2,
+        -364
+      ],
+      "lookAt": [
+        0,
+        33,
+        -412.5
+      ],
+      "fovDeg": 66
+    }
+  },
+  "flightTours": [
+    {
+      "id": "tour_gate_of_pearl",
+      "title": "Approach & Gate of Pearl",
+      "durationSec": 26,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            22,
+            155
+          ],
+          "lookAt": [
+            0,
+            18,
+            0
+          ]
+        },
+        {
+          "t": 0.38,
+          "pos": [
+            0,
+            11.5,
+            52
+          ],
+          "lookAt": [
+            0,
+            14,
+            -18
+          ]
+        },
+        {
+          "t": 0.72,
+          "pos": [
+            0,
+            9.5,
+            -12
+          ],
+          "lookAt": [
+            0,
+            26,
+            -140
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            18,
+            16,
+            -58
+          ],
+          "lookAt": [
+            0,
+            46,
+            -240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour_grand_avenue_crown",
+      "title": "Grand Avenue to the Crown",
+      "durationSec": 34,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -24,
+            18,
+            35
+          ],
+          "lookAt": [
+            0,
+            24,
+            -120
+          ]
+        },
+        {
+          "t": 0.35,
+          "pos": [
+            0,
+            28,
+            -75
+          ],
+          "lookAt": [
+            0,
+            42,
+            -245
+          ]
+        },
+        {
+          "t": 0.72,
+          "pos": [
+            28,
+            46,
+            -195
+          ],
+          "lookAt": [
+            0,
+            48,
+            -265
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            0,
+            36,
+            -215
+          ],
+          "lookAt": [
+            0,
+            44,
+            -268
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour_tree_of_life_orbit",
+      "title": "Tree of Life Canopy Orbit",
+      "durationSec": 30,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            46,
+            -212
+          ],
+          "lookAt": [
+            0,
+            48,
+            -268
+          ]
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            54,
+            54,
+            -268
+          ],
+          "lookAt": [
+            0,
+            48,
+            -268
+          ]
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0,
+            58,
+            -324
+          ],
+          "lookAt": [
+            0,
+            48,
+            -268
+          ]
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            -54,
+            52,
+            -268
+          ],
+          "lookAt": [
+            0,
+            48,
+            -268
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            0,
+            46,
+            -212
+          ],
+          "lookAt": [
+            0,
+            48,
+            -268
+          ]
+        }
+      ]
+    }
+  ]
+}

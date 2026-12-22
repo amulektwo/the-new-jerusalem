@@ -1,0 +1,602 @@
+{
+  "bookCount": 66,
+  "chapterCount": 1189,
+  "oldTestamentChapters": 929,
+  "newTestamentChapters": 260,
+  "books": [
+    {
+      "order": 1,
+      "slug": "genesis",
+      "name": "Genesis",
+      "testament": "OT",
+      "chapters": 50,
+      "gateId": "gate_01",
+      "firstChapterId": "genesis-1"
+    },
+    {
+      "order": 2,
+      "slug": "exodus",
+      "name": "Exodus",
+      "testament": "OT",
+      "chapters": 40,
+      "gateId": "gate_01",
+      "firstChapterId": "exodus-1"
+    },
+    {
+      "order": 3,
+      "slug": "leviticus",
+      "name": "Leviticus",
+      "testament": "OT",
+      "chapters": 27,
+      "gateId": "gate_02",
+      "firstChapterId": "leviticus-1"
+    },
+    {
+      "order": 4,
+      "slug": "numbers",
+      "name": "Numbers",
+      "testament": "OT",
+      "chapters": 36,
+      "gateId": "gate_02",
+      "firstChapterId": "numbers-1"
+    },
+    {
+      "order": 5,
+      "slug": "deuteronomy",
+      "name": "Deuteronomy",
+      "testament": "OT",
+      "chapters": 34,
+      "gateId": "gate_02",
+      "firstChapterId": "deuteronomy-1"
+    },
+    {
+      "order": 6,
+      "slug": "joshua",
+      "name": "Joshua",
+      "testament": "OT",
+      "chapters": 24,
+      "gateId": "gate_03",
+      "firstChapterId": "joshua-1"
+    },
+    {
+      "order": 7,
+      "slug": "judges",
+      "name": "Judges",
+      "testament": "OT",
+      "chapters": 21,
+      "gateId": "gate_03",
+      "firstChapterId": "judges-1"
+    },
+    {
+      "order": 8,
+      "slug": "ruth",
+      "name": "Ruth",
+      "testament": "OT",
+      "chapters": 4,
+      "gateId": "gate_03",
+      "firstChapterId": "ruth-1"
+    },
+    {
+      "order": 9,
+      "slug": "1-samuel",
+      "name": "1 Samuel",
+      "testament": "OT",
+      "chapters": 31,
+      "gateId": "gate_03",
+      "firstChapterId": "1-samuel-1"
+    },
+    {
+      "order": 10,
+      "slug": "2-samuel",
+      "name": "2 Samuel",
+      "testament": "OT",
+      "chapters": 24,
+      "gateId": "gate_03",
+      "firstChapterId": "2-samuel-1"
+    },
+    {
+      "order": 11,
+      "slug": "1-kings",
+      "name": "1 Kings",
+      "testament": "OT",
+      "chapters": 22,
+      "gateId": "gate_03",
+      "firstChapterId": "1-kings-1"
+    },
+    {
+      "order": 12,
+      "slug": "2-kings",
+      "name": "2 Kings",
+      "testament": "OT",
+      "chapters": 25,
+      "gateId": "gate_04",
+      "firstChapterId": "2-kings-1"
+    },
+    {
+      "order": 13,
+      "slug": "1-chronicles",
+      "name": "1 Chronicles",
+      "testament": "OT",
+      "chapters": 29,
+      "gateId": "gate_04",
+      "firstChapterId": "1-chronicles-1"
+    },
+    {
+      "order": 14,
+      "slug": "2-chronicles",
+      "name": "2 Chronicles",
+      "testament": "OT",
+      "chapters": 36,
+      "gateId": "gate_04",
+      "firstChapterId": "2-chronicles-1"
+    },
+    {
+      "order": 15,
+      "slug": "ezra",
+      "name": "Ezra",
+      "testament": "OT",
+      "chapters": 10,
+      "gateId": "gate_04",
+      "firstChapterId": "ezra-1"
+    },
+    {
+      "order": 16,
+      "slug": "nehemiah",
+      "name": "Nehemiah",
+      "testament": "OT",
+      "chapters": 13,
+      "gateId": "gate_04",
+      "firstChapterId": "nehemiah-1"
+    },
+    {
+      "order": 17,
+      "slug": "esther",
+      "name": "Esther",
+      "testament": "OT",
+      "chapters": 10,
+      "gateId": "gate_04",
+      "firstChapterId": "esther-1"
+    },
+    {
+      "order": 18,
+      "slug": "job",
+      "name": "Job",
+      "testament": "OT",
+      "chapters": 42,
+      "gateId": "gate_05",
+      "firstChapterId": "job-1"
+    },
+    {
+      "order": 19,
+      "slug": "psalms",
+      "name": "Psalms",
+      "testament": "OT",
+      "chapters": 150,
+      "gateId": "gate_05",
+      "firstChapterId": "psalms-1"
+    },
+    {
+      "order": 20,
+      "slug": "proverbs",
+      "name": "Proverbs",
+      "testament": "OT",
+      "chapters": 31,
+      "gateId": "gate_05",
+      "firstChapterId": "proverbs-1"
+    },
+    {
+      "order": 21,
+      "slug": "ecclesiastes",
+      "name": "Ecclesiastes",
+      "testament": "OT",
+      "chapters": 12,
+      "gateId": "gate_05",
+      "firstChapterId": "ecclesiastes-1"
+    },
+    {
+      "order": 22,
+      "slug": "song-of-solomon",
+      "name": "Song of Solomon",
+      "testament": "OT",
+      "chapters": 8,
+      "gateId": "gate_05",
+      "firstChapterId": "song-of-solomon-1"
+    },
+    {
+      "order": 23,
+      "slug": "isaiah",
+      "name": "Isaiah",
+      "testament": "OT",
+      "chapters": 66,
+      "gateId": "gate_06",
+      "firstChapterId": "isaiah-1"
+    },
+    {
+      "order": 24,
+      "slug": "jeremiah",
+      "name": "Jeremiah",
+      "testament": "OT",
+      "chapters": 52,
+      "gateId": "gate_06",
+      "firstChapterId": "jeremiah-1"
+    },
+    {
+      "order": 25,
+      "slug": "lamentations",
+      "name": "Lamentations",
+      "testament": "OT",
+      "chapters": 5,
+      "gateId": "gate_07",
+      "firstChapterId": "lamentations-1"
+    },
+    {
+      "order": 26,
+      "slug": "ezekiel",
+      "name": "Ezekiel",
+      "testament": "OT",
+      "chapters": 48,
+      "gateId": "gate_07",
+      "firstChapterId": "ezekiel-1"
+    },
+    {
+      "order": 27,
+      "slug": "daniel",
+      "name": "Daniel",
+      "testament": "OT",
+      "chapters": 12,
+      "gateId": "gate_07",
+      "firstChapterId": "daniel-1"
+    },
+    {
+      "order": 28,
+      "slug": "hosea",
+      "name": "Hosea",
+      "testament": "OT",
+      "chapters": 14,
+      "gateId": "gate_08",
+      "firstChapterId": "hosea-1"
+    },
+    {
+      "order": 29,
+      "slug": "joel",
+      "name": "Joel",
+      "testament": "OT",
+      "chapters": 3,
+      "gateId": "gate_08",
+      "firstChapterId": "joel-1"
+    },
+    {
+      "order": 30,
+      "slug": "amos",
+      "name": "Amos",
+      "testament": "OT",
+      "chapters": 9,
+      "gateId": "gate_08",
+      "firstChapterId": "amos-1"
+    },
+    {
+      "order": 31,
+      "slug": "obadiah",
+      "name": "Obadiah",
+      "testament": "OT",
+      "chapters": 1,
+      "gateId": "gate_08",
+      "firstChapterId": "obadiah-1"
+    },
+    {
+      "order": 32,
+      "slug": "jonah",
+      "name": "Jonah",
+      "testament": "OT",
+      "chapters": 4,
+      "gateId": "gate_08",
+      "firstChapterId": "jonah-1"
+    },
+    {
+      "order": 33,
+      "slug": "micah",
+      "name": "Micah",
+      "testament": "OT",
+      "chapters": 7,
+      "gateId": "gate_08",
+      "firstChapterId": "micah-1"
+    },
+    {
+      "order": 34,
+      "slug": "nahum",
+      "name": "Nahum",
+      "testament": "OT",
+      "chapters": 3,
+      "gateId": "gate_08",
+      "firstChapterId": "nahum-1"
+    },
+    {
+      "order": 35,
+      "slug": "habakkuk",
+      "name": "Habakkuk",
+      "testament": "OT",
+      "chapters": 3,
+      "gateId": "gate_08",
+      "firstChapterId": "habakkuk-1"
+    },
+    {
+      "order": 36,
+      "slug": "zephaniah",
+      "name": "Zephaniah",
+      "testament": "OT",
+      "chapters": 3,
+      "gateId": "gate_08",
+      "firstChapterId": "zephaniah-1"
+    },
+    {
+      "order": 37,
+      "slug": "haggai",
+      "name": "Haggai",
+      "testament": "OT",
+      "chapters": 2,
+      "gateId": "gate_08",
+      "firstChapterId": "haggai-1"
+    },
+    {
+      "order": 38,
+      "slug": "zechariah",
+      "name": "Zechariah",
+      "testament": "OT",
+      "chapters": 14,
+      "gateId": "gate_08",
+      "firstChapterId": "zechariah-1"
+    },
+    {
+      "order": 39,
+      "slug": "malachi",
+      "name": "Malachi",
+      "testament": "OT",
+      "chapters": 4,
+      "gateId": "gate_08",
+      "firstChapterId": "malachi-1"
+    },
+    {
+      "order": 40,
+      "slug": "matthew",
+      "name": "Matthew",
+      "testament": "NT",
+      "chapters": 28,
+      "gateId": "gate_09",
+      "firstChapterId": "matthew-1"
+    },
+    {
+      "order": 41,
+      "slug": "mark",
+      "name": "Mark",
+      "testament": "NT",
+      "chapters": 16,
+      "gateId": "gate_09",
+      "firstChapterId": "mark-1"
+    },
+    {
+      "order": 42,
+      "slug": "luke",
+      "name": "Luke",
+      "testament": "NT",
+      "chapters": 24,
+      "gateId": "gate_09",
+      "firstChapterId": "luke-1"
+    },
+    {
+      "order": 43,
+      "slug": "john",
+      "name": "John",
+      "testament": "NT",
+      "chapters": 21,
+      "gateId": "gate_09",
+      "firstChapterId": "john-1"
+    },
+    {
+      "order": 44,
+      "slug": "acts",
+      "name": "Acts",
+      "testament": "NT",
+      "chapters": 28,
+      "gateId": "gate_10",
+      "firstChapterId": "acts-1"
+    },
+    {
+      "order": 45,
+      "slug": "romans",
+      "name": "Romans",
+      "testament": "NT",
+      "chapters": 16,
+      "gateId": "gate_10",
+      "firstChapterId": "romans-1"
+    },
+    {
+      "order": 46,
+      "slug": "1-corinthians",
+      "name": "1 Corinthians",
+      "testament": "NT",
+      "chapters": 16,
+      "gateId": "gate_10",
+      "firstChapterId": "1-corinthians-1"
+    },
+    {
+      "order": 47,
+      "slug": "2-corinthians",
+      "name": "2 Corinthians",
+      "testament": "NT",
+      "chapters": 13,
+      "gateId": "gate_10",
+      "firstChapterId": "2-corinthians-1"
+    },
+    {
+      "order": 48,
+      "slug": "galatians",
+      "name": "Galatians",
+      "testament": "NT",
+      "chapters": 6,
+      "gateId": "gate_11",
+      "firstChapterId": "galatians-1"
+    },
+    {
+      "order": 49,
+      "slug": "ephesians",
+      "name": "Ephesians",
+      "testament": "NT",
+      "chapters": 6,
+      "gateId": "gate_11",
+      "firstChapterId": "ephesians-1"
+    },
+    {
+      "order": 50,
+      "slug": "philippians",
+      "name": "Philippians",
+      "testament": "NT",
+      "chapters": 4,
+      "gateId": "gate_11",
+      "firstChapterId": "philippians-1"
+    },
+    {
+      "order": 51,
+      "slug": "colossians",
+      "name": "Colossians",
+      "testament": "NT",
+      "chapters": 4,
+      "gateId": "gate_11",
+      "firstChapterId": "colossians-1"
+    },
+    {
+      "order": 52,
+      "slug": "1-thessalonians",
+      "name": "1 Thessalonians",
+      "testament": "NT",
+      "chapters": 5,
+      "gateId": "gate_11",
+      "firstChapterId": "1-thessalonians-1"
+    },
+    {
+      "order": 53,
+      "slug": "2-thessalonians",
+      "name": "2 Thessalonians",
+      "testament": "NT",
+      "chapters": 3,
+      "gateId": "gate_11",
+      "firstChapterId": "2-thessalonians-1"
+    },
+    {
+      "order": 54,
+      "slug": "1-timothy",
+      "name": "1 Timothy",
+      "testament": "NT",
+      "chapters": 6,
+      "gateId": "gate_11",
+      "firstChapterId": "1-timothy-1"
+    },
+    {
+      "order": 55,
+      "slug": "2-timothy",
+      "name": "2 Timothy",
+      "testament": "NT",
+      "chapters": 4,
+      "gateId": "gate_11",
+      "firstChapterId": "2-timothy-1"
+    },
+    {
+      "order": 56,
+      "slug": "titus",
+      "name": "Titus",
+      "testament": "NT",
+      "chapters": 3,
+      "gateId": "gate_11",
+      "firstChapterId": "titus-1"
+    },
+    {
+      "order": 57,
+      "slug": "philemon",
+      "name": "Philemon",
+      "testament": "NT",
+      "chapters": 1,
+      "gateId": "gate_11",
+      "firstChapterId": "philemon-1"
+    },
+    {
+      "order": 58,
+      "slug": "hebrews",
+      "name": "Hebrews",
+      "testament": "NT",
+      "chapters": 13,
+      "gateId": "gate_11",
+      "firstChapterId": "hebrews-1"
+    },
+    {
+      "order": 59,
+      "slug": "james",
+      "name": "James",
+      "testament": "NT",
+      "chapters": 5,
+      "gateId": "gate_11",
+      "firstChapterId": "james-1"
+    },
+    {
+      "order": 60,
+      "slug": "1-peter",
+      "name": "1 Peter",
+      "testament": "NT",
+      "chapters": 5,
+      "gateId": "gate_11",
+      "firstChapterId": "1-peter-1"
+    },
+    {
+      "order": 61,
+      "slug": "2-peter",
+      "name": "2 Peter",
+      "testament": "NT",
+      "chapters": 3,
+      "gateId": "gate_11",
+      "firstChapterId": "2-peter-1"
+    },
+    {
+      "order": 62,
+      "slug": "1-john",
+      "name": "1 John",
+      "testament": "NT",
+      "chapters": 5,
+      "gateId": "gate_11",
+      "firstChapterId": "1-john-1"
+    },
+    {
+      "order": 63,
+      "slug": "2-john",
+      "name": "2 John",
+      "testament": "NT",
+      "chapters": 1,
+      "gateId": "gate_11",
+      "firstChapterId": "2-john-1"
+    },
+    {
+      "order": 64,
+      "slug": "3-john",
+      "name": "3 John",
+      "testament": "NT",
+      "chapters": 1,
+      "gateId": "gate_11",
+      "firstChapterId": "3-john-1"
+    },
+    {
+      "order": 65,
+      "slug": "jude",
+      "name": "Jude",
+      "testament": "NT",
+      "chapters": 1,
+      "gateId": "gate_11",
+      "firstChapterId": "jude-1"
+    },
+    {
+      "order": 66,
+      "slug": "revelation",
+      "name": "Revelation",
+      "testament": "NT",
+      "chapters": 22,
+      "gateId": "gate_12",
+      "firstChapterId": "revelation-1"
+    }
+  ]
+}

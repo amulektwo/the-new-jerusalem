@@ -1,0 +1,28 @@
+{
+  "siteTitle": "The New Jerusalem",
+  "subtitle": "Interactive 3D Scripture Sanctuary",
+  "stagingCanonicalUrl": "https://staging-nj2.thesphereoflight.org/",
+  "ogTitle": "The New Jerusalem \u2014 3D Bible Sanctuary",
+  "ogDescription": "Walk the celestial city, explore the Tree of Life, and read all 66 books and 1,189 chapters of the Bible.",
+  "readerThemes": [
+    "ivory",
+    "candlelight"
+  ],
+  "defaultReaderTheme": "ivory",
+  "accentHex": "#D4AF37",
+  "storageKeyPrefix": "",
+  "localStorageKeys": [
+    "nj.translation",
+    "nj_bookmarks",
+    "nj_bookmarks_meta",
+    "nj_chapter_notes",
+    "nj_last_read",
+    "nj_read_chapters",
+    "nj_reader_focus",
+    "nj_reader_font",
+    "nj_reader_theme",
+    "nj_speech_rate",
+    "nj.pilgrimage.v1",
+    "nj-place-<chapterId>"
+  ]
+}

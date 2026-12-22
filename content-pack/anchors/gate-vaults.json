@@ -1,0 +1,232 @@
+{
+  "anchorContractVersion": "v8-74-fruit-12-gate",
+  "totalGates": 12,
+  "totalBooks": 66,
+  "totalChapters": 1189,
+  "vaultChapterCounts": [
+    90,
+    97,
+    126,
+    123,
+    243,
+    118,
+    65,
+    67,
+    89,
+    73,
+    76,
+    22
+  ],
+  "vaults": [
+    {
+      "gateId": "gate_01",
+      "order": 1,
+      "tribe": "REUBEN",
+      "foundationStone": "JASPER",
+      "shelfLabel": "Genesis & Exodus",
+      "openingChapterId": "genesis-1",
+      "bookSlugs": [
+        "genesis",
+        "exodus"
+      ],
+      "bookCount": 2,
+      "chapterCount": 90
+    },
+    {
+      "gateId": "gate_02",
+      "order": 2,
+      "tribe": "SIMEON",
+      "foundationStone": "SAPPHIRE",
+      "shelfLabel": "Leviticus \u2013 Deuteronomy",
+      "openingChapterId": "leviticus-1",
+      "bookSlugs": [
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ],
+      "bookCount": 3,
+      "chapterCount": 97
+    },
+    {
+      "gateId": "gate_03",
+      "order": 3,
+      "tribe": "LEVI",
+      "foundationStone": "CHALCEDONY",
+      "shelfLabel": "Joshua \u2013 1 Kings",
+      "openingChapterId": "joshua-1",
+      "bookSlugs": [
+        "joshua",
+        "judges",
+        "ruth",
+        "1-samuel",
+        "2-samuel",
+        "1-kings"
+      ],
+      "bookCount": 6,
+      "chapterCount": 126
+    },
+    {
+      "gateId": "gate_04",
+      "order": 4,
+      "tribe": "JUDAH",
+      "foundationStone": "EMERALD",
+      "shelfLabel": "2 Kings \u2013 Esther",
+      "openingChapterId": "2-kings-1",
+      "bookSlugs": [
+        "2-kings",
+        "1-chronicles",
+        "2-chronicles",
+        "ezra",
+        "nehemiah",
+        "esther"
+      ],
+      "bookCount": 6,
+      "chapterCount": 123
+    },
+    {
+      "gateId": "gate_05",
+      "order": 5,
+      "tribe": "DAN",
+      "foundationStone": "SARDONYX",
+      "shelfLabel": "Job \u2013 Song of Solomon",
+      "openingChapterId": "job-1",
+      "bookSlugs": [
+        "job",
+        "psalms",
+        "proverbs",
+        "ecclesiastes",
+        "song-of-solomon"
+      ],
+      "bookCount": 5,
+      "chapterCount": 243
+    },
+    {
+      "gateId": "gate_06",
+      "order": 6,
+      "tribe": "NAPHTALI",
+      "foundationStone": "SARDIUS",
+      "shelfLabel": "Major Prophets (Isaiah \u2013 Jeremiah)",
+      "openingChapterId": "isaiah-1",
+      "bookSlugs": [
+        "isaiah",
+        "jeremiah"
+      ],
+      "bookCount": 2,
+      "chapterCount": 118
+    },
+    {
+      "gateId": "gate_07",
+      "order": 7,
+      "tribe": "GAD",
+      "foundationStone": "CHRYSOLITE",
+      "shelfLabel": "Lamentations \u2013 Daniel",
+      "openingChapterId": "lamentations-1",
+      "bookSlugs": [
+        "lamentations",
+        "ezekiel",
+        "daniel"
+      ],
+      "bookCount": 3,
+      "chapterCount": 65
+    },
+    {
+      "gateId": "gate_08",
+      "order": 8,
+      "tribe": "ASHER",
+      "foundationStone": "BERYL",
+      "shelfLabel": "Minor Prophets (Hosea \u2013 Malachi)",
+      "openingChapterId": "hosea-1",
+      "bookSlugs": [
+        "hosea",
+        "joel",
+        "amos",
+        "obadiah",
+        "jonah",
+        "micah",
+        "nahum",
+        "habakkuk",
+        "zephaniah",
+        "haggai",
+        "zechariah",
+        "malachi"
+      ],
+      "bookCount": 12,
+      "chapterCount": 67
+    },
+    {
+      "gateId": "gate_09",
+      "order": 9,
+      "tribe": "ISSACHAR",
+      "foundationStone": "TOPAZ",
+      "shelfLabel": "The Gospels",
+      "openingChapterId": "matthew-1",
+      "bookSlugs": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ],
+      "bookCount": 4,
+      "chapterCount": 89
+    },
+    {
+      "gateId": "gate_10",
+      "order": 10,
+      "tribe": "ZEBULUN",
+      "foundationStone": "CHRYSOPRASE",
+      "shelfLabel": "Acts \u2013 2 Corinthians",
+      "openingChapterId": "acts-1",
+      "bookSlugs": [
+        "acts",
+        "romans",
+        "1-corinthians",
+        "2-corinthians"
+      ],
+      "bookCount": 4,
+      "chapterCount": 73
+    },
+    {
+      "gateId": "gate_11",
+      "order": 11,
+      "tribe": "JOSEPH",
+      "foundationStone": "JACINTH",
+      "shelfLabel": "Galatians \u2013 Jude",
+      "openingChapterId": "galatians-1",
+      "bookSlugs": [
+        "galatians",
+        "ephesians",
+        "philippians",
+        "colossians",
+        "1-thessalonians",
+        "2-thessalonians",
+        "1-timothy",
+        "2-timothy",
+        "titus",
+        "philemon",
+        "hebrews",
+        "james",
+        "1-peter",
+        "2-peter",
+        "1-john",
+        "2-john",
+        "3-john",
+        "jude"
+      ],
+      "bookCount": 18,
+      "chapterCount": 76
+    },
+    {
+      "gateId": "gate_12",
+      "order": 12,
+      "tribe": "BENJAMIN",
+      "foundationStone": "AMETHYST",
+      "shelfLabel": "Revelation",
+      "openingChapterId": "revelation-21",
+      "bookSlugs": [
+        "revelation"
+      ],
+      "bookCount": 1,
+      "chapterCount": 22
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "anchorContractVersion": "v8-74-fruit-12-gate",
+  "coordinateSystem": "three-y-up-from-v8-blender-z-up",
+  "placements": [
+    {
+      "placementId": "lectern_01_genesis_exodus",
+      "kind": "lectern",
+      "atlasKey": "lec1",
+      "name": "Street Lectern · Genesis & Exodus",
+      "worldPos": [
+        21.5,
+        1.19,
+        -140
+      ],
+      "chapterId": "genesis-1",
+      "reference": "Genesis 1:1-5",
+      "gateId": "gate_01"
+    },
+    {
+      "placementId": "lectern_02_psalms_wisdom",
+      "kind": "lectern",
+      "atlasKey": "lec2",
+      "name": "Street Lectern · Psalms & Wisdom",
+      "worldPos": [
+        -21.5,
+        1.19,
+        -230
+      ],
+      "chapterId": "psalms-23",
+      "reference": "Psalms 23:1-6",
+      "gateId": "gate_05"
+    },
+    {
+      "placementId": "lectern_03_gospels",
+      "kind": "lectern",
+      "atlasKey": "lec3",
+      "name": "Fountain Lectern · The Gospels",
+      "worldPos": [
+        -31,
+        0.25,
+        -340
+      ],
+      "chapterId": "matthew-5",
+      "reference": "Matthew 5:3-16",
+      "gateId": "gate_09"
+    },
+    {
+      "placementId": "lectern_04_revelation",
+      "kind": "lectern",
+      "atlasKey": "lec4",
+      "name": "Sanctuary Lectern · Revelation",
+      "worldPos": [
+        10,
+        25.7,
+        -368
+      ],
+      "chapterId": "revelation-21",
+      "reference": "Revelation 21:1-5",
+      "gateId": "gate_12"
+    },
+    {
+      "placementId": "landmark_crystal_springhead",
+      "kind": "sanctuary",
+      "atlasKey": "sanc",
+      "name": "Crystal Springhead & Tree of Life Sanctuary",
+      "worldPos": [
+        0,
+        25.15,
+        -442
+      ],
+      "chapterId": "revelation-22",
+      "reference": "Revelation 22:1-5",
+      "gateId": "gate_12"
+    },
+    {
+      "placementId": "landmark_pearl_gate_arrival",
+      "kind": "landmark",
+      "atlasKey": "gate_arrival",
+      "name": "Grand Pearl Gate Arrival Plaza",
+      "worldPos": [
+        0,
+        24.8,
+        -40
+      ],
+      "chapterId": "revelation-21",
+      "reference": "Revelation 21:21",
+      "gateId": "gate_12"
+    },
+    {
+      "placementId": "landmark_river_of_life",
+      "kind": "landmark",
+      "atlasKey": "river",
+      "name": "River of the Water of Life",
+      "worldPos": [
+        0,
+        24.9,
+        -290
+      ],
+      "chapterId": "ezekiel-47",
+      "reference": "Ezekiel 47:1-12",
+      "gateId": "gate_07"
+    },
+    {
+      "placementId": "gate_01_reuben_library",
+      "kind": "landmark",
+      "atlasKey": "reuben_lib",
+      "name": "Gate 1 · Reuben Library (Enterable Pilot)",
+      "worldPos": [
+        48.5,
+        0.25,
+        -34
+      ],
+      "chapterId": "genesis-1",
+      "reference": "Genesis 1–Exodus 40 (90 ch)",
+      "gateId": "gate_01"
+    },
+    {
+      "placementId": "landmark_throne_court",
+      "kind": "landmark",
+      "atlasKey": "throne",
+      "name": "Great White Throne Court (Open Court)",
+      "worldPos": [
+        0,
+        25.6,
+        -385
+      ],
+      "chapterId": "revelation-21",
+      "reference": "Revelation 21:22 · 22:1",
+      "gateId": "gate_12"
+    }
+  ]
+}

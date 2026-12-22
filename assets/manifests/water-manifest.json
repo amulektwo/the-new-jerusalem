@@ -1,0 +1,129 @@
+{
+  "contractVersion": "v8-stepb-water-manifest-1.0",
+  "waiverRef": "NJ-LEGACY-01",
+  "seaOfGlass": {
+    "elevationY": -22.0,
+    "radiusM": 2850.0,
+    "mirrorCalm": true,
+    "shaderHints": {
+      "fresnelPower": 3.6,
+      "rippleAmplitude": 0.01,
+      "goldSkyTint": "#f6e7d0",
+      "crystalSurfaceTint": "#dceff3",
+      "crystalDeepTint": "#6fa6be"
+    }
+  },
+  "riverOfLife": {
+    "source": [
+      0.0,
+      -2.2,
+      -301.0
+    ],
+    "waypoints": [
+      [
+        0.0,
+        -2.2,
+        -301.0
+      ],
+      [
+        0.0,
+        -2.2,
+        -19.5
+      ]
+    ],
+    "flowSpeed": 0.42,
+    "note": "Echo Fix 2 flat carved channel, y=-2.20, z=-301..-19.5; no cascade, no floating ribbon"
+  },
+  "cliffWaterfalls": [
+    {
+      "id": "waterfall_1",
+      "crest": [
+        -61.04,
+        0.0,
+        11.28
+      ],
+      "impact": [
+        -58.0243,
+        -22.0,
+        22.4811
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    },
+    {
+      "id": "waterfall_2",
+      "crest": [
+        -165.0,
+        0.0,
+        4.0
+      ],
+      "impact": [
+        -170.3397,
+        -22.0,
+        14.298
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    },
+    {
+      "id": "waterfall_3",
+      "crest": [
+        61.04,
+        0.0,
+        11.28
+      ],
+      "impact": [
+        58.0243,
+        -22.0,
+        22.4811
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    },
+    {
+      "id": "waterfall_4",
+      "crest": [
+        112.0,
+        0.0,
+        18.0
+      ],
+      "impact": [
+        112.0,
+        -22.0,
+        29.6
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    },
+    {
+      "id": "waterfall_5",
+      "crest": [
+        165.0,
+        0.0,
+        4.0
+      ],
+      "impact": [
+        170.3397,
+        -22.0,
+        14.298
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    },
+    {
+      "id": "waterfall_6",
+      "crest": [
+        220.8,
+        0.0,
+        -44.56
+      ],
+      "impact": [
+        229.7114,
+        -22.0,
+        -37.1339
+      ],
+      "dropHeightM": 22.0,
+      "widthM": 10.5
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "twin-a-bible-canon",
+  "displayName": "The New Jerusalem",
+  "corpusType": "canonical-bible",
+  "corpusReferenceMode": "external-nj-corpus",
+  "corpusChapterUrlTemplate": "https://newjerusalem.thesphereoflight.org/data/scrolls/{chapterId}.json",
+  "corpusSearchIndexUrl": "https://newjerusalem.thesphereoflight.org/data/search-index.json",
+  "bookCount": 66,
+  "oldTestamentBookCount": 39,
+  "newTestamentBookCount": 27,
+  "chapterCount": 1189,
+  "oldTestamentChapterCount": 929,
+  "newTestamentChapterCount": 260,
+  "translations": [
+    "kjv",
+    "web",
+    "bsb",
+    "bbe"
+  ],
+  "defaultTranslation": "kjv",
+  "purityProfile": "strict-bible-only",
+  "anchorContractVersion": "v8-74-fruit-12-gate",
+  "paths": {
+    "branding": "theme/branding.json",
+    "books": "corpus/books.json",
+    "translations": "corpus/translations.json",
+    "fruitBindings": "anchors/fruit-bindings.json",
+    "gateVaults": "anchors/gate-vaults.json",
+    "cityPlacements": "anchors/city-placements.json",
+    "audioConfig": "audio/read-aloud.json"
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "contractVersion": "v10-wave3b-twelve-gates-1.0",
+  "coordinateSystem": "threejs_y_up",
+  "totalGates": 12,
+  "existingPreservedCount": 4,
+  "newBuiltCount": 8,
+  "gates": [
+    {
+      "gateId": "gate_01",
+      "order": 1,
+      "tribe": "Reuben",
+      "foundationStone": "Jasper",
+      "bookRange": "Genesis & Exodus",
+      "startChapter": "genesis-1",
+      "sector": "north",
+      "chunkKey": "district_0_gate",
+      "status": "existing_grand_preserved",
+      "worldPos": [
+        0.0,
+        2.2,
+        -0.0
+      ],
+      "portalPos": [
+        0.0,
+        2.2,
+        -0.0
+      ],
+      "approachPos": [
+        0.0,
+        2.2,
+        24.0
+      ],
+      "interiorPos": [
+        0.0,
+        2.2,
+        -16.0
+      ],
+      "outNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clearWidthMeters": 12.0,
+      "clearHeightMeters": 17.0
+    },
+    {
+      "gateId": "gate_02",
+      "order": 2,
+      "tribe": "Simeon",
+      "foundationStone": "Sapphire",
+      "bookRange": "Leviticus\u2013Deuteronomy",
+      "startChapter": "leviticus-1",
+      "sector": "north",
+      "chunkKey": "wall_gates_nw",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        -112.0,
+        2.44,
+        18.0
+      ],
+      "portalPos": [
+        -112.0,
+        2.44,
+        18.0
+      ],
+      "approachPos": [
+        -112.0,
+        2.44,
+        42.0
+      ],
+      "interiorPos": [
+        -112.0,
+        2.44,
+        2.0
+      ],
+      "outNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_12",
+      "order": 12,
+      "tribe": "Benjamin",
+      "foundationStone": "Amethyst",
+      "bookRange": "Revelation",
+      "startChapter": "revelation-21",
+      "sector": "north",
+      "chunkKey": "wall_gates_nw",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        112.0,
+        2.44,
+        18.0
+      ],
+      "portalPos": [
+        112.0,
+        2.44,
+        18.0
+      ],
+      "approachPos": [
+        112.0,
+        2.44,
+        42.0
+      ],
+      "interiorPos": [
+        112.0,
+        2.44,
+        2.0
+      ],
+      "outNormal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_03",
+      "order": 3,
+      "tribe": "Levi",
+      "foundationStone": "Chalcedony",
+      "bookRange": "Joshua\u20131 Kings",
+      "startChapter": "joshua-1",
+      "sector": "west",
+      "chunkKey": "wall_gates_nw",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        -222.0,
+        2.44,
+        -46.0
+      ],
+      "portalPos": [
+        -222.0,
+        2.44,
+        -46.0
+      ],
+      "approachPos": [
+        -240.432,
+        2.44,
+        -30.64
+      ],
+      "interiorPos": [
+        -209.712,
+        2.44,
+        -56.24
+      ],
+      "outNormal": [
+        -0.768,
+        0.0,
+        0.64
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_04",
+      "order": 4,
+      "tribe": "Judah",
+      "foundationStone": "Emerald",
+      "bookRange": "2 Kings\u2013Esther",
+      "startChapter": "2-kings-1",
+      "sector": "west",
+      "chunkKey": "wall_gates_nw",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        -275.0,
+        2.44,
+        -130.0
+      ],
+      "portalPos": [
+        -275.0,
+        2.44,
+        -130.0
+      ],
+      "approachPos": [
+        -296.648,
+        2.44,
+        -119.632
+      ],
+      "interiorPos": [
+        -260.568,
+        2.44,
+        -136.912
+      ],
+      "outNormal": [
+        -0.902,
+        0.0,
+        0.432
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_05",
+      "order": 5,
+      "tribe": "Dan",
+      "foundationStone": "Sardonyx",
+      "bookRange": "Job\u2013Song of Solomon",
+      "startChapter": "job-1",
+      "sector": "west",
+      "chunkKey": "wall_gates_nw",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        -307.0,
+        2.44,
+        -231.5
+      ],
+      "portalPos": [
+        -307.0,
+        2.44,
+        -231.5
+      ],
+      "approachPos": [
+        -330.664,
+        2.44,
+        -227.516
+      ],
+      "interiorPos": [
+        -291.224,
+        2.44,
+        -234.156
+      ],
+      "outNormal": [
+        -0.986,
+        0.0,
+        0.166
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_06",
+      "order": 6,
+      "tribe": "Naphtali",
+      "foundationStone": "Sardius",
+      "bookRange": "Isaiah\u2013Jeremiah",
+      "startChapter": "isaiah-1",
+      "sector": "south",
+      "chunkKey": "wall_gates_se",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        -211.445,
+        2.44,
+        -519.834
+      ],
+      "portalPos": [
+        -211.445,
+        2.44,
+        -519.834
+      ],
+      "approachPos": [
+        -227.504,
+        2.44,
+        -537.669
+      ],
+      "interiorPos": [
+        -200.739,
+        2.44,
+        -507.943
+      ],
+      "outNormal": [
+        -0.6691,
+        0.0,
+        -0.7431
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_07",
+      "order": 7,
+      "tribe": "Gad",
+      "foundationStone": "Chrysolite",
+      "bookRange": "Lamentations\u2013Daniel",
+      "startChapter": "lamentations-1",
+      "sector": "south",
+      "chunkKey": "wall_gates_se",
+      "status": "existing_small_preserved_portal",
+      "worldPos": [
+        0.0,
+        2.44,
+        -601.0
+      ],
+      "portalPos": [
+        0.0,
+        2.44,
+        -601.0
+      ],
+      "approachPos": [
+        0.0,
+        2.44,
+        -625.0
+      ],
+      "interiorPos": [
+        0.0,
+        2.44,
+        -585.0
+      ],
+      "outNormal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "clearWidthMeters": 11.0,
+      "clearHeightMeters": 12.0
+    },
+    {
+      "gateId": "gate_08",
+      "order": 8,
+      "tribe": "Asher",
+      "foundationStone": "Beryl",
+      "bookRange": "Hosea\u2013Malachi",
+      "startChapter": "hosea-1",
+      "sector": "south",
+      "chunkKey": "wall_gates_se",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        211.445,
+        2.44,
+        -519.834
+      ],
+      "portalPos": [
+        211.445,
+        2.44,
+        -519.834
+      ],
+      "approachPos": [
+        227.504,
+        2.44,
+        -537.669
+      ],
+      "interiorPos": [
+        200.739,
+        2.44,
+        -507.943
+      ],
+      "outNormal": [
+        0.6691,
+        0.0,
+        -0.7431
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_09",
+      "order": 9,
+      "tribe": "Issachar",
+      "foundationStone": "Topaz",
+      "bookRange": "The Gospels",
+      "startChapter": "matthew-1",
+      "sector": "east",
+      "chunkKey": "wall_gates_se",
+      "status": "new_v10_wave3b",
+      "worldPos": [
+        307.0,
+        2.44,
+        -231.5
+      ],
+      "portalPos": [
+        307.0,
+        2.44,
+        -231.5
+      ],
+      "approachPos": [
+        330.664,
+        2.44,
+        -227.516
+      ],
+      "interiorPos": [
+        291.224,
+        2.44,
+        -234.156
+      ],
+      "outNormal": [
+        0.986,
+        0.0,
+        0.166
+      ],
+      "clearWidthMeters": 8.4,
+      "clearHeightMeters": 11.4
+    },
+    {
+      "gateId": "gate_10",
+      "order": 10,
+      "tribe": "Zebulun",
+      "foundationStone": "Chrysoprase",
+      "bookRange": "Acts\u20132 Corinthians",
+      "startChapter": "acts-1",
+      "sector": "east",
+      "chunkKey": "wall_gates_se",
+      "status": "existing_small_preserved_portal",
+      "worldPos": [
+        275.0,
+        2.44,
+        -130.0
+      ],
+      "portalPos": [
+        275.0,
+        2.44,
+        -130.0
+      ],
+      "approachPos": [
+        296.648,
+        2.44,
+        -119.632
+      ],
+      "interiorPos": [
+        260.568,
+        2.44,
+        -136.912
+      ],
+      "outNormal": [
+        0.902,
+        0.0,
+        0.432
+      ],
+      "clearWidthMeters": 11.0,
+      "clearHeightMeters": 12.0
+    },
+    {
+      "gateId": "gate_11",
+      "order": 11,
+      "tribe": "Joseph",
+      "foundationStone": "Jacinth",
+      "bookRange": "Galatians\u2013Jude",
+      "startChapter": "galatians-1",
+      "sector": "east",
+      "chunkKey": "wall_gates_se",
+      "status": "existing_small_preserved_portal",
+      "worldPos": [
+        222.0,
+        2.44,
+        -46.0
+      ],
+      "portalPos": [
+        222.0,
+        2.44,
+        -46.0
+      ],
+      "approachPos": [
+        240.432,
+        2.44,
+        -30.64
+      ],
+      "interiorPos": [
+        209.712,
+        2.44,
+        -56.24
+      ],
+      "outNormal": [
+        0.768,
+        0.0,
+        0.64
+      ],
+      "clearWidthMeters": 11.0,
+      "clearHeightMeters": 12.0
+    }
+  ]
+}

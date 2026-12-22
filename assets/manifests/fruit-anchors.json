@@ -1,0 +1,1122 @@
+{
+  "contractVersion": "v8-stepb-fruit-anchors-1.0",
+  "sourceObject": "TreeOfLife_V8_Pearl_ScrollVessel_Fruits",
+  "sourceIslandCount": 2221,
+  "clusteringMethod": "deterministic-farthest-point-lloyd-74",
+  "totalFruits": 74,
+  "primaryCount": 12,
+  "secondaryCount": 62,
+  "minSeparationM": 13.933,
+  "anchors": [
+    {
+      "anchorId": "fruit_01",
+      "tier": "primary",
+      "primaryRank": 1,
+      "shell": "crownApex",
+      "chapterId": "genesis-1",
+      "bookName": "Genesis",
+      "reference": "Genesis 1:1-5, 26-31",
+      "position": [
+        -37.0648,
+        129.4893,
+        -457.2475
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_02",
+      "tier": "primary",
+      "primaryRank": 2,
+      "shell": "crownApex",
+      "chapterId": "genesis-12",
+      "bookName": "Genesis",
+      "reference": "Genesis 12:1-3",
+      "position": [
+        -13.7338,
+        140.1588,
+        -456.33
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_03",
+      "tier": "primary",
+      "primaryRank": 3,
+      "shell": "crownApex",
+      "chapterId": "exodus-14",
+      "bookName": "Exodus",
+      "reference": "Exodus 14:13-22",
+      "position": [
+        -13.8164,
+        129.1253,
+        -478.3626
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_04",
+      "tier": "primary",
+      "primaryRank": 4,
+      "shell": "crownApex",
+      "chapterId": "exodus-20",
+      "bookName": "Exodus",
+      "reference": "Exodus 20:1-17",
+      "position": [
+        11.7163,
+        141.8193,
+        -454.6607
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_05",
+      "tier": "primary",
+      "primaryRank": 5,
+      "shell": "crownApex",
+      "chapterId": "psalms-23",
+      "bookName": "Psalms",
+      "reference": "Psalms 23:1-6",
+      "position": [
+        30.5366,
+        130.7492,
+        -467.9178
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_06",
+      "tier": "primary",
+      "primaryRank": 6,
+      "shell": "crownApex",
+      "chapterId": "isaiah-53",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 53:3-6",
+      "position": [
+        38.5945,
+        128.971,
+        -431.5439
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_07",
+      "tier": "primary",
+      "primaryRank": 7,
+      "shell": "crownApex",
+      "chapterId": "luke-2",
+      "bookName": "Luke",
+      "reference": "Luke 2:8-14",
+      "position": [
+        10.3377,
+        142.6837,
+        -428.1083
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_08",
+      "tier": "primary",
+      "primaryRank": 8,
+      "shell": "crownApex",
+      "chapterId": "matthew-5",
+      "bookName": "Matthew",
+      "reference": "Matthew 5:3-16",
+      "position": [
+        15.7975,
+        131.4007,
+        -406.291
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_09",
+      "tier": "primary",
+      "primaryRank": 9,
+      "shell": "crownApex",
+      "chapterId": "john-19",
+      "bookName": "John",
+      "reference": "John 19:17-30",
+      "position": [
+        -14.8488,
+        141.6696,
+        -429.7774
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_10",
+      "tier": "primary",
+      "primaryRank": 10,
+      "shell": "crownApex",
+      "chapterId": "matthew-28",
+      "bookName": "Matthew",
+      "reference": "Matthew 28:1-10",
+      "position": [
+        -35.0632,
+        128.3211,
+        -427.5902
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_11",
+      "tier": "primary",
+      "primaryRank": 11,
+      "shell": "upperShoulder",
+      "chapterId": "acts-2",
+      "bookName": "Acts",
+      "reference": "Acts 2:1-12",
+      "position": [
+        -54.446,
+        117.2839,
+        -460.3705
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_12",
+      "tier": "primary",
+      "primaryRank": 12,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-22",
+      "bookName": "Revelation",
+      "reference": "Revelation 22:1-5",
+      "position": [
+        -35.1419,
+        107.7935,
+        -455.6878
+      ],
+      "radiusM": 4.2
+    },
+    {
+      "anchorId": "fruit_13",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "leviticus-19",
+      "bookName": "Leviticus",
+      "reference": "Leviticus 19:1-2, 18",
+      "position": [
+        -38.2176,
+        115.1463,
+        -483.9739
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_14",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "numbers-6",
+      "bookName": "Numbers",
+      "reference": "Numbers 6:24-26",
+      "position": [
+        -13.8842,
+        113.8615,
+        -464.8206
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_15",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "deuteronomy-6",
+      "bookName": "Deuteronomy",
+      "reference": "Deuteronomy 6:4-9",
+      "position": [
+        -8.2412,
+        107.9602,
+        -499.4498
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_16",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "joshua-1",
+      "bookName": "Joshua",
+      "reference": "Joshua 1:7-9",
+      "position": [
+        10.5513,
+        115.0716,
+        -473.3086
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_17",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "judges-6",
+      "bookName": "Judges",
+      "reference": "Judges 6:12-16",
+      "position": [
+        18.6136,
+        112.9686,
+        -492.8997
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_18",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "ruth-1",
+      "bookName": "Ruth",
+      "reference": "Ruth 1:16-17",
+      "position": [
+        42.8993,
+        115.7999,
+        -478.252
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_19",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "1-samuel-16",
+      "bookName": "1 Samuel",
+      "reference": "1 Samuel 16:7",
+      "position": [
+        30.5727,
+        105.746,
+        -465.4117
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_20",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "2-samuel-7",
+      "bookName": "2 Samuel",
+      "reference": "2 Samuel 7:12-16",
+      "position": [
+        26.2664,
+        113.3176,
+        -448.2613
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_21",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "1-kings-8",
+      "bookName": "1 Kings",
+      "reference": "1 Kings 8:22-30",
+      "position": [
+        55.9245,
+        111.8067,
+        -452.5313
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_22",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "2-kings-2",
+      "bookName": "2 Kings",
+      "reference": "2 Kings 2:9-12",
+      "position": [
+        46.9978,
+        114.8304,
+        -410.2553
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_23",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "1-chronicles-16",
+      "bookName": "1 Chronicles",
+      "reference": "1 Chronicles 16:23-34",
+      "position": [
+        13.365,
+        116.3833,
+        -418.219
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_24",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "2-chronicles-7",
+      "bookName": "2 Chronicles",
+      "reference": "2 Chronicles 7:14",
+      "position": [
+        9.81,
+        115.8672,
+        -385.7354
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_25",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "ezra-7",
+      "bookName": "Ezra",
+      "reference": "Ezra 7:10",
+      "position": [
+        -14.8679,
+        118.6247,
+        -402.8514
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_26",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "nehemiah-8",
+      "bookName": "Nehemiah",
+      "reference": "Nehemiah 8:8-10",
+      "position": [
+        -30.9995,
+        118.8522,
+        -393.5906
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_27",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "esther-4",
+      "bookName": "Esther",
+      "reference": "Esther 4:14",
+      "position": [
+        -23.6112,
+        105.7882,
+        -415.2682
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_28",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "job-19",
+      "bookName": "Job",
+      "reference": "Job 19:25-27",
+      "position": [
+        -51.0259,
+        118.1271,
+        -412.2991
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_29",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "psalms-91",
+      "bookName": "Psalms",
+      "reference": "Psalms 91:1-11",
+      "position": [
+        -23.9926,
+        117.3048,
+        -432.0495
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_30",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "proverbs-3",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 3:5-8",
+      "position": [
+        -48.2476,
+        114.8881,
+        -435.2674
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_31",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "ecclesiastes-3",
+      "bookName": "Ecclesiastes",
+      "reference": "Ecclesiastes 3:1-11",
+      "position": [
+        -22.7736,
+        96.8703,
+        -442.8903
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_32",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "song-of-solomon-2",
+      "bookName": "Song of Solomon",
+      "reference": "Song of Solomon 2:10-13",
+      "position": [
+        -52.5304,
+        95.9537,
+        -468.6888
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_33",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-9",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 9:6-7",
+      "position": [
+        -37.7058,
+        89.2012,
+        -470.0216
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_34",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "jeremiah-31",
+      "bookName": "Jeremiah",
+      "reference": "Jeremiah 31:31-34",
+      "position": [
+        -33.575,
+        90.6826,
+        -498.6984
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_35",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "lamentations-3",
+      "bookName": "Lamentations",
+      "reference": "Lamentations 3:22-26",
+      "position": [
+        -11.4474,
+        96.9988,
+        -485.8918
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_36",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "ezekiel-47",
+      "bookName": "Ezekiel",
+      "reference": "Ezekiel 47:1-12",
+      "position": [
+        11.5594,
+        94.6438,
+        -497.746
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_37",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "daniel-7",
+      "bookName": "Daniel",
+      "reference": "Daniel 7:13-14",
+      "position": [
+        15.9278,
+        89.6963,
+        -483.5301
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_38",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "hosea-6",
+      "bookName": "Hosea",
+      "reference": "Hosea 6:1-3",
+      "position": [
+        31.6547,
+        98.1287,
+        -494.2457
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_39",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "joel-2",
+      "bookName": "Joel",
+      "reference": "Joel 2:28-32",
+      "position": [
+        50.6451,
+        89.4289,
+        -483.6254
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_40",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "amos-5",
+      "bookName": "Amos",
+      "reference": "Amos 5:24",
+      "position": [
+        60.2313,
+        97.005,
+        -472.9109
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_41",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "obadiah-1",
+      "bookName": "Obadiah",
+      "reference": "Obadiah 1:15, 21",
+      "position": [
+        55.7123,
+        95.3316,
+        -446.9827
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_42",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "jonah-2",
+      "bookName": "Jonah",
+      "reference": "Jonah 2:2-9",
+      "position": [
+        61.1298,
+        102.6875,
+        -422.2322
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_43",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "micah-6",
+      "bookName": "Micah",
+      "reference": "Micah 6:8",
+      "position": [
+        29.8941,
+        104.6861,
+        -429.0518
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_44",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "nahum-1",
+      "bookName": "Nahum",
+      "reference": "Nahum 1:7",
+      "position": [
+        38.4828,
+        93.5252,
+        -402.3715
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_45",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "habakkuk-3",
+      "bookName": "Habakkuk",
+      "reference": "Habakkuk 3:17-19",
+      "position": [
+        26.3955,
+        102.2312,
+        -388.5091
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_46",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "zephaniah-3",
+      "bookName": "Zephaniah",
+      "reference": "Zephaniah 3:17",
+      "position": [
+        13.541,
+        89.9919,
+        -399.6662
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_47",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "haggai-2",
+      "bookName": "Haggai",
+      "reference": "Haggai 2:6-9",
+      "position": [
+        8.8929,
+        94.2435,
+        -373.1102
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_48",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "zechariah-9",
+      "bookName": "Zechariah",
+      "reference": "Zechariah 9:9-10",
+      "position": [
+        -3.0301,
+        96.749,
+        -396.9501
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_49",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "malachi-4",
+      "bookName": "Malachi",
+      "reference": "Malachi 4:2",
+      "position": [
+        -4.3218,
+        96.8703,
+        -420.8232
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_50",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "mark-10",
+      "bookName": "Mark",
+      "reference": "Mark 10:43-45",
+      "position": [
+        -14.0886,
+        86.7756,
+        -377.6323
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_51",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-1",
+      "bookName": "John",
+      "reference": "John 1:1-14",
+      "position": [
+        -32.4947,
+        96.4268,
+        -383.9313
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_52",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-3",
+      "bookName": "John",
+      "reference": "John 3:16-17",
+      "position": [
+        -52.5587,
+        97.3294,
+        -403.8435
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_53",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "romans-8",
+      "bookName": "Romans",
+      "reference": "Romans 8:1-2, 28-39",
+      "position": [
+        -40.8488,
+        90.868,
+        -414.6615
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_54",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-corinthians-13",
+      "bookName": "1 Corinthians",
+      "reference": "1 Corinthians 13:4-13",
+      "position": [
+        -59.3962,
+        88.4174,
+        -439.5741
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_55",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-corinthians-5",
+      "bookName": "2 Corinthians",
+      "reference": "2 Corinthians 5:17-21",
+      "position": [
+        -42.6274,
+        78.0842,
+        -443.3761
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_56",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "galatians-5",
+      "bookName": "Galatians",
+      "reference": "Galatians 5:22-25",
+      "position": [
+        -21.6515,
+        69.8418,
+        -447.8769
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_57",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "ephesians-2",
+      "bookName": "Ephesians",
+      "reference": "Ephesians 2:8-10",
+      "position": [
+        -27.9655,
+        79.3283,
+        -464.4123
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_58",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "philippians-2",
+      "bookName": "Philippians",
+      "reference": "Philippians 2:5-11",
+      "position": [
+        -18.3191,
+        76.8582,
+        -489.5686
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_59",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "colossians-1",
+      "bookName": "Colossians",
+      "reference": "Colossians 1:15-20",
+      "position": [
+        -9.9227,
+        66.1213,
+        -472.4954
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_60",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-thessalonians-4",
+      "bookName": "1 Thessalonians",
+      "reference": "1 Thessalonians 4:16-18",
+      "position": [
+        6.7175,
+        73.148,
+        -461.4151
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_61",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-thessalonians-3",
+      "bookName": "2 Thessalonians",
+      "reference": "2 Thessalonians 3:3-5",
+      "position": [
+        12.2924,
+        84.2207,
+        -470.5753
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_62",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-timothy-1",
+      "bookName": "1 Timothy",
+      "reference": "1 Timothy 1:15-17",
+      "position": [
+        44.9708,
+        82.9757,
+        -469.7771
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_63",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-timothy-4",
+      "bookName": "2 Timothy",
+      "reference": "2 Timothy 4:7-8",
+      "position": [
+        33.7153,
+        71.9099,
+        -460.8277
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_64",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "titus-2",
+      "bookName": "Titus",
+      "reference": "Titus 2:11-14",
+      "position": [
+        24.7367,
+        70.0461,
+        -443.5538
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_65",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "philemon-1",
+      "bookName": "Philemon",
+      "reference": "Philemon 1:15-17",
+      "position": [
+        41.8625,
+        85.4716,
+        -441.8244
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_66",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hebrews-11",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 11:1-6",
+      "position": [
+        45.7124,
+        86.7709,
+        -424.3376
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_67",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "james-1",
+      "bookName": "James",
+      "reference": "James 1:5, 17",
+      "position": [
+        48.689,
+        80.5882,
+        -410.3187
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_68",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-peter-2",
+      "bookName": "1 Peter",
+      "reference": "1 Peter 2:9-10",
+      "position": [
+        21.0308,
+        61.4902,
+        -423.8469
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_69",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-peter-3",
+      "bookName": "2 Peter",
+      "reference": "2 Peter 3:13-14",
+      "position": [
+        30.8793,
+        67.2985,
+        -415.8837
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_70",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-john-4",
+      "bookName": "1 John",
+      "reference": "1 John 4:7-12",
+      "position": [
+        8.0434,
+        78.5397,
+        -416.9953
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_71",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-john-1",
+      "bookName": "2 John",
+      "reference": "2 John 1:5-6",
+      "position": [
+        -15.7451,
+        76.1049,
+        -392.1764
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_72",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "3-john-1",
+      "bookName": "3 John",
+      "reference": "3 John 1:2-4",
+      "position": [
+        -22.3964,
+        80.6432,
+        -403.9461
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_73",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "jude-1",
+      "bookName": "Jude",
+      "reference": "Jude 1:24-25",
+      "position": [
+        -12.9104,
+        66.0463,
+        -419.9669
+      ],
+      "radiusM": 3.2
+    },
+    {
+      "anchorId": "fruit_74",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "revelation-21",
+      "bookName": "Revelation",
+      "reference": "Revelation 21:1-5, 21-23",
+      "position": [
+        -30.1696,
+        76.7624,
+        -424.0538
+      ],
+      "radiusM": 3.2
+    }
+  ]
+}

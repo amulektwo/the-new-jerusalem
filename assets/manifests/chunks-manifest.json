@@ -1,0 +1,324 @@
+{
+  "contractVersion": "v10-wave3a-paged-chunks-1.0",
+  "kitLod1sUntouched": true,
+  "chunks": [
+    {
+      "chunkKey": "district_0_gate",
+      "lod0": "assets/chunks/district_0_gate_proc_lod0.glb",
+      "lod1": "assets/chunks/district_0_gate_proc_lod1.glb",
+      "lod0Tris": 46080,
+      "lod1Tris": 21120,
+      "lod0Bytes": 753944,
+      "lod1Bytes": 639896,
+      "lod0Sha256": "71d351250f2112db03efff2c2de37e5856def49a39190452bb2430f30fd4c5b5",
+      "lod1Sha256": "7ce5ed194bd55c65e4bf9fafec7ed436f2c25ab92bb02e5fe581d3a6d486aa2c",
+      "drawCalls": 13
+    },
+    {
+      "chunkKey": "world_plateau_waters",
+      "lod0": "assets/chunks/world_plateau_waters_proc_lod0.glb",
+      "lod1": "assets/chunks/world_plateau_waters_proc_lod1.glb",
+      "lod0Tris": 91200,
+      "lod1Tris": 40320,
+      "lod0Bytes": 949220,
+      "lod1Bytes": 737740,
+      "lod0Sha256": "15ffd997e7835d679f672e8ebe851f7f45522aa9e655e5097f9fc97760346c6a",
+      "lod1Sha256": "51b02e246fb006d24a5724319cf2d7fe5039124531c1a15015d6a634e01bb16f",
+      "drawCalls": 19
+    },
+    {
+      "chunkKey": "monumental_bridge",
+      "lod0": "assets/chunks/monumental_bridge_proc_lod0.glb",
+      "lod1": "assets/chunks/monumental_bridge_proc_lod1.glb",
+      "lod0Tris": 10392,
+      "lod1Tris": 10392,
+      "lod0Bytes": 230116,
+      "lod1Bytes": 230116,
+      "lod0Sha256": "6d0c9df2382c52d4004b050d79b505ff958d5be0f32ae0109b3bf53111f42e97",
+      "lod1Sha256": "46f8c01815f64bdbd26da864ae15c61f4fadd74084804fe9abbd49fd41dfb4f2",
+      "drawCalls": 6
+    },
+    {
+      "chunkKey": "district_2",
+      "lod0": "assets/chunks/district_2_proc_lod0.glb",
+      "lod1": "assets/chunks/district_2_proc_lod1.glb",
+      "lod0Tris": 49032,
+      "lod1Tris": 19200,
+      "lod0Bytes": 905632,
+      "lod1Bytes": 754580,
+      "lod0Sha256": "8a913ce2b64dbe8d03fa5691d6a31334d679f81f41d88a47d1474f2615b8cd90",
+      "lod1Sha256": "1bd422bc92c0204f27f3bdd39d9d0800bdafcc9fae0f3d92f6d001a6145c4610",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_3",
+      "lod0": "assets/chunks/district_3_proc_lod0.glb",
+      "lod1": "assets/chunks/district_3_proc_lod1.glb",
+      "lod0Tris": 49032,
+      "lod1Tris": 19199,
+      "lod0Bytes": 918416,
+      "lod1Bytes": 760976,
+      "lod0Sha256": "9018738e07076bd837698e1d05ae01ad7261ba8cd054a3f7cd858344eb5bcc0d",
+      "lod1Sha256": "f41b4bb18fdf2be18fa857b7871f78776443240e1612f7741935fb73fe797b0e",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_4",
+      "lod0": "assets/chunks/district_4_proc_lod0.glb",
+      "lod1": "assets/chunks/district_4_proc_lod1.glb",
+      "lod0Tris": 50136,
+      "lod1Tris": 19200,
+      "lod0Bytes": 906692,
+      "lod1Bytes": 751936,
+      "lod0Sha256": "134eb01b75e4cbb66c1e2a1fe52b99e486b05add82f8a8b62c77b8e03cdd65db",
+      "lod1Sha256": "d188d451ff232ed420fe17c44b4050a4cd1b7f3bfa90f8978ba200656491bf09",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_5",
+      "lod0": "assets/chunks/district_5_proc_lod0.glb",
+      "lod1": "assets/chunks/district_5_proc_lod1.glb",
+      "lod0Tris": 50136,
+      "lod1Tris": 19198,
+      "lod0Bytes": 920252,
+      "lod1Bytes": 758760,
+      "lod0Sha256": "e99b3e1f01c8ea30258ecf32f45ac94ee3f05ffc162c08290ad108ad2b335867",
+      "lod1Sha256": "064548521f94221015875fe711105ad8153a399f1b752358a016a0f8a0fc49aa",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_6",
+      "lod0": "assets/chunks/district_6_proc_lod0.glb",
+      "lod1": "assets/chunks/district_6_proc_lod1.glb",
+      "lod0Tris": 45100,
+      "lod1Tris": 19199,
+      "lod0Bytes": 875272,
+      "lod1Bytes": 747504,
+      "lod0Sha256": "ad0bfe8690168bef6a60348960e7a401f143564f2912d74428bd1f6891aad210",
+      "lod1Sha256": "b8f0a92f293dbaa06698010292470d382b9e54aaa6d82889486fd2e165306c82",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_7",
+      "lod0": "assets/chunks/district_7_proc_lod0.glb",
+      "lod1": "assets/chunks/district_7_proc_lod1.glb",
+      "lod0Tris": 45100,
+      "lod1Tris": 19200,
+      "lod0Bytes": 887384,
+      "lod1Bytes": 751536,
+      "lod0Sha256": "7b5913cfc30a16fad53ed7bf991a3b0a6df4fc4c33ed12ca57397564c8bb8995",
+      "lod1Sha256": "508d46a8938781f6d00dbe878189f7e7cd70b9ce380e7bc0ad12839fe8ba1e0f",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_8",
+      "lod0": "assets/chunks/district_8_proc_lod0.glb",
+      "lod1": "assets/chunks/district_8_proc_lod1.glb",
+      "lod0Tris": 28960,
+      "lod1Tris": 19200,
+      "lod0Bytes": 725580,
+      "lod1Bytes": 684620,
+      "lod0Sha256": "353612f5b8aa4634069909cab897c6aa02af3d0c0992a89883b998b845f10b44",
+      "lod1Sha256": "3124138b882569210829f0f2e0cb8ef415cdb7d0ab1977f16353b1d9df7006fb",
+      "drawCalls": 9
+    },
+    {
+      "chunkKey": "district_9_crown_tree",
+      "lod0": "assets/chunks/district_9_crown_tree_proc_lod0.glb",
+      "lod1": "assets/chunks/district_9_crown_tree_proc_lod1.glb",
+      "lod0Tris": 249600,
+      "lod1Tris": 86211,
+      "lod0Bytes": 2676972,
+      "lod1Bytes": 1738328,
+      "lod0Sha256": "b35308a796ef9cedb3a8b81729a4aa6823b449f8338b60600115ad766bf62f07",
+      "lod1Sha256": "840ef5222683b22c774694d98a48be2beac813febf04c68f5b5ab2473226f5d5",
+      "drawCalls": 14
+    },
+    {
+      "chunkKey": "wall_gates_nw",
+      "lod0": "assets/chunks/wall_gates_nw_proc_lod0.glb",
+      "lod1": "assets/chunks/wall_gates_nw_proc_lod1.glb",
+      "lod0Tris": 21612,
+      "lod1Tris": 8477,
+      "lod0Bytes": 280528,
+      "lod1Bytes": 178048,
+      "lod0Sha256": "bf69e9f7bbf0e2c4f8ea75c1452ce7f40e1c2f156b5437ba01aa17ce8adca9ae",
+      "lod1Sha256": "c636112a46e26633da35f20802d33bbfac1bd591d29e6b1e7469bf990ba24e14",
+      "drawCalls": 3,
+      "materialCount": 3,
+      "materials": [
+        "MAT_WallGates_PearlStone",
+        "MAT_WallGates_DuskyGold",
+        "MAT_WallGates_TwelveGems"
+      ],
+      "embeddedTextureBytes": 83266,
+      "maxTextureDim": 1024,
+      "core": true,
+      "center": [
+        -62.6,
+        13.5,
+        -130.6
+      ],
+      "radius": 300
+    },
+    {
+      "chunkKey": "wall_gates_se",
+      "lod0": "assets/chunks/wall_gates_se_proc_lod0.glb",
+      "lod1": "assets/chunks/wall_gates_se_proc_lod1.glb",
+      "lod0Tris": 30412,
+      "lod1Tris": 11523,
+      "lod0Bytes": 354784,
+      "lod1Bytes": 209136,
+      "lod0Sha256": "662d9272f80c37b10ee30442005fc845aacd2c4c7c1f347bcb06ce247dd7f702",
+      "lod1Sha256": "2cbe11f972db56945b1f50ebd41750935b0a1d4fab19e6446e59d8466197d324",
+      "drawCalls": 3,
+      "materialCount": 3,
+      "materials": [
+        "MAT_WallGates_PearlStone",
+        "MAT_WallGates_DuskyGold",
+        "MAT_WallGates_TwelveGems"
+      ],
+      "embeddedTextureBytes": 83266,
+      "maxTextureDim": 1024,
+      "core": true,
+      "center": [
+        0,
+        13.5,
+        -306.7
+      ],
+      "radius": 435
+    },
+    {
+      "chunkKey": "far_shore",
+      "core": true,
+      "center": [
+        0,
+        90,
+        -290
+      ],
+      "radius": 2360,
+      "lod0": "assets/chunks/far_shore_proc_lod0.glb",
+      "lod1": "assets/chunks/far_shore_proc_lod1.glb",
+      "lod0Tris": 34952,
+      "lod1Tris": 20176,
+      "lod0Bytes": 1091148,
+      "lod1Bytes": 996180,
+      "lod0Sha256": "61475cc423e23f987cf805251e6799ef826a4e5aebfc336ab3073ba8478d7313",
+      "lod1Sha256": "686de3b469118ee7143f1a69f25d5e982f21384418e947e3b0d7779014c1e432",
+      "drawCalls": 3,
+      "materialCount": 3,
+      "materials": [
+        "MAT_World_MountainsValleys",
+        "MAT_World_PearlSisterCities",
+        "MAT_World_CityLightsGold"
+      ],
+      "maxTextureDim": 1024,
+      "textures": [
+        "mountains_albedo",
+        "mountains_normal",
+        "mountains_orm",
+        "sister_cities_albedo",
+        "sister_cities_normal",
+        "sister_cities_orm"
+      ]
+    },
+    {
+      "chunkKey": "grand_viaducts",
+      "core": true,
+      "center": [
+        0,
+        -6,
+        -170
+      ],
+      "radius": 1260,
+      "lod0": "assets/chunks/grand_viaducts_proc_lod0.glb",
+      "lod1": "assets/chunks/grand_viaducts_proc_lod1.glb",
+      "lod0Tris": 30736,
+      "lod1Tris": 17040,
+      "lod0Bytes": 301704,
+      "lod1Bytes": 240064,
+      "lod0Sha256": "6a1b3acb30d174634a3ccdd079fa90af5ccfa342fc83f05f9dc47f51d90fccb4",
+      "lod1Sha256": "26c219faf6af6eee7008b501b299f190c6147ba4ce02a6d592746d7bc62ee57a",
+      "drawCalls": 3,
+      "materialCount": 3,
+      "materials": [
+        "MAT_Viaduct_PearlMarble",
+        "MAT_Viaduct_PureGold",
+        "MAT_Viaduct_LanternGlow"
+      ],
+      "maxTextureDim": 1024,
+      "textures": [
+        "viaduct_pearl_albedo",
+        "viaduct_pearl_normal",
+        "viaduct_pearl_orm",
+        "viaduct_gold_albedo",
+        "viaduct_gold_normal",
+        "viaduct_gold_orm"
+      ]
+    },
+    {
+      "chunkKey": "gate_family_detail",
+      "core": true,
+      "center": [
+        0,
+        27.54,
+        -251.48
+      ],
+      "radius": 358.3,
+      "lod0": "assets/chunks/gate_family_detail_proc_lod0.glb",
+      "lod1": "assets/chunks/gate_family_detail_proc_lod1.glb",
+      "lod0Tris": 10792,
+      "lod1Tris": 5752,
+      "lod0Bytes": 1832860,
+      "lod1Bytes": 1791416,
+      "lod0Sha256": "23695e1006e48019c206cb483d667c77fff07fccb47068f7ae7681af663eb1d3",
+      "lod1Sha256": "a0499a81aaa92eab9afc47ceae9da51631ad17f0dba8f8dd193c54add6c79e51",
+      "drawCalls": 2,
+      "materialCount": 2,
+      "materials": [
+        "MAT_W3C_PearlAshlar",
+        "MAT_GateFamily_RoyalGoldEmerald"
+      ],
+      "embeddedTextureBytes": 1736150,
+      "maxTextureDim": 1024,
+      "textures": [
+        "pearl_ashlar_normal",
+        "pearl_ashlar_albedo",
+        "pearl_ashlar_orm",
+        "gate_royal_normal",
+        "gate_royal_albedo",
+        "gate_royal_orm"
+      ]
+    },
+    {
+      "chunkKey": "sanctuary_throne_court",
+      "core": false,
+      "center": [
+        0,
+        26,
+        -372
+      ],
+      "radius": 92,
+      "lod0": "assets/chunks/sanctuary_throne_court_lod0.glb",
+      "lod1": "assets/chunks/sanctuary_throne_court_lod1.glb",
+      "lod0Tris": 48368,
+      "lod1Tris": 26884,
+      "lod0Bytes": 690204,
+      "lod1Bytes": 520868,
+      "lod0Sha256": "0e068610a4507de43ec88d905f952f67210bdd976480aa0c47a005d687da10d0",
+      "lod1Sha256": "d8a696ce9008e8d1b4f99c98c99825899104c6d7a616ddbe9e2cc686415422d0",
+      "drawCalls": 7,
+      "materialCount": 7,
+      "materials": [
+        "SAN_EMERALD",
+        "SAN_FLEX",
+        "SAN_GEM",
+        "SAN_GLOW",
+        "SAN_GOLD",
+        "SAN_MARBLE",
+        "SAN_PEARL"
+      ],
+      "maxTextureDim": 512
+    }
+  ]
+}
