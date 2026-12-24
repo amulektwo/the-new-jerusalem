@@ -735,6 +735,18 @@ export function installStage13LightingArchitecture(options = {}) {
 
   // (window.__STAGE13_LIGHTING is attached right after `api` is constructed below)
 
+  function restoreBaselineHost() {
+    const modeNow = stage9Theme?.getThemeMode?.() || (stage12Celestial?.getAudit?.()?.mode === 'night' ? 'dark' : 'light');
+    const skyMode = (modeNow === 'dark' || modeNow === 'night') ? 'night' : 'day';
+    if (typeof options.restoreBaselineCallback === 'function') {
+      try { options.restoreBaselineCallback(skyMode); return; } catch {}
+    }
+    if (stage10SkyHorizon && typeof stage10SkyHorizon.setMode === 'function') {
+      try { stage10SkyHorizon.setMode(skyMode); return; } catch {}
+    }
+    renderer.toneMappingExposure = savedExposure;
+  }
+
   function applyVisibilityReclaims() {
     for (const s of hiddenSprites) s.obj.visible = false;
     for (const s of hiddenAuxLights) s.light.visible = false;
@@ -759,7 +771,7 @@ export function installStage13LightingArchitecture(options = {}) {
       if (savedBloom && bloomPass) {
         bloomPass.strength = savedBloom.strength; bloomPass.threshold = savedBloom.threshold; bloomPass.radius = savedBloom.radius;
       }
-      renderer.toneMappingExposure = savedExposure;
+      restoreBaselineHost();
     } else {
       applyVisibilityReclaims();
       lastScanMs = -1000;
@@ -862,7 +874,7 @@ export function installStage13LightingArchitecture(options = {}) {
     if (bloomPass && savedBloom) {
       bloomPass.strength = savedBloom.strength; bloomPass.threshold = savedBloom.threshold; bloomPass.radius = savedBloom.radius;
     }
-    if (renderer) renderer.toneMappingExposure = savedExposure;
+    restoreBaselineHost();
     if (savedEnvIntensity !== null && typeof scene.environmentIntensity === 'number') scene.environmentIntensity = savedEnvIntensity;
   }
 

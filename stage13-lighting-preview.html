@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stage 13A — AAA Lighting, Architectural Contrast &amp; Green-Spire Purge</title>
+<style>
+  :root { color-scheme: dark; --ink: #f5efe2; --gold: #e4c06a; --panel: rgba(14, 20, 34, 0.78); --edge: rgba(228, 192, 106, 0.34); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #0a1020; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .pill {
+    position: fixed; left: 16px; top: 16px; z-index: 10; max-width: 470px;
+    padding: 12px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--edge);
+    backdrop-filter: blur(12px); font-size: 12px; line-height: 1.55; font-variant-numeric: tabular-nums;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28); pointer-events: none;
+  }
+  .pill b { color: #f4d58a; font-weight: 600; }
+  .bar {
+    position: fixed; right: 16px; top: 16px; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 640px;
+  }
+  button {
+    appearance: none; border: 1px solid var(--edge); background: var(--panel); color: var(--ink);
+    border-radius: 12px; padding: 10px 13px; font-size: 13px; cursor: pointer; backdrop-filter: blur(12px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  button:hover { border-color: #f4d58a; background: rgba(24, 34, 56, 0.88); }
+  button.active { border-color: #f4d58a; background: rgba(66, 52, 24, 0.86); color: #ffe7a8; }
+  .caption { position: fixed; left: 18px; bottom: 16px; z-index: 10; font-family: Georgia, "Palatino Linotype", serif; font-size: 14px; color: rgba(245,239,226,0.86); text-shadow: 0 2px 12px rgba(0,0,0,0.55); pointer-events: none; }
+  .caption span { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; color: rgba(245,239,226,0.68); margin-top: 3px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="pill" id="telemetry">Stage 13A preview booting…</div>
+<div class="bar">
+  <button id="btnStage13" class="active" type="button">Stage 13A: ON</button>
+  <button id="btnTheme" type="button">☀ Light</button>
+  <button id="btnShower" type="button">Meteor Shower</button>
+  <button class="preset" data-preset="avenue" type="button">Avenue</button>
+  <button class="preset" data-preset="domes" type="button">Domes &amp; Glass</button>
+  <button class="preset" data-preset="trunk" type="button">Tree Trunk</button>
+  <button class="preset" data-preset="halo" type="button">Halo Sky</button>
+</div>
+<div class="caption">Stage 13A — AAA Game Lighting &amp; Mint/Teal Architectural Purge<span>Single Day/Night switch · Stage 12 Emerald Throne Halo &amp; Comets untouched · Net draw delta ≤ 0 · 66-book Christian Bible only</span></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { installStage13LightingArchitecture } from './src/stage13-lighting-architecture.js';
+import { createCelestialPhenomena } from './src/stage12-celestial-phenomena.97453601.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.shadowMap.enabled = false;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+// Offline PMREM environment for metallic gold reflections (generated once at boot, zero scene draw cost)
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.40;
+  pmrem.dispose();
+}
+scene.fog = new THREE.FogExp2(0xe8decb, 0.0012);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.3, 5000);
+camera.position.set(0, 24, 88);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.target.set(0, 22, -20);
+orbit.enableDamping = true;
+orbit.dampingFactor = 0.08;
+orbit.maxDistance = 600;
+
+// ---- Procedural textures ----
+function makeMarbleTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f8f3ea'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 28; i++) {
+    g.strokeStyle = `rgba(178,164,138,${0.10 + (i % 5) * 0.03})`;
+    g.lineWidth = 1 + (i % 3);
+    g.beginPath();
+    let x = (i * 71) % 512, y = 0;
+    g.moveTo(x, y);
+    while (y < 512) { y += 32; x += Math.sin(y * 0.04 + i) * 14; g.lineTo(x, y); }
+    g.stroke();
+  }
+  for (let x = 0; x <= 512; x += 128) { g.fillStyle = 'rgba(170,155,128,0.34)'; g.fillRect(x - 1, 0, 2, 512); }
+  for (let y = 0; y <= 512; y += 128) { g.fillStyle = 'rgba(170,155,128,0.34)'; g.fillRect(0, y - 1, 512, 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeWindowFacadeTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#EDE4D2'; g.fillRect(0, 0, 512, 512);
+  for (let row = 0; row < 2; row++) {
+    for (let col = 0; col < 4; col++) {
+      const x = col * 128 + 30, y = row * 256 + 44, w = 68, h = 164;
+      g.fillStyle = '#D8B666'; g.fillRect(x - 8, y - 8, w + 16, h + 16);
+      const gr = g.createLinearGradient(x, y, x, y + h);
+      gr.addColorStop(0, '#62D4BA'); gr.addColorStop(0.45, '#319684'); gr.addColorStop(1, '#1E6158');
+      g.fillStyle = gr; g.fillRect(x, y, w, h);
+      g.strokeStyle = '#DFBE70'; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.stroke();
+      g.fillStyle = '#EDE4D2'; g.fillRect(x - 22, y + h + 10, w + 44, 14);
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeCanopyTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d'); g.fillStyle = '#d9a83f'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) {
+    const x = (i * 73) % 256, y = (i * 151) % 256;
+    g.fillStyle = i % 3 === 0 ? 'rgba(255,230,150,0.55)' : 'rgba(145,95,25,0.28)';
+    g.beginPath(); g.arc(x, y, 2 + (i % 4), 0, Math.PI * 2); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeGlowTexture() {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,246,220,0.9)'); gr.addColorStop(0.4, 'rgba(255,220,150,0.42)'); gr.addColorStop(1, 'rgba(255,210,120,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+// ---- Sky dome (ShaderMaterial — untouched by Stage 13A) ----
+const skyUniforms = { uNight: { value: 0 } };
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  uniforms: skyUniforms,
+  vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform float uNight; varying vec3 vDir; void main(){
+    float h = clamp(vDir.y * 0.5 + 0.5, 0.0, 1.0);
+    vec3 day = mix(vec3(0.95,0.90,0.80), vec3(0.40,0.66,0.88), smoothstep(0.45,0.95,h));
+    vec3 nite = mix(vec3(0.10,0.18,0.34), vec3(0.04,0.07,0.20), smoothstep(0.45,0.95,h));
+    vec3 col = mix(day, nite, uNight);
+    float band = exp(-pow((vDir.y - 0.32 - 0.05*sin(vDir.x*8.0)) * 18.0, 2.0)) * 0.20 * uNight;
+    col += vec3(0.12,0.62,0.48) * band;
+    gl_FragColor = vec4(col,1.0);
+  }`,
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(2200, 32, 16), skyMat));
+
+// ---- Sea of Glass plane (ShaderMaterial — protected water) ----
+const seaUniforms = { uTime: { value: 0 }, uNight: { value: 0 } };
+const seaMat = new THREE.ShaderMaterial({
+  uniforms: seaUniforms,
+  vertexShader: `varying vec2 vXZ; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vXZ = wp.xz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+  fragmentShader: `uniform float uTime; uniform float uNight; varying vec2 vXZ; void main(){
+    float w = sin(vXZ.x*0.15 + uTime*0.6) * cos(vXZ.y*0.12 - uTime*0.5) * 0.5 + 0.5;
+    vec3 day = mix(vec3(0.30,0.72,0.86), vec3(0.50,0.86,0.92), w);
+    vec3 nite = mix(vec3(0.04,0.20,0.38), vec3(0.10,0.36,0.54), w);
+    gl_FragColor = vec4(mix(day, nite, uNight),1.0);
+  }`,
+});
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), seaMat);
+sea.rotation.x = -Math.PI / 2; sea.position.y = -18;
+scene.add(sea);
+
+// ---- Stage 10-like lights (legacy over-bright setup for baseline A/B) ----
+const sun = new THREE.DirectionalLight(0xfff7e6, 1.50); sun.position.set(220, 155, 115); scene.add(sun);
+const rim = new THREE.DirectionalLight(0xdcecff, 0.34); rim.position.set(-180, 95, -160); scene.add(rim);
+const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8492, 0.82); scene.add(hemi);
+
+// ---- Materials mirroring live root causes ----
+const marbleTex = makeMarbleTexture();
+const facadeTex = makeWindowFacadeTexture();
+const canopyTex = makeCanopyTexture();
+
+const mFloor = new THREE.MeshStandardMaterial({ name: 'MAT_IvoryMarble_Unified', color: 0xfaf6ee, map: marbleTex, roughness: 0.44, metalness: 0.04, emissive: 0x000000, emissiveIntensity: 1.0 });
+const mAshlar = new THREE.MeshStandardMaterial({ name: 'MAT_AshlarTerrace_Unified', color: 0xf4eee2, map: marbleTex, roughness: 0.56, metalness: 0.03, emissive: 0xede5d6, emissiveIntensity: 0.30 });
+const mGold = new THREE.MeshStandardMaterial({ name: 'MAT_RoyalGold_Unified', color: 0x94791e, roughness: 0.52, metalness: 0.14, emissive: 0x6e5918, emissiveIntensity: 0.56 });
+const mGlass = new THREE.MeshStandardMaterial({ name: 'MAT_CathedralEmerald_Glass', color: 0xffffff, roughness: 0.32, metalness: 0.14, emissive: 0x8a5f14, emissiveIntensity: 0.22 });
+const mFacade = new THREE.MeshStandardMaterial({ name: 'MAT_OuterCities_PearlWalls', color: 0xffffff, map: facadeTex, roughness: 0.44, metalness: 0.06, emissive: 0x16241f, emissiveIntensity: 0.14 });
+const mLantern = new THREE.MeshStandardMaterial({ name: 'MAT_LanternGlow', color: 0xfff8df, emissive: 0xffecad, emissiveIntensity: 6.5, roughness: 0.3 });
+const mGems = new THREE.MeshStandardMaterial({ name: 'MAT_Gems_VertexColored', color: 0xffffff, vertexColors: true, roughness: 0.22, metalness: 0.08, emissive: 0x1c1812, emissiveIntensity: 0.16 });
+
+const addBox = (w, h, d, x, y, z, mat, name = 'Box') => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.name = name; scene.add(m); return m; };
+
+// Plaza platform & steps
+addBox(240, 4, 260, 0, -4, -30, mFloor, 'Marble_Plaza_Floor');
+for (let i = 0; i < 5; i++) addBox(64 - i * 3, 0.7, 5, 0, -1.6 + i * 0.7, 26 - i * 5, mAshlar, `Marble_Step_${i}`);
+
+// Colonnades + entablature (InstancedMesh — keeps preview baseline itself low in draws)
+const colGeo = new THREE.CylinderGeometry(1.7, 2.0, 20, 24);
+const colInst = new THREE.InstancedMesh(colGeo, mFloor, 18); colInst.name = 'Colonnade_Columns_Inst';
+const capInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mAshlar, 18); capInst.name = 'Column_Capitals_Inst';
+const plinthInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mAshlar, 18); plinthInst.name = 'Column_Plinths_Inst';
+const bandInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mGold, 18); bandInst.name = 'Gold_Cornice_Bands_Inst';
+const dummy = new THREE.Object3D();
+let ci = 0;
+for (const side of [-1, 1]) {
+  for (let i = 0; i < 9; i++) {
+    const x = side * 34, z = 42 - i * 13;
+    dummy.position.set(x, 10, z); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); colInst.setMatrixAt(ci, dummy.matrix);
+    dummy.position.set(x, 20.6, z); dummy.scale.set(5.2, 1.2, 5.2); dummy.updateMatrix(); capInst.setMatrixAt(ci, dummy.matrix);
+    dummy.position.set(x, 0.5, z); dummy.scale.set(4.8, 1.0, 4.8); dummy.updateMatrix(); plinthInst.setMatrixAt(ci, dummy.matrix);
+    dummy.position.set(x, 22.0, z); dummy.scale.set(6.2, 0.8, 6.2); dummy.updateMatrix(); bandInst.setMatrixAt(ci, dummy.matrix);
+    ci++;
+  }
+  addBox(7, 2.6, 120, side * 34, 24.2, -10, mAshlar, 'Entablature_Beam');
+}
+scene.add(colInst, capInst, plinthInst, bandInst);
+
+// Domed pavilions with mint glass drums & mint dome tint
+for (const [x, z] of [[-52, 6], [54, 4], [0, -108]]) {
+  const drumMat = mGlass.clone(); drumMat.name = 'MAT_CathedralEmerald_Glass'; drumMat.vertexColors = true;
+  const dgeo = new THREE.CylinderGeometry(11, 11, 14, 32);
+  const dc = new Float32Array(dgeo.attributes.position.count * 3);
+  for (let i = 0; i < dgeo.attributes.position.count; i++) { dc[i * 3] = 0.54; dc[i * 3 + 1] = 0.89; dc[i * 3 + 2] = 0.87; }
+  dgeo.setAttribute('color', new THREE.BufferAttribute(dc, 3));
+  const drum = new THREE.Mesh(dgeo, drumMat); drum.position.set(x, 7, z); drum.name = 'Glass_Drum_Mint'; scene.add(drum);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(11.4, 0.7, 10, 32), mGold); ring.rotation.x = Math.PI / 2; ring.position.set(x, 14.2, z); scene.add(ring);
+  const domeMat = mGlass.clone(); domeMat.name = 'MAT_CathedralEmerald_Glass'; domeMat.vertexColors = false; domeMat.color.setHex(0x39ab98); domeMat.emissive.setHex(0x1c6158); domeMat.emissiveIntensity = 0.35;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(11, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), domeMat); dome.position.set(x, 14.5, z); dome.scale.y = 0.85; dome.name = 'Dome_Mint_Tint'; scene.add(dome);
+  const fin = new THREE.Mesh(new THREE.ConeGeometry(1.6, 9, 8), mGold); fin.position.set(x, 27, z); scene.add(fin);
+}
+
+// Outer-city window wall with baked mint lancets
+const wall = addBox(56, 24, 3, 0, 12, -24, mFacade, 'OuterCities_PearlWalls_Wall');
+addBox(58, 1.4, 4.2, 0, 24.7, -24, mGold, 'Wall_Cornice_Gold');
+
+// Balustrade gem blocks (1 InstancedMesh with instanceColor — mint instance tints also purged)
+const gemPalette = [[0.12, 0.50, 0.32], [0.22, 0.35, 0.85], [0.85, 0.62, 0.20], [0.14, 0.58, 0.54], [0.55, 0.22, 0.75]];
+const gemGeo = new THREE.OctahedronGeometry(1.2, 0);
+const gemMat = new THREE.MeshStandardMaterial({ name: 'MAT_Gems_VertexColored', color: 0xffffff, roughness: 0.22, metalness: 0.12, emissive: 0x1c1812, emissiveIntensity: 0.14 });
+const gemInst = new THREE.InstancedMesh(gemGeo, gemMat, 18); gemInst.name = 'Balustrade_Gem_Inlays';
+for (let i = 0; i < 18; i++) {
+  dummy.position.set(-18 + (i % 9) * 4.5, 3.2, i < 9 ? 22 : 6); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+  gemInst.setMatrixAt(i, dummy.matrix);
+  const c = gemPalette[i % gemPalette.length]; gemInst.setColorAt(i, new THREE.Color(c[0], c[1], c[2]));
+}
+scene.add(gemInst);
+
+// Lantern globes + posts (InstancedMesh — clamps 6.5 emissive glare)
+const postInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.28, 6.5, 8), mGold, 4);
+const lanternInst = new THREE.InstancedMesh(new THREE.SphereGeometry(1.5, 16, 12), mLantern, 4);
+let li = 0;
+for (const x of [-24, 24]) {
+  for (const z of [30, -10]) {
+    dummy.position.set(x, 3.0, z); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); postInst.setMatrixAt(li, dummy.matrix);
+    dummy.position.set(x, 6.5, z); dummy.updateMatrix(); lanternInst.setMatrixAt(li, dummy.matrix);
+    li++;
+  }
+}
+scene.add(postInst, lanternInst);
+
+// Twisted fluted Tree trunk proxy + golden canopy + MorningBeauty haze sprites
+const trunkGeo = new THREE.CylinderGeometry(4.8, 8.5, 54, 48, 36, false);
+const tpos = trunkGeo.attributes.position;
+const tcol = new Float32Array(tpos.count * 3);
+for (let i = 0; i < tpos.count; i++) {
+  const y = tpos.getY(i), x = tpos.getX(i), z = tpos.getZ(i);
+  const ang = Math.atan2(z, x); const rad = Math.hypot(x, z);
+  const twist = ang + y * 0.045; const flute = 1.0 + 0.11 * Math.sin(twist * 9.0) + 0.05 * Math.sin(twist * 17.0);
+  const nr = rad * flute; tpos.setX(i, Math.cos(twist - y * 0.045) * nr); tpos.setZ(i, Math.sin(twist - y * 0.045) * nr);
+  const vein = 0.5 + 0.5 * Math.sin(twist * 11.0 + y * 0.1);
+  const col = new THREE.Color().lerpColors(new THREE.Color(0xf7f1e2), new THREE.Color(0xd9b45c), vein * 0.35);
+  tcol[i * 3] = col.r; tcol[i * 3 + 1] = col.g; tcol[i * 3 + 2] = col.b;
+}
+trunkGeo.setAttribute('color', new THREE.BufferAttribute(tcol, 3));
+trunkGeo.computeVertexNormals();
+const mTrunk = new THREE.MeshStandardMaterial({ name: 'MAT_S7_SculptedArchitecture_Merged', color: 0xffffff, vertexColors: true, roughness: 0.6, metalness: 0.03, emissive: 0xfff3d4, emissiveIntensity: 0.06 });
+const trunk = new THREE.Mesh(trunkGeo, mTrunk); trunk.position.set(0, 25, -82); trunk.name = 'Stage7_TreeHero_SculptedArchitecture'; scene.add(trunk);
+
+const mCanopy = new THREE.MeshStandardMaterial({ name: 'MAT_S7_GoldenCanopy', color: 0x94791e, map: canopyTex, emissive: 0xfff6d4, emissiveMap: canopyTex, emissiveIntensity: 1.85, roughness: 0.5 });
+const canopy = new THREE.Mesh(new THREE.SphereGeometry(34, 36, 22), mCanopy); canopy.position.set(0, 72, -84); canopy.scale.set(1.25, 0.52, 1.1); canopy.name = 'Section_40_GoldenCanopy'; scene.add(canopy);
+
+const mbCenter = [0, 72, -84], mbSpread = 22;
+window.__MORNING_BEAUTY__ = { ready: true, center: mbCenter, spread: mbSpread, drawsAdded: 2 };
+const glowTex = makeGlowTexture();
+for (const mult of [3.4, 1.7]) {
+  const sm = new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0.34, depthWrite: false, blending: THREE.AdditiveBlending });
+  const sp = new THREE.Sprite(sm); sp.position.set(mbCenter[0], mbCenter[1], mbCenter[2]); sp.scale.set(mbSpread * mult, mbSpread * mult, 1); scene.add(sp);
+}
+
+// ---- Real Stage 12 VFX module (sky halo & comets — preserved) ----
+const stage12 = createCelestialPhenomena(THREE, scene, { skyRadius: 1850, cometCount: 24, showerCount: 72, mode: 'day', position: [0, 0, -120] });
+window.__STAGE12_CELESTIAL = stage12;
+
+// ---- Simulated Stage 9 + Stage 10 host loop (so Stage 13A hooks exactly like live) ----
+let mode = 'day';
+const glassMats = new Set([mGlass]);
+const trackedSim = new Set();
+scene.traverse(o => {
+  if (!o.isMesh) return;
+  const mm = Array.isArray(o.material) ? o.material : [o.material];
+  for (const m of mm) if (m) { if (m.name === 'MAT_CathedralEmerald_Glass') glassMats.add(m); trackedSim.add(m); }
+});
+
+function applyLegacyStage10Mode(skyMode) {
+  const isDark = skyMode === 'night' || skyMode === 'dark';
+  renderer.toneMappingExposure = isDark ? 0.92 : 1.02;
+  sun.color.setHex(isDark ? 0xdbe8ff : 0xfff7e6); sun.intensity = isDark ? 0.92 : 1.50;
+  rim.color.setHex(isDark ? 0x9ec8ff : 0xdcecff); rim.intensity = isDark ? 0.48 : 0.34;
+  hemi.color.setHex(isDark ? 0x9fc0ff : 0xfffaf0); hemi.groundColor.setHex(isDark ? 0x445070 : 0x8a8492); hemi.intensity = isDark ? 0.62 : 0.82;
+  scene.fog.color.setHex(isDark ? 0x182848 : 0xe6dcc8);
+}
+const stage10SimObj = {
+  setMode: (m) => applyLegacyStage10Mode(m),
+  getActiveRealm: () => mode === 'dark' ? 'night' : 'pearl',
+};
+function setTheme(next) {
+  mode = next === 'dark' || next === 'night' ? 'dark' : 'light';
+  const isDark = mode === 'dark';
+  document.documentElement.dataset.theme = mode;
+  const b = document.getElementById('btnTheme');
+  b.textContent = isDark ? '☾ Dark' : '☀ Light';
+  applyLegacyStage10Mode(mode);
+  stage12.setMode(isDark ? 'night' : 'day');
+  return mode;
+}
+
+// Simulated Stage 9 architectural glow (turns glass mint 0x56d4bc at night!) — runs BEFORE render hook
+function applySimStage9Glow(nightMix) {
+  for (const m of glassMats) {
+    if (!m.emissive) continue;
+    m.emissive.setHex(0x56d4bc);
+    m.emissiveIntensity = 0.08 + (0.60 - 0.08) * nightMix;
+  }
+}
+
+const stage9Sim = { getThemeMode: () => mode, getMode: () => mode };
+
+let stage13 = null;
+function install13() {
+  stage13 = installStage13LightingArchitecture({
+    scene, camera, renderer, quality: {}, reducedMotion: false,
+    stage9Theme: stage9Sim, stage10SkyHorizon: stage10SimObj, stage12Celestial: stage12,
+  });
+  window.__STAGE13_LIGHTING = stage13;
+  const b = document.getElementById('btnStage13');
+  b.textContent = 'Stage 13A: ON'; b.classList.add('active');
+}
+install13();
+
+const PRESETS = {
+  avenue: { pos: [0, 24, 88], tgt: [0, 22, -20] },
+  domes: { pos: [0, 46, 70], tgt: [-28, 16, -18] },
+  trunk: { pos: [52, 44, -30], tgt: [0, 34, -82] },
+  halo: { pos: [0, 18, 70], tgt: [0, 78, -120] },
+};
+
+function setPreset(name) {
+  const p = PRESETS[name] || PRESETS.avenue;
+  camera.position.set(...p.pos); orbit.target.set(...p.tgt); orbit.update();
+}
+
+document.getElementById('btnTheme').addEventListener('click', (e) => { e.currentTarget.blur(); setTheme(mode === 'dark' ? 'light' : 'dark'); });
+document.getElementById('btnShower').addEventListener('click', (e) => { e.currentTarget.blur(); stage12.triggerShower(); });
+document.getElementById('btnStage13').addEventListener('click', (e) => {
+  e.currentTarget.blur();
+  if (stage13) { stage13.dispose(); stage13 = null; window.__STAGE13_LIGHTING = null; const b = document.getElementById('btnStage13'); b.textContent = 'Stage 13A: OFF (Baseline)'; b.classList.remove('active'); }
+  else { install13(); }
+});
+document.querySelectorAll('.preset').forEach((el) => el.addEventListener('click', (ev) => { ev.currentTarget.blur(); setPreset(el.dataset.preset); }));
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let last = performance.now();
+let simNightMix = 0;
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - last) * 0.001); last = now;
+  orbit.update();
+  skyUniforms.uNight.value = stage12.getAudit().modeMix;
+  seaUniforms.uNight.value = stage12.getAudit().modeMix;
+  seaUniforms.uTime.value = now * 0.001;
+  simNightMix = stage12.getAudit().modeMix;
+  applySimStage9Glow(simNightMix);
+  stage12.update(dt, now * 0.001);
+  // Main render (module's render hook runs after simulated Stage 9 glow, right before GL draw)
+  renderer.render(scene, camera);
+
+  const a13 = stage13 ? stage13.getAudit() : null;
+  const exp = renderer.toneMappingExposure.toFixed(3);
+  const draws = renderer.info.render.calls;
+  document.getElementById('telemetry').innerHTML =
+    `<b>Stage 13A ${stage13 ? 'ACTIVE' : 'BASELINE'}</b> · Mode: ${mode} · Exposure: <b>${exp}</b> · Draws: <b>${draws}</b> (net Δ ${a13 ? a13.netDrawsDelta : 0})<br>` +
+    (a13 ? `Tracked mats: ${a13.trackedMaterials} · Patched: ${a13.materialsPatchedShaders} · Mint base mats: ${a13.mintBaseMaterialsRemaining} · Halo unmodified: ${a13.stage12HaloUnmodified}` : 'Baseline legacy lights, exposure &amp; Stage 9 mint glass — click Stage 13A to enable');
+}
+requestAnimationFrame(animate);
+
+window.__PREVIEW_QA = {
+  setTheme: (m) => { setTheme(m); return mode; },
+  setStage13: (on) => {
+    if (on && !stage13) install13();
+    else if (!on && stage13) { stage13.dispose(); stage13 = null; window.__STAGE13_LIGHTING = null; }
+    const b = document.getElementById('btnStage13');
+    b.textContent = stage13 ? 'Stage 13A: ON' : 'Stage 13A: OFF (Baseline)';
+    b.classList.toggle('active', Boolean(stage13));
+    return Boolean(stage13);
+  },
+  setPreset,
+  triggerShower: () => stage12.triggerShower(),
+  getState: () => ({
+    mode, stage13Enabled: Boolean(stage13), exposure: renderer.toneMappingExposure, draws: renderer.info.render.calls,
+    audit13: stage13 ? stage13.getAudit() : null, audit12: stage12.getAudit(),
+  }),
+};
+</script>
+</body>
+</html>
