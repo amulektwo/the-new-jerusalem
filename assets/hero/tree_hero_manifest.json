@@ -1,0 +1,48 @@
+{
+  "assetId": "nj2_tree_of_life_hero",
+  "title": "Tree of Life and Crystal Springhead",
+  "scriptureAnchor": "Revelation 22:1-2",
+  "worldOriginThreeJS": [
+    0.0,
+    25.85,
+    -441.5
+  ],
+  "reimportVerifiedTris": 32808,
+  "reimportSectionNodes": [
+    "Section_10_SpringheadBasin",
+    "Section_20_FlutedTrunkRoots",
+    "Section_30_SculptedBoughs",
+    "Section_40_GoldenCanopy"
+  ],
+  "variants": {
+    "heavy": {
+      "tag": "heavy",
+      "filename": "tree_hero_heavy.glb",
+      "bytes": 601844,
+      "sha256": "d279a1ef88c16509297db31aaed5e64b2a8f5ba96526d95449d49f2c6dbb99d4",
+      "tris": 32808,
+      "draws": 4,
+      "sections": [
+        "Section_10_SpringheadBasin",
+        "Section_20_FlutedTrunkRoots",
+        "Section_30_SculptedBoughs",
+        "Section_40_GoldenCanopy"
+      ],
+      "meshopt": true
+    },
+    "light": {
+      "tag": "light",
+      "filename": "tree_hero_light.glb",
+      "bytes": 487440,
+      "sha256": "0c6b8a971702e2e57d56f424d2465e8baba342bf1cb63bea547efb6c6fb37744",
+      "tris": 22446,
+      "draws": 3,
+      "sections": [
+        "Section_10_SpringheadBasin",
+        "Section_20_30_TrunkBoughs",
+        "Section_40_GoldenCanopy"
+      ],
+      "meshopt": true
+    }
+  }
+}
