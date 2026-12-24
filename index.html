@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var _m=localStorage.getItem('nj2_theme_mode');document.documentElement.dataset.theme=(_m==='dark'?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}</script>
-  <link rel="stylesheet" href="styles/city.7c48f03d.css" />
+  <link rel="stylesheet" href="styles/city.31213f65.css" />
   <link rel="preload" as="image" href="assets/homepage/slide1.webp" media="(min-width:641px)" />
   <link rel="preload" as="image" href="assets/homepage/slide1-mobile.webp" media="(max-width:640px)" />
   <link rel="stylesheet" href="assets/homepage/entrance.css" />
@@ -179,9 +179,9 @@
         <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">☀</span><span class="menu-theme-text">Daylight Mode (Light)</span></span>
         <span class="menu-row-kbd">Light</span>
       </button>
-      <button id="soundBtn" class="menu-row-btn" role="menuitem" title="Atmosphere Sound" aria-label="Toggle Atmosphere Sound" aria-pressed="false">
-        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">♪</span>Atmosphere Sound</span>
-        <span class="menu-row-kbd">♪</span>
+      <button id="soundBtn" class="menu-row-btn active" role="menuitem" title="Sanctuary Sound" aria-label="Toggle Sanctuary Sound" aria-pressed="true">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">♪</span><span class="menu-sound-text">Sanctuary Sound: On</span></span>
+        <span class="menu-row-kbd">On</span>
       </button>
       <button id="postcardBtn" class="menu-row-btn" role="menuitem" title="Capture Postcard (P)" aria-label="Capture Postcard">
         <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">📷</span>Capture Postcard</span>
@@ -227,16 +227,18 @@
     <!-- Bottom-Left Mini Status & Fruit Hint -->
     <div id="fruitHoverTip" class="fruit-tip hidden" aria-live="polite"></div>
 
-    <!-- Mobile Touch Joystick & Flight Controls -->
-    <div id="ctlTouch" class="touch-ctl hidden" aria-label="Walk Joystick">
-      <div id="stick" class="touch-stick"><div id="knob" class="touch-knob"></div></div>
-    </div>
+    <!-- Mobile Touch Flight Elevation Controls -->
     <div id="flyTouchCtl" class="fly-touch-ctl hidden" aria-label="Flight Elevation Controls">
       <button id="flyUpBtn" class="touch-action-btn" aria-label="Ascend">▲</button>
       <div id="flyAltReadout" class="alt-readout">24m</div>
       <button id="flyDownBtn" class="touch-action-btn" aria-label="Descend">▼</button>
     </div>
   </header>
+
+  <!-- Movement Joystick (parked outside #hud so it remains visible & active in Hide-All-UI Pure Vista mode) -->
+  <div id="ctlTouch" class="touch-ctl hidden" aria-label="Walk Joystick">
+    <div id="stick" class="touch-stick"><div id="knob" class="touch-knob"></div></div>
+  </div>
 
   <!-- Whisper-subtle Show UI restore trigger (visible ONLY in Hide-All-UI Pure Vista mode) -->
   <button id="showUiPill" class="show-ui-pill hidden" type="button" aria-label="Show UI (H)" title="Show UI (H)">
@@ -422,6 +424,6 @@
   </aside>
 
   <script src="assets/homepage/entrance.js?v=ae5028ea" defer></script>
-  <script type="module" src="src/main.136e0a81.js"></script>
+  <script type="module" src="src/main.4bccb7a5.js"></script>
 </body>
 </html>
