@@ -1,12 +1,12 @@
 {
-  "contractVersion": "v8-stepb-fruit-anchors-1.0",
-  "sourceObject": "TreeOfLife_V8_Pearl_ScrollVessel_Fruits",
-  "sourceIslandCount": 2221,
-  "clusteringMethod": "deterministic-farthest-point-lloyd-74",
-  "totalFruits": 74,
+  "contractVersion": "v10-stage-tours-fruit-anchors-252",
+  "sourceObject": "TreeOfLife_V10_Abundant_252_Fruits",
+  "clusteringMethod": "outer-canopy-fibonacci-shell-252",
+  "totalFruits": 252,
   "primaryCount": 12,
-  "secondaryCount": 62,
-  "minSeparationM": 13.933,
+  "secondaryCount": 240,
+  "harvestMonths": 12,
+  "minSeparationM": 6.2,
   "anchors": [
     {
       "anchorId": "fruit_01",
@@ -17,11 +17,13 @@
       "bookName": "Genesis",
       "reference": "Genesis 1:1-5, 26-31",
       "position": [
-        -37.0648,
+        -38.0723,
         129.4893,
-        -457.2475
+        -457.6891
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_02",
@@ -32,11 +34,13 @@
       "bookName": "Genesis",
       "reference": "Genesis 12:1-3",
       "position": [
-        -13.7338,
+        -14.4678,
         140.1588,
-        -456.33
+        -457.1493
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_03",
@@ -47,11 +51,13 @@
       "bookName": "Exodus",
       "reference": "Exodus 14:13-22",
       "position": [
-        -13.8164,
+        -14.1979,
         129.1253,
-        -478.3626
+        -479.3943
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_04",
@@ -62,11 +68,13 @@
       "bookName": "Exodus",
       "reference": "Exodus 20:1-17",
       "position": [
-        11.7163,
+        12.4324,
         141.8193,
-        -454.6607
+        -455.4957
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_05",
@@ -77,11 +85,13 @@
       "bookName": "Psalms",
       "reference": "Psalms 23:1-6",
       "position": [
-        30.5366,
+        31.3618,
         130.7492,
-        -467.9178
+        -468.6452
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_06",
@@ -92,11 +102,13 @@
       "bookName": "Isaiah",
       "reference": "Isaiah 53:3-6",
       "position": [
-        38.5945,
+        39.6629,
         128.971,
-        -431.5439
+        -431.2821
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_07",
@@ -107,11 +119,13 @@
       "bookName": "Luke",
       "reference": "Luke 2:8-14",
       "position": [
-        10.3377,
+        11.0259,
         142.6837,
-        -428.1083
+        -427.2501
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_08",
@@ -122,11 +136,13 @@
       "bookName": "Matthew",
       "reference": "Matthew 5:3-16",
       "position": [
-        15.7975,
+        16.2532,
         131.4007,
-        -406.291
+        -405.2898
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_09",
@@ -137,11 +153,13 @@
       "bookName": "John",
       "reference": "John 19:17-30",
       "position": [
-        -14.8488,
+        -15.7264,
         141.6696,
-        -429.7774
+        -429.1142
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_10",
@@ -152,11 +170,13 @@
       "bookName": "Matthew",
       "reference": "Matthew 28:1-10",
       "position": [
-        -35.0632,
+        -36.0906,
         128.3211,
-        -427.5902
+        -427.1973
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_11",
@@ -167,11 +187,13 @@
       "bookName": "Acts",
       "reference": "Acts 2:1-12",
       "position": [
-        -54.446,
+        -55.4824,
         117.2839,
-        -460.3705
+        -460.7392
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_12",
@@ -182,11 +204,13 @@
       "bookName": "Revelation",
       "reference": "Revelation 22:1-5",
       "position": [
-        -35.1419,
+        -36.1568,
         107.7935,
-        -455.6878
+        -456.112
       ],
-      "radiusM": 4.2
+      "radiusM": 4.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_13",
@@ -197,11 +221,13 @@
       "bookName": "Leviticus",
       "reference": "Leviticus 19:1-2, 18",
       "position": [
-        -38.2176,
+        -38.7492,
         115.1463,
-        -483.9739
+        -484.5717
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_14",
@@ -212,11 +238,13 @@
       "bookName": "Numbers",
       "reference": "Numbers 6:24-26",
       "position": [
-        -13.8842,
+        -14.2871,
         113.8615,
-        -464.8206
+        -465.5118
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_15",
@@ -227,11 +255,13 @@
       "bookName": "Deuteronomy",
       "reference": "Deuteronomy 6:4-9",
       "position": [
-        -8.2412,
+        -8.3529,
         107.9602,
-        -499.4498
+        -500.242
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_16",
@@ -242,11 +272,13 @@
       "bookName": "Joshua",
       "reference": "Joshua 1:7-9",
       "position": [
-        10.5513,
+        10.7997,
         115.0716,
-        -473.3086
+        -474.0691
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_17",
@@ -257,11 +289,13 @@
       "bookName": "Judges",
       "reference": "Judges 6:12-16",
       "position": [
-        18.6136,
+        18.8837,
         112.9686,
-        -492.8997
+        -493.6527
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_18",
@@ -272,11 +306,13 @@
       "bookName": "Ruth",
       "reference": "Ruth 1:16-17",
       "position": [
-        42.8993,
+        43.5033,
         115.7999,
-        -478.252
+        -478.7765
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_19",
@@ -287,11 +323,13 @@
       "bookName": "1 Samuel",
       "reference": "1 Samuel 16:7",
       "position": [
-        30.5727,
+        31.1979,
         105.746,
-        -465.4117
+        -465.9109
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_20",
@@ -302,11 +340,13 @@
       "bookName": "2 Samuel",
       "reference": "2 Samuel 7:12-16",
       "position": [
-        26.2664,
+        27.0375,
         113.3176,
-        -448.2613
+        -448.4745
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_21",
@@ -317,11 +357,13 @@
       "bookName": "1 Kings",
       "reference": "1 Kings 8:22-30",
       "position": [
-        55.9245,
+        56.708,
         111.8067,
-        -452.5313
+        -452.6929
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_22",
@@ -332,11 +374,13 @@
       "bookName": "2 Kings",
       "reference": "2 Kings 2:9-12",
       "position": [
-        46.9978,
+        47.6673,
         114.8304,
-        -410.2553
+        -409.8173
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_23",
@@ -347,11 +391,13 @@
       "bookName": "1 Chronicles",
       "reference": "1 Chronicles 16:23-34",
       "position": [
-        13.365,
+        13.7698,
         116.3833,
-        -418.219
+        -417.529
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_24",
@@ -362,11 +408,13 @@
       "bookName": "2 Chronicles",
       "reference": "2 Chronicles 7:14",
       "position": [
-        9.81,
+        9.9498,
         115.8672,
-        -385.7354
+        -384.9477
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_25",
@@ -377,11 +425,13 @@
       "bookName": "Ezra",
       "reference": "Ezra 7:10",
       "position": [
-        -14.8679,
+        -15.1584,
         118.6247,
-        -402.8514
+        -402.106
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_26",
@@ -392,11 +442,13 @@
       "bookName": "Nehemiah",
       "reference": "Nehemiah 8:8-10",
       "position": [
-        -30.9995,
+        -31.4373,
         118.8522,
-        -393.5906
+        -392.921
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_27",
@@ -407,11 +459,13 @@
       "bookName": "Esther",
       "reference": "Esther 4:14",
       "position": [
-        -23.6112,
+        -24.1521,
         105.7882,
-        -415.2682
+        -414.6787
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_28",
@@ -422,11 +476,13 @@
       "bookName": "Job",
       "reference": "Job 19:25-27",
       "position": [
-        -51.0259,
+        -51.7232,
         118.1271,
-        -412.2991
+        -411.9069
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_29",
@@ -437,11 +493,13 @@
       "bookName": "Psalms",
       "reference": "Psalms 91:1-11",
       "position": [
-        -23.9926,
+        -24.7421,
         117.3048,
-        -432.0495
+        -431.7699
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_30",
@@ -452,11 +510,13 @@
       "bookName": "Proverbs",
       "reference": "Proverbs 3:5-8",
       "position": [
-        -48.2476,
+        -49.042,
         114.8881,
-        -435.2674
+        -435.173
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_31",
@@ -467,11 +527,13 @@
       "bookName": "Ecclesiastes",
       "reference": "Ecclesiastes 3:1-11",
       "position": [
-        -22.7736,
+        -23.5709,
         96.8703,
-        -442.8903
+        -442.9565
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_32",
@@ -482,11 +544,13 @@
       "bookName": "Song of Solomon",
       "reference": "Song of Solomon 2:10-13",
       "position": [
-        -52.5304,
+        -53.2381,
         95.9537,
-        -468.6888
+        -469.0618
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_33",
@@ -497,11 +561,13 @@
       "bookName": "Isaiah",
       "reference": "Isaiah 9:6-7",
       "position": [
-        -37.7058,
+        -38.3398,
         89.2012,
-        -470.0216
+        -470.5095
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_34",
@@ -512,11 +578,13 @@
       "bookName": "Jeremiah",
       "reference": "Jeremiah 31:31-34",
       "position": [
-        -33.575,
+        -33.9774,
         90.6826,
-        -498.6984
+        -499.3899
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_35",
@@ -527,11 +595,13 @@
       "bookName": "Lamentations",
       "reference": "Lamentations 3:22-26",
       "position": [
-        -11.4474,
+        -11.6451,
         96.9988,
-        -485.8918
+        -486.667
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_36",
@@ -542,11 +612,13 @@
       "bookName": "Ezekiel",
       "reference": "Ezekiel 47:1-12",
       "position": [
-        11.5594,
+        11.7191,
         94.6438,
-        -497.746
+        -498.5299
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_37",
@@ -557,11 +629,13 @@
       "bookName": "Daniel",
       "reference": "Daniel 7:13-14",
       "position": [
-        15.9278,
+        16.2084,
         89.6963,
-        -483.5301
+        -484.2793
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_38",
@@ -572,11 +646,13 @@
       "bookName": "Hosea",
       "reference": "Hosea 6:1-3",
       "position": [
-        31.6547,
+        32.0635,
         98.1287,
-        -494.2457
+        -494.9334
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_39",
@@ -587,11 +663,13 @@
       "bookName": "Joel",
       "reference": "Joel 2:28-32",
       "position": [
-        50.6451,
+        51.2572,
         89.4289,
-        -483.6254
+        -484.1405
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_40",
@@ -602,11 +680,13 @@
       "bookName": "Amos",
       "reference": "Amos 5:24",
       "position": [
-        60.2313,
+        60.9382,
         97.005,
-        -472.9109
+        -473.2854
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_41",
@@ -617,11 +697,13 @@
       "bookName": "Obadiah",
       "reference": "Obadiah 1:15, 21",
       "position": [
-        55.7123,
+        56.5077,
         95.3316,
-        -446.9827
+        -447.0681
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_42",
@@ -632,11 +714,13 @@
       "bookName": "Jonah",
       "reference": "Jonah 2:2-9",
       "position": [
-        61.1298,
+        61.8946,
         102.6875,
-        -422.2322
+        -421.9974
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_43",
@@ -647,11 +731,13 @@
       "bookName": "Micah",
       "reference": "Micah 6:8",
       "position": [
-        29.8941,
+        30.637,
         104.6861,
-        -429.0518
+        -428.7549
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_44",
@@ -662,11 +748,13 @@
       "bookName": "Nahum",
       "reference": "Nahum 1:7",
       "position": [
-        38.4828,
+        39.0474,
         93.5252,
-        -402.3715
+        -401.8047
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_45",
@@ -677,11 +765,13 @@
       "bookName": "Habakkuk",
       "reference": "Habakkuk 3:17-19",
       "position": [
-        26.3955,
+        26.7549,
         102.2312,
-        -388.5091
+        -387.7944
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_46",
@@ -692,11 +782,13 @@
       "bookName": "Zephaniah",
       "reference": "Zephaniah 3:17",
       "position": [
-        13.541,
+        13.7901,
         89.9919,
-        -399.6662
+        -398.906
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_47",
@@ -707,11 +799,13 @@
       "bookName": "Haggai",
       "reference": "Haggai 2:6-9",
       "position": [
-        8.8929,
+        8.9968,
         94.2435,
-        -373.1102
+        -372.317
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_48",
@@ -722,11 +816,13 @@
       "bookName": "Zechariah",
       "reference": "Zechariah 9:9-10",
       "position": [
-        -3.0301,
+        -3.085,
         96.749,
-        -396.9501
+        -396.152
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_49",
@@ -737,11 +833,13 @@
       "bookName": "Malachi",
       "reference": "Malachi 4:2",
       "position": [
-        -4.3218,
+        -4.4894,
         96.8703,
-        -420.8232
+        -420.0409
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_50",
@@ -752,11 +850,13 @@
       "bookName": "Mark",
       "reference": "Mark 10:43-45",
       "position": [
-        -14.0886,
+        -14.2622,
         86.7756,
-        -377.6323
+        -376.8514
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_51",
@@ -767,11 +867,13 @@
       "bookName": "John",
       "reference": "John 1:1-14",
       "position": [
-        -32.4947,
+        -32.8905,
         96.4268,
-        -383.9313
+        -383.2361
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_52",
@@ -782,11 +884,13 @@
       "bookName": "John",
       "reference": "John 3:16-17",
       "position": [
-        -52.5587,
+        -53.2119,
         97.3294,
-        -403.8435
+        -403.3817
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_53",
@@ -797,11 +901,13 @@
       "bookName": "Romans",
       "reference": "Romans 8:1-2, 28-39",
       "position": [
-        -40.8488,
+        -41.5212,
         90.868,
-        -414.6615
+        -414.228
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_54",
@@ -812,11 +918,13 @@
       "bookName": "1 Corinthians",
       "reference": "1 Corinthians 13:4-13",
       "position": [
-        -59.3962,
+        -60.196,
         88.4174,
-        -439.5741
+        -439.5549
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_55",
@@ -827,11 +935,13 @@
       "bookName": "2 Corinthians",
       "reference": "2 Corinthians 5:17-21",
       "position": [
-        -42.6274,
+        -43.4262,
         78.0842,
-        -443.3761
+        -443.4206
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_56",
@@ -842,11 +952,13 @@
       "bookName": "Galatians",
       "reference": "Galatians 5:22-25",
       "position": [
-        -21.6515,
+        -22.414,
         69.8418,
-        -447.8769
+        -448.1191
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_57",
@@ -857,11 +969,13 @@
       "bookName": "Ephesians",
       "reference": "Ephesians 2:8-10",
       "position": [
-        -27.9655,
+        -28.5789,
         79.3283,
-        -464.4123
+        -464.9258
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_58",
@@ -872,11 +986,13 @@
       "bookName": "Philippians",
       "reference": "Philippians 2:5-11",
       "position": [
-        -18.3191,
+        -18.6014,
         76.8582,
-        -489.5686
+        -490.3171
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_59",
@@ -887,11 +1003,13 @@
       "bookName": "Colossians",
       "reference": "Colossians 1:15-20",
       "position": [
-        -9.9227,
+        -10.1631,
         66.1213,
-        -472.4954
+        -473.2584
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_60",
@@ -902,11 +1020,13 @@
       "bookName": "1 Thessalonians",
       "reference": "1 Thessalonians 4:16-18",
       "position": [
-        6.7175,
+        6.9675,
         73.148,
-        -461.4151
+        -462.175
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_61",
@@ -917,11 +1037,13 @@
       "bookName": "2 Thessalonians",
       "reference": "2 Thessalonians 3:3-5",
       "position": [
-        12.2924,
+        12.5994,
         84.2207,
-        -470.5753
+        -471.314
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_62",
@@ -932,11 +1054,13 @@
       "bookName": "1 Timothy",
       "reference": "1 Timothy 1:15-17",
       "position": [
-        44.9708,
+        45.6446,
         82.9757,
-        -469.7771
+        -470.2083
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
     },
     {
       "anchorId": "fruit_63",
@@ -947,11 +1071,13 @@
       "bookName": "2 Timothy",
       "reference": "2 Timothy 4:7-8",
       "position": [
-        33.7153,
+        34.4049,
         71.9099,
-        -460.8277
+        -461.2332
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
     },
     {
       "anchorId": "fruit_64",
@@ -962,11 +1088,13 @@
       "bookName": "Titus",
       "reference": "Titus 2:11-14",
       "position": [
-        24.7367,
+        25.5325,
         70.0461,
-        -443.5538
+        -443.636
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
     },
     {
       "anchorId": "fruit_65",
@@ -977,11 +1105,13 @@
       "bookName": "Philemon",
       "reference": "Philemon 1:15-17",
       "position": [
-        41.8625,
+        42.6623,
         85.4716,
-        -441.8244
+        -441.8402
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
     },
     {
       "anchorId": "fruit_66",
@@ -992,11 +1122,13 @@
       "bookName": "Hebrews",
       "reference": "Hebrews 11:1-6",
       "position": [
-        45.7124,
+        46.464,
         86.7709,
-        -424.3376
+        -424.0636
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
     },
     {
       "anchorId": "fruit_67",
@@ -1007,11 +1139,13 @@
       "bookName": "James",
       "reference": "James 1:5, 17",
       "position": [
-        48.689,
+        49.3658,
         80.5882,
-        -410.3187
+        -409.8922
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
     },
     {
       "anchorId": "fruit_68",
@@ -1022,11 +1156,13 @@
       "bookName": "1 Peter",
       "reference": "1 Peter 2:9-10",
       "position": [
-        21.0308,
+        21.6507,
         61.4902,
-        -423.8469
+        -423.3413
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
     },
     {
       "anchorId": "fruit_69",
@@ -1037,11 +1173,13 @@
       "bookName": "2 Peter",
       "reference": "2 Peter 3:13-14",
       "position": [
-        30.8793,
+        31.4999,
         67.2985,
-        -415.8837
+        -415.3789
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
     },
     {
       "anchorId": "fruit_70",
@@ -1052,11 +1190,13 @@
       "bookName": "1 John",
       "reference": "1 John 4:7-12",
       "position": [
-        8.0434,
+        8.2976,
         78.5397,
-        -416.9953
+        -416.2368
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
     },
     {
       "anchorId": "fruit_71",
@@ -1067,11 +1207,13 @@
       "bookName": "2 John",
       "reference": "2 John 1:5-6",
       "position": [
-        -15.7451,
+        -15.9906,
         76.1049,
-        -392.1764
+        -391.415
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
     },
     {
       "anchorId": "fruit_72",
@@ -1082,11 +1224,13 @@
       "bookName": "3 John",
       "reference": "3 John 1:2-4",
       "position": [
-        -22.3964,
+        -22.8102,
         80.6432,
-        -403.9461
+        -403.2614
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     },
     {
       "anchorId": "fruit_73",
@@ -1097,11 +1241,13 @@
       "bookName": "Jude",
       "reference": "Jude 1:24-25",
       "position": [
-        -12.9104,
+        -13.3289,
         66.0463,
-        -419.9669
+        -419.2851
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
     },
     {
       "anchorId": "fruit_74",
@@ -1112,11 +1258,3039 @@
       "bookName": "Revelation",
       "reference": "Revelation 21:1-5, 21-23",
       "position": [
-        -30.1696,
+        -30.8671,
         76.7624,
-        -424.0538
+        -423.662
       ],
-      "radiusM": 3.2
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_075",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "genesis-2",
+      "bookName": "Genesis",
+      "reference": "Genesis 2:8-10",
+      "position": [
+        62.4809,
+        91.75,
+        -405.8634
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_076",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "genesis-9",
+      "bookName": "Genesis",
+      "reference": "Genesis 9:12-17",
+      "position": [
+        30.0613,
+        80.74,
+        -407.8806
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_077",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "genesis-15",
+      "bookName": "Genesis",
+      "reference": "Genesis 15:1-6",
+      "position": [
+        18.595,
+        68.83,
+        -407.7582
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_078",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "genesis-28",
+      "bookName": "Genesis",
+      "reference": "Genesis 28:10-17",
+      "position": [
+        -69.7109,
+        94.87,
+        -430.7159
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_079",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "exodus-3",
+      "bookName": "Exodus",
+      "reference": "Exodus 3:1-14",
+      "position": [
+        -18.595,
+        68.83,
+        -407.7582
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_080",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "exodus-15",
+      "bookName": "Exodus",
+      "reference": "Exodus 15:1-18",
+      "position": [
+        -22.0027,
+        88.59,
+        -494.6164
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_081",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "exodus-25",
+      "bookName": "Exodus",
+      "reference": "Exodus 25:1-9",
+      "position": [
+        -7.2109,
+        80.85,
+        -487.2699
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_082",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "exodus-33",
+      "bookName": "Exodus",
+      "reference": "Exodus 33:14-23",
+      "position": [
+        -16.8786,
+        88.81,
+        -388.1503
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_083",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "leviticus-19",
+      "bookName": "Leviticus",
+      "reference": "Leviticus 19:1-18",
+      "position": [
+        23.9856,
+        70.39,
+        -456.3788
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_084",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "leviticus-26",
+      "bookName": "Leviticus",
+      "reference": "Leviticus 26:11-12",
+      "position": [
+        18.3374,
+        103.36,
+        -501.2832
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_085",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "numbers-6",
+      "bookName": "Numbers",
+      "reference": "Numbers 6:24-26",
+      "position": [
+        40.3292,
+        78.84,
+        -415.597
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_086",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "numbers-24",
+      "bookName": "Numbers",
+      "reference": "Numbers 24:17",
+      "position": [
+        27.4257,
+        71.36,
+        -424.2775
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_087",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "deuteronomy-6",
+      "bookName": "Deuteronomy",
+      "reference": "Deuteronomy 6:4-9",
+      "position": [
+        50.3442,
+        90.74,
+        -410.065
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_088",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "deuteronomy-30",
+      "bookName": "Deuteronomy",
+      "reference": "Deuteronomy 30:15-20",
+      "position": [
+        -56.4153,
+        103,
+        -475.4732
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_089",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "deuteronomy-31",
+      "bookName": "Deuteronomy",
+      "reference": "Deuteronomy 31:6-8",
+      "position": [
+        61.5686,
+        102.91,
+        -451.1888
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_090",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "joshua-1",
+      "bookName": "Joshua",
+      "reference": "Joshua 1:7-9",
+      "position": [
+        51.713,
+        93.22,
+        -472.9669
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_091",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "joshua-24",
+      "bookName": "Joshua",
+      "reference": "Joshua 24:14-15",
+      "position": [
+        -14.877,
+        74.19,
+        -476.6946
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_092",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "judges-5",
+      "bookName": "Judges",
+      "reference": "Judges 5:1-5",
+      "position": [
+        -47.0703,
+        102.97,
+        -398.4097
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_093",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "ruth-1",
+      "bookName": "Ruth",
+      "reference": "Ruth 1:16-17",
+      "position": [
+        -20.0371,
+        81.5,
+        -382.8864
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_094",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-samuel-2",
+      "bookName": "1 Samuel",
+      "reference": "1 Samuel 2:1-10",
+      "position": [
+        -59.2391,
+        95.87,
+        -443.7798
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_095",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-samuel-16",
+      "bookName": "1 Samuel",
+      "reference": "1 Samuel 16:7",
+      "position": [
+        53.4359,
+        85.08,
+        -475.1982
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_096",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-samuel-22",
+      "bookName": "2 Samuel",
+      "reference": "2 Samuel 22:2-4",
+      "position": [
+        -54.49,
+        82.16,
+        -440.4718
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_097",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-kings-8",
+      "bookName": "1 Kings",
+      "reference": "1 Kings 8:22-30",
+      "position": [
+        57.7055,
+        93.28,
+        -486.8488
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_098",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-kings-19",
+      "bookName": "1 Kings",
+      "reference": "1 Kings 19:11-13",
+      "position": [
+        43.6607,
+        86.6,
+        -411.0188
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_099",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-kings-6",
+      "bookName": "2 Kings",
+      "reference": "2 Kings 6:15-17",
+      "position": [
+        -33.6868,
+        92.26,
+        -506.9169
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_100",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-chronicles-16",
+      "bookName": "1 Chronicles",
+      "reference": "1 Chronicles 16:23-34",
+      "position": [
+        57.3678,
+        87.68,
+        -410.006
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_101",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-chronicles-29",
+      "bookName": "1 Chronicles",
+      "reference": "1 Chronicles 29:10-13",
+      "position": [
+        -11.053,
+        90.55,
+        -371.2105
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_102",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-chronicles-7",
+      "bookName": "2 Chronicles",
+      "reference": "2 Chronicles 7:14",
+      "position": [
+        -13.0269,
+        72.49,
+        -404.6699
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_103",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "ezra-3",
+      "bookName": "Ezra",
+      "reference": "Ezra 3:10-11",
+      "position": [
+        -22.5816,
+        84.79,
+        -500.4947
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_104",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "nehemiah-8",
+      "bookName": "Nehemiah",
+      "reference": "Nehemiah 8:10",
+      "position": [
+        -65.0964,
+        90.46,
+        -435.0223
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_105",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "esther-4",
+      "bookName": "Esther",
+      "reference": "Esther 4:14",
+      "position": [
+        49.4105,
+        85.67,
+        -405.5344
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_106",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "job-19",
+      "bookName": "Job",
+      "reference": "Job 19:25-27",
+      "position": [
+        -47.4097,
+        83.32,
+        -442.2219
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_107",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "job-38",
+      "bookName": "Job",
+      "reference": "Job 38:4-7",
+      "position": [
+        25.668,
+        107.08,
+        -383.7945
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_108",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-1",
+      "bookName": "Psalms",
+      "reference": "Psalms 1:1-3",
+      "position": [
+        40.2587,
+        79.9,
+        -470.1283
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_109",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-8",
+      "bookName": "Psalms",
+      "reference": "Psalms 8:1-9",
+      "position": [
+        31.9576,
+        72.57,
+        -420.7145
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_110",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-19",
+      "bookName": "Psalms",
+      "reference": "Psalms 19:1-6",
+      "position": [
+        -21.9251,
+        81.42,
+        -490.3468
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_111",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-27",
+      "bookName": "Psalms",
+      "reference": "Psalms 27:1-4",
+      "position": [
+        -19.7284,
+        83.47,
+        -399.984
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_112",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-34",
+      "bookName": "Psalms",
+      "reference": "Psalms 34:8-10",
+      "position": [
+        -13.502,
+        78.21,
+        -395.5452
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_113",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-46",
+      "bookName": "Psalms",
+      "reference": "Psalms 46:1-5",
+      "position": [
+        -15.4832,
+        91.32,
+        -384.1098
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_114",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-48",
+      "bookName": "Psalms",
+      "reference": "Psalms 48:1-3",
+      "position": [
+        47.725,
+        90.77,
+        -405.9367
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_115",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-84",
+      "bookName": "Psalms",
+      "reference": "Psalms 84:1-4",
+      "position": [
+        -12.0855,
+        80.93,
+        -487.1022
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_116",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-91",
+      "bookName": "Psalms",
+      "reference": "Psalms 91:1-4",
+      "position": [
+        14.2343,
+        71.01,
+        -407.7185
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_117",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-96",
+      "bookName": "Psalms",
+      "reference": "Psalms 96:1-6",
+      "position": [
+        -59.0795,
+        95.92,
+        -438.9201
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_118",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-100",
+      "bookName": "Psalms",
+      "reference": "Psalms 100:1-5",
+      "position": [
+        -51.0403,
+        103.05,
+        -401.2074
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_119",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-103",
+      "bookName": "Psalms",
+      "reference": "Psalms 103:1-5",
+      "position": [
+        13.4948,
+        103.43,
+        -501.5997
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_120",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-119",
+      "bookName": "Psalms",
+      "reference": "Psalms 119:105",
+      "position": [
+        -15.8984,
+        90.47,
+        -371.0712
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_121",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-121",
+      "bookName": "Psalms",
+      "reference": "Psalms 121:1-8",
+      "position": [
+        62.9667,
+        102.78,
+        -446.5547
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_122",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "psalms-139",
+      "bookName": "Psalms",
+      "reference": "Psalms 139:1-14",
+      "position": [
+        53.7603,
+        93.19,
+        -489.6403
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_123",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "psalms-150",
+      "bookName": "Psalms",
+      "reference": "Psalms 150:1-6",
+      "position": [
+        33.9446,
+        80.68,
+        -410.7545
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_124",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "proverbs-3",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 3:5-6",
+      "position": [
+        -20.1195,
+        91.28,
+        -385.4508
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_125",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "proverbs-3",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 3:13-18",
+      "position": [
+        -71.2673,
+        94.73,
+        -435.282
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_126",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "proverbs-4",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 4:18",
+      "position": [
+        -37.154,
+        92.19,
+        -503.5608
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_127",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "proverbs-11",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 11:30",
+      "position": [
+        29.3754,
+        107.01,
+        -386.8729
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_128",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "proverbs-16",
+      "bookName": "Proverbs",
+      "reference": "Proverbs 16:3",
+      "position": [
+        48.9054,
+        93.19,
+        -476.8727
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_129",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "ecclesiastes-3",
+      "bookName": "Ecclesiastes",
+      "reference": "Ecclesiastes 3:1-11",
+      "position": [
+        63.7066,
+        91.77,
+        -410.4828
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_130",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "song-of-solomon-2",
+      "bookName": "Song of Solomon",
+      "reference": "Song of Solomon 2:1-4",
+      "position": [
+        -57.7349,
+        103.01,
+        -470.8807
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_131",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "isaiah-2",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 2:2-5",
+      "position": [
+        -9.5126,
+        78.13,
+        -484.2401
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_132",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-6",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 6:1-3",
+      "position": [
+        -21.1331,
+        90.98,
+        -498.5379
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_133",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-9",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 9:6-7",
+      "position": [
+        -51.1699,
+        99.31,
+        -471.5457
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_134",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-11",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 11:6-9",
+      "position": [
+        -25.475,
+        90.92,
+        -496.4223
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_135",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "isaiah-26",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 26:3-4",
+      "position": [
+        -52.5092,
+        115.68,
+        -457.8903
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_136",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "isaiah-35",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 35:1-10",
+      "position": [
+        -18.1378,
+        80.37,
+        -487.6823
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_137",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "isaiah-40",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 40:28-31",
+      "position": [
+        -17.3832,
+        140.16,
+        -453.8657
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_138",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "isaiah-43",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 43:1-3",
+      "position": [
+        -11.2483,
+        137.19,
+        -457.0257
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_139",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "isaiah-52",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 52:7",
+      "position": [
+        -52.2597,
+        117.28,
+        -463.6784
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_140",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-54",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 54:11-12",
+      "position": [
+        -60.6497,
+        85.47,
+        -442.7343
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_141",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "isaiah-55",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 55:1-3",
+      "position": [
+        -11.4317,
+        141.77,
+        -459.7962
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_142",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "isaiah-60",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 60:1-3",
+      "position": [
+        -55.2676,
+        118.89,
+        -456.7226
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_143",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "isaiah-60",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 60:18-20",
+      "position": [
+        28.5599,
+        70.05,
+        -440.5671
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_144",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "isaiah-61",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 61:1-3",
+      "position": [
+        28.1463,
+        130.75,
+        -471.5148
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_145",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "isaiah-65",
+      "bookName": "Isaiah",
+      "reference": "Isaiah 65:17-25",
+      "position": [
+        -31.0099,
+        88.06,
+        -501.0653
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_146",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "jeremiah-29",
+      "bookName": "Jeremiah",
+      "reference": "Jeremiah 29:11-13",
+      "position": [
+        47.9744,
+        90.84,
+        -473.3957
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_147",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "jeremiah-31",
+      "bookName": "Jeremiah",
+      "reference": "Jeremiah 31:3",
+      "position": [
+        37.4624,
+        71.91,
+        -458.2149
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_148",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "jeremiah-31",
+      "bookName": "Jeremiah",
+      "reference": "Jeremiah 31:31-34",
+      "position": [
+        -53.6381,
+        121.16,
+        -460.6626
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_149",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "lamentations-3",
+      "bookName": "Lamentations",
+      "reference": "Lamentations 3:22-24",
+      "position": [
+        34.4122,
+        71.91,
+        -465.5233
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_150",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "ezekiel-36",
+      "bookName": "Ezekiel",
+      "reference": "Ezekiel 36:26-27",
+      "position": [
+        -43.4701,
+        78.08,
+        -447.7097
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_151",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "ezekiel-47",
+      "bookName": "Ezekiel",
+      "reference": "Ezekiel 47:1-12",
+      "position": [
+        28.5436,
+        70.05,
+        -446.6861
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_152",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "daniel-7",
+      "bookName": "Daniel",
+      "reference": "Daniel 7:13-14",
+      "position": [
+        -30.8695,
+        75.16,
+        -419.6871
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_153",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "daniel-12",
+      "bookName": "Daniel",
+      "reference": "Daniel 12:3",
+      "position": [
+        -27.0957,
+        80.64,
+        -403.2595
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_154",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hosea-6",
+      "bookName": "Hosea",
+      "reference": "Hosea 6:3",
+      "position": [
+        -20.2715,
+        76.1,
+        -391.3932
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_155",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "joel-2",
+      "bookName": "Joel",
+      "reference": "Joel 2:28-29",
+      "position": [
+        34.3277,
+        68.91,
+        -418.1591
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_156",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "amos-5",
+      "bookName": "Amos",
+      "reference": "Amos 5:24",
+      "position": [
+        34.2015,
+        130.75,
+        -465.4442
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_157",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "obadiah-1",
+      "bookName": "Obadiah",
+      "reference": "Obadiah 1:21",
+      "position": [
+        -43.4792,
+        78.08,
+        -439.1437
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_158",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "jonah-2",
+      "bookName": "Jonah",
+      "reference": "Jonah 2:7-9",
+      "position": [
+        -20.0263,
+        79.04,
+        -400.4378
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_159",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "micah-4",
+      "bookName": "Micah",
+      "reference": "Micah 4:1-4",
+      "position": [
+        -17.6985,
+        138.7,
+        -431.4773
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_160",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "micah-6",
+      "bookName": "Micah",
+      "reference": "Micah 6:8",
+      "position": [
+        -22.8775,
+        76.86,
+        -490.3411
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_161",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "nahum-1",
+      "bookName": "Nahum",
+      "reference": "Nahum 1:7",
+      "position": [
+        31.4996,
+        68.91,
+        -411.4181
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_162",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "habakkuk-2",
+      "bookName": "Habakkuk",
+      "reference": "Habakkuk 2:14",
+      "position": [
+        -15.5926,
+        76.86,
+        -493.3546
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_163",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "habakkuk-3",
+      "bookName": "Habakkuk",
+      "reference": "Habakkuk 3:17-19",
+      "position": [
+        50.713,
+        114.83,
+        -412.8171
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_164",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "zephaniah-3",
+      "bookName": "Zephaniah",
+      "reference": "Zephaniah 3:17",
+      "position": [
+        15.873,
+        112.97,
+        -496.6874
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_165",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "haggai-2",
+      "bookName": "Haggai",
+      "reference": "Haggai 2:7-9",
+      "position": [
+        45.6554,
+        82.98,
+        -474.4827
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_166",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "zechariah-8",
+      "bookName": "Zechariah",
+      "reference": "Zechariah 8:3-8",
+      "position": [
+        31.0281,
+        102.23,
+        -387.7757
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_167",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "zechariah-14",
+      "bookName": "Zechariah",
+      "reference": "Zechariah 14:7-9",
+      "position": [
+        -54.7673,
+        118.13,
+        -414.9044
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_168",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "malachi-4",
+      "bookName": "Malachi",
+      "reference": "Malachi 4:2",
+      "position": [
+        29.0663,
+        98.13,
+        -497.9772
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_169",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "matthew-5",
+      "bookName": "Matthew",
+      "reference": "Matthew 5:3-16",
+      "position": [
+        45.4592,
+        83.86,
+        -439.0435
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_170",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "matthew-6",
+      "bookName": "Matthew",
+      "reference": "Matthew 6:9-13",
+      "position": [
+        8.711,
+        94.64,
+        -501.5613
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_171",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "matthew-6",
+      "bookName": "Matthew",
+      "reference": "Matthew 6:28-33",
+      "position": [
+        52.409,
+        80.59,
+        -412.8882
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_172",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "matthew-11",
+      "bookName": "Matthew",
+      "reference": "Matthew 11:28-30",
+      "position": [
+        48.6884,
+        82.98,
+        -467.2129
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_173",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "matthew-13",
+      "bookName": "Matthew",
+      "reference": "Matthew 13:45-46",
+      "position": [
+        45.4573,
+        83.86,
+        -444.6378
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_174",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "matthew-17",
+      "bookName": "Matthew",
+      "reference": "Matthew 17:1-8",
+      "position": [
+        -28.4433,
+        118.85,
+        -389.8772
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_175",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "matthew-28",
+      "bookName": "Matthew",
+      "reference": "Matthew 28:18-20",
+      "position": [
+        -35.7067,
+        118.85,
+        -392.9075
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_176",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "mark-4",
+      "bookName": "Mark",
+      "reference": "Mark 4:35-41",
+      "position": [
+        -53.2566,
+        95.95,
+        -473.3311
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_177",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "mark-10",
+      "bookName": "Mark",
+      "reference": "Mark 10:13-16",
+      "position": [
+        14.2189,
+        115.87,
+        -384.9161
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_178",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "mark-12",
+      "bookName": "Mark",
+      "reference": "Mark 12:29-31",
+      "position": [
+        -12.9836,
+        76.1,
+        -388.3848
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_179",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "luke-1",
+      "bookName": "Luke",
+      "reference": "Luke 1:46-55",
+      "position": [
+        15.9874,
+        94.64,
+        -498.569
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_180",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "luke-4",
+      "bookName": "Luke",
+      "reference": "Luke 4:18-19",
+      "position": [
+        23.152,
+        112.97,
+        -493.6782
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_181",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "luke-15",
+      "bookName": "Luke",
+      "reference": "Luke 15:4-7",
+      "position": [
+        -43.0172,
+        115.15,
+        -484.5749
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_182",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "luke-24",
+      "bookName": "Luke",
+      "reference": "Luke 24:27-32",
+      "position": [
+        59.5289,
+        95.33,
+        -444.0535
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_183",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-1",
+      "bookName": "John",
+      "reference": "John 1:1-5",
+      "position": [
+        46.5509,
+        115.8,
+        -475.7888
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_184",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-3",
+      "bookName": "John",
+      "reference": "John 3:16-17",
+      "position": [
+        -51.7444,
+        118.13,
+        -407.6394
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_185",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-4",
+      "bookName": "John",
+      "reference": "John 4:13-14",
+      "position": [
+        -5.3427,
+        107.96,
+        -503.2669
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_186",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-6",
+      "bookName": "John",
+      "reference": "John 6:35",
+      "position": [
+        56.7382,
+        111.81,
+        -456.9602
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_187",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-8",
+      "bookName": "John",
+      "reference": "John 8:12",
+      "position": [
+        -53.228,
+        97.33,
+        -399.1144
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_188",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "john-10",
+      "bookName": "John",
+      "reference": "John 10:9-11",
+      "position": [
+        49.381,
+        80.59,
+        -405.625
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_189",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-11",
+      "bookName": "John",
+      "reference": "John 11:25-26",
+      "position": [
+        -29.895,
+        96.43,
+        -380.1972
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_190",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-14",
+      "bookName": "John",
+      "reference": "John 14:1-6",
+      "position": [
+        -56.2765,
+        95.95,
+        -466.0658
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_191",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-14",
+      "bookName": "John",
+      "reference": "John 14:27",
+      "position": [
+        51.2741,
+        89.43,
+        -488.407
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_192",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-15",
+      "bookName": "John",
+      "reference": "John 15:1-8",
+      "position": [
+        59.7312,
+        111.81,
+        -449.6823
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_193",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "john-17",
+      "bookName": "John",
+      "reference": "John 17:20-23",
+      "position": [
+        61.9257,
+        102.69,
+        -417.731
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_194",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "john-20",
+      "bookName": "John",
+      "reference": "John 20:19-22",
+      "position": [
+        6.9392,
+        115.87,
+        -381.9258
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_195",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "acts-2",
+      "bookName": "Acts",
+      "reference": "Acts 2:1-4",
+      "position": [
+        -60.2462,
+        88.42,
+        -435.2898
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_196",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "acts-17",
+      "bookName": "Acts",
+      "reference": "Acts 17:24-28",
+      "position": [
+        23.7608,
+        102.23,
+        -384.757
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_197",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "romans-5",
+      "bookName": "Romans",
+      "reference": "Romans 5:1-5",
+      "position": [
+        -11.2605,
+        86.78,
+        -373.8217
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_198",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "romans-8",
+      "bookName": "Romans",
+      "reference": "Romans 8:18-21",
+      "position": [
+        47.6822,
+        114.83,
+        -405.5529
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_199",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "romans-8",
+      "bookName": "Romans",
+      "reference": "Romans 8:35-39",
+      "position": [
+        -12.6169,
+        107.96,
+        -500.2814
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_200",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "romans-12",
+      "bookName": "Romans",
+      "reference": "Romans 12:1-2",
+      "position": [
+        43.5113,
+        115.8,
+        -483.0406
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_201",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "romans-15",
+      "bookName": "Romans",
+      "reference": "Romans 15:13",
+      "position": [
+        55.5211,
+        89.43,
+        -484.1516
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_202",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-corinthians-2",
+      "bookName": "1 Corinthians",
+      "reference": "1 Corinthians 2:9",
+      "position": [
+        5.9908,
+        94.24,
+        -369.293
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_203",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-corinthians-13",
+      "bookName": "1 Corinthians",
+      "reference": "1 Corinthians 13:1-13",
+      "position": [
+        64.9253,
+        102.69,
+        -424.9966
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_204",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-corinthians-15",
+      "bookName": "1 Corinthians",
+      "reference": "1 Corinthians 15:51-57",
+      "position": [
+        -18.5257,
+        86.78,
+        -376.8133
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_205",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-corinthians-3",
+      "bookName": "2 Corinthians",
+      "reference": "2 Corinthians 3:18",
+      "position": [
+        59.3007,
+        93.72,
+        -449.8555
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_206",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-corinthians-4",
+      "bookName": "2 Corinthians",
+      "reference": "2 Corinthians 4:6",
+      "position": [
+        60.959,
+        97,
+        -477.5471
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_207",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-corinthians-5",
+      "bookName": "2 Corinthians",
+      "reference": "2 Corinthians 5:17",
+      "position": [
+        36.3247,
+        98.13,
+        -494.9551
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_208",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-corinthians-12",
+      "bookName": "2 Corinthians",
+      "reference": "2 Corinthians 12:9",
+      "position": [
+        63.9728,
+        97,
+        -470.2939
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_209",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "galatians-5",
+      "bookName": "Galatians",
+      "reference": "Galatians 5:22-23",
+      "position": [
+        41.8712,
+        91.92,
+        -404.562
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_210",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "ephesians-1",
+      "bookName": "Ephesians",
+      "reference": "Ephesians 1:3-14",
+      "position": [
+        -56.2538,
+        97.33,
+        -406.3643
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_211",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "ephesians-2",
+      "bookName": "Ephesians",
+      "reference": "Ephesians 2:8-10",
+      "position": [
+        -35.7674,
+        115.15,
+        -487.6144
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_212",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "ephesians-3",
+      "bookName": "Ephesians",
+      "reference": "Ephesians 3:16-21",
+      "position": [
+        -54.1033,
+        113.4,
+        -461.8152
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_213",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "ephesians-6",
+      "bookName": "Ephesians",
+      "reference": "Ephesians 6:10-18",
+      "position": [
+        -8.0127,
+        69.09,
+        -475.4279
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_214",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "philippians-4",
+      "bookName": "Philippians",
+      "reference": "Philippians 4:4-9",
+      "position": [
+        -37.1497,
+        96.43,
+        -383.215
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_215",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "philippians-4",
+      "bookName": "Philippians",
+      "reference": "Philippians 4:13",
+      "position": [
+        39.0504,
+        91.92,
+        -397.8598
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_216",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "colossians-1",
+      "bookName": "Colossians",
+      "reference": "Colossians 1:15-20",
+      "position": [
+        -37.9228,
+        89.08,
+        -499.4129
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_217",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "colossians-3",
+      "bookName": "Colossians",
+      "reference": "Colossians 3:12-17",
+      "position": [
+        49.2491,
+        85.16,
+        -421.274
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_218",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "1-thessalonians-4",
+      "bookName": "1 Thessalonians",
+      "reference": "1 Thessalonians 4:16-17",
+      "position": [
+        -37.8506,
+        133.37,
+        -455.9523
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_219",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-thessalonians-5",
+      "bookName": "1 Thessalonians",
+      "reference": "1 Thessalonians 5:16-18",
+      "position": [
+        -34.8109,
+        75.16,
+        -423.6712
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_220",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-thessalonians-3",
+      "bookName": "2 Thessalonians",
+      "reference": "2 Thessalonians 3:16",
+      "position": [
+        -62.9898,
+        90.02,
+        -442.3381
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_221",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "1-timothy-1",
+      "bookName": "1 Timothy",
+      "reference": "1 Timothy 1:17",
+      "position": [
+        -37.8506,
+        125.61,
+        -455.9523
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_222",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-timothy-6",
+      "bookName": "1 Timothy",
+      "reference": "1 Timothy 6:15-16",
+      "position": [
+        12.0003,
+        94.24,
+        -369.3017
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_223",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-timothy-1",
+      "bookName": "2 Timothy",
+      "reference": "2 Timothy 1:7",
+      "position": [
+        -13.2119,
+        69.09,
+        -473.2867
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_224",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "2-timothy-4",
+      "bookName": "2 Timothy",
+      "reference": "2 Timothy 4:7-8",
+      "position": [
+        -31.2162,
+        92.29,
+        -502.1972
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_225",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "titus-2",
+      "bookName": "Titus",
+      "reference": "Titus 2:11-13",
+      "position": [
+        -47.6789,
+        78.08,
+        -443.4231
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_226",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "philemon-1",
+      "bookName": "Philemon",
+      "reference": "Philemon 1:4-7",
+      "position": [
+        -64.1298,
+        86.81,
+        -439.5508
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_227",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "hebrews-1",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 1:1-3",
+      "position": [
+        41.83,
+        95.13,
+        -399.0279
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_228",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hebrews-4",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 4:14-16",
+      "position": [
+        48.6231,
+        83.8,
+        -426.1924
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_229",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hebrews-11",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 11:1-10",
+      "position": [
+        36.5449,
+        74.88,
+        -463.3738
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_230",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hebrews-12",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 12:1-2",
+      "position": [
+        36.5449,
+        68.94,
+        -463.3738
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_231",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "hebrews-12",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 12:22-24",
+      "position": [
+        -51.1899,
+        111.92,
+        -433.0394
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_232",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "hebrews-13",
+      "bookName": "Hebrews",
+      "reference": "Hebrews 13:8",
+      "position": [
+        -15.4727,
+        69.02,
+        -417.157
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_233",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "james-1",
+      "bookName": "James",
+      "reference": "James 1:5",
+      "position": [
+        -15.4849,
+        136.28,
+        -455.7768
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_234",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "james-1",
+      "bookName": "James",
+      "reference": "James 1:17",
+      "position": [
+        -24.9509,
+        77.67,
+        -401.1295
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_235",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-peter-1",
+      "bookName": "1 Peter",
+      "reference": "1 Peter 1:3-9",
+      "position": [
+        -36.7887,
+        92.29,
+        -496.6591
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_236",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-peter-2",
+      "bookName": "1 Peter",
+      "reference": "1 Peter 2:9",
+      "position": [
+        58.6518,
+        98.3,
+        -449.1977
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_237",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "crownApex",
+      "chapterId": "2-peter-1",
+      "bookName": "2 Peter",
+      "reference": "2 Peter 1:3-8",
+      "position": [
+        39.3913,
+        128.97,
+        -427.0564
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_238",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-peter-3",
+      "bookName": "2 Peter",
+      "reference": "2 Peter 3:13",
+      "position": [
+        -24.9509,
+        83.61,
+        -401.1295
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_239",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-john-1",
+      "bookName": "1 John",
+      "reference": "1 John 1:5-7",
+      "position": [
+        47.7807,
+        80.01,
+        -472.3463
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_240",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "midDomeEquator",
+      "chapterId": "1-john-3",
+      "bookName": "1 John",
+      "reference": "1 John 3:1-2",
+      "position": [
+        47.7807,
+        85.95,
+        -472.3463
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
+    },
+    {
+      "anchorId": "fruit_241",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "1-john-4",
+      "bookName": "1 John",
+      "reference": "1 John 4:7-12",
+      "position": [
+        -15.9973,
+        79.07,
+        -388.3968
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 1,
+      "harvestLabel": "First Harvest \u00b7 Genesis & Light"
+    },
+    {
+      "anchorId": "fruit_242",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "2-john-1",
+      "bookName": "2 John",
+      "reference": "2 John 1:3-6",
+      "position": [
+        -18.6047,
+        73.89,
+        -493.3409
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 2,
+      "harvestLabel": "Second Harvest \u00b7 Covenant & Deliverance"
+    },
+    {
+      "anchorId": "fruit_243",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "outerMantleRim",
+      "chapterId": "3-john-1",
+      "bookName": "3 John",
+      "reference": "3 John 1:2-4",
+      "position": [
+        -18.6047,
+        79.83,
+        -493.3409
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 3,
+      "harvestLabel": "Third Harvest \u00b7 Holiness & Sanctuary"
+    },
+    {
+      "anchorId": "fruit_244",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "jude-1",
+      "bookName": "Jude",
+      "reference": "Jude 1:24-25",
+      "position": [
+        9.9512,
+        112.9,
+        -381.9318
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 4,
+      "harvestLabel": "Fourth Harvest \u00b7 Kingdom & Praise"
+    },
+    {
+      "anchorId": "fruit_245",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-1",
+      "bookName": "Revelation",
+      "reference": "Revelation 1:4-8",
+      "position": [
+        9.9512,
+        118.84,
+        -381.9318
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 5,
+      "harvestLabel": "Fifth Harvest \u00b7 Wisdom & Living Water"
+    },
+    {
+      "anchorId": "fruit_246",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-2",
+      "bookName": "Revelation",
+      "reference": "Revelation 2:7",
+      "position": [
+        45.6399,
+        112.83,
+        -480.9095
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 6,
+      "harvestLabel": "Sixth Harvest \u00b7 Prophetic Promise"
+    },
+    {
+      "anchorId": "fruit_247",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-4",
+      "bookName": "Revelation",
+      "reference": "Revelation 4:2-6",
+      "position": [
+        45.6399,
+        118.77,
+        -480.9095
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 7,
+      "harvestLabel": "Seventh Harvest \u00b7 The Nativity & Incarnation"
+    },
+    {
+      "anchorId": "fruit_248",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-5",
+      "bookName": "Revelation",
+      "reference": "Revelation 5:9-13",
+      "position": [
+        -40.8867,
+        112.18,
+        -486.7035
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 8,
+      "harvestLabel": "Eighth Harvest \u00b7 Sermon & Miracles"
+    },
+    {
+      "anchorId": "fruit_249",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-7",
+      "bookName": "Revelation",
+      "reference": "Revelation 7:9-17",
+      "position": [
+        -40.8867,
+        118.12,
+        -486.7035
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 9,
+      "harvestLabel": "Ninth Harvest \u00b7 Living Bread & Vine"
+    },
+    {
+      "anchorId": "fruit_250",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-19",
+      "bookName": "Revelation",
+      "reference": "Revelation 19:6-9",
+      "position": [
+        49.8065,
+        111.86,
+        -407.6874
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 10,
+      "harvestLabel": "Tenth Harvest \u00b7 Resurrection & Grace"
+    },
+    {
+      "anchorId": "fruit_251",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-21",
+      "bookName": "Revelation",
+      "reference": "Revelation 21:1-7",
+      "position": [
+        49.8065,
+        117.8,
+        -407.6874
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 11,
+      "harvestLabel": "Eleventh Harvest \u00b7 Faith, Hope & Love"
+    },
+    {
+      "anchorId": "fruit_252",
+      "tier": "companion",
+      "primaryRank": null,
+      "shell": "upperShoulder",
+      "chapterId": "revelation-21",
+      "bookName": "Revelation",
+      "reference": "Revelation 21:10-21",
+      "position": [
+        -33.5724,
+        115.88,
+        -390.7834
+      ],
+      "radiusM": 3.2,
+      "harvestMonth": 12,
+      "harvestLabel": "Twelfth Harvest \u00b7 The New Jerusalem"
     }
   ]
 }

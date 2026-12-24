@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>The New Jerusalem — Interactive 3D Scripture Sanctuary</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="favicon.ico" />
   <meta name="description" content="Walk the celestial city, explore the Tree of Life, and read all 66 books and 1,189 chapters of the Bible." />
   <meta property="og:title" content="The New Jerusalem — 3D Bible Sanctuary" />
   <meta property="og:description" content="Walk the celestial city, explore the Tree of Life, and read all 66 books and 1,189 chapters of the Bible." />
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/city.72090b6f.css" />
+  <link rel="stylesheet" href="styles/city.66ba7eb1.css" />
   <link rel="preload" as="image" href="assets/homepage/slide1.webp" media="(min-width:641px)" />
   <link rel="preload" as="image" href="assets/homepage/slide1-mobile.webp" media="(max-width:640px)" />
   <link rel="stylesheet" href="assets/homepage/entrance.css" />
@@ -104,17 +104,52 @@
     </div>
 
     <nav class="hud-top-right" aria-label="Primary Actions">
-      <button id="aerialBtn" class="hud-btn" title="Wings of Light (V)" aria-label="Wings of Light">✦ Wings</button>
-      <button id="flyBtn" class="hud-btn" title="Free-Fly (F)" aria-label="Free-Fly">Fly</button>
-      <button id="tourBtn" class="hud-btn" title="Celestial Voyages (T)" aria-label="Tours">Voyages</button>
-      <button id="gateBtn" class="hud-btn" title="Twelve Pearl Gates" aria-label="Twelve Gates">12 Gates</button>
       <button id="atlasBtn" class="hud-btn" title="City Atlas (B)" aria-label="City Atlas">Atlas</button>
-      <button id="sanctuaryMapBtn" class="hud-btn" title="Sanctuary Compass (N)" aria-label="Sanctuary Compass">Compass</button>
-      <button id="skyRealmBtn" class="hud-btn" title="Celestial Sky Realms" aria-label="Sky Realms">Sky</button>
-      <button id="soundBtn" class="hud-btn" title="Atmosphere Sound" aria-label="Toggle Atmosphere Sound" aria-pressed="false">♪</button>
-      <button id="postcardBtn" class="hud-btn" title="Capture Postcard (P)" aria-label="Capture Postcard">📷</button>
-      <button id="guideBtn" class="hud-btn" title="City Guide (?)" aria-label="City Guide">?</button>
+      <button id="tourBtn" class="hud-btn" title="Celestial Voyages (T)" aria-label="Tours">Voyages</button>
+      <button id="flyBtn" class="hud-btn" title="Free-Fly (F)" aria-label="Free-Fly">Fly</button>
+      <button id="hideUiBtn" class="hud-btn" title="Hide All UI (H)" aria-label="Hide All UI" aria-pressed="false">Hide UI</button>
+      <button id="hudMenuBtn" class="hud-btn hud-btn-menu" title="Sanctuary Menu" aria-label="Sanctuary Menu" aria-expanded="false" aria-controls="hudMenuPanel">Menu ☰</button>
     </nav>
+
+    <!-- Collapsible Sanctuary Menu -->
+    <div id="hudMenuPanel" class="hud-menu-panel hidden" role="menu" aria-label="Sanctuary Menu">
+      <div class="hud-menu-header">
+        <span class="hud-menu-kicker">Sanctuary Menu</span>
+      </div>
+      <button id="aerialBtn" class="menu-row-btn" role="menuitem" title="Wings of Light (V)" aria-label="Wings of Light">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">✦</span>Wings of Light</span>
+        <span class="menu-row-kbd">V</span>
+      </button>
+      <button id="gateBtn" class="menu-row-btn" role="menuitem" title="Twelve Pearl Gates" aria-label="Twelve Gates">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">❖</span>Twelve Pearl Gates</span>
+        <span class="menu-row-kbd">12</span>
+      </button>
+      <button id="sanctuaryMapBtn" class="menu-row-btn" role="menuitem" title="Sanctuary Compass (N)" aria-label="Sanctuary Compass">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">◎</span>Sanctuary Compass</span>
+        <span class="menu-row-kbd">N</span>
+      </button>
+      <button id="skyRealmBtn" class="menu-row-btn" role="menuitem" title="Celestial Sky Realms" aria-label="Sky Realms">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">☀</span>Sky Realms</span>
+        <span class="menu-row-kbd">▸</span>
+      </button>
+      <div class="hud-menu-sep" role="separator"></div>
+      <button id="soundBtn" class="menu-row-btn" role="menuitem" title="Atmosphere Sound" aria-label="Toggle Atmosphere Sound" aria-pressed="false">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">♪</span>Atmosphere Sound</span>
+        <span class="menu-row-kbd">♪</span>
+      </button>
+      <button id="postcardBtn" class="menu-row-btn" role="menuitem" title="Capture Postcard (P)" aria-label="Capture Postcard">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">📷</span>Capture Postcard</span>
+        <span class="menu-row-kbd">P</span>
+      </button>
+      <button id="guideBtn" class="menu-row-btn" role="menuitem" title="City Guide (?)" aria-label="City Guide">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">?</span>City Guide</span>
+        <span class="menu-row-kbd">?</span>
+      </button>
+      <button id="menuReturnHomeBtn" class="menu-row-btn menu-row-home hidden" role="menuitem" title="Return to The New Jerusalem" aria-label="Return Home">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">⌂</span>Return to New Jerusalem</span>
+        <span class="menu-row-kbd">Home</span>
+      </button>
+    </div>
 
     <!-- Sky Realm Dropdown -->
     <div id="skyRealmMenu" class="dropdown-menu hidden" role="listbox" aria-label="Celestial Sky Realms"></div>
@@ -156,6 +191,11 @@
       <button id="flyDownBtn" class="touch-action-btn" aria-label="Descend">▼</button>
     </div>
   </header>
+
+  <!-- Whisper-subtle Show UI restore trigger (visible ONLY in Hide-All-UI Pure Vista mode) -->
+  <button id="showUiPill" class="show-ui-pill hidden" type="button" aria-label="Show UI (H)" title="Show UI (H)">
+    <span class="show-ui-dot" aria-hidden="true">✦</span> Show UI
+  </button>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -335,6 +375,6 @@
   </aside>
 
   <script src="assets/homepage/entrance.js?v=ae5028ea" defer></script>
-  <script type="module" src="src/main.320c7e43.js"></script>
+  <script type="module" src="src/main.c7fad3ff.js"></script>
 </body>
 </html>
