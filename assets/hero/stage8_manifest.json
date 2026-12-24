@@ -1,0 +1,93 @@
+{
+  "orderId": "NJ2-STAGE8-GATES-SEAGLASS-20261224",
+  "scriptureAnchors": [
+    "Revelation 4:6",
+    "Revelation 15:2",
+    "Revelation 21:19-21"
+  ],
+  "pearlGateHero": {
+    "assetId": "nj2_pearl_gate_hero",
+    "title": "Triumphal Pearl Gate and Gemstone Archway (Gates 02-12)",
+    "scriptureAnchor": "Revelation 21:19-21",
+    "reimportVerifiedTris": 10264,
+    "reimportSectionNodes": [
+      "Section_10_TriumphalArchPiers",
+      "Section_20_PearlPortalDoors",
+      "Section_30_GemstoneInlays"
+    ],
+    "variants": {
+      "heavy": {
+        "tag": "heavy",
+        "filename": "pearl_gate_hero_heavy.glb",
+        "bytes": 328236,
+        "sha256": "dca723a6d8ac2b46768f2ba0b12507cfdd8c3ed279719f169ff52f31287e378b",
+        "tris": 10264,
+        "draws": 3,
+        "sections": [
+          "Section_10_TriumphalArchPiers",
+          "Section_20_PearlPortalDoors",
+          "Section_30_GemstoneInlays"
+        ],
+        "meshopt": true
+      },
+      "light": {
+        "tag": "light",
+        "filename": "pearl_gate_hero_light.glb",
+        "bytes": 227076,
+        "sha256": "c5185caa883b5f67d2dc5ff1e23da34caa1053f4bc72ff171392042a92460774",
+        "tris": 5642,
+        "draws": 2,
+        "sections": [
+          "Section_10_TriumphalArchPiers_Merged",
+          "Section_30_GemstoneInlays"
+        ],
+        "meshopt": true
+      }
+    }
+  },
+  "seaGlassCenterpiece": {
+    "assetId": "nj2_sea_glass_centerpiece",
+    "title": "Sea of Glass Crystalline Sanctuary Pavilion",
+    "scriptureAnchor": "Revelation 4:6 & 15:2",
+    "reimportVerifiedTris": 12824,
+    "reimportSectionNodes": [
+      "Section_10_OctagonalCrystalPlinth",
+      "Section_20_FlutedColonnadeCupola",
+      "Section_30_CrystalFireCore"
+    ],
+    "variants": {
+      "heavy": {
+        "tag": "heavy",
+        "filename": "sea_glass_centerpiece_heavy.glb",
+        "bytes": 398216,
+        "sha256": "874b99934e638c2a62ff08be14523903c771d77fa51ef44f6a9ff126accdb494",
+        "tris": 12824,
+        "draws": 3,
+        "sections": [
+          "Section_10_OctagonalCrystalPlinth",
+          "Section_20_FlutedColonnadeCupola",
+          "Section_30_CrystalFireCore"
+        ],
+        "meshopt": true
+      },
+      "light": {
+        "tag": "light",
+        "filename": "sea_glass_centerpiece_light.glb",
+        "bytes": 266144,
+        "sha256": "d179d0ee754f459708e571115d8b362c2877acd703b02378d0bfeee8018b015d",
+        "tris": 7050,
+        "draws": 2,
+        "sections": [
+          "Section_10_OctagonalCrystalPlinth_Merged",
+          "Section_30_CrystalFireCore"
+        ],
+        "meshopt": true
+      }
+    },
+    "worldOriginThreeJS": [
+      58.0,
+      -22.0,
+      94.0
+    ]
+  }
+}
