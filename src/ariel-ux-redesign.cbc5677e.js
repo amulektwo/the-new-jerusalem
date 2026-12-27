@@ -32,16 +32,32 @@ import {
   ARIEL_BRAIN_STUB,
   getCityBySlug,
 } from './ariel-knowledge.c80dc972.js';
-import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.0a7dfbae.js';
+import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.30446fec.js';
 
-export const ARIEL_UX_VERSION = 'ariel-ux-redesign-v1';
+export const ARIEL_UX_VERSION = 'ariel-ux-sonnet-recovery-v2';
+
+export const ARIEL_SM_STATES = Object.freeze(['Pearl', 'Drag', 'Listen', 'Think', 'Speak', 'Story', 'Paused', 'Fallback']);
+
+// Legal transition table (state machine has ONE explicit variable `smState`; transitions only via transitionSm).
+// `Pearl` is the universal safe dismiss/resting orb state reachable from every state; `Fallback` is fault containment reachable from every state.
+// Self-transitions are idempotent no-ops (refresh presentation only, not pushed as new history entries).
+export const ARIEL_SM_TRANSITIONS = Object.freeze({
+  Pearl: Object.freeze(['Think', 'Listen', 'Speak', 'Story', 'Drag', 'Fallback']),
+  Drag: Object.freeze(['Pearl', 'Drag', 'Think', 'Listen', 'Speak', 'Story', 'Paused', 'Fallback']),
+  Listen: Object.freeze(['Think', 'Pearl', 'Fallback', 'Drag']),
+  Think: Object.freeze(['Speak', 'Listen', 'Pearl', 'Fallback', 'Drag']),
+  Speak: Object.freeze(['Listen', 'Think', 'Pearl', 'Story', 'Drag', 'Fallback']),
+  Story: Object.freeze(['Paused', 'Pearl', 'Listen', 'Think', 'Speak', 'Drag', 'Fallback']),
+  Paused: Object.freeze(['Story', 'Pearl', 'Listen', 'Think', 'Speak', 'Fallback', 'Drag']),
+  Fallback: Object.freeze(['Listen', 'Think', 'Speak', 'Story', 'Pearl', 'Drag']),
+});
 export const ARIEL_UX_ORDER_ID = 'KIMI-ARIEL-UX-REDESIGN-20261226';
 
 const STYLE_ID = 'arielUxRedesignStyle';
 const ROOT_POS_KEY = 'ariel_companion_pos_v2';
 const REST_POS_KEY = 'ariel_resting_pos_v2';
 const CHAPTERS_DONE_KEY = 'ariel_chapters_done_v1';
-const DRAG_THRESHOLD_PX = 6;
+const DRAG_THRESHOLD_PX = 8;
 const MAX_UTTERANCE_MS = 30000;
 const SILENCE_END_MS = 1650;
 const TTS_TEXT_CAP = 600;
@@ -68,7 +84,8 @@ const ARIEL_UX_CSS = `
 /* ---------- Full-bleed canvas & no horizontal scroll ---------- */
 html, body {
   width: 100% !important;
-  height: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
   overflow: hidden !important;
   overscroll-behavior: none !important;
 }
@@ -79,6 +96,7 @@ html, body {
   right: 0 !important;
   bottom: 0 !important;
   width: 100vw !important;
+  height: 100vh !important;
   height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -436,21 +454,26 @@ body[data-ariel-state="error"] #arielMicSlash {
   align-items: center;
   gap: 5px;
   flex: 0 0 auto;
-  min-height: 44px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(184, 141, 45, 0.26);
+  height: 64px !important;
+  min-height: 64px !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: inset 0 -1px 0 rgba(184, 141, 45, 0.28);
   touch-action: none !important;
   cursor: grab;
 }
+#arielGuidePanel #agDragHandle { touch-action: none !important; }
 #arielGuidePanel .ag-head.ag-dragging { cursor: grabbing !important; }
 #arielGuidePanel #agDragHandle {
   flex: 1 1 auto;
   min-width: 0;
+  height: 64px !important;
+  min-height: 64px !important;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow: hidden;
   gap: 5px;
-  min-height: 40px;
   outline: none;
 }
 #arielGuidePanel .ag-grip { color: #9c7524; font-size: 14px; letter-spacing: -2px; }
@@ -466,9 +489,9 @@ body[data-ariel-state="error"] #arielMicSlash {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 3px 7px;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  padding: 3px 6px;
   border-radius: 999px;
   background: rgba(212, 175, 55, 0.18);
   border: 1px solid rgba(184, 141, 45, 0.45);
@@ -549,8 +572,10 @@ body[data-ariel-state="error"] #arielMicSlash {
 }
 #arielGuidePanel .ag-chips-row .ag-u-btn {
   flex: 1 1 auto;
-  padding: 0 7px !important;
-  font-size: 11px !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+  min-width: 44px !important;
 }
 #arielGuidePanel .ag-depth-city-row { display: flex; flex: 0 0 auto; align-items: center; }
 #agCitySelect {
@@ -558,9 +583,9 @@ body[data-ariel-state="error"] #arielMicSlash {
   height: 44px !important;
   min-height: 44px !important;
   border-radius: 10px;
-  border: 1px solid rgba(184, 141, 45, 0.48);
-  background: rgba(255, 253, 248, 0.96);
-  color: #2b2112;
+  border: 1px solid rgba(184, 141, 45, 0.48) !important;
+  background: rgba(255, 253, 248, 0.98) !important;
+  color: #2b2112 !important;
   padding: 0 9px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12px;
@@ -578,9 +603,10 @@ body[data-ariel-state="error"] #arielMicSlash {
   min-height: 44px !important;
   padding: 0 10px;
   border-radius: 10px;
-  border: 1px solid rgba(184, 141, 45, 0.5);
-  background: rgba(255, 253, 248, 0.97);
-  color: #261e12;
+  border: 1px solid rgba(184, 141, 45, 0.5) !important;
+  background: rgba(255, 253, 248, 0.98) !important;
+  color: #261e12 !important;
+  caret-color: #261e12 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12.5px;
 }
@@ -609,12 +635,111 @@ body[data-ariel-state="error"] #arielMicSlash {
 #arielCompanionRoot.ag-docked-min #arielGuidePanel .ag-you-asked,
 #arielCompanionRoot.ag-docked-min #arielGuidePanel .ag-cite { display: none !important; }
 
+#agAskInput::placeholder { color: #7a622e !important; opacity: 1 !important; }
+
+/* Extra Sonnet state visuals + hard-hidden helper (never defeated by display !important) */
+.ag-hidden-hard { display: none !important; }
+#arielOrbStateTag {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.95);
+  color: #3d2b0a;
+  border: 1px solid rgba(157, 113, 20, 0.78);
+  box-shadow: 0 2px 6px rgba(60, 40, 8, 0.18);
+  white-space: nowrap;
+}
+#arielLiveStatePill {
+  display: inline-block;
+  font-weight: 700;
+  color: #4a3408;
+  background: rgba(212, 175, 55, 0.24);
+  border: 1px solid rgba(157, 113, 20, 0.45);
+  border-radius: 999px;
+  padding: 0 6px;
+  margin-right: 4px;
+}
+body[data-sm-state="Story"] #arielOrbStateTag { background: linear-gradient(135deg,#F4DF9E,#D4AF37); color: #241800; }
+body[data-sm-state="Story"] #arielOrbStage { box-shadow: 0 0 0 2px rgba(212,175,55,0.92), 0 0 0 6px rgba(212,175,55,0.24), 0 0 28px rgba(212,175,55,0.42); }
+body[data-sm-state="Paused"] #arielOrbStage { box-shadow: 0 0 0 2px rgba(190,176,140,0.9), 0 0 0 5px rgba(230,198,122,0.18); }
+body[data-sm-state="Paused"] #arielOrbStateTag { background: #f2ead4; color: #2f2a1c; }
+body[data-sm-state="Drag"] #arielOrbStage { cursor: grabbing !important; box-shadow: 0 16px 34px rgba(24,16,4,0.34), 0 0 0 3px rgba(212,175,55,0.95); }
+body[data-sm-state="Drag"] #arielOrbStateTag { background: #D4AF37; color: #241800; }
+body[data-sm-state="Fallback"] #arielOrbStateTag { background: #f5e8c8; color: #4a2f04; border-style: dashed; }
+body[data-sm-state="Fallback"] #arielOrbStage { box-shadow: 0 0 0 3px rgba(157,113,20,0.42), 0 0 20px rgba(212,175,55,0.3); }
+body[data-sm-state="Fallback"] #arielMicSlash { display: flex; }
+
+/* Story zero panels/menus/cards: only Ariel orb + caption + minimal labeled pause/exit buttons */
+body.ariel-story-active #arielGuidePanel,
+body.ariel-story-active #hudMenuPanel,
+body.ariel-story-active #tourPanel,
+body.ariel-story-active #gatePanel,
+body.ariel-story-active #cityAtlas,
+body.ariel-story-active #guideModal,
+body.ariel-story-active #readerPanel,
+body.ariel-story-active #fruitCard,
+body.ariel-story-active #skyRealmMenu,
+body.ariel-story-active #pausemsg,
+body.ariel-story-active #palaceStoryCard,
+body.ariel-story-active #menuVisibilityBtn {
+  display: none !important;
+}
+body.ariel-story-active #tourCapBarWrap {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Declutter zoom/flight: secondary UI fades, Ariel + joystick + caption never decluttered */
+.hud-top-right, #arielQuickBar, .area-block {
+  transition: opacity 0.26s ease;
+}
+body.ariel-declutter .hud-top-right,
+body.ariel-declutter #arielQuickBar,
+body.ariel-declutter .area-block,
+body.ariel-declutter #gateWhisper,
+body.ariel-declutter #fruitHoverTip,
+body.ariel-declutter #toast {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.ariel-declutter #ctlTouch,
+body.ariel-declutter #stick,
+body.ariel-declutter #arielCompanionRoot,
+body.ariel-declutter #arielOrbStage,
+body.ariel-declutter #arielSummonBtn,
+body.ariel-declutter #arielLiveCaption,
+body.ariel-declutter .ag-live-inner {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-top-right, #arielQuickBar, .area-block { transition: none !important; }
+}
+
 @media (max-width: 680px) {
+  #arielCompanionRoot { width: 280px !important; }
+  #arielCompanionRoot.ag-minimized-orb { width: 92px !important; }
   #arielOrbStage { width: 92px; height: 92px; margin-bottom: 6px; }
-  #arielGuidePanel { max-height: min(414px, 50dvh); padding: 8px 10px 8px; gap: 5px; }
-  #arielGuidePanel .ag-caption-box { height: 86px; min-height: 86px; }
-  #arielGuidePanel .ag-caption-text { font-size: 14px; }
-  #arielGuidePanel .ag-chips-row .ag-u-btn { font-size: 10.5px !important; padding: 0 5px !important; }
+  #arielGuidePanel { max-height: 382px !important; padding: 6px 8px !important; gap: 4px !important; }
+  #arielGuidePanel .ag-caption-box { height: 60px !important; min-height: 60px !important; padding: 4px 7px !important; }
+  #arielGuidePanel .ag-caption-text { font-size: 13.5px; line-height: 1.3; }
+  #arielGuidePanel .ag-caption-meta { font-size: 9px !important; margin-bottom: 2px !important; }
+  #arielGuidePanel .ag-chips-row { gap: 3px !important; flex-wrap: nowrap !important; }
+  #arielGuidePanel .ag-chips-row .ag-u-btn { font-size: 9.5px !important; padding: 0 4px !important; min-width: 44px !important; white-space: nowrap !important; flex: 1 1 auto !important; }
+  #arielGuidePanel .ag-title { font-size: 15px !important; }
+  #arielGuidePanel .ag-state-pill { font-size: 9px !important; padding: 2px 5px !important; }
+  #arielGuidePanel #agResetPosBtn { font-size: 10px !important; padding: 0 7px !important; }
+  #arielGuidePanel .ag-stub-badge { font-size: 9px !important; }
+  #agDragHandle .ag-grip { display: none; }
 }
 
 /* ---------- Always-on floating live caption (minimized panel & story) ---------- */
@@ -826,12 +951,20 @@ export function installCanvasFullBleed({ canvas, pipeline, camera } = {}) {
   }
 
   function applyStyles(w, h) {
-    const props = {
+    const baseProps = {
       position: 'fixed', left: '0px', top: '0px', right: '0px', bottom: '0px',
-      width: `${w}px`, height: `${h}px`, margin: '0px', padding: '0px',
-      'max-width': 'none', 'max-height': 'none', transform: 'none',
+      margin: '0px', padding: '0px', 'max-width': 'none', 'max-height': 'none', transform: 'none',
     };
-    for (const [k, v] of Object.entries(props)) canvas.style.setProperty(k, v, 'important');
+    for (const [k, v] of Object.entries(baseProps)) canvas.style.setProperty(k, v, 'important');
+    canvas.style.setProperty('width', '100vw', 'important');
+    canvas.style.setProperty('height', '100vh', 'important');
+    canvas.style.setProperty('height', '100dvh', 'important');
+    const r = canvas.getBoundingClientRect();
+    if (Math.abs(r.width - w) > 0.5 || Math.abs(r.height - h) > 0.5) {
+      // Fallback to exact visualViewport pixel values if dynamic viewport unit resolves differently
+      canvas.style.setProperty('width', `${w}px`, 'important');
+      canvas.style.setProperty('height', `${h}px`, 'important');
+    }
   }
 
   function syncNow(reason = 'manual') {
@@ -972,7 +1105,29 @@ export function installArielUxRedesign({
   let fullBleedApi = window.__CITY_FULLBLEED__ || null;
 
   // ---------- State machine ----------
-  let voiceState = 'idle';
+  let voiceState = 'idle'; // legacy lowercase mirror, derived ONLY from smState inside applySmPresentation
+  let smState = 'Pearl'; // ONE explicit Sonnet state machine variable
+  let fallbackKind = 'mic-unavailable';
+  let narrationVoiceActive = false;
+  let preDragVoiceState = 'idle';
+  let dragReturnState = 'Pearl';
+  const smLog = [];
+  let smTransitionCount = 0;
+  let illegalRejectedCount = 0;
+  let lastIllegalAttempt = null;
+  let bargeInTickMs = null;
+  let bargeTickState = null;
+  let bargeTickAudioPaused = null;
+  let thinkToListenCount = 0;
+  let abortedFetchCount = 0;
+  let lastEdgeDock = null;
+  let lastSourceLabel = '';
+  let restWaterChecked = false;
+  let edgeDockSnapCount = 0;
+  let declutterActive = false;
+  let declutterTransitionCount = 0;
+  let lastDeclutterCheckMs = 0;
+  let storyPriorPalaceOpen = false;
   let summoned = false;
   let panelExpanded = false;
   let muted = false;
@@ -1178,6 +1333,11 @@ export function installArielUxRedesign({
     + '<div id="arielMicSlash" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5d410a" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M4 4l16 16"/></svg></div>';
   motionWrap.appendChild(stageEl);
 
+  const orbStateTagEl = document.createElement('span');
+  orbStateTagEl.id = 'arielOrbStateTag';
+  orbStateTagEl.textContent = 'Pearl';
+  stageEl.appendChild(orbStateTagEl);
+
   const panelEl = document.createElement('aside');
   panelEl.id = 'arielGuidePanel';
   panelEl.className = 'hidden';
@@ -1212,22 +1372,20 @@ export function installArielUxRedesign({
       <button id="agLangBtn" type="button" class="ag-u-btn" aria-label="Language: English or Spanish (Paloma)" title="Switch voice language EN / ES (Paloma)">EN</button>
     </div>
     <section class="ag-caption-box" id="agCaptionBox" aria-live="polite" aria-atomic="false">
-      <div class="ag-caption-meta"><span id="agCaptionSource">Jenny · -8% Pace</span><span id="agDepthBadge">Child</span></div>
+      <div class="ag-caption-meta"><span id="agCaptionSource">Ariel · Ready</span><span id="agDepthBadge">Child</span></div>
       <p id="agYouAsked" class="ag-you-asked"></p>
       <p id="agCaptionText" class="ag-caption-text"></p>
       <span id="agCitation" class="ag-cite"></span>
     </section>
-    <div class="ag-chips-row ag-dock-hide" role="group" aria-label="Chalcedony quick questions">
-      <button type="button" class="ag-u-btn" data-qid="${chalQ0.id}" title="${chalQ0.question}">Chalcedony?</button>
-      <button type="button" class="ag-u-btn" data-qid="${chalQ1.id}" title="${chalQ1.question}">Levi land?</button>
-      <button type="button" class="ag-u-btn" data-qid="${chalQ2.id}" title="${chalQ2.question}">Levi census?</button>
+    <div class="ag-chips-row ag-dock-hide" role="group" aria-label="Chalcedony quick questions and depth">
+      <button type="button" class="ag-u-btn" data-qid="${chalQ0.id}" aria-label="${chalQ0.question}" title="${chalQ0.question}">Chalcedony</button>
+      <button type="button" class="ag-u-btn" data-qid="${chalQ1.id}" aria-label="${chalQ1.question}" title="${chalQ1.question}">Levi land</button>
+      <button type="button" class="ag-u-btn" data-qid="${chalQ2.id}" aria-label="${chalQ2.question}" title="${chalQ2.question}">Levi census</button>
+      <button type="button" class="ag-u-btn" id="agDepthChild" aria-pressed="true" aria-label="Child answer depth">Child</button>
+      <button type="button" class="ag-u-btn" id="agDepthScholar" aria-pressed="false" aria-label="Scholar answer depth">Scholar</button>
     </div>
-    <div class="ag-depth-city-row ag-dock-hide" style="display:flex;align-items:center;gap:5px;flex:0 0 auto;">
-      <div class="ag-depth-mini" style="display:flex;gap:4px;flex:0 0 auto;">
-        <button type="button" class="ag-u-btn" id="agDepthChild" aria-pressed="true" aria-label="Child answer depth" style="padding:0 7px!important;min-width:52px!important;">Child</button>
-        <button type="button" class="ag-u-btn" id="agDepthScholar" aria-pressed="false" aria-label="Scholar answer depth" style="padding:0 7px!important;min-width:56px!important;">Scholar</button>
-      </div>
-      <select id="agCitySelect" aria-label="Look up one of the twelve sister cities" style="flex:1 1 auto;min-width:0;">
+    <div class="ag-depth-city-row ag-dock-hide" style="display:flex;align-items:center;flex:0 0 auto;">
+      <select id="agCitySelect" aria-label="Look up one of the twelve sister cities" style="flex:1 1 auto;min-width:0;width:100%;">
         <option value="" selected>12 cities lookup…</option>
         ${cityOptionsHtml}
       </select>
@@ -1249,14 +1407,14 @@ export function installArielUxRedesign({
   liveCapEl.className = 'hidden';
   liveCapEl.innerHTML = `
     <div class="ag-live-inner">
-      <div id="arielLiveMeta">Ariel · Captions always on</div>
+      <div id="arielLiveMeta"><span id="arielLiveStatePill">Pearl</span><span id="arielLiveMetaText">Captions on</span></div>
       <p id="arielLiveTitle">Ariel</p>
       <p id="arielLiveText" aria-live="polite"></p>
       <div class="ag-live-controls">
         <button id="agLiveMicBtn" type="button" class="ag-u-btn" aria-label="Talk to Ariel by microphone">Mic</button>
         <button id="agLiveStopBtn" type="button" class="ag-u-btn" aria-label="Stop Ariel voice">Stop</button>
-        <button id="arielStoryNextBtn" type="button" class="ag-u-btn" aria-label="Next story narration beat">Next</button>
-        <button id="arielStoryExitBtn" type="button" class="ag-u-btn" aria-label="Exit story and restore prior view">Exit story</button>
+        <button id="arielStoryPauseBtn" type="button" class="ag-u-btn ag-hidden-hard" aria-label="Pause or resume story narration" aria-pressed="false">Pause</button>
+        <button id="arielStoryExitBtn" type="button" class="ag-u-btn ag-hidden-hard" aria-label="Exit story and restore prior view">Exit story</button>
       </div>
     </div>
   `;
@@ -1376,8 +1534,10 @@ export function installArielUxRedesign({
   const liveMetaEl = liveCapEl.querySelector('#arielLiveMeta');
   const liveMicBtn = liveCapEl.querySelector('#agLiveMicBtn');
   const liveStopBtn = liveCapEl.querySelector('#agLiveStopBtn');
-  const storyNextBtn = liveCapEl.querySelector('#arielStoryNextBtn');
+  const storyPauseBtn = liveCapEl.querySelector('#arielStoryPauseBtn');
   const storyExitBtn = liveCapEl.querySelector('#arielStoryExitBtn');
+  const liveMetaTextEl = liveCapEl.querySelector('#arielLiveMetaText');
+  const liveStatePillEl = liveCapEl.querySelector('#arielLiveStatePill');
 
   // ---------- Core helpers ----------
   function delay(ms) {
@@ -1467,9 +1627,11 @@ export function installArielUxRedesign({
   function cancelOngoing({ bumpGen = true } = {}) {
     if (bumpGen) generationId++;
     if (currentAbort) {
+      abortedFetchCount++;
       try { currentAbort.abort(); } catch {}
       currentAbort = null;
     }
+    narrationVoiceActive = false;
     inFlight = false;
     inFlightGen = -1;
     clearVoiceTimers();
@@ -1493,68 +1655,126 @@ export function installArielUxRedesign({
 
   let inFlightGen = -1;
 
-  function setVoiceState(next, reason = '') {
-    if (!STATE_LABELS[next]) next = 'idle';
-    if (next !== voiceState) {
-      voiceState = next;
-      stateSequence.push(next);
-      if (stateSequence.length > 80) stateSequence.shift();
-      stateHistory.push({ state: next, t: Math.round(performance.now()), reason });
-      if (stateHistory.length > 80) stateHistory.shift();
+  function smLegacyMirror(s) {
+    switch (s) {
+      case 'Pearl': return summoned ? 'summoned' : 'idle';
+      case 'Drag': return preDragVoiceState || 'summoned';
+      case 'Listen': return 'listening';
+      case 'Think': return 'thinking';
+      case 'Speak': return 'speaking';
+      case 'Story': return narrationVoiceActive ? 'speaking' : 'summoned';
+      case 'Paused': return 'summoned';
+      case 'Fallback': return fallbackKind === 'error' ? 'error' : 'mic-unavailable';
+      default: return 'idle';
     }
+  }
+
+  function applySmPresentation() {
+    voiceState = smLegacyMirror(smState);
     document.body.dataset.arielState = voiceState;
+    document.body.dataset.smState = smState;
     rootEl.dataset.arielState = voiceState;
     panelEl.dataset.arielState = voiceState;
-    const label = STATE_LABELS[voiceState];
+    rootEl.dataset.smState = smState;
+    panelEl.dataset.smState = smState;
+    const label = smState;
     if (statePill.textContent !== label) statePill.textContent = label;
-    const listening = voiceState === 'listening';
+    if (orbStateTagEl.textContent !== label) orbStateTagEl.textContent = label;
+    if (liveStatePillEl.textContent !== label) liveStatePillEl.textContent = label;
+    const listening = smState === 'Listen';
     micBtn.textContent = listening ? 'Stop Mic' : 'Mic';
     micBtn.setAttribute('aria-pressed', listening ? 'true' : 'false');
     micBtn.classList.toggle('ag-active', listening);
     liveMicBtn.textContent = listening ? 'Stop Mic' : 'Mic';
     liveMicBtn.classList.toggle('ag-active', listening);
     liveMicBtn.setAttribute('aria-pressed', listening ? 'true' : 'false');
-    stageEl.setAttribute('aria-label', voiceState === 'speaking'
-      ? 'Ariel speaking. Tap to barge in and speak. Drag or arrow keys to move.'
-      : voiceState === 'listening'
-        ? 'Ariel listening. Tap to finish and send. Drag or arrow keys to move.'
-        : 'Ariel upright floating orb. Tap to open panel or talk; drag or arrow keys to move.');
+    storyPauseBtn.textContent = smState === 'Paused' ? 'Resume' : 'Pause';
+    storyPauseBtn.setAttribute('aria-pressed', smState === 'Paused' ? 'true' : 'false');
+    stageEl.setAttribute('aria-label', `Ariel ${smState} state. Upright floating pearl orb. Drag or arrow keys to move.`);
     stubBadgeEl.textContent = proxyEnabled ? 'Proxy mode · server keys' : 'STUB · 66-book pack';
+    const prevLegacy = stateSequence.length ? stateSequence[stateSequence.length - 1] : null;
+    if (voiceState !== prevLegacy) {
+      stateSequence.push(voiceState);
+      if (stateSequence.length > 80) stateSequence.shift();
+      stateHistory.push({ state: voiceState, smState, t: Math.round(performance.now()), reason: smState });
+      if (stateHistory.length > 80) stateHistory.shift();
+    }
     refreshLiveCaptionVisibility();
   }
 
+  function transitionSm(to, trigger = 'transition', opts = {}) {
+    if (!ARIEL_SM_STATES.includes(to)) {
+      illegalRejectedCount++;
+      lastIllegalAttempt = { from: smState, to, trigger, reason: 'unknown-state', t: Math.round(performance.now()) };
+      return false;
+    }
+    if (opts.preDragVoice) preDragVoiceState = opts.preDragVoice;
+    if (to === smState) {
+      applySmPresentation();
+      return true;
+    }
+    const allowed = ARIEL_SM_TRANSITIONS[smState] || [];
+    if (!allowed.includes(to)) {
+      illegalRejectedCount++;
+      lastIllegalAttempt = { from: smState, to, trigger, reason: 'illegal-transition-rejected', t: Math.round(performance.now()) };
+      smLog.push({ from: smState, to, trigger, rejected: true, t: Math.round(performance.now()) });
+      if (smLog.length > 120) smLog.shift();
+      return false;
+    }
+    const from = smState;
+    smState = to;
+    smTransitionCount++;
+    smLog.push({ from, to, trigger, rejected: false, t: Math.round(performance.now()) });
+    if (smLog.length > 120) smLog.shift();
+    applySmPresentation();
+    return true;
+  }
+
+  function setVoiceState(legacyNext, reason = '') {
+    // Internal compatibility bridge: legacy calls map into the ONE Sonnet machine and pass its legal-edge validator.
+    if (legacyNext === 'listening') return transitionSm('Listen', reason || 'legacy-listen');
+    if (legacyNext === 'thinking') return transitionSm('Think', reason || 'legacy-think');
+    if (legacyNext === 'speaking') return transitionSm('Speak', reason || 'legacy-speak');
+    if (legacyNext === 'mic-unavailable') { fallbackKind = 'mic-unavailable'; return transitionSm('Fallback', reason || 'mic-unavailable'); }
+    if (legacyNext === 'error') { fallbackKind = 'error'; return transitionSm('Fallback', reason || 'voice-error'); }
+    return transitionSm('Pearl', reason || 'to-pearl');
+  }
+
   function refreshLiveCaptionVisibility() {
+    const blockedByMenu = isMenuOpen() || chaptersOpen;
     const showStory = storyActive;
     const showCompanionCaption = summoned && !panelExpanded && Boolean(liveTextEl.textContent || captionTextEl.textContent);
-    const show = showStory || showCompanionCaption;
+    const show = !blockedByMenu && (showStory || showCompanionCaption);
     liveCapEl.classList.toggle('hidden', !show);
     liveCapEl.setAttribute('aria-hidden', String(!show));
-    storyNextBtn.style.display = showStory ? '' : 'none';
-    storyExitBtn.style.display = showStory ? '' : 'none';
-    if (show && !storyActive) {
-      liveTitleEl.textContent = 'Ariel';
-      liveMetaEl.textContent = `Ariel · ${STATE_LABELS[voiceState]} · Captions on`;
-      if (liveTextEl.textContent !== captionTextEl.textContent) liveTextEl.textContent = captionTextEl.textContent;
-    }
+    liveStatePillEl.textContent = smState;
+    liveMetaTextEl.textContent = ' · ' + (lastSourceLabel || (showStory ? (smState === 'Paused' ? 'Story narration paused' : 'Story narration') : `Ariel ${smState} · Captions on`));
+    liveCapEl.querySelector('#agLiveStopBtn').classList.toggle('ag-hidden-hard', showStory);
+    storyPauseBtn.classList.toggle('ag-hidden-hard', !showStory);
+    storyExitBtn.classList.toggle('ag-hidden-hard', !showStory);
   }
 
   function setCaption(text, { source = null, cite = null, liveTitle = null } = {}) {
     captionTextEl.textContent = text || '';
-    if (source !== null) captionSourceEl.textContent = source;
+    if (source !== null) { captionSourceEl.textContent = source; lastSourceLabel = source; }
     if (cite !== null) citationEl.textContent = cite;
     if (storyActive || !panelExpanded) {
       liveTextEl.textContent = text || '';
       if (liveTitle) liveTitleEl.textContent = liveTitle;
-      if (source !== null) liveMetaEl.textContent = source;
+      liveStatePillEl.textContent = smState;
     }
     refreshLiveCaptionVisibility();
   }
 
   function finishSpeaking(reason = 'speaking-done') {
-    if (voiceState !== 'speaking') return;
+    narrationVoiceActive = false;
     syntheticSpeakUntilMs = 0;
     hardSpeakStopMs = 0;
-    setVoiceState(summoned ? 'summoned' : 'idle', reason);
+    if (smState === 'Story') {
+      applySmPresentation();
+      return;
+    }
+    if (smState === 'Speak') transitionSm('Pearl', reason || 'speaking-done');
   }
 
   audioEl.addEventListener('ended', () => {
@@ -1670,14 +1890,15 @@ export function installArielUxRedesign({
     playbackMode = modeTag;
     activeAudioSrc = null;
     syntheticSpeakUntilMs = performance.now() + captionDurationMs(text);
+    lastSourceLabel = label;
     captionSourceEl.textContent = label;
     if (storyActive || !panelExpanded) {
-      liveMetaEl.textContent = label;
       liveTextEl.textContent = text;
     }
+    refreshLiveCaptionVisibility();
   }
 
-  function speakText(rawText, { sourceLabel = '', cite = null, liveTitle = null } = {}) {
+  function speakText(rawText, { sourceLabel = '', cite = null, liveTitle = null, targetSm = 'Speak' } = {}) {
     cancelOngoing();
     const gen = generationId;
     const text = normText(rawText) || ARIEL_UNKNOWN_REPLY;
@@ -1685,7 +1906,10 @@ export function installArielUxRedesign({
     if (liveTitle) liveTitleEl.textContent = liveTitle;
     setCaption(text, { source: sourceLabel || 'Ariel', cite: cite ? `Source: ${cite}` : '' });
     youAskedEl.textContent = lastTranscript ? `You asked: ${lastTranscript}` : '';
-    setVoiceState('speaking', 'speak-start');
+    const target = targetSm === 'Story' ? 'Story' : 'Speak';
+    narrationVoiceActive = target === 'Story';
+    if (target === 'Speak') transitionSm('Speak', 'speak-start');
+    else transitionSm('Story', 'story-speak-beat');
     hardSpeakStopMs = performance.now() + 18000;
     speakAudioPending = true;
 
@@ -1762,9 +1986,10 @@ export function installArielUxRedesign({
       preRenderedHits++;
       playbackMode = 'jenny-prerendered-mp3';
       activeAudioSrc = clip;
-      const lbl = 'Jenny (−8%) · Pre-rendered clip';
+      const lbl = 'Recorded Jenny (−8%) clip';
       captionSourceEl.textContent = lbl;
-      if (storyActive || !panelExpanded) liveMetaEl.textContent = lbl;
+      lastSourceLabel = lbl;
+      refreshLiveCaptionVisibility();
       syntheticSpeakUntilMs = performance.now() + 14000;
       audioEl.src = clip;
       audioEl.muted = false;
@@ -1779,11 +2004,11 @@ export function installArielUxRedesign({
             speakAudioPending = false;
           }).catch(() => {
             if (disposed || gen !== generationId || voiceState !== 'speaking') return;
-            startFallbackCadence(text, `${sourceLabel || 'Jenny'} · Fallback cadence (audio play deferred)`);
+            startFallbackCadence(text, 'STUB fallback voice · Audio deferred (caption-led cadence)');
           });
         }
       } catch {
-        startFallbackCadence(text, `${sourceLabel || 'Jenny'} · Fallback cadence (audio unavailable)`);
+        startFallbackCadence(text, 'STUB fallback voice · Audio unavailable (caption-led cadence)');
       }
       return { speaking: true, mode: playbackMode, src: clip, text };
     }
@@ -1869,14 +2094,19 @@ export function installArielUxRedesign({
         }
         lastProxyError = String(err?.message || err);
         noteProxyCall({ endpoint: '/ariel/chat-fallback-local', method: 'INTERNAL', reason: lastProxyError });
-        // Graceful floor: local knowledge pack answers offline / cap / proxy failure
         if (inFlightGen === gen) { inFlight = false; inFlightGen = -1; }
         const res = localPackAnswer(text, useDepth);
-        lastBrainResult = { ...res, proxyFallback: true };
+        lastBrainResult = { ...res, proxyFallback: true, fallbackKind: 'proxy-down' };
         history.push({ role: 'assistant', content: res.answer });
         history = history.slice(-8);
-        speakText(res.answer, { sourceLabel: 'STUB fallback · Local knowledge pack', cite: res.citation });
-        return { state: voiceState, answer: res.answer, matched: res.matched, viaProxyFallback: true };
+        fallbackKind = 'error';
+        cancelOngoing();
+        setCaption(`Server brain unreachable (Fallback · Proxy offline) — local pack answer: ${res.answer}`, {
+          source: 'Fallback · Proxy offline · Local knowledge pack (STUB)',
+          cite: res.citation ? `Source: ${res.citation}` : '',
+        });
+        transitionSm('Fallback', 'proxy-down-brain-error');
+        return { state: smState, smState, answer: res.answer, matched: res.matched, viaProxyFallback: true, fallback: true };
       }
     }
 
@@ -1902,17 +2132,20 @@ export function installArielUxRedesign({
 
   // ---------- STT fallback ladder ----------
   function updateListeningCaption(text) {
+    citationEl.textContent = '';
     const shown = text && text.trim() ? text : (sttRung === 'mediarecorder-proxy'
       ? 'Listening… (recording for speech proxy — tap Stop Mic to finish)'
       : 'Listening… speak now (tap Mic again to finish)');
     captionTextEl.textContent = shown;
-    captionSourceEl.textContent = sttRung === 'mediarecorder-proxy'
+    const lbl = sttRung === 'mediarecorder-proxy'
       ? 'Listening · MediaRecorder → proxy STT (STUB mode)'
       : 'Listening · Web Speech STT';
+    captionSourceEl.textContent = lbl;
+    lastSourceLabel = lbl;
     if (!panelExpanded || storyActive) {
       liveTextEl.textContent = shown;
-      liveMetaEl.textContent = STATE_LABELS.listening ? 'Listening · Live transcript' : '';
     }
+    refreshLiveCaptionVisibility();
   }
 
   function resetSilenceTimer() {
@@ -1993,6 +2226,7 @@ export function installArielUxRedesign({
       if (disposed || gen !== generationId) return { cancelled: true };
       lastMicError = String(err?.message || err);
       micError = 'stt-proxy-unreachable';
+      fallbackKind = 'error';
       setVoiceState('error', 'stt-proxy-unreachable');
       setCaption('Voice transcription service is not connected here. Type your question below — I answer the same way.', {
         source: 'STT proxy unavailable · Text path ready',
@@ -2006,14 +2240,17 @@ export function installArielUxRedesign({
     micError = code || 'mic-unavailable';
     lastMicError = code || lastMicError;
     sttErrors.push({ code: micError, detail: String(detail || '').slice(0, 120) });
+    citationEl.textContent = '';
+    youAskedEl.textContent = '';
     if (sttErrors.length > 12) sttErrors.shift();
+    fallbackKind = 'mic-unavailable';
     setVoiceState('mic-unavailable', 'mic-fallback-exhausted');
     const denied = /not-allowed|NotAllowed|permission|denied/i.test(String(code)) || code === 'service-not-allowed';
     setCaption(
       denied
         ? 'Microphone permission is off, so I cannot hear you. Type your question below — I answer the same way.'
         : 'Microphone is unavailable on this device or browser. Type your question below — I answer the same way.',
-      { source: 'Mic unavailable · Text input always works' }
+      { source: 'Fallback · Mic unavailable · Text input always works', cite: '' }
     );
     return { state: voiceState, micError, caption: captionTextEl.textContent };
   }
@@ -2118,6 +2355,9 @@ export function installArielUxRedesign({
     closeConsentSheet(true);
     pendingAfterConsent = null;
     micError = null;
+    citationEl.textContent = '';
+    youAskedEl.textContent = '';
+    lastSourceLabel = 'Listening';
     cancelOngoing();
     if (!summoned) {
       summon({ source: 'mic', playGreeting: false, openPanel: opts.openPanel !== false });
@@ -2254,12 +2494,22 @@ export function installArielUxRedesign({
     return askQuestion(clean, { depth: activeDepth, source: 'voice' });
   }
 
-  function bargeIn() {
+  function bargeIn(opts = {}) {
+    const b0 = performance.now();
     bargeInCount++;
-    interruptedCount++;
+    if (opts.fromThink) thinkToListenCount++;
+    else interruptedCount++;
     cancelOngoing();
-    setCaption('Barge-in — listening now.', { source: 'Barge-in · Speech stopped' });
-    return requestListening({ fromBargeIn: true });
+    narrationVoiceActive = false;
+    setCaption(opts.fromThink ? 'Cancelled thinking — listening now.' : 'Barge-in — listening now.', {
+      source: opts.fromThink ? 'Barge-in from Think · Audio/mic cancelled' : 'Tap barge-in · Speech stopped',
+      cite: '',
+    });
+    const out = requestListening({ fromBargeIn: true, openPanel: opts.openPanel });
+    bargeInTickMs = +(performance.now() - b0).toFixed(3);
+    bargeTickState = smState;
+    bargeTickAudioPaused = Boolean(audioEl?.paused);
+    return out;
   }
 
   function toggleMute() {
@@ -2268,10 +2518,12 @@ export function installArielUxRedesign({
     muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
     muteBtn.textContent = muted ? '×♪' : '♪';
     muteBtn.setAttribute('aria-label', muted ? 'Unmute Ariel audio' : 'Mute Ariel audio');
-    if (muted && voiceState === 'speaking') {
+    if (muted && (smState === 'Speak' || (smState === 'Story' && narrationVoiceActive))) {
       cancelOngoing();
-      setCaption(captionTextEl.textContent, { source: 'Muted · Caption on' });
-      setVoiceState('summoned', 'mute-while-speaking');
+      narrationVoiceActive = false;
+      setCaption(captionTextEl.textContent, { source: 'Muted · Caption on', cite: '' });
+      if (smState === 'Story') applySmPresentation();
+      else transitionSm('Pearl', 'mute-while-speaking');
     }
     return muted;
   }
@@ -2340,16 +2592,16 @@ export function installArielUxRedesign({
       youAskedEl.textContent = '';
       const text = atChal ? chalcedony.greeting : ARIEL_VOICE_CONFIG.cityWideGreeting;
       speakText(text, {
-        sourceLabel: 'Jenny (−8%) · Clip',
+        sourceLabel: 'Recorded Jenny (−8%) clip',
         cite: atChal ? ARIEL_VERBATIM_SCRIPTURE.REV_21_19_REF : '',
       });
-    } else if (voiceState === 'idle') {
-      setVoiceState('summoned', `summon:${source}`);
+    } else if (smState === 'Pearl') {
+      applySmPresentation();
     }
 
     applyRootPositionNow();
     refreshLiveCaptionVisibility();
-    setTimeout(() => { if (!disposed && summoned) syncSystemAvoidance(true); }, 120);
+    setTimeout(() => { if (!disposed && summoned) syncSystemAvoidance(false); }, 120);
     return { summoned: true, source, openPanel: panelExpanded };
   }
 
@@ -2373,6 +2625,7 @@ export function installArielUxRedesign({
     panelEl.setAttribute('aria-hidden', 'true');
     liveCapEl.classList.add('hidden');
     playbackMode = 'none';
+    lastSourceLabel = '';
     setVoiceState('idle', reason || 'dismiss');
     const ae = document.activeElement;
     if (ae && rootEl.contains(ae) && typeof ae.blur === 'function') ae.blur();
@@ -2428,9 +2681,18 @@ export function installArielUxRedesign({
 
   function defaultRestPos(w = btnEl.offsetWidth || 76, h = btnEl.offsetHeight || 76) {
     const b = boundsFor(w, h);
+    let yDefault = b.vh - h - 78;
+    const wEl = document.getElementById('fountainSoundBtn');
+    if (wEl) {
+      const cs = getComputedStyle(wEl);
+      const wr = wEl.getBoundingClientRect();
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && wr.width > 0 && wr.left > b.vw * 0.5) {
+        yDefault = wr.top - h - 12;
+      }
+    }
     return {
       x: Math.round(clampNum(b.vw - w - 20, b.minX, b.maxX)),
-      y: Math.round(clampNum(b.vh - h - 78, b.minY, b.maxY)),
+      y: Math.round(clampNum(yDefault, b.minY, b.maxY)),
     };
   }
 
@@ -2465,19 +2727,15 @@ export function installArielUxRedesign({
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }
 
-  function collectObstacles({ includeQuickBar = true } = {}) {
+  function collectObstacles() {
     const list = [];
     const push = (el) => { const r = visibleRectOf(el); if (r) list.push(r); };
     push(document.getElementById('ctlTouch'));
-    push(document.querySelector('.hud-top-right'));
-    push(document.querySelector('.hud-top-left'));
     if (palaceStory?.isOpen?.() || !document.getElementById('palaceStoryCard')?.classList.contains('hidden')) {
       push(document.getElementById('palaceStoryCard'));
     }
     push(hudMenuPanelEl);
     if (chaptersOpen) push(chaptersEl);
-    push(liveCapEl);
-    if (includeQuickBar) push(quickBarEl);
     return list;
   }
 
@@ -2586,6 +2844,45 @@ export function installArielUxRedesign({
     return { rootPos: { ...rootPos }, restPos: { ...restRenderedPos } };
   }
 
+  function computeEdgeDock(pos, w, h) {
+    const b = boundsFor(w, h);
+    let x = clampNum(pos.x, b.minX, b.maxX);
+    let y = clampNum(pos.y, b.minY, b.maxY);
+    const zone = 56;
+    const nearL = x <= b.minX + zone, nearR = x >= b.maxX - zone;
+    const nearT = y <= b.minY + zone, nearB = y >= b.maxY - zone;
+    let side = 'none';
+    if (nearL && nearR) side = Math.abs(x - b.minX) <= Math.abs(x - b.maxX) ? 'left' : 'right';
+    else if (nearL) side = 'left';
+    else if (nearR) side = 'right';
+    if (side === 'left') x = b.minX;
+    if (side === 'right') x = b.maxX;
+    if (nearT) { y = b.minY; if (side === 'none') side = 'top'; }
+    else if (nearB) { y = b.maxY; if (side === 'none') side = 'bottom'; }
+
+    // Never dock under joystick hit zone (8px clearance buffer around joystick)
+    const joyEl = document.getElementById('ctlTouch');
+    const jr = joyEl ? joyEl.getBoundingClientRect() : null;
+    const overlapsJoy = (bx, by) => {
+      if (!jr || jr.width <= 0) return false;
+      return bx < jr.right + 8 && bx + w > jr.left - 8 && by < jr.bottom + 8 && by + h > jr.top - 8;
+    };
+    if (overlapsJoy(x, y)) {
+      const candidates = [
+        { x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) },
+        { x: clampNum(jr.right + 12, b.minX, b.maxX), y },
+        { x: b.minX, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) },
+      ];
+      for (const cand of candidates) {
+        if (!overlapsJoy(cand.x, cand.y)) { x = cand.x; y = cand.y; break; }
+      }
+    }
+    const out = { x: Math.round(x), y: Math.round(y), side };
+    edgeDockSnapCount++;
+    lastEdgeDock = { ...out, w, h, side };
+    return out;
+  }
+
   // ---------- Pointer drag + tap with threshold ----------
   let dragSession = null;
   let suppressClickUntil = 0;
@@ -2613,8 +2910,13 @@ export function installArielUxRedesign({
       if (!session || session.id !== e.pointerId) return;
       const dx = e.clientX - session.startX;
       const dy = e.clientY - session.startY;
-      if (!session.moved && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
+      if (!session.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD_PX) {
         session.moved = true;
+        session.smBeforeDrag = smState;
+        session.voiceBeforeDrag = voiceState;
+        preDragVoiceState = voiceState;
+        dragReturnState = smState === 'Drag' ? 'Pearl' : smState;
+        transitionSm('Drag', `drag-threshold->${kind}`, { preDragVoice: voiceState });
         el.classList.add('ag-dragging');
         if (kind === 'rest') btnEl.classList.add('ag-dragging');
         else headEl.classList.add('ag-dragging');
@@ -2649,8 +2951,22 @@ export function installArielUxRedesign({
         e.preventDefault();
         e.stopPropagation();
         suppressClickUntil = performance.now() + 450;
-        if (kind === 'rest') saveJsonStorage(REST_POS_KEY, restRenderedPos);
-        else saveJsonStorage(ROOT_POS_KEY, rootPos);
+        if (kind === 'rest') {
+          const w = btnEl.offsetWidth || 76, h = btnEl.offsetHeight || 76;
+          const docked = computeEdgeDock(restPos || restRenderedPos, w, h);
+          restPos = { x: docked.x, y: docked.y };
+          restCustomized = true;
+          applyRestPositionNow();
+          saveJsonStorage(REST_POS_KEY, restPos);
+        } else {
+          const w = rootEl.offsetWidth || 280, h = rootEl.offsetHeight || 120;
+          const docked = computeEdgeDock(rootPos || renderedPos, w, h);
+          rootPos = { x: docked.x, y: docked.y };
+          rootCustomized = true;
+          applyRootPositionNow();
+          saveJsonStorage(ROOT_POS_KEY, rootPos);
+        }
+        if (smState === 'Drag') transitionSm(dragReturnState || 'Pearl', 'drag-release-edge-dock');
       } else if (!cancelled) {
         suppressClickUntil = performance.now() + 450;
         getHandlers().onTap?.(e);
@@ -2666,6 +2982,7 @@ export function installArielUxRedesign({
         el.classList.remove('ag-dragging');
         btnEl.classList.remove('ag-dragging');
         headEl.classList.remove('ag-dragging');
+        if (smState === 'Drag') transitionSm(dragReturnState || 'Pearl', 'lostpointercapture-return');
         if (kind === 'rest') saveJsonStorage(REST_POS_KEY, restRenderedPos);
         else if (rootPos) saveJsonStorage(ROOT_POS_KEY, rootPos);
       }
@@ -2691,13 +3008,13 @@ export function installArielUxRedesign({
 
   function orbTapAction() {
     openTimestamp = performance.now();
-    if (voiceState === 'speaking') return bargeIn();
-    if (voiceState === 'listening') return finishListening();
-    if (voiceState === 'thinking') return requestListening({ openPanel: panelExpanded });
-    if (voiceState === 'mic-unavailable' || voiceState === 'error') {
-      // Orb tap in mic-unavailable toggles compact panel so text input is right there
-      setPanelExpanded(!panelExpanded);
-      return { toggledPanel: panelExpanded };
+    if (smState === 'Speak') return bargeIn();
+    if (smState === 'Listen') return finishListening();
+    if (smState === 'Think') return bargeIn({ fromThink: true });
+    if (smState === 'Story' || smState === 'Paused') return toggleStoryPause('orb-tap-pause-toggle');
+    if (smState === 'Fallback') {
+      setPanelExpanded(true);
+      return { openedPanelForText: true, smState };
     }
     return setPanelExpanded(!panelExpanded);
   }
@@ -2760,6 +3077,7 @@ export function installArielUxRedesign({
     if (menuVisibilityBtn.textContent !== lbl) menuVisibilityBtn.textContent = lbl;
     menuVisibilityBtn.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('ariel-menu-open', open);
+    refreshLiveCaptionVisibility();
   }
 
   function setMenuSurfaceOpen(open, reason = 'api') {
@@ -2842,6 +3160,7 @@ export function installArielUxRedesign({
     chaptersEl.classList.remove('hidden');
     chaptersEl.setAttribute('aria-hidden', 'false');
     chaptersToggleBtn.setAttribute('aria-expanded', 'true');
+    refreshLiveCaptionVisibility();
     requestAnimationFrame(() => { if (!disposed) syncSystemAvoidance(true); });
     return true;
   }
@@ -2852,6 +3171,7 @@ export function installArielUxRedesign({
     chaptersEl.classList.add('hidden');
     chaptersEl.setAttribute('aria-hidden', 'true');
     chaptersToggleBtn.setAttribute('aria-expanded', 'false');
+    refreshLiveCaptionVisibility();
     if (was && (reason === 'escape' || reason === 'close')) {
       try { chaptersToggleBtn.focus({ preventScroll: true }); } catch {}
     }
@@ -2903,6 +3223,7 @@ export function installArielUxRedesign({
       priorSummoned: summoned,
       priorPanelExpanded: panelExpanded,
       priorVoiceState: voiceState,
+      priorPalaceOpen: Boolean(palaceStory?.isOpen?.()),
     };
   }
 
@@ -2944,16 +3265,23 @@ export function installArielUxRedesign({
       storySessionPrior = prior || lastSessionPrior || capturePriorState();
       lastSessionPrior = null;
     }
+    if (isMenuOpen()) setMenuSurfaceOpen(false, 'story-entry');
     storyActive = true;
     storyOpenedAt = performance.now();
+    if (palaceStory?.isOpen?.()) {
+      if (!storySessionPrior) storyPriorPalaceOpen = true;
+      palaceStory.closeCard('story-start');
+    }
     const inChapters = CURATED_CHAPTER_IDS.includes(tourId);
     currentChapterId = inChapters ? tourId : null;
     document.body.classList.add('ariel-story-active');
     if (isMenuOpen()) setMenuSurfaceOpen(false, 'story-start');
     document.getElementById('tourPanel')?.classList.add('hidden');
     if (chaptersOpen) closeChapters('story-start');
+    if (smState === 'Listen' || smState === 'Think') transitionSm('Pearl', 'story-pre-clean-voice');
     if (!summoned) summon({ source: 'story', playGreeting: false, openPanel: false });
     else setPanelExpanded(false);
+    transitionSm('Story', 'story-session-start');
     lastNarratedText = '';
     refreshLiveCaptionVisibility();
     syncNarrationFromTour(true);
@@ -2974,13 +3302,13 @@ export function installArielUxRedesign({
     const ttl = document.getElementById('tourCapTitle')?.textContent?.trim() || currentChapterId || 'Voyage narration';
     if (!txt) return;
     if (!force && txt === lastNarratedText) return;
-    if (force && txt === lastNarratedText && voiceState === 'speaking') return;
+    if (force && txt === lastNarratedText && narrationVoiceActive) return;
     lastNarratedText = txt;
     lastNarrationTitle = ttl;
     storyNarrationCount++;
     lastTranscript = '';
     youAskedEl.textContent = '';
-    speakText(txt, { sourceLabel: 'STUB · Voyage narration', liveTitle: ttl });
+    speakText(txt, { sourceLabel: 'STUB · Voyage narration (fallback cadence)', liveTitle: ttl, targetSm: 'Story' });
   }
 
   function cleanupStoryUi() {
@@ -2988,6 +3316,30 @@ export function installArielUxRedesign({
     lastNarratedText = '';
     liveTitleEl.textContent = 'Ariel';
     refreshLiveCaptionVisibility();
+  }
+
+  function toggleStoryPause(trigger = 'pause-button') {
+    if (!storyActive) return false;
+    const pb = document.getElementById('tourPause');
+    if (smState === 'Story') {
+      if (pb && pb.textContent.trim() === 'Pause') pb.click();
+      cancelOngoing();
+      narrationVoiceActive = false;
+      lastSourceLabel = 'Paused · Story narration paused (tap Resume)';
+      transitionSm('Paused', trigger);
+      liveTextEl.textContent = lastNarratedText || captionTextEl.textContent;
+      captionSourceEl.textContent = lastSourceLabel;
+      refreshLiveCaptionVisibility();
+      return true;
+    }
+    if (smState === 'Paused') {
+      if (pb && pb.textContent.trim() === 'Resume') pb.click();
+      transitionSm('Story', trigger || 'story-resume');
+      lastNarratedText = '';
+      syncNarrationFromTour(true);
+      return true;
+    }
+    return false;
   }
 
   function exitStory(reason = 'exit-button') {
@@ -3006,8 +3358,9 @@ export function installArielUxRedesign({
     playbackMode = 'none';
     const origLandSafely = controls?.landSafely;
     if (controls) controls.landSafely = () => true;
-    try { tourSystem?.stopTour?.(false); } catch {} finally { if (controls && origLandSafely) controls.landSafely = origLandSafely; }
+    try { tourSystem?.stopTour?.(true); } catch {} finally { if (controls && origLandSafely) controls.landSafely = origLandSafely; }
     cleanupStoryUi();
+    document.getElementById('toast')?.classList.add('hidden');
     if (saved) {
       restorePriorState(saved);
       const tok = ++storyExitToken;
@@ -3025,7 +3378,12 @@ export function installArielUxRedesign({
       else if (saved.priorSummoned && !summoned) summon({ source: 'story-exit', playGreeting: false, openPanel: saved.priorPanelExpanded });
       else if (summoned) setPanelExpanded(saved.priorPanelExpanded);
     }
-    if (summoned && voiceState !== 'summoned') setVoiceState('summoned', 'story-exit-clean');
+    if (storyPriorPalaceOpen && saved?.priorPalaceOpen && palaceStory && !palaceStory.isOpen?.()) {
+      try { palaceStory.openCard('button'); } catch {}
+    }
+    storyPriorPalaceOpen = false;
+    if (smState !== 'Pearl') transitionSm('Pearl', 'story-exit-clean');
+    else applySmPresentation();
     closeChapters('exit-clean');
     if (isMenuOpen()) setMenuSurfaceOpen(false, 'story-exit');
     renderChaptersList();
@@ -3125,15 +3483,15 @@ export function installArielUxRedesign({
       closeChapters('escape');
       return true;
     }
-    if (voiceState === 'listening') {
+    if (smState === 'Listen') {
       cancelOngoing();
-      setVoiceState(summoned ? 'summoned' : 'idle', 'escape-stop-listening');
+      transitionSm('Pearl', 'escape-stop-listening');
       setCaption('Listening stopped. Tap Mic or type below.', { source: 'Microphone off' });
       return true;
     }
-    if (voiceState === 'thinking') {
+    if (smState === 'Think') {
       cancelOngoing();
-      setVoiceState(summoned ? 'summoned' : 'idle', 'escape-cancel-thinking');
+      transitionSm('Pearl', 'escape-cancel-thinking');
       setCaption('Question cancelled. Ask another or type below.', { source: 'Cancelled' });
       return true;
     }
@@ -3147,7 +3505,7 @@ export function installArielUxRedesign({
       exitStory('escape');
       return true;
     }
-    if (voiceState === 'speaking') {
+    if (smState === 'Speak') {
       stopVoice({ reason: 'escape-stop-speaking' });
       return true;
     }
@@ -3206,14 +3564,16 @@ export function installArielUxRedesign({
   // ---------- UI control bindings ----------
   micBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (voiceState === 'listening') finishListening();
-    else if (voiceState === 'speaking') bargeIn();
+    if (smState === 'Listen') finishListening();
+    else if (smState === 'Speak') bargeIn();
+    else if (smState === 'Think') bargeIn({ fromThink: true });
     else requestListening({ openPanel: true });
   });
   liveMicBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (voiceState === 'listening') finishListening();
-    else if (voiceState === 'speaking') bargeIn();
+    if (smState === 'Listen') finishListening();
+    else if (smState === 'Speak') bargeIn({ openPanel: false });
+    else if (smState === 'Think') bargeIn({ fromThink: true, openPanel: false });
     else requestListening({ openPanel: false });
   });
   stopBtn.addEventListener('click', (e) => { e.stopPropagation(); stopVoice({ reason: 'stop-button' }); });
@@ -3295,13 +3655,9 @@ export function installArielUxRedesign({
     e.stopPropagation();
   });
 
-  storyNextBtn.addEventListener('click', (e) => {
+  storyPauseBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (tourSystem?.isActive?.()) {
-      tourSystem.stepCaption?.(1);
-      lastNarratedText = '';
-      syncNarrationFromTour(true);
-    }
+    toggleStoryPause('pause-button');
   });
   storyExitBtn.addEventListener('click', (e) => { e.stopPropagation(); exitStory('exit-button'); });
 
@@ -3347,7 +3703,7 @@ export function installArielUxRedesign({
   let presence = 0;
   function sampleVoiceAmplitude(nowMs) {
     let target = 0;
-    if (voiceState === 'speaking') {
+    if (smState === 'Speak' || (smState === 'Story' && narrationVoiceActive)) {
       const bufferActive = Boolean(ttsBufferSource && nowMs < bufferPlayingUntilMs);
       const audioPlaying = bufferActive || Boolean(audioEl && !audioEl.paused && !audioEl.ended && !muted
         && (playbackMode === 'jenny-prerendered-mp3' || playbackMode === 'proxy-tts-mp3'));
@@ -3368,7 +3724,7 @@ export function installArielUxRedesign({
       } else if (playbackMode === 'caption-only-muted' && nowMs < syntheticSpeakUntilMs) {
         target = 0.04;
       }
-      if ((nowMs >= syntheticSpeakUntilMs && !audioPlaying) || (hardSpeakStopMs && nowMs >= hardSpeakStopMs)) {
+      if (playbackMode !== 'none' && ((nowMs >= syntheticSpeakUntilMs && !audioPlaying) || (hardSpeakStopMs && nowMs >= hardSpeakStopMs))) {
         finishSpeaking('speak-duration-complete');
         target = 0.05;
       }
@@ -3386,6 +3742,24 @@ export function installArielUxRedesign({
 
     if (controls?.state?.started && ctlTouchEl?.classList.contains('hidden')) {
       ctlTouchEl.classList.remove('hidden');
+    }
+    if (!restWaterChecked) {
+      const wEl0 = document.getElementById('fountainSoundBtn');
+      if (wEl0 && wEl0.getBoundingClientRect().width > 0) {
+        restWaterChecked = true;
+        if (!restPos) applyRestPositionNow();
+      }
+    }
+    if (nowMs - lastDeclutterCheckMs > 120) {
+      lastDeclutterCheckMs = nowMs;
+      const fov = camera.fov || 74;
+      const flying = Boolean(controls?.state?.freeFly || (controls?.state?.flightMode && controls.state.flightMode !== 'none'));
+      const wantDeclutter = fov < 68 || flying;
+      if (wantDeclutter !== declutterActive) {
+        declutterActive = wantDeclutter;
+        declutterTransitionCount++;
+        document.body.classList.toggle('ariel-declutter', declutterActive);
+      }
     }
 
     // Story lifecycle checks (throttled so no per-frame layout queries)
@@ -3410,8 +3784,8 @@ export function installArielUxRedesign({
           storySessionPrior = null;
           cleanupStoryUi();
           if (endPrior && readThemeMode() !== endPrior.theme) applyThemeMode(endPrior.theme);
-          if (voiceState === 'speaking') finishSpeaking('story-ended');
-          else setVoiceState(summoned ? 'summoned' : 'idle', 'story-ended');
+          narrationVoiceActive = false;
+          if (smState !== 'Pearl') transitionSm('Pearl', 'story-ended');
         } else {
           syncNarrationFromTour(false);
           markCurrentCompletedIfDone();
@@ -3466,6 +3840,44 @@ export function installArielUxRedesign({
   }
 
   // ---------- Audit & lifecycle ----------
+  function computeSecondaryStats() {
+    const sels = ['.hud-top-right', '#arielQuickBar', '.area-block'];
+    const items = sels.map((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return { sel, present: false, opacity: 0, visible: false };
+      const cs = getComputedStyle(el);
+      const op = parseFloat(cs.opacity);
+      const vis = cs.display !== 'none' && cs.visibility !== 'hidden' && op >= 0.5;
+      return { sel, present: true, opacity: +op.toFixed(3), visible: vis };
+    });
+    return {
+      items,
+      visibleCount: items.filter((x) => x.visible).length,
+      meanOpacity: +(items.reduce((a, x) => a + x.opacity, 0) / items.length).toFixed(3),
+    };
+  }
+
+  function computeDeclutterInfo() {
+    const st = computeSecondaryStats();
+    const joy = document.getElementById('ctlTouch');
+    const csJ = joy ? getComputedStyle(joy) : null;
+    const ar = document.getElementById('arielOrbStage')?.getBoundingClientRect();
+    const liveVis = !liveCapEl.classList.contains('hidden') && getComputedStyle(liveCapEl).display !== 'none' && parseFloat(getComputedStyle(liveCapEl).opacity) > 0.5;
+    return {
+      active: declutterActive,
+      transitionCount: declutterTransitionCount,
+      cameraFov: +(camera.fov || 0).toFixed(2),
+      freeFly: Boolean(controls?.state?.freeFly),
+      flightMode: controls?.state?.flightMode || 'none',
+      secondary: st,
+      neverHidden: {
+        joystickVisible: Boolean(csJ && csJ.display !== 'none' && csJ.visibility !== 'hidden' && parseFloat(csJ.opacity) > 0.5),
+        arielVisible: Boolean((ar && ar.width >= 64 && ar.height >= 64 && getComputedStyle(stageEl).display !== 'none') || (btnEl.getBoundingClientRect().width >= 64)),
+        captionVisible: liveVis || (!panelEl.classList.contains('hidden') && (captionTextEl.textContent || '').length > 0),
+      },
+    };
+  }
+
   function rectObj(el) {
     const r = el.getBoundingClientRect();
     return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), left: +r.left.toFixed(1), top: +r.top.toFixed(1), right: +r.right.toFixed(1), bottom: +r.bottom.toFixed(1), width: +r.width.toFixed(1), height: +r.height.toFixed(1) };
@@ -3499,8 +3911,8 @@ export function installArielUxRedesign({
       activeDepth,
       lang,
       muted,
-      speaking: voiceState === 'speaking',
-      listening: voiceState === 'listening',
+      speaking: smState === 'Speak' || (smState === 'Story' && narrationVoiceActive),
+      listening: smState === 'Listen',
       voiceAmp: Number(voiceAmp.toFixed(3)),
       activeAudioSrc,
       audioPlayedCount,
@@ -3527,13 +3939,18 @@ export function installArielUxRedesign({
       isTopmostOverPalace: isTopmostOverPalace(),
       reducedMotionRespected: true,
 
-      state: voiceState,
-      stateLabel: STATE_LABELS[voiceState],
+      state: smState,
+      smState,
+      sonnetState: smState,
+      stateLabel: smState,
+      voiceState,
+      legacyVoiceState: voiceState,
       voiceStatus: voiceState,
+      fallbackKind,
       stateSequence: [...stateSequence],
       stateHistory: stateHistory.slice(-30),
       mic: {
-        listening: voiceState === 'listening',
+        listening: smState === 'Listen',
         permissionRequestedOnLoad: false,
         micStartAttempts,
         speechRecognitionStartCount,
@@ -3556,6 +3973,7 @@ export function installArielUxRedesign({
       },
       tts: {
         lastTtsError,
+        lastSourceLabel,
         playbackMode,
         rate: '-8%',
         primaryVoice: ARIEL_VOICE_CONFIG.primaryVoice,
@@ -3603,6 +4021,11 @@ export function installArielUxRedesign({
         lastDragPointerType,
         overlapWithJoystickPxArea: joyBox && rootRectPlain ? rectOverlapArea(joyBox, rootRectPlain) : 0,
         touchActionOrb: getComputedStyle(stageEl).touchAction,
+        edgeDockSnapCount,
+        lastEdgeDock,
+        dragHandleRect: (() => { const r = dragHandleEl.getBoundingClientRect(); return { width: r.width, height: r.height, left: r.left, top: r.top }; })(),
+        orbHandleRect: (() => { const r = stageEl.getBoundingClientRect(); return { width: r.width, height: r.height }; })(),
+        restingRect: (() => { const r = btnEl.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; })(),
         touchActionHandle: getComputedStyle(headEl).touchAction,
         wrapperPointerEvents: getComputedStyle(rootEl).pointerEvents,
         orbPointerEvents: getComputedStyle(stageEl).pointerEvents,
@@ -3626,6 +4049,26 @@ export function installArielUxRedesign({
         storyRestoreCount,
         priorStateSaved: Boolean(storySessionPrior),
       },
+      sm: {
+        current: smState,
+        states: ARIEL_SM_STATES,
+        transitionCount: smTransitionCount,
+        illegalRejectedCount,
+        lastIllegalAttempt,
+        log: smLog.slice(-60),
+        table: ARIEL_SM_TRANSITIONS,
+      },
+      barge: {
+        lastInTickMs: bargeInTickMs,
+        tickState: bargeTickState,
+        tickAudioPaused: bargeTickAudioPaused,
+        bargeInCount,
+        interruptedCount,
+        thinkToListenCount,
+        abortedFetchCount,
+        generationId,
+      },
+      declutter: computeDeclutterInfo(),
       fullBleed: fullBleedApi ? fullBleedApi.getAudit() : null,
     };
   }
@@ -3645,7 +4088,7 @@ export function installArielUxRedesign({
     disposed = true;
     cancelOngoing();
     closeChapters('dispose');
-    document.body.classList.remove('ariel-story-active', 'ariel-summoned', 'ariel-menu-open');
+    document.body.classList.remove('ariel-story-active', 'ariel-summoned', 'ariel-menu-open', 'ariel-declutter');
     delete document.body.dataset.arielState;
     document.removeEventListener('keydown', onDocumentKeyDownCapture, true);
     window.removeEventListener('resize', onWindowResize);
@@ -3709,7 +4152,18 @@ export function installArielUxRedesign({
     startStory: (id, beat) => startChapter(id, beat),
     exitStory,
     seekStoryFraction,
-    getState: () => voiceState,
+    getState: () => smState,
+    getSmState: () => smState,
+    getLegacyVoiceState: () => voiceState,
+    smTransition: (to, trigger) => transitionSm(to, trigger || 'api.smTransition'),
+    getTransitionTable: () => ARIEL_SM_TRANSITIONS,
+    toPearl: () => {
+      cancelOngoing();
+      if (storyActive) exitStory('to-pearl');
+      transitionSm('Pearl', 'api-to-pearl');
+      return smState;
+    },
+    toggleStoryPause: () => toggleStoryPause('api'),
     getPosition: () => ({ root: rootPos ? { ...rootPos } : null, rendered: { ...renderedPos }, rest: { ...restRenderedPos } }),
     setPosition: (x, y, opts) => setRootPos(x, y, opts),
     resetPosition,

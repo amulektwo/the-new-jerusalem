@@ -73,8 +73,8 @@ void main() {
   float breath = 0.94 + 0.06 * sin(uTime * 1.2) * (1.0 - uReduced);
 
   // Luminous pearl-and-gold radial sanctuary halo (warm sunlit glow in day, celestial radiance at night)
-  float coreGlow = exp(-r * r * 5.0) * (0.78 + uDarkMode * 0.24 + uVoice * 0.32 + uListen * 0.14) * breath;
-  float outerGlow = exp(-r * r * 2.2) * (0.34 + uDarkMode * 0.28 + uVoice * 0.16);
+  float coreGlow = exp(-r * r * 5.0) * (0.54 + uDarkMode * 0.42 + uVoice * 0.28 + uListen * 0.12) * breath;
+  float outerGlow = exp(-r * r * 2.2) * (0.24 + uDarkMode * 0.34 + uVoice * 0.14);
 
   // Delicate four-point sanctuary starlight cross
   float crossV = exp(-abs(p.x) / 0.022) * exp(-p.y * p.y * 3.4);
@@ -253,9 +253,9 @@ void main() {
   vec3 specCol = mix(uGoldLight, uPearlHigh, 0.80) * specKey + uGold * specFill;
 
   // Radiant burnished-gold & pearl Fresnel rim so sphere separates crisply against both day & night skies
-  float rim = fresnel * (0.58 + 0.30 * wrappedKey + uListen * 0.18 + uVoice * 0.22);
-  vec3 color = body + specCol + mix(uGold, uGoldLight, 0.58) * rim * 0.84;
-  color += uPearlHigh * fresnel * fresnel * 0.28;
+  float rim = fresnel * (0.78 + 0.34 * wrappedKey + uListen * 0.18 + uVoice * 0.22);
+  vec3 color = body + specCol + mix(uGoldDeep, uGold, 0.52) * rim * 1.05;
+  color += uGold * fresnel * fresnel * 0.12;
   color += mix(uPearlHigh, uGoldLight, 0.52) * caustic * (0.18 + uVoice * 0.11);
   color += uPearlHigh * ribbon * (0.15 + wrappedKey * 0.14);
   color += uGoldLight * filament * (0.14 + uVoice * 0.09);
@@ -337,7 +337,7 @@ uniform vec3 uPearlHigh;
 
 void main() {
   float edge = 1.0 - smoothstep(0.10, 1.0, abs(vSide));
-  vec3 baseGold = mix(mix(uGoldShadow, uGold, 0.55), uGoldLight, 0.28 + uDarkMode * 0.38 + vGlint * 0.5);
+  vec3 baseGold = mix(mix(uGoldDeep, uGoldShadow, 0.5), uGoldLight, 0.16 + uDarkMode * 0.55 + vGlint * 0.42);
   vec3 col = mix(baseGold, uPearlHigh, vGlint * 0.55) * (1.15 + vGlint * 0.85);
   col = vec3(1.0) - exp(-col * 1.45);
   col = pow(max(col, 0.0), vec3(0.454545));
@@ -460,9 +460,9 @@ function makePerspective(fovRad, aspect, near, far) {
 }
 
 const RING_SPECS = Object.freeze([
-  { radius: 1.32, tilt: [0.20, 0.30, 0.14], azimuthSpeed: 0.24, phase: 0.0, width: 3.0, opacity: 0.96, filament: 0.0 },
-  { radius: 1.48, tilt: [-0.24, 1.18, -0.12], azimuthSpeed: -0.30, phase: 1.9, width: 2.3, opacity: 0.84, filament: 0.0 },
-  { radius: 1.18, tilt: [0.28, 2.10, 0.18], azimuthSpeed: 0.36, phase: 3.4, width: 1.8, opacity: 0.72, filament: 1.0 },
+  { radius: 1.32, tilt: [0.20, 0.30, 0.14], azimuthSpeed: 0.24, phase: 0.0, width: 3.6, opacity: 0.97, filament: 0.0 },
+  { radius: 1.48, tilt: [-0.24, 1.18, -0.12], azimuthSpeed: -0.30, phase: 1.9, width: 2.8, opacity: 0.88, filament: 0.0 },
+  { radius: 1.18, tilt: [0.28, 2.10, 0.18], azimuthSpeed: 0.36, phase: 3.4, width: 2.1, opacity: 0.78, filament: 1.0 },
 ]);
 
 function ringTiltAt(spec, time, reduced, listen) {
@@ -822,7 +822,7 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
   function drawRingHalf(ctx, spec, scale, cx, cy, w, s, frontHalf, t) {
     const tilt = ringTiltAt(spec, t, s.reducedMotion ? 1 : 0, s.listen);
     const segs = 84;
-    const stroke = frontHalf ? 'rgba(238, 205, 108, 0.95)' : 'rgba(196, 152, 48, 0.62)';
+    const stroke = frontHalf ? 'rgba(214, 174, 64, 0.97)' : 'rgba(142, 102, 22, 0.78)';
     ctx.strokeStyle = stroke;
     ctx.lineWidth = Math.max(1.4, spec.width * 0.78) * (w / 220);
     ctx.beginPath();
