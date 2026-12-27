@@ -32,9 +32,9 @@ import {
   ARIEL_BRAIN_STUB,
   getCityBySlug,
 } from './ariel-knowledge.c80dc972.js';
-import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.30446fec.js';
+import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.b468606f.js';
 
-export const ARIEL_UX_VERSION = 'ariel-ux-sonnet-recovery-v2';
+export const ARIEL_UX_VERSION = 'ariel-ux-helium-fix-v3';
 
 export const ARIEL_SM_STATES = Object.freeze(['Pearl', 'Drag', 'Listen', 'Think', 'Speak', 'Story', 'Paused', 'Fallback']);
 
@@ -51,10 +51,11 @@ export const ARIEL_SM_TRANSITIONS = Object.freeze({
   Paused: Object.freeze(['Story', 'Pearl', 'Listen', 'Think', 'Speak', 'Fallback', 'Drag']),
   Fallback: Object.freeze(['Listen', 'Think', 'Speak', 'Story', 'Pearl', 'Drag']),
 });
-export const ARIEL_UX_ORDER_ID = 'KIMI-ARIEL-UX-REDESIGN-20261226';
+export const ARIEL_UX_ORDER_ID = 'HELIUM-ARIEL-FIX-20261226';
 
 const STYLE_ID = 'arielUxRedesignStyle';
 const ROOT_POS_KEY = 'ariel_companion_pos_v2';
+const ROOT_POS_MIN_KEY = 'ariel_companion_pos_min_v2';
 const REST_POS_KEY = 'ariel_resting_pos_v2';
 const CHAPTERS_DONE_KEY = 'ariel_chapters_done_v1';
 const DRAG_THRESHOLD_PX = 8;
@@ -104,31 +105,146 @@ html, body {
   max-height: none !important;
 }
 
-/* ---------- Joystick always present & reachable once in city ---------- */
-body.city-started #ctlTouch,
-body.city-started.s17-modal-open #ctlTouch,
-body.city-started.s17-modal-open .touch-ctl {
+/* ---------- Joystick visible on touch devices only (m-03), always yields to blocking modals (B02) ---------- */
+body.city-started.ariel-touch-ui:not(.ariel-blocking-modal):not(.ariel-mobile-palace-open) #ctlTouch {
   display: block !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  z-index: 72 !important;
+  z-index: 66 !important;
 }
-body.city-started #ctlTouch #stick,
-body.city-started.s17-modal-open #stick {
+body.city-started.ariel-touch-ui:not(.ariel-blocking-modal):not(.ariel-mobile-palace-open) #ctlTouch #stick {
   display: block !important;
   visibility: visible !important;
   pointer-events: auto !important;
   touch-action: none !important;
 }
-body.city-started #ctlTouch #knob,
-body.city-started.s17-modal-open #knob {
+body.city-started.ariel-touch-ui:not(.ariel-blocking-modal):not(.ariel-mobile-palace-open) #ctlTouch #knob {
   display: block !important;
   visibility: visible !important;
 }
+body.city-started:not(.ariel-touch-ui) #ctlTouch {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* ---------- Modal-open law (B02): yield Ariel chrome + joystick to blocking modals ---------- */
+body.ariel-blocking-modal #ctlTouch,
+body.ariel-blocking-modal #arielSummonBtn,
+body.ariel-blocking-modal #arielQuickBar,
+body.ariel-blocking-modal #arielCompanionRoot,
+body.ariel-blocking-modal #arielLiveCaption,
+body.ariel-blocking-modal #arielChaptersPanel,
+body.ariel-blocking-modal #fountainSoundBtn,
+body.ariel-blocking-modal #flyTouchCtl,
+body.ariel-blocking-modal #flightCtl {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 @media (max-width: 680px) {
-  body.city-started:has(#tourCapBarWrap:not(.hidden)):not(.ui-hidden) #ctlTouch {
-    display: block !important;
-    visibility: visible !important;
+  body.ariel-mobile-palace-open #ctlTouch,
+  body.ariel-mobile-palace-open #arielSummonBtn,
+  body.ariel-mobile-palace-open #arielQuickBar,
+  body.ariel-mobile-palace-open #arielLiveCaption,
+  body.ariel-mobile-palace-open #fountainSoundBtn {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* ---------- B01: Free-Fly altitude arrows & flight bar clear of Ariel orb + quickBar ---------- */
+body.ariel-freefly #flyTouchCtl:not(.hidden) {
+  position: fixed !important;
+  right: max(16px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(158px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 71 !important;
+  display: flex !important;
+  pointer-events: auto !important;
+}
+body.ariel-freefly #flyTouchCtl .touch-action-btn {
+  position: relative !important;
+  z-index: 71 !important;
+  pointer-events: auto !important;
+}
+body.ariel-freefly #flightCtl:not(.hidden) {
+  z-index: 70 !important;
+}
+@media (max-width: 1024px) {
+  body.ariel-freefly #flightCtl:not(.hidden) {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+@media (max-width: 680px) {
+  body.ariel-freefly #flyTouchCtl:not(.hidden) {
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.ariel-freefly #flightCtl:not(.hidden) {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* ---------- M02: Fountain sound button properly positioned on mobile & all iPad sizes ---------- */
+body.city-started #fountainSoundBtn {
+  position: fixed !important;
+  right: auto !important;
+  left: calc(158px + env(safe-area-inset-left, 0px)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  z-index: 68 !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid rgba(157, 113, 20, 0.58) !important;
+  background: rgba(252, 248, 236, 0.94) !important;
+  color: #2b2112 !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+body.city-started.ariel-summoned #fountainSoundBtn {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+body:not(.city-started) #fountainSoundBtn,
+body.ui-hidden #fountainSoundBtn,
+body.ariel-story-active #fountainSoundBtn {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  body.city-started #fountainSoundBtn {
+    left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    right: auto !important;
+    bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important;
+    min-width: 102px !important;
+    z-index: 67 !important;
+  }
+  body.city-started.ariel-summoned #fountainSoundBtn {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  /* Shift floating caption cleanly above fountain button on small phones */
+  #arielLiveCaption {
+    bottom: calc(206px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* m-02: anchor Sky Realms menu cleanly above bottom-sheet button on touch/mobile */
+@media (max-width: 900px), (pointer: coarse) {
+  #skyRealmMenu:not(.hidden) {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(206px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    left: auto !important;
+    max-height: min(320px, 40dvh) !important;
+    overflow-y: auto !important;
+    z-index: 75 !important;
   }
 }
 
@@ -344,6 +460,13 @@ body.ui-hidden #arielSummonBtn,
 body.ariel-summoned #arielSummonBtn {
   display: none !important;
 }
+/* Eye (e): mobile open menu/chapters never overlap resting 2D orb (was 4,256 px2) */
+@media (max-width: 680px) {
+  body.ariel-menu-open #arielSummonBtn,
+  body.ariel-chapters-open #arielSummonBtn {
+    display: none !important;
+  }
+}
 
 /* ---------- Companion root: upright orb + compact panel ---------- */
 #arielCompanionRoot {
@@ -444,9 +567,10 @@ body[data-ariel-state="error"] #arielMicSlash {
   box-shadow: 0 14px 34px rgba(28, 22, 8, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
   color: #261e12;
   font-family: 'EB Garamond', Georgia, serif;
-  max-height: min(486px, calc(100dvh - 176px));
+  max-height: min(560px, calc(100dvh - 150px));
   overflow-y: auto !important;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 #arielGuidePanel.hidden { display: none !important; }
 #arielGuidePanel .ag-head {
@@ -566,14 +690,14 @@ body[data-ariel-state="error"] #arielMicSlash {
 
 #arielGuidePanel .ag-chips-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  flex-wrap: nowrap;
+  gap: 4px;
   flex: 0 0 auto;
 }
 #arielGuidePanel .ag-chips-row .ag-u-btn {
   flex: 1 1 auto;
   padding: 0 4px !important;
-  font-size: 10px !important;
+  font-size: 9.5px !important;
   white-space: nowrap !important;
   min-width: 44px !important;
 }
@@ -726,20 +850,170 @@ body.ariel-declutter .ag-live-inner {
 }
 
 @media (max-width: 680px) {
-  #arielCompanionRoot { width: 280px !important; }
+  /* B04: compact top-anchored sheet (<=33% area, root == panel height) so viewport center (195,422) stays draggable canvas */
+  #arielCompanionRoot { width: min(366px, calc(100vw - 24px)) !important; }
   #arielCompanionRoot.ag-minimized-orb { width: 92px !important; }
+  #arielCompanionRoot:not(.ag-minimized-orb) .ag-orb-motion {
+    position: absolute !important;
+    left: 6px !important;
+    top: 4px !important;
+    z-index: 4 !important;
+    width: 64px !important;
+    height: 64px !important;
+    margin: 0 !important;
+  }
+  #arielCompanionRoot:not(.ag-minimized-orb) #arielOrbStage {
+    width: 64px !important;
+    height: 64px !important;
+    margin: 0 !important;
+  }
   #arielOrbStage { width: 92px; height: 92px; margin-bottom: 6px; }
-  #arielGuidePanel { max-height: 382px !important; padding: 6px 8px !important; gap: 4px !important; }
-  #arielGuidePanel .ag-caption-box { height: 60px !important; min-height: 60px !important; padding: 4px 7px !important; }
-  #arielGuidePanel .ag-caption-text { font-size: 13.5px; line-height: 1.3; }
-  #arielGuidePanel .ag-caption-meta { font-size: 9px !important; margin-bottom: 2px !important; }
-  #arielGuidePanel .ag-chips-row { gap: 3px !important; flex-wrap: nowrap !important; }
-  #arielGuidePanel .ag-chips-row .ag-u-btn { font-size: 9.5px !important; padding: 0 4px !important; min-width: 44px !important; white-space: nowrap !important; flex: 1 1 auto !important; }
+  #arielGuidePanel { max-height: 288px !important; padding: 4px 8px 8px !important; gap: 5px !important; overflow-y: auto !important; scroll-padding-bottom: 14px; }
+  #arielGuidePanel .ag-head { padding-left: 70px !important; height: 64px !important; min-height: 64px !important; }
+  #arielGuidePanel .ag-caption-box { height: auto !important; min-height: 92px !important; max-height: 126px !important; padding: 6px 8px !important; position: relative; }
+  #arielGuidePanel .ag-caption-text { font-size: 13.5px; line-height: 1.32; }
+  #arielGuidePanel .ag-caption-meta { font-size: 9.5px !important; margin-bottom: 2px !important; }
+  #arielGuidePanel .ag-chips-row { gap: 3px !important; flex-wrap: nowrap !important; overflow-x: auto; }
+  #arielGuidePanel .ag-chips-row .ag-u-btn { font-size: 9.5px !important; padding: 0 5px !important; min-width: 44px !important; white-space: nowrap !important; flex: 1 0 auto !important; }
   #arielGuidePanel .ag-title { font-size: 15px !important; }
   #arielGuidePanel .ag-state-pill { font-size: 9px !important; padding: 2px 5px !important; }
-  #arielGuidePanel #agResetPosBtn { font-size: 10px !important; padding: 0 7px !important; }
+  #arielGuidePanel #agResetPosBtn { font-size: 10px !important; padding: 0 8px !important; white-space: nowrap !important; }
+  #arielGuidePanel .ag-foot { padding-bottom: 2px; flex-shrink: 0; }
   #arielGuidePanel .ag-stub-badge { font-size: 9px !important; }
   #agDragHandle .ag-grip { display: none; }
+}
+
+/* ---------- Caption scroll cue ---------- */
+#arielGuidePanel .ag-caption-box {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 141, 45, 0.55) transparent;
+}
+#arielGuidePanel .ag-caption-box::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: -8px;
+  height: 14px;
+  margin-top: -14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(255, 253, 248, 0.9));
+}
+
+/* ---------- M03: Coherent Starlight Dark Mode ([data-theme="dark"] / body.nj-night-mode) ---------- */
+html[data-theme="dark"] .ag-u-btn,
+body.nj-night-mode .ag-u-btn {
+  background: linear-gradient(160deg, rgba(20, 32, 52, 0.95), rgba(12, 20, 34, 0.96)) !important;
+  color: #f6ecd4 !important;
+  border-color: rgba(218, 181, 88, 0.58) !important;
+}
+html[data-theme="dark"] .ag-u-btn[aria-pressed="true"],
+html[data-theme="dark"] .ag-u-btn.ag-active,
+body.nj-night-mode .ag-u-btn[aria-pressed="true"],
+body.nj-night-mode .ag-u-btn.ag-active {
+  background: linear-gradient(155deg, #D4AF37 0%, #9E7B23 100%) !important;
+  color: #161106 !important;
+  border-color: rgba(244, 223, 158, 0.9) !important;
+}
+html[data-theme="dark"] #arielGuidePanel,
+body.nj-night-mode #arielGuidePanel,
+html[data-theme="dark"] #arielChaptersPanel,
+body.nj-night-mode #arielChaptersPanel,
+html[data-theme="dark"] #agMicConsent,
+body.nj-night-mode #agMicConsent {
+  background: linear-gradient(168deg, rgba(13, 22, 37, 0.96) 0%, rgba(9, 15, 27, 0.97) 100%) !important;
+  border-color: rgba(218, 181, 88, 0.64) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(244, 223, 158, 0.14) !important;
+  color: #f6ecd4 !important;
+}
+html[data-theme="dark"] #arielGuidePanel .ag-title,
+body.nj-night-mode #arielGuidePanel .ag-title,
+html[data-theme="dark"] #arielChaptersPanel .ag-chap-title,
+body.nj-night-mode #arielChaptersPanel .ag-chap-title,
+html[data-theme="dark"] #agMicConsent h3,
+body.nj-night-mode #agMicConsent h3 {
+  color: #f7e6b8 !important;
+}
+html[data-theme="dark"] #arielGuidePanel .ag-caption-box,
+body.nj-night-mode #arielGuidePanel .ag-caption-box {
+  background: rgba(18, 29, 48, 0.92) !important;
+  border-color: rgba(218, 181, 88, 0.36) !important;
+}
+html[data-theme="dark"] #arielGuidePanel .ag-caption-box::after,
+body.nj-night-mode #arielGuidePanel .ag-caption-box::after {
+  background: linear-gradient(to bottom, transparent, rgba(18, 29, 48, 0.95));
+}
+html[data-theme="dark"] #arielGuidePanel .ag-caption-text,
+body.nj-night-mode #arielGuidePanel .ag-caption-text,
+html[data-theme="dark"] #arielLiveText,
+body.nj-night-mode #arielLiveText {
+  color: #f4ebd6 !important;
+}
+html[data-theme="dark"] #arielGuidePanel .ag-caption-meta,
+body.nj-night-mode #arielGuidePanel .ag-caption-meta,
+html[data-theme="dark"] #arielGuidePanel .ag-you-asked,
+body.nj-night-mode #arielGuidePanel .ag-you-asked,
+html[data-theme="dark"] #arielGuidePanel .ag-cite,
+body.nj-night-mode #arielGuidePanel .ag-cite,
+html[data-theme="dark"] #arielGuidePanel .ag-stub-badge,
+body.nj-night-mode #arielGuidePanel .ag-stub-badge,
+html[data-theme="dark"] #arielLiveMeta,
+body.nj-night-mode #arielLiveMeta,
+html[data-theme="dark"] #arielChaptersPanel .ag-chap-sub,
+body.nj-night-mode #arielChaptersPanel .ag-chap-sub {
+  color: #e6c67a !important;
+}
+html[data-theme="dark"] #agAskInput,
+body.nj-night-mode #agAskInput,
+html[data-theme="dark"] #agCitySelect,
+body.nj-night-mode #agCitySelect {
+  background: #142136 !important;
+  color: #f7f0df !important;
+  caret-color: #f7e6b8 !important;
+  border-color: rgba(218, 181, 88, 0.58) !important;
+}
+html[data-theme="dark"] #agAskInput::placeholder,
+body.nj-night-mode #agAskInput::placeholder {
+  color: rgba(230, 198, 122, 0.72) !important;
+}
+html[data-theme="dark"] #arielLiveCaption .ag-live-inner,
+body.nj-night-mode #arielLiveCaption .ag-live-inner {
+  background: linear-gradient(165deg, rgba(13, 22, 37, 0.96), rgba(9, 15, 27, 0.96)) !important;
+  border-color: rgba(218, 181, 88, 0.64) !important;
+  color: #f6ecd4 !important;
+}
+html[data-theme="dark"] #arielLiveTitle,
+body.nj-night-mode #arielLiveTitle {
+  color: #f4df9e !important;
+}
+html[data-theme="dark"] .ariel-chapter-item,
+body.nj-night-mode .ariel-chapter-item {
+  background: rgba(20, 32, 52, 0.92) !important;
+  border-color: rgba(218, 181, 88, 0.36) !important;
+  color: #f6ecd4 !important;
+}
+html[data-theme="dark"] .ariel-chapter-item .ch-name,
+body.nj-night-mode .ariel-chapter-item .ch-name {
+  color: #f7e6b8 !important;
+}
+html[data-theme="dark"] .ariel-chapter-item .ch-sub,
+body.nj-night-mode .ariel-chapter-item .ch-sub {
+  color: rgba(230, 198, 122, 0.85) !important;
+}
+html[data-theme="dark"] #arielOrbStateTag,
+body.nj-night-mode #arielOrbStateTag,
+html[data-theme="dark"] #arielLiveStatePill,
+body.nj-night-mode #arielLiveStatePill,
+html[data-theme="dark"] #arielGuidePanel .ag-state-pill,
+body.nj-night-mode #arielGuidePanel .ag-state-pill {
+  background: rgba(20, 32, 52, 0.94) !important;
+  color: #f4df9e !important;
+  border-color: rgba(218, 181, 88, 0.65) !important;
+}
+html[data-theme="dark"] #fountainSoundBtn,
+body.nj-night-mode #fountainSoundBtn {
+  background: rgba(14, 24, 40, 0.92) !important;
+  color: #f6ecd4 !important;
+  border-color: rgba(218, 181, 88, 0.58) !important;
 }
 
 /* ---------- Always-on floating live caption (minimized panel & story) ---------- */
@@ -1204,6 +1478,7 @@ export function installArielUxRedesign({
 
   // ---------- Position / drag / layout state ----------
   let rootPos = null;
+  let rootPosMin = null;
   let restPos = null;
   let renderedPos = { x: 0, y: 0 };
   let restRenderedPos = { x: 0, y: 0 };
@@ -1211,6 +1486,7 @@ export function installArielUxRedesign({
   let rootAvoidActive = false;
   let restCustomized = false;
   let rootCustomized = false;
+  let rootMinCustomized = false;
   let dragCount = 0;
   let keyboardMoveCount = 0;
   let lastDragPointerType = null;
@@ -1258,11 +1534,48 @@ export function installArielUxRedesign({
   rootPos = loadJsonStorage(ROOT_POS_KEY, null);
   if (rootPos && Number.isFinite(rootPos.x) && Number.isFinite(rootPos.y)) rootCustomized = true;
   else rootPos = null;
+  rootPosMin = loadJsonStorage(ROOT_POS_MIN_KEY, null);
+  if (rootPosMin && Number.isFinite(rootPosMin.x) && Number.isFinite(rootPosMin.y)) rootMinCustomized = true;
+  else rootPosMin = null;
   restPos = loadJsonStorage(REST_POS_KEY, null);
   if (restPos && Number.isFinite(restPos.x) && Number.isFinite(restPos.y)) restCustomized = true;
   else restPos = null;
   const savedDone = loadJsonStorage(CHAPTERS_DONE_KEY, []);
   if (Array.isArray(savedDone)) for (const id of savedDone) completedSet.add(id);
+
+  const isTouchUiDevice = Boolean(quality?.isTouch || window.matchMedia?.('(pointer: coarse)')?.matches || (('ontouchstart' in window) && (navigator.maxTouchPoints || 0) > 0));
+  document.body.classList.toggle('ariel-touch-ui', isTouchUiDevice);
+
+  // B02: Track blocking modals so Ariel chrome & joystick cleanly yield
+  const BLOCKING_MODAL_IDS = ['cityAtlas', 'readerPanel', 'guideModal', 'doorChamberModal', 'pausemsg'];
+  function isElActuallyVisible(el) {
+    if (!el || el.classList.contains('hidden')) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
+  }
+  function isBlockingModalOpen() {
+    for (const id of BLOCKING_MODAL_IDS) {
+      if (isElActuallyVisible(document.getElementById(id))) return true;
+    }
+    return false;
+  }
+  function syncModalYieldClasses() {
+    const blocking = isBlockingModalOpen();
+    document.body.classList.toggle('ariel-blocking-modal', blocking);
+    const pCard = document.getElementById('palaceStoryCard');
+    const palaceOpen = isElActuallyVisible(pCard) || Boolean(palaceStory?.isOpen?.());
+    document.body.classList.toggle('ariel-mobile-palace-open', Boolean(palaceOpen && window.innerWidth <= 680));
+    const flyTouch = document.getElementById('flyTouchCtl');
+    const flyCtl = document.getElementById('flightCtl');
+    const freeFlyOn = Boolean(controls?.state?.freeFly || isElActuallyVisible(flyTouch) || isElActuallyVisible(flyCtl));
+    document.body.classList.toggle('ariel-freefly', freeFlyOn);
+  }
+  const modalObserver = new MutationObserver(() => { if (!disposed) syncModalYieldClasses(); });
+  for (const id of [...BLOCKING_MODAL_IDS, 'palaceStoryCard', 'flyTouchCtl', 'flightCtl']) {
+    const node = document.getElementById(id);
+    if (node) modalObserver.observe(node, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  syncModalYieldClasses();
 
   try {
     const u = new URLSearchParams(location.search).get('arielProxy');
@@ -1743,8 +2056,12 @@ export function installArielUxRedesign({
   function refreshLiveCaptionVisibility() {
     const blockedByMenu = isMenuOpen() || chaptersOpen;
     const showStory = storyActive;
+    // Eye (b): never show a blank live caption body; backfill from captionTextEl if present
+    if ((showStory || (summoned && !panelExpanded)) && !liveTextEl.textContent && captionTextEl.textContent) {
+      liveTextEl.textContent = captionTextEl.textContent;
+    }
     const showCompanionCaption = summoned && !panelExpanded && Boolean(liveTextEl.textContent || captionTextEl.textContent);
-    const show = !blockedByMenu && (showStory || showCompanionCaption);
+    const show = !blockedByMenu && !isBlockingModalOpen() && (showStory || showCompanionCaption);
     liveCapEl.classList.toggle('hidden', !show);
     liveCapEl.setAttribute('aria-hidden', String(!show));
     liveStatePillEl.textContent = smState;
@@ -2014,7 +2331,12 @@ export function installArielUxRedesign({
     }
 
     fallbackCadenceCount++;
-    startFallbackCadence(text, `${sourceLabel || 'STUB'} · STUB fallback voice (caption-led cadence)`);
+    // Eye (f): deduplicate STUB label so it never renders "STUB ... · STUB fallback voice"
+    const baseLbl = sourceLabel || 'STUB';
+    const fullLbl = /\bSTUB\b/i.test(baseLbl)
+      ? baseLbl
+      : `${baseLbl} · STUB fallback voice (caption-led cadence)`;
+    startFallbackCadence(text, fullLbl);
     return { speaking: true, mode: playbackMode, text };
   }
 
@@ -2114,6 +2436,20 @@ export function installArielUxRedesign({
     if (disposed || gen !== generationId) {
       return { cancelled: true };
     }
+    // M05: Never pass English local-pack replies off as Spanish when ES is active without proxy
+    if (lang === 'es' && !proxyEnabled) {
+      const esNotice = 'La voz y respuestas completas en español requieren el proxy del servidor (Paloma). Por ahora, cambia a EN para consultar la guía completa en inglés.';
+      const esRes = { matched: false, answer: esNotice, citation: '', lang: 'es', proxyRequired: true };
+      lastBrainResult = esRes;
+      if (inFlightGen === gen) { inFlight = false; inFlightGen = -1; }
+      history.push({ role: 'assistant', content: esNotice });
+      history = history.slice(-8);
+      speakText(esNotice, {
+        sourceLabel: 'ES (Proxy requerido · sin respuesta en inglés)',
+        cite: '',
+      });
+      return { state: voiceState, answer: esNotice, matched: false, stub: true, esUnavailable: true };
+    }
     const res = localPackAnswer(text, useDepth);
     if (disposed || gen !== generationId) {
       staleDiscardedCount++;
@@ -2193,6 +2529,18 @@ export function installArielUxRedesign({
   }
 
   async function submitMediaBlob(blob, tokenAtStop) {
+    // B05: On static hosts without proxy configured, NEVER POST /ariel/stt (zero 404s, zero console errors)
+    if (!proxyEnabled) {
+      lastMicError = 'stt_proxy_not_configured';
+      micError = 'stt-proxy-not-configured';
+      fallbackKind = 'mic-unavailable';
+      setVoiceState('mic-unavailable', 'stt-proxy-not-configured');
+      setCaption('Fallback · Speech transcription proxy is not configured on this static host. Type your question below — I answer the same way.', {
+        source: 'Fallback · Static host (no STT proxy) · Text path ready',
+        cite: '',
+      });
+      return { fallback: 'text', reason: micError, networkRequests: 0 };
+    }
     setVoiceState('thinking', 'media-stt-upload');
     setCaption('Transcribing your voice…', { source: 'Proxy STT · /ariel/stt' });
     const fd = new FormData();
@@ -2202,18 +2550,7 @@ export function installArielUxRedesign({
     const gen = generationId;
     currentAbort = ctrl;
     try {
-      let transcript = '';
-      if (proxyEnabled) {
-        transcript = await proxySttFetch(fd, ctrl.signal);
-      } else {
-        // Default static city host is GitHub Pages (no PHP). Try same-origin proxy endpoint
-        // so an injected/proxied host or test mock answers; on 404 fall back cleanly to text.
-        try {
-          transcript = await proxySttFetch(fd, ctrl.signal);
-        } catch (err) {
-          throw Object.assign(new Error('local_stt_proxy_absent'), { cause: err });
-        }
-      }
+      const transcript = await proxySttFetch(fd, ctrl.signal);
       if (disposed || gen !== generationId || voiceState !== 'thinking') return { stale: true };
       if (!transcript) {
         setVoiceState('summoned', 'stt-empty');
@@ -2501,6 +2838,24 @@ export function installArielUxRedesign({
     else interruptedCount++;
     cancelOngoing();
     narrationVoiceActive = false;
+    // M05: Never claim listening before microphone consent is granted
+    if (!consentGranted) {
+      if (smState !== 'Pearl') transitionSm('Pearl', 'barge-in-awaiting-consent');
+      setCaption(
+        lang === 'es'
+          ? 'Pausado — confirma el permiso del micrófono para escuchar, o escribe abajo.'
+          : 'Speech paused — confirm microphone consent below to listen, or type anytime.',
+        {
+          source: lang === 'es' ? 'Permiso requerido · Micrófono apagado' : 'Consent required · Microphone off',
+          cite: '',
+        }
+      );
+      const out = requestListening({ fromBargeIn: true, openPanel: opts.openPanel });
+      bargeInTickMs = +(performance.now() - b0).toFixed(3);
+      bargeTickState = smState;
+      bargeTickAudioPaused = Boolean(audioEl?.paused);
+      return out;
+    }
     setCaption(opts.fromThink ? 'Cancelled thinking — listening now.' : 'Barge-in — listening now.', {
       source: opts.fromThink ? 'Barge-in from Think · Audio/mic cancelled' : 'Tap barge-in · Speech stopped',
       cite: '',
@@ -2569,6 +2924,7 @@ export function installArielUxRedesign({
     panelEl.setAttribute('aria-hidden', String(!panelExpanded));
     refreshLiveCaptionVisibility();
     if (summoned) {
+      applyRootPositionNow();
       requestAnimationFrame(() => { if (!disposed) syncSystemAvoidance(); });
     }
   }
@@ -2601,7 +2957,10 @@ export function installArielUxRedesign({
 
     applyRootPositionNow();
     refreshLiveCaptionVisibility();
-    setTimeout(() => { if (!disposed && summoned) syncSystemAvoidance(false); }, 120);
+    // M04: Only run auto-avoidance on default (non-customized) position
+    if (!rootCustomized && !rootMinCustomized) {
+      setTimeout(() => { if (!disposed && summoned) syncSystemAvoidance(false); }, 120);
+    }
     return { summoned: true, source, openPanel: panelExpanded };
   }
 
@@ -2613,7 +2972,7 @@ export function installArielUxRedesign({
     youAskedEl.textContent = '';
     interimTranscript = '';
     finalTranscript = '';
-    consentGranted = false;
+    // M05: Keep consentGranted for the page session so dismiss + re-summon does not re-prompt
     pendingAfterConsent = null;
     closeConsentSheet(true);
     summoned = false;
@@ -2673,9 +3032,15 @@ export function installArielUxRedesign({
 
   function defaultRootPos(w = rootEl.offsetWidth || 312, h = rootEl.offsetHeight || 420) {
     const b = boundsFor(w, h);
+    if (b.vw <= 680 && panelExpanded) {
+      return {
+        x: Math.round(clampNum((b.vw - w) / 2, b.minX, b.maxX)),
+        y: Math.round(clampNum(124, b.minY, b.maxY)),
+      };
+    }
     return {
       x: Math.round(clampNum(b.vw - w - 18, b.minX, b.maxX)),
-      y: Math.round(clampNum(b.vw <= 680 ? 130 : 96, b.minY, b.maxY)),
+      y: Math.round(clampNum(b.vw <= 680 ? 124 : 112, b.minY, b.maxY)),
     };
   }
 
@@ -2700,9 +3065,10 @@ export function installArielUxRedesign({
     if (!summoned) return;
     const w = rootEl.offsetWidth || 312;
     const h = rootEl.offsetHeight || 120;
-    if (!rootPos) rootPos = defaultRootPos(w, h);
-    const c = clampPos(rootPos.x, rootPos.y, w, h);
-    rootPos = c;
+    // M04: Keep minimized and expanded saved positions separate so expanding never overwrites minimized coords
+    const saved = panelExpanded ? rootPos : (rootPosMin || rootPos);
+    const target = saved || defaultRootPos(w, h);
+    const c = clampPos(target.x, target.y, w, h);
     renderedPos = c;
     rootEl.style.left = `${c.x}px`;
     rootEl.style.top = `${c.y}px`;
@@ -2731,6 +3097,10 @@ export function installArielUxRedesign({
     const list = [];
     const push = (el) => { const r = visibleRectOf(el); if (r) list.push(r); };
     push(document.getElementById('ctlTouch'));
+    push(document.getElementById('arielQuickBar'));
+    push(document.getElementById('flyTouchCtl'));
+    push(document.getElementById('flightCtl'));
+    push(document.getElementById('fountainSoundBtn'));
     if (palaceStory?.isOpen?.() || !document.getElementById('palaceStoryCard')?.classList.contains('hidden')) {
       push(document.getElementById('palaceStoryCard'));
     }
@@ -2810,12 +3180,23 @@ export function installArielUxRedesign({
   function setRootPos(x, y, { persist = true, exactNoAvoid = true } = {}) {
     const w = rootEl.offsetWidth || 312;
     const h = rootEl.offsetHeight || 120;
-    rootPos = clampPos(x, y, w, h);
+    const c = clampPos(x, y, w, h);
+    if (panelExpanded) {
+      rootPos = c;
+      rootCustomized = true;
+    } else {
+      rootPosMin = c;
+      rootMinCustomized = true;
+      if (!rootCustomized) rootPos = c;
+    }
     rootAvoidActive = false;
     rootEl.classList.remove('ag-docked-min');
     applyRootPositionNow();
-    if (persist) saveJsonStorage(ROOT_POS_KEY, rootPos);
-    return rootPos;
+    if (persist) {
+      if (panelExpanded) saveJsonStorage(ROOT_POS_KEY, c);
+      else saveJsonStorage(ROOT_POS_MIN_KEY, c);
+    }
+    return c;
   }
 
   function setRestPos(x, y, { persist = true } = {}) {
@@ -2831,12 +3212,14 @@ export function installArielUxRedesign({
 
   function resetPosition() {
     rootPos = null;
+    rootPosMin = null;
     rootCustomized = false;
+    rootMinCustomized = false;
     rootAvoidActive = false;
     rootEl.classList.remove('ag-docked-min');
     restPos = null;
     restCustomized = false;
-    try { localStorage.removeItem(ROOT_POS_KEY); localStorage.removeItem(REST_POS_KEY); } catch {}
+    try { localStorage.removeItem(ROOT_POS_KEY); localStorage.removeItem(ROOT_POS_MIN_KEY); localStorage.removeItem(REST_POS_KEY); } catch {}
     rootPos = defaultRootPos();
     rootCustomized = false;
     applyRootPositionNow();
@@ -2860,21 +3243,19 @@ export function installArielUxRedesign({
     if (nearT) { y = b.minY; if (side === 'none') side = 'top'; }
     else if (nearB) { y = b.maxY; if (side === 'none') side = 'bottom'; }
 
-    // Never dock under joystick hit zone (8px clearance buffer around joystick)
-    const joyEl = document.getElementById('ctlTouch');
-    const jr = joyEl ? joyEl.getBoundingClientRect() : null;
-    const overlapsJoy = (bx, by) => {
-      if (!jr || jr.width <= 0) return false;
-      return bx < jr.right + 8 && bx + w > jr.left - 8 && by < jr.bottom + 8 && by + h > jr.top - 8;
-    };
-    if (overlapsJoy(x, y)) {
-      const candidates = [
-        { x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) },
-        { x: clampNum(jr.right + 12, b.minX, b.maxX), y },
-        { x: b.minX, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) },
-      ];
+    // Never dock under joystick, quickBar, or altitude buttons (8px clearance buffer)
+    const avoidIds = ['ctlTouch', 'arielQuickBar', 'flyTouchCtl', 'flightCtl'];
+    const rects = avoidIds.map((id) => visibleRectOf(document.getElementById(id))).filter(Boolean);
+    const overlapsAvoid = (bx, by) => rects.some((jr) => bx < jr.right + 8 && bx + w > jr.left - 8 && by < jr.bottom + 8 && by + h > jr.top - 8);
+    if (overlapsAvoid(x, y)) {
+      const candidates = [];
+      for (const jr of rects) {
+        candidates.push({ x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) });
+        candidates.push({ x: clampNum(jr.right + 12, b.minX, b.maxX), y });
+      }
+      candidates.push({ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY });
       for (const cand of candidates) {
-        if (!overlapsJoy(cand.x, cand.y)) { x = cand.x; y = cand.y; break; }
+        if (!overlapsAvoid(cand.x, cand.y)) { x = cand.x; y = cand.y; break; }
       }
     }
     const out = { x: Math.round(x), y: Math.round(y), side };
@@ -3160,6 +3541,7 @@ export function installArielUxRedesign({
     chaptersEl.classList.remove('hidden');
     chaptersEl.setAttribute('aria-hidden', 'false');
     chaptersToggleBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('ariel-chapters-open');
     refreshLiveCaptionVisibility();
     requestAnimationFrame(() => { if (!disposed) syncSystemAvoidance(true); });
     return true;
@@ -3171,6 +3553,7 @@ export function installArielUxRedesign({
     chaptersEl.classList.add('hidden');
     chaptersEl.setAttribute('aria-hidden', 'true');
     chaptersToggleBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('ariel-chapters-open');
     refreshLiveCaptionVisibility();
     if (was && (reason === 'escape' || reason === 'close')) {
       try { chaptersToggleBtn.focus({ preventScroll: true }); } catch {}
@@ -3391,6 +3774,8 @@ export function installArielUxRedesign({
     return true;
   }
 
+  let arielStoryRequested = false;
+
   function startChapter(chapterId, beatIndex = 0) {
     if (!tourSystem) return { started: false, reason: 'no_tour_system' };
     const defs = getChapterDefs();
@@ -3400,9 +3785,11 @@ export function installArielUxRedesign({
     closeChapters('chapter-start');
     if (isMenuOpen()) setMenuSurfaceOpen(false, 'chapter-start');
     currentChapterId = def.id;
+    arielStoryRequested = true;
     const ok = tourSystem.startTour(def.id);
-    // enterStorySessionUi already ran through wrapped startTour; ensure beat seek + narration sync
-    if (beatIndex > 0 && tourSystem.seekFraction) {
+    if (ok === false) arielStoryRequested = false;
+    // enterStorySessionUi ran through wrapped startTour; ensure beat seek + narration sync
+    if (ok !== false && beatIndex > 0 && tourSystem.seekFraction) {
       const beat = def.stops[Math.min(def.stops.length - 1, beatIndex)];
       if (beat) {
         tourSystem.seekFraction(Math.min(0.999, beat.t + 0.001));
@@ -3433,14 +3820,17 @@ export function installArielUxRedesign({
     }
   }
 
-  // Wrap startTour/stopTour (installed after neon-voyages, so ours is outermost and preserves Night theme wrapper)
+  // B03 & m-01: Wrap startTour/stopTour so Ariel story mode activates ONLY for Ariel chapters
+  // launched from Chapters (optional) — native Voyages & Begin Pilgrimage stay completely untouched.
   const origTourStart = tourSystem?.startTour?.bind(tourSystem) || null;
   const origTourStop = tourSystem?.stopTour?.bind(tourSystem) || null;
   if (tourSystem && origTourStart && origTourStop) {
     tourSystem.startTour = (tourId, ...rest) => {
-      const prior = storySessionPrior || lastSessionPrior || capturePriorState();
+      const wantArielStory = arielStoryRequested && CURATED_CHAPTER_IDS.includes(tourId);
+      arielStoryRequested = false;
+      const prior = wantArielStory ? (storySessionPrior || lastSessionPrior || capturePriorState()) : null;
       const r = origTourStart(tourId, ...rest);
-      if (r !== false) enterStorySessionUi(tourId, prior);
+      if (r !== false && wantArielStory) enterStorySessionUi(tourId, prior);
       return r;
     };
     tourSystem.stopTour = (...args) => {
@@ -3474,9 +3864,29 @@ export function installArielUxRedesign({
   }
 
   // ---------- Escape hierarchy (capture on document, runs before controls bubble Escape) ----------
+  function findTopmostNonArielModal() {
+    const ids = ['skyRealmMenu', 'fruitCard', 'readerPanel', 'doorChamberModal', 'cityAtlas', 'guideModal', 'tourPanel', 'gatePanel', 'pausemsg'];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (isElActuallyVisible(el)) return { id, el };
+    }
+    return null;
+  }
   function handleEscapeHierarchy() {
+    // M01: One Escape closes ONLY the topmost layer — never double-closes Atlas+Ariel or dismisses Ariel behind Reader
     if (consentOpen) {
       closeConsentSheet(false);
+      return true;
+    }
+    const top = findTopmostNonArielModal();
+    if (top) {
+      if (top.id === 'pausemsg') return false; // let pause toggle handle resume cleanly
+      const closeBtn = top.el.querySelector?.('.panel-close, [data-close], #fruitClose, #doorCloseBtn, #atlasCloseBtn');
+      if (closeBtn && typeof closeBtn.click === 'function') {
+        closeBtn.click();
+      } else {
+        top.el.classList.add('hidden');
+      }
       return true;
     }
     if (chaptersOpen) {
@@ -3582,11 +3992,21 @@ export function installArielUxRedesign({
   minBtn.addEventListener('click', (e) => { e.stopPropagation(); setPanelExpanded(false); });
   dismissBtn.addEventListener('click', (e) => { e.stopPropagation(); dismiss('button'); });
   resetPosBtn.addEventListener('click', (e) => { e.stopPropagation(); resetPosition(); });
+  function updateLangButton() {
+    const isEs = lang === 'es';
+    langBtn.textContent = isEs ? (proxyEnabled ? 'ES' : 'ES*') : 'EN';
+    langBtn.setAttribute('aria-pressed', isEs ? 'true' : 'false');
+    langBtn.title = isEs
+      ? (proxyEnabled ? 'Español activo (Paloma)' : 'Español (requiere proxy para respuestas y voz Paloma)')
+      : 'Switch voice language EN / ES (Paloma)';
+    if (askInput) {
+      askInput.placeholder = isEs ? 'Pregunta a Ariel (escribe aquí)…' : 'Ask Ariel (type anytime)…';
+    }
+  }
   langBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     lang = lang === 'en' ? 'es' : 'en';
-    langBtn.textContent = lang.toUpperCase();
-    langBtn.setAttribute('aria-pressed', lang === 'es' ? 'true' : 'false');
+    updateLangButton();
   });
 
   depthChildBtn.addEventListener('click', (e) => { e.stopPropagation(); setDepth('child'); });
@@ -3599,7 +4019,7 @@ export function installArielUxRedesign({
   }
   function setLang(l) {
     lang = l === 'es' ? 'es' : 'en';
-    langBtn.textContent = lang.toUpperCase();
+    updateLangButton();
     return lang;
   }
 
@@ -3691,11 +4111,14 @@ export function installArielUxRedesign({
   renderChaptersList();
   updateDepthButtons();
 
-  // Remove joystick `hidden` once city enters so desktop/iPad/mobile all have joystick available
+  // Only remove joystick `hidden` on touch devices (m-03 restores base SC-07 desktop behavior)
   const ctlTouchEl = document.getElementById('ctlTouch');
   const bodyClassObserver = new MutationObserver(() => {
     if (disposed || !controls?.state?.started) return;
-    if (ctlTouchEl?.classList.contains('hidden')) ctlTouchEl.classList.remove('hidden');
+    if (isTouchUiDevice && ctlTouchEl?.classList.contains('hidden') && !isBlockingModalOpen()) {
+      ctlTouchEl.classList.remove('hidden');
+    }
+    syncModalYieldClasses();
   });
   bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -3740,17 +4163,11 @@ export function installArielUxRedesign({
     if (disposed) return;
     const nowMs = performance.now();
 
-    if (controls?.state?.started && ctlTouchEl?.classList.contains('hidden')) {
+    if (controls?.state?.started && isTouchUiDevice && ctlTouchEl?.classList.contains('hidden') && !isBlockingModalOpen()) {
       ctlTouchEl.classList.remove('hidden');
     }
-    if (!restWaterChecked) {
-      const wEl0 = document.getElementById('fountainSoundBtn');
-      if (wEl0 && wEl0.getBoundingClientRect().width > 0) {
-        restWaterChecked = true;
-        if (!restPos) applyRestPositionNow();
-      }
-    }
     if (nowMs - lastDeclutterCheckMs > 120) {
+      syncModalYieldClasses();
       lastDeclutterCheckMs = nowMs;
       const fov = camera.fov || 74;
       const flying = Boolean(controls?.state?.freeFly || (controls?.state?.flightMode && controls.state.flightMode !== 'none'));
@@ -3761,35 +4178,33 @@ export function installArielUxRedesign({
         document.body.classList.toggle('ariel-declutter', declutterActive);
       }
     }
-
-    // Story lifecycle checks (throttled so no per-frame layout queries)
-    if (tourSystem && nowMs - lastStoryPollMs > 95) {
-      lastStoryPollMs = nowMs;
-      if (!storyActive && tourSystem.isActive?.()) {
-        const capWrap = document.getElementById('tourCapBarWrap');
-        if (capWrap && !capWrap.classList.contains('hidden')) {
-          const t = tourSystem.getActiveTour?.();
-          enterStorySessionUi(t?.id, capturePriorState());
-        }
+    if (!restWaterChecked) {
+      const wEl0 = document.getElementById('fountainSoundBtn');
+      if (wEl0 && wEl0.getBoundingClientRect().width > 0) {
+        restWaterChecked = true;
+        if (!restPos) applyRestPositionNow();
       }
-      if (storyActive) {
-        if (!tourSystem.isActive?.()) {
-          const endPrior = storySessionPrior || lastSessionPrior;
-          if (currentChapterId) {
-            completedSet.add(currentChapterId);
-            saveJsonStorage(CHAPTERS_DONE_KEY, [...completedSet]);
-          }
-          storyActive = false;
-          lastSessionPrior = endPrior;
-          storySessionPrior = null;
-          cleanupStoryUi();
-          if (endPrior && readThemeMode() !== endPrior.theme) applyThemeMode(endPrior.theme);
-          narrationVoiceActive = false;
-          if (smState !== 'Pearl') transitionSm('Pearl', 'story-ended');
-        } else {
-          syncNarrationFromTour(false);
-          markCurrentCompletedIfDone();
+    }
+
+    // B03: Story lifecycle checks ONLY when an Ariel chapter story session is active
+    if (tourSystem && storyActive && nowMs - lastStoryPollMs > 95) {
+      lastStoryPollMs = nowMs;
+      if (!tourSystem.isActive?.()) {
+        const endPrior = storySessionPrior || lastSessionPrior;
+        if (currentChapterId) {
+          completedSet.add(currentChapterId);
+          saveJsonStorage(CHAPTERS_DONE_KEY, [...completedSet]);
         }
+        storyActive = false;
+        lastSessionPrior = endPrior;
+        storySessionPrior = null;
+        cleanupStoryUi();
+        if (endPrior && readThemeMode() !== endPrior.theme) applyThemeMode(endPrior.theme);
+        narrationVoiceActive = false;
+        if (smState !== 'Pearl') transitionSm('Pearl', 'story-ended');
+      } else {
+        syncNarrationFromTour(false);
+        markCurrentCompletedIfDone();
       }
     }
 
@@ -4088,7 +4503,8 @@ export function installArielUxRedesign({
     disposed = true;
     cancelOngoing();
     closeChapters('dispose');
-    document.body.classList.remove('ariel-story-active', 'ariel-summoned', 'ariel-menu-open', 'ariel-declutter');
+    document.body.classList.remove('ariel-story-active', 'ariel-summoned', 'ariel-menu-open', 'ariel-declutter', 'ariel-blocking-modal', 'ariel-mobile-palace-open', 'ariel-freefly', 'ariel-chapters-open', 'ariel-touch-ui');
+    modalObserver.disconnect();
     delete document.body.dataset.arielState;
     document.removeEventListener('keydown', onDocumentKeyDownCapture, true);
     window.removeEventListener('resize', onWindowResize);

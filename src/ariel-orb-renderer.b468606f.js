@@ -13,7 +13,7 @@
 //     #B89342, #7A5B1F) — zero strict-red pixels.
 // ============================================================================
 
-export const ARIEL_ORB_RENDERER_VERSION = 'ariel-nacre-upright-v2';
+export const ARIEL_ORB_RENDERER_VERSION = 'ariel-nacre-upright-v3-helium';
 
 const PRECISION = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -259,16 +259,18 @@ void main() {
   color += mix(uPearlHigh, uGoldLight, 0.52) * caustic * (0.18 + uVoice * 0.11);
   color += uPearlHigh * ribbon * (0.15 + wrappedKey * 0.14);
   color += uGoldLight * filament * (0.14 + uVoice * 0.09);
-  // Rich warm burnished-gold underside definition so pearl holds sculptural weight over bright daylight marble
-  color = mix(color, uGoldDeep * 0.68 + uGold * 0.38, pow(1.0 - wrappedKey, 2.2) * (0.34 + fresnel * 0.44) * (1.0 - uDarkMode * 0.28));
-  color += uGoldLight * abs(vRipple) * 3.2;
+  // Rich warm burnished-gold underside & rim definition so pearl holds sculptural jewel weight over bright daylight sky
+  float dayBoost = 1.0 - uDarkMode * 0.35;
+  color = mix(color, uGoldDeep * 0.74 + uGold * 0.36, pow(1.0 - wrappedKey, 1.85) * (0.44 + fresnel * 0.48) * dayBoost);
+  color += mix(uGoldDeep, uGoldShadow, 0.5) * pow(fresnel, 1.8) * 0.48 * dayBoost;
+  color += uGoldLight * abs(vRipple) * 3.4;
 
   // Fine anti-banding micro-grain
   float micro = (hash31(vPosition * 420.0) - 0.5) * 0.004;
   color += micro;
 
-  // Bright luminous filmic tone map + sRGB gamma (creamy #FFFDF8 peak + warm #E6C67A gold)
-  color = vec3(1.0) - exp(-color * 1.42);
+  // Bright luminous filmic tone map + sRGB gamma (creamy #FFFDF8 peak + warm burnished #D4AF37 gold)
+  color = vec3(1.0) - exp(-color * 1.38);
   color = pow(max(color, 0.0), vec3(0.454545));
 
   // Crisp anti-aliased silhouette edge
@@ -333,15 +335,16 @@ uniform float uDarkMode;
 uniform vec3 uGold;
 uniform vec3 uGoldLight;
 uniform vec3 uGoldShadow;
+uniform vec3 uGoldDeep;
 uniform vec3 uPearlHigh;
 
 void main() {
-  float edge = 1.0 - smoothstep(0.10, 1.0, abs(vSide));
-  vec3 baseGold = mix(mix(uGoldDeep, uGoldShadow, 0.5), uGoldLight, 0.16 + uDarkMode * 0.55 + vGlint * 0.42);
-  vec3 col = mix(baseGold, uPearlHigh, vGlint * 0.55) * (1.15 + vGlint * 0.85);
-  col = vec3(1.0) - exp(-col * 1.45);
+  float edge = 1.0 - smoothstep(0.08, 1.0, abs(vSide));
+  vec3 baseGold = mix(mix(uGoldDeep, uGoldShadow, 0.45), uGoldLight, 0.14 + uDarkMode * 0.45 + vGlint * 0.40);
+  vec3 col = mix(baseGold, uPearlHigh, vGlint * 0.45) * (1.12 + vGlint * 0.78);
+  col = vec3(1.0) - exp(-col * 1.48);
   col = pow(max(col, 0.0), vec3(0.454545));
-  float alpha = edge * uOpacity * mix(0.92, 0.52, uFilament);
+  float alpha = edge * uOpacity * mix(0.96, 0.62, uFilament);
   gl_FragColor = vec4(col * alpha, alpha);
 }
 `;
@@ -588,9 +591,10 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
     return { buffer: makeBuffer(new Float32Array(vals)), count };
   }
 
+  let activeCanvas = canvas;
   function init() {
     try {
-      gl = canvas.getContext('webgl', {
+      gl = activeCanvas.getContext('webgl', {
         alpha: true,
         antialias: true,
         depth: true,
@@ -621,7 +625,18 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
       gl = null;
       res = null;
     }
-    ctx2d = canvas.getContext('2d');
+    // Note: once getContext('webgl') ran on a canvas, getContext('2d') returns null;
+    // clone onto a fresh canvas node so the 2D fallback actually renders.
+    ctx2d = activeCanvas.getContext('2d');
+    if (!ctx2d && activeCanvas.parentNode) {
+      const fresh = activeCanvas.cloneNode(false);
+      fresh.width = activeCanvas.width;
+      fresh.height = activeCanvas.height;
+      activeCanvas.parentNode.replaceChild(fresh, activeCanvas);
+      activeCanvas = fresh;
+      canvas = fresh;
+      ctx2d = activeCanvas.getContext('2d');
+    }
     mode = ctx2d ? 'canvas2d' : 'none';
   }
 
