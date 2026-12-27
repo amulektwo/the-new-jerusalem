@@ -118,12 +118,23 @@
   }, { passive: true });
   document.addEventListener('visibilitychange', playActive);
 
-  /* Readiness: mirror the city exactly — Enter unlocks when the city says so. */
+  /* Readiness: mirror the city exactly — Enter looks visibly asleep until ready, then unlocks. */
   function isReady() { return enterBtn && !enterBtn.disabled; }
   function syncReady() {
-    document.body.classList.toggle('entrance-ready', !!isReady());
-    if (isReady() && statusEl && !/error/i.test(statusEl.textContent)) statusEl.textContent = 'The city is ready';
-    if (isReady() && pendingIntent) { var fn = pendingIntent; pendingIntent = null; fn(); }
+    var ready = !!isReady();
+    document.body.classList.toggle('entrance-ready', ready);
+    if (enterBtn) {
+      enterBtn.classList.toggle('is-waiting', !ready);
+      enterBtn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      enterBtn.textContent = ready ? 'Explore in 3D' : 'Preparing City…';
+      enterBtn.title = ready ? 'Enter the 3D Sanctuary' : 'Awakening the city — ready shortly';
+    }
+    if (pilgrimBtn) {
+      pilgrimBtn.classList.toggle('is-waiting', !ready);
+      pilgrimBtn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    }
+    if (ready && statusEl && !/error/i.test(statusEl.textContent)) statusEl.textContent = 'The city is ready';
+    if (ready && pendingIntent) { var fn = pendingIntent; pendingIntent = null; fn(); }
   }
   if (enterBtn && window.MutationObserver) {
     new MutationObserver(syncReady).observe(enterBtn, { attributes: true, attributeFilter: ['disabled'] });

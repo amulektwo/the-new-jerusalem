@@ -1,0 +1,5 @@
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set Permissions-Policy "geolocation=(), microphone=(self), camera=()"
+</IfModule>
