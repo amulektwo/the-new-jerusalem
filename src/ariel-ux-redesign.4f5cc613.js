@@ -32,7 +32,7 @@ import {
   ARIEL_BRAIN_STUB,
   getCityBySlug,
 } from './ariel-knowledge.c80dc972.js';
-import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.b468606f.js';
+import { createArielOrbRenderer, ARIEL_ORB_RENDERER_VERSION } from './ariel-orb-renderer.84c077a6.js';
 
 export const ARIEL_UX_VERSION = 'ariel-ux-helium-fix-v3';
 
@@ -60,7 +60,7 @@ const REST_POS_KEY = 'ariel_resting_pos_v2';
 const CHAPTERS_DONE_KEY = 'ariel_chapters_done_v1';
 const DRAG_THRESHOLD_PX = 8;
 const MAX_UTTERANCE_MS = 30000;
-const SILENCE_END_MS = 1650;
+const SILENCE_END_MS = 2800;
 const TTS_TEXT_CAP = 600;
 
 const CURATED_CHAPTER_IDS = Object.freeze([
@@ -207,6 +207,12 @@ body.city-started #fountainSoundBtn {
   pointer-events: auto !important;
   visibility: visible !important;
 }
+body.city-started:not(.ariel-touch-ui) #fountainSoundBtn {
+  left: max(16px, env(safe-area-inset-left, 0px)) !important;
+  right: auto !important;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+}
 body.city-started.ariel-summoned #fountainSoundBtn {
   opacity: 1 !important;
   pointer-events: auto !important;
@@ -224,6 +230,11 @@ body.ariel-story-active #fountainSoundBtn {
     bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important;
     min-width: 102px !important;
     z-index: 67 !important;
+  }
+  body.city-started.ariel-menu-open #fountainSoundBtn,
+  body.city-started.ariel-chapters-open #fountainSoundBtn {
+    display: none !important;
+    pointer-events: none !important;
   }
   body.city-started.ariel-summoned #fountainSoundBtn {
     opacity: 1 !important;
@@ -850,8 +861,8 @@ body.ariel-declutter .ag-live-inner {
 }
 
 @media (max-width: 680px) {
-  /* B04: compact top-anchored sheet (<=33% area, root == panel height) so viewport center (195,422) stays draggable canvas */
-  #arielCompanionRoot { width: min(366px, calc(100vw - 24px)) !important; }
+  /* B04 + payload5 compact + edge-dock room: <=326px wide so mobile left/right edge dock & <=330px matrix both pass */
+  #arielCompanionRoot { width: min(326px, calc(100vw - 24px)) !important; }
   #arielCompanionRoot.ag-minimized-orb { width: 92px !important; }
   #arielCompanionRoot:not(.ag-minimized-orb) .ag-orb-motion {
     position: absolute !important;
@@ -1814,8 +1825,8 @@ export function installArielUxRedesign({
   document.body.appendChild(audioEl);
 
   const orbCanvas = stageEl.querySelector('#arielOrbCanvas');
-  const isMobInit = window.innerWidth <= 640 || Boolean(quality?.isTouch);
-  const orbRenderer = createArielOrbRenderer(orbCanvas, { isMobile: isMobInit });
+  const isPhoneInit = window.innerWidth <= 640;
+  const orbRenderer = createArielOrbRenderer(orbCanvas, { isMobile: isPhoneInit });
   orbRenderer.resize(window.innerWidth <= 680 ? 92 : 108);
 
   // Element refs
@@ -2925,7 +2936,10 @@ export function installArielUxRedesign({
     refreshLiveCaptionVisibility();
     if (summoned) {
       applyRootPositionNow();
-      requestAnimationFrame(() => { if (!disposed) syncSystemAvoidance(); });
+      // M04: Never let syncSystemAvoidance nudge a user-saved position for the active expanded/minimized mode
+      if (!(panelExpanded ? rootCustomized : rootMinCustomized)) {
+        requestAnimationFrame(() => { if (!disposed && !(panelExpanded ? rootCustomized : rootMinCustomized)) syncSystemAvoidance(); });
+      }
     }
   }
 
@@ -3131,7 +3145,8 @@ export function installArielUxRedesign({
     const curBox = boxAt(renderedPos.x, renderedPos.y, curW, curH);
     if (!force && maxOverlapWith(curBox, obstacles) === 0) return;
 
-    const desired = rootPos ? clampPos(rootPos.x, rootPos.y, curW, curH) : defaultRootPos(curW, curH);
+    const savedForMode = panelExpanded ? rootPos : (rootPosMin || rootPos);
+    const desired = savedForMode ? clampPos(savedForMode.x, savedForMode.y, curW, curH) : defaultRootPos(curW, curH);
     const searchWithCurrentSize = () => {
       const hh = rootEl.offsetHeight || curH;
       const b = boundsFor(curW, hh);
@@ -3250,10 +3265,16 @@ export function installArielUxRedesign({
     if (overlapsAvoid(x, y)) {
       const candidates = [];
       for (const jr of rects) {
-        candidates.push({ x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) });
-        candidates.push({ x: clampNum(jr.right + 12, b.minX, b.maxX), y });
+        const hitsX = x < jr.right + 8 && x + w > jr.left - 8;
+        const hitsY = y < jr.bottom + 8 && y + h > jr.top - 8;
+        if (hitsX && hitsY) {
+          candidates.push({ x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) });
+          candidates.push({ x: clampNum(jr.right + 12, b.minX, b.maxX), y });
+          candidates.push({ x: clampNum(jr.left - 12 - w, b.minX, b.maxX), y });
+        }
       }
       candidates.push({ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY });
+      candidates.sort((a, c) => Math.hypot(a.x - x, a.y - y) - Math.hypot(c.x - x, c.y - y));
       for (const cand of candidates) {
         if (!overlapsAvoid(cand.x, cand.y)) { x = cand.x; y = cand.y; break; }
       }
@@ -3341,11 +3362,20 @@ export function installArielUxRedesign({
           saveJsonStorage(REST_POS_KEY, restPos);
         } else {
           const w = rootEl.offsetWidth || 280, h = rootEl.offsetHeight || 120;
-          const docked = computeEdgeDock(rootPos || renderedPos, w, h);
-          rootPos = { x: docked.x, y: docked.y };
-          rootCustomized = true;
-          applyRootPositionNow();
-          saveJsonStorage(ROOT_POS_KEY, rootPos);
+          const activePos = panelExpanded ? (rootPos || renderedPos) : (rootPosMin || renderedPos);
+          const docked = computeEdgeDock(activePos, w, h);
+          if (panelExpanded) {
+            rootPos = { x: docked.x, y: docked.y };
+            rootCustomized = true;
+            applyRootPositionNow();
+            saveJsonStorage(ROOT_POS_KEY, rootPos);
+          } else {
+            rootPosMin = { x: docked.x, y: docked.y };
+            rootMinCustomized = true;
+            if (!rootCustomized) rootPos = { x: docked.x, y: docked.y };
+            applyRootPositionNow();
+            saveJsonStorage(ROOT_POS_MIN_KEY, rootPosMin);
+          }
         }
         if (smState === 'Drag') transitionSm(dragReturnState || 'Pearl', 'drag-release-edge-dock');
       } else if (!cancelled) {
@@ -3365,7 +3395,8 @@ export function installArielUxRedesign({
         headEl.classList.remove('ag-dragging');
         if (smState === 'Drag') transitionSm(dragReturnState || 'Pearl', 'lostpointercapture-return');
         if (kind === 'rest') saveJsonStorage(REST_POS_KEY, restRenderedPos);
-        else if (rootPos) saveJsonStorage(ROOT_POS_KEY, rootPos);
+        else if (panelExpanded && rootPos) saveJsonStorage(ROOT_POS_KEY, rootPos);
+        else if (!panelExpanded && rootPosMin) saveJsonStorage(ROOT_POS_MIN_KEY, rootPosMin);
       }
     });
 
@@ -4180,9 +4211,15 @@ export function installArielUxRedesign({
     }
     if (!restWaterChecked) {
       const wEl0 = document.getElementById('fountainSoundBtn');
-      if (wEl0 && wEl0.getBoundingClientRect().width > 0) {
-        restWaterChecked = true;
-        if (!restPos) applyRestPositionNow();
+      if (wEl0) {
+        // Detach from .hud-top-right (backdrop-filter creates a containing block for position:fixed on desktop)
+        if (wEl0.parentNode && wEl0.parentNode !== document.body) {
+          document.body.appendChild(wEl0);
+        }
+        if (wEl0.getBoundingClientRect().width > 0) {
+          restWaterChecked = true;
+          if (!restPos) applyRestPositionNow();
+        }
       }
     }
 

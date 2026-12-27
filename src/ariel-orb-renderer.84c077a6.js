@@ -279,6 +279,104 @@ void main() {
 }
 `;
 
+const SPHERE_FS_MOBILE = PRECISION + `
+varying vec3 vNormal;
+varying vec3 vPosition;
+varying vec2 vUv;
+varying float vRipple;
+uniform float uTime;
+uniform float uVoice;
+uniform float uListen;
+uniform float uPresence;
+uniform float uDarkMode;
+uniform float uReduced;
+uniform vec3 uPearl;
+uniform vec3 uPearlHigh;
+uniform vec3 uGold;
+uniform vec3 uGoldLight;
+uniform vec3 uGoldShadow;
+uniform vec3 uGoldDeep;
+uniform vec3 uChalcedony;
+
+float ggxLite(vec3 n, vec3 v, vec3 l, float roughness) {
+  vec3 h = normalize(v + l);
+  float a2 = roughness * roughness * roughness * roughness;
+  float ndh = max(dot(n, h), 0.0);
+  float d = ndh * ndh * (a2 - 1.0) + 1.0;
+  return a2 / max(3.14159 * d * d, 0.0004);
+}
+
+void main() {
+  vec3 n = normalize(vNormal);
+  vec3 v = normalize(vec3(0.0, 0.0, 5.2) - vPosition);
+  float t = uTime * (1.0 - uReduced);
+
+  // Mobile-lite analytic liquid-nacre swirls (pearl-and-gold, zero multi-octave 3D fbm)
+  vec3 p = vPosition * 2.6;
+  float warp = 0.5 + 0.28 * sin(p.x * 2.3 + p.y * 1.7 + t * 0.35) + 0.22 * cos(p.z * 2.6 - p.x * 1.4 - t * 0.28);
+  float nacre = 0.5 + 0.32 * sin(p.y * 3.1 + warp * 3.4 + t * 0.22) + 0.18 * cos(p.x * 3.7 - p.z * 2.9 + warp * 2.2);
+  float sC = 0.5 + 0.5 * sin((p.x + p.y * 0.72 + nacre * 2.2) * 5.2);
+  float caustic = sC * sC * sC * sC;
+  float rWave = 1.0 - abs(sin((p.x * 0.7 + p.y * 0.44 + nacre * 1.6) * 4.4));
+  float ribbon = rWave * rWave * rWave * rWave * rWave * rWave;
+  float fWave = 1.0 - abs(sin((p.y - p.x * 0.28 + warp * 1.1) * 6.2));
+  float filament = fWave * fWave * fWave * fWave * fWave * fWave;
+
+  float ndv = max(dot(n, v), 0.0);
+  float oneMinus = 1.0 - ndv;
+  float fresnel = oneMinus * oneMinus * oneMinus;
+
+  vec3 key = normalize(vec3(-0.52, 0.76, 0.64));
+  vec3 fill = normalize(vec3(0.72, -0.32, 0.54));
+  vec3 back = normalize(vec3(0.14, 0.24, -1.0));
+
+  float wrappedKey = pow(clamp((dot(n, key) + 0.32) / 1.32, 0.0, 1.0), 1.48);
+  float wrappedFill = clamp((dot(n, fill) + 0.22) / 1.22, 0.0, 1.0);
+  wrappedFill *= wrappedFill;
+  float tBase = clamp(dot(-n, back) * 0.5 + 0.5, 0.0, 1.0);
+  float transmission = tBase * tBase * tBase * (0.24 + fresnel * 0.76);
+
+  float film = 0.5 + 0.5 * cos(8.0 * ndv + nacre * 4.2 + warp * 1.8);
+  float filmCool = 0.5 + 0.5 * sin(6.6 * ndv - nacre * 3.1 + 1.1);
+
+  vec3 shadowTone = mix(uGoldDeep, uGoldShadow, 0.62);
+  vec3 body = mix(shadowTone, uPearl, 0.36 + nacre * 0.52);
+  body = mix(body, uPearlHigh, wrappedKey * 0.62);
+  body = mix(body, uGoldLight, film * 0.26 + caustic * 0.24);
+  body = mix(body, uChalcedony, filmCool * 0.09 * (1.0 - wrappedKey * 0.35));
+
+  vec3 keyLight = mix(uGoldLight, uPearlHigh, 0.74) * (wrappedKey * 1.44);
+  vec3 fillLight = uGold * (wrappedFill * 0.44);
+  vec3 ambLight = mix(uGoldDeep, uGoldShadow, 0.65) * 0.30;
+  body = body * (ambLight + keyLight + fillLight);
+
+  body += uPearlHigh * transmission * (0.28 + uVoice * 0.16);
+  body += mix(uGoldLight, uPearlHigh, 0.62) * (ndv * ndv) * (0.18 + uVoice * 0.12);
+
+  float specKey = ggxLite(n, v, key, 0.16 + nacre * 0.05 + uVoice * 0.02) * 0.40;
+  float specFill = ggxLite(n, v, fill, 0.24) * 0.08;
+  vec3 specCol = mix(uGoldLight, uPearlHigh, 0.80) * specKey + uGold * specFill;
+
+  float rim = fresnel * (0.78 + 0.34 * wrappedKey + uListen * 0.18 + uVoice * 0.22);
+  vec3 color = body + specCol + mix(uGoldDeep, uGold, 0.52) * rim * 1.05;
+  color += uGold * fresnel * fresnel * 0.12;
+  color += mix(uPearlHigh, uGoldLight, 0.52) * caustic * (0.18 + uVoice * 0.11);
+  color += uPearlHigh * ribbon * (0.15 + wrappedKey * 0.14);
+  color += uGoldLight * filament * (0.14 + uVoice * 0.09);
+  float dayBoost = 1.0 - uDarkMode * 0.35;
+  float invKey = 1.0 - wrappedKey;
+  color = mix(color, uGoldDeep * 0.74 + uGold * 0.36, invKey * invKey * (0.44 + fresnel * 0.48) * dayBoost);
+  color += mix(uGoldDeep, uGoldShadow, 0.5) * (oneMinus * oneMinus) * 0.48 * dayBoost;
+  color += uGoldLight * abs(vRipple) * 3.4;
+
+  color = vec3(1.0) - exp(-color * 1.38);
+  color = pow(max(color, 0.0), vec3(0.454545));
+
+  float edgeAlpha = smoothstep(0.0, 0.06, ndv) * uPresence;
+  gl_FragColor = vec4(color * edgeAlpha, edgeAlpha);
+}
+`;
+
 const RING_VS = `
 precision highp float;
 attribute float aT;
@@ -596,7 +694,7 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
     try {
       gl = activeCanvas.getContext('webgl', {
         alpha: true,
-        antialias: true,
+        antialias: !isMobile,
         depth: true,
         stencil: false,
         premultipliedAlpha: true,
@@ -607,16 +705,16 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
         res = {
           programs: {
             halo: createProgram(FULLSCREEN_VS, HALO_FS, ['aPosition']),
-            sphere: createProgram(SPHERE_VS, SPHERE_FS, ['aPosition', 'aNormal', 'aUv']),
+            sphere: createProgram(SPHERE_VS, isMobile ? SPHERE_FS_MOBILE : SPHERE_FS, ['aPosition', 'aNormal', 'aUv']),
             ring: createProgram(RING_VS, RING_FS, ['aT', 'aSide']),
             jewel: createProgram(JEWEL_VS, JEWEL_FS, ['aT', 'aSeed']),
             particle: createProgram(PARTICLE_VS, PARTICLE_FS, ['aSeed']),
           },
           fullscreen: makeBuffer(new Float32Array([-1, -1, 3, -1, -1, 3])),
-          sphere: makeSphere(isMobile ? 42 : 56, isMobile ? 64 : 84),
-          ring: makeRing(isMobile ? 112 : 168),
+          sphere: makeSphere(isMobile ? 28 : 56, isMobile ? 40 : 84),
+          ring: makeRing(isMobile ? 64 : 168),
           jewels: makeJewels(),
-          particles: makeParticles(isMobile ? 44 : 76),
+          particles: makeParticles(isMobile ? 24 : 76),
         };
         mode = 'webgl';
         return;
@@ -642,7 +740,7 @@ export function createArielOrbRenderer(canvas, { isMobile = false } = {}) {
 
   function resize(cssPx) {
     sizePx = Math.max(64, Math.round(cssPx || 220));
-    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2);
+    dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(sizePx * dpr);
     if (canvas.width !== w || canvas.height !== w) {
       canvas.width = w;
