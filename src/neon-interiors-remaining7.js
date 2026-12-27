@@ -26,12 +26,14 @@ import { SC08_PROFILE, buildSC08Exterior, buildSC08Interior } from './neon-inter
 import { SC09_PROFILE, buildSC09Exterior, buildSC09Interior } from './neon-interiors-r7-sc09.js';
 import { SC10_PROFILE, buildSC10Exterior, buildSC10Interior } from './neon-interiors-r7-sc10.js';
 import { SC11_PROFILE, buildSC11Exterior, buildSC11Interior } from './neon-interiors-r7-sc11.js';
+import { SC12_PROFILE, buildSC12Interior } from './neon-interiors-r7-sc12.js';
 
 const ACTIVE_PALACES = [
   { profile: SC08_PROFILE, buildExterior: buildSC08Exterior, buildInterior: buildSC08Interior },
   { profile: SC09_PROFILE, buildExterior: buildSC09Exterior, buildInterior: buildSC09Interior },
   { profile: SC10_PROFILE, buildExterior: buildSC10Exterior, buildInterior: buildSC10Interior },
   { profile: SC11_PROFILE, buildExterior: buildSC11Exterior, buildInterior: buildSC11Interior },
+  { profile: SC12_PROFILE, buildInterior: buildSC12Interior },
 ];
 
 export function installNeonInteriorsRemaining7(options = {}) {
