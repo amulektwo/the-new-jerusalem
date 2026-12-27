@@ -42,7 +42,7 @@ import { installNeonInteriorsSardonyx } from './neon-interiors-sardonyx.4ba1825b
 import { installNeonInteriorsSardius } from './neon-interiors-sardius.bef65882.js';
 import { installNeonInteriorsChrysolite } from './neon-interiors-chrysolite.65244667.js';
 import { installKimiFountainProof } from './kimi-fountain-proof.10e42cf7.js';
-import { installArielUxRedesign, installCanvasFullBleed } from './ariel-ux-redesign.4f5cc613.js';
+import { installArielUxRedesign, installCanvasFullBleed } from './ariel-ux-redesign.245fb9f6.js';
 import { installNeonDrawBudget } from './neon-draw-budget.0eeb5f6f.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json

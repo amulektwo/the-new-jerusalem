@@ -3269,8 +3269,6 @@ export function installArielUxRedesign({
         const hitsY = y < jr.bottom + 8 && y + h > jr.top - 8;
         if (hitsX && hitsY) {
           candidates.push({ x, y: clampNum(jr.top - 12 - h, b.minY, b.maxY) });
-          candidates.push({ x: clampNum(jr.right + 12, b.minX, b.maxX), y });
-          candidates.push({ x: clampNum(jr.left - 12 - w, b.minX, b.maxX), y });
         }
       }
       candidates.push({ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY });
