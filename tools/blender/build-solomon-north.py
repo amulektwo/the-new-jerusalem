@@ -695,7 +695,7 @@ def save(name, rgb, quality=88):
     img = bpy.data.images.new(name, n, n, alpha=False)
     rgba = np.ones((n, n, 4), np.float32); rgba[..., :3] = np.clip(rgb, 0, 1)
     img.pixels.foreach_set(rgba.ravel())
-    img.filepath_raw = os.path.join(OUT, name + '.jpg'); img.file_format = 'JPEG'
+    img.filepath_raw = os.path.join(OUT, name + '.webp'); img.file_format = 'WEBP'
     img.save(quality=quality)
 
 def normal_from(h, k):

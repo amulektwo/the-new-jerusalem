@@ -26,7 +26,7 @@ async function build({ scene, renderer, api }) {
   ]);
   const loader = new THREE.TextureLoader();
   const tex = async (name, srgb) => {
-    const t = await loader.loadAsync(BASE + name + '.jpg');
+    const t = await loader.loadAsync(BASE + name + '.webp');
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
