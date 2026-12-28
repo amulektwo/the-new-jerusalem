@@ -256,7 +256,7 @@ function buildAtlasTexture(stoneCanvases, templeByCity) {
     const colP = i < 6 ? 0 : 1, rowP = i % 6;
     const x0 = colP * 1024, y0 = 512 + rowP * 128;
     ctx.save();
-    ctx.fillStyle = '#f2ead8';
+    ctx.fillStyle = '#2a2319';
     ctx.fillRect(x0, y0, 1024, 128);
     const pat = ctx.createPattern(stoneCanvases[i], 'repeat');
     ctx.fillStyle = pat;
@@ -271,9 +271,10 @@ function buildAtlasTexture(stoneCanvases, templeByCity) {
     let fsPx = 44;
     ctx.font = 'bold ' + fsPx + 'px Georgia, "Times New Roman", serif';
     while (ctx.measureText(insc).width > 948 && fsPx > 24) { fsPx -= 1; ctx.font = 'bold ' + fsPx + 'px Georgia, "Times New Roman", serif'; }
-    ctx.lineWidth = 4; ctx.strokeStyle = '#1c1710';
+    const brightPlq = ['#f5d48a','#7fb2ff','#bfe2f8','#63e3a6','#f7cf8e','#ffc96b','#eef38a','#8af0ec','#ffe27a','#b2ee8a','#b4a8ff','#d49aff'];
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(16,12,6,0.9)';
     ctx.strokeText(insc, x0 + 512, y0 + 64, 964);
-    ctx.fillStyle = pat;
+    ctx.fillStyle = brightPlq[i];
     ctx.fillText(insc, x0 + 512, y0 + 64, 964);
     ctx.restore();
     plaqueRects.push([(x0 + 6) / W, (y0 + 6) / H, 1012 / W, 116 / H]);
@@ -555,18 +556,55 @@ class FAcc {
 }
 
 
-function tiledPanel(acc, cx, cz, size, y, nGrid, surfStone) {
-  // grout bed slab (surf 10) + nGrid x nGrid stone tiles (surfStone) with mortar gaps -> inlaid tile work, never tape
-  const h = size * 0.5;
-  acc.flatQuadStrip([cx - h - 0.06, y, cz - h - 0.06], [cx + h + 0.06, y, cz - h - 0.06], [cx + h + 0.06, y, cz + h + 0.06], [cx - h - 0.06, y, cz + h + 0.06], 10);
-  const cell = size / nGrid;
-  const gap = 0.065;
-  for (let ix = 0; ix < nGrid; ix++) {
-    for (let iz = 0; iz < nGrid; iz++) {
-      const x0 = cx - h + ix * cell + gap * 0.5, x1 = cx - h + (ix + 1) * cell - gap * 0.5;
-      const z0 = cz - h + iz * cell + gap * 0.5, z1 = cz - h + (iz + 1) * cell - gap * 0.5;
-      acc.flatQuadStrip([x0, y + 0.004, z0], [x1, y + 0.004, z0], [x1, y + 0.004, z1], [x0, y + 0.004, z1], surfStone);
+function paverPanel(acc, cx, cz, w, d, yTop, nx, nz, surfStone) {
+  const hw = w * 0.5, hd = d * 0.5, joint = 0.075;
+  acc.box(cx - hw - 0.05, cx + hw + 0.05, yTop - 0.034, yTop - 0.012, cz - hd - 0.05, cz + hd + 0.05, 10);
+  const cw = w / nx, cd = d / nz;
+  for (let ix = 0; ix < nx; ix++) {
+    for (let iz = 0; iz < nz; iz++) {
+      const isBorder = ix === 0 || ix === nx - 1 || iz === 0 || iz === nz - 1;
+      const col = isBorder ? [0.80, 0.78, 0.74] : [1, 1, 1];
+      acc.box(cx - hw + ix * cw + joint * 0.5, cx - hw + (ix + 1) * cw - joint * 0.5, yTop - 0.03, yTop, cz - hd + iz * cd + joint * 0.5, cz - hd + (iz + 1) * cd - joint * 0.5, surfStone, col);
     }
+  }
+}
+
+function paverCourseX(acc, x0, x1, zc, yTop, width, segLen, surfStone, h = 0.026) {
+  const L = x1 - x0, n = Math.max(1, Math.round(L / segLen)), pitch = L / n, joint = 0.075;
+  acc.box(x0 - 0.03, x1 + 0.03, yTop - h - 0.008, yTop - h + 0.006, zc - width * 0.5 - 0.03, zc + width * 0.5 + 0.03, 10);
+  for (let k = 0; k < n; k++) {
+    const col = k % 2 ? [0.93, 0.92, 0.89] : [1.0, 1.0, 0.98];
+    acc.box(x0 + k * pitch + joint * 0.5, x0 + (k + 1) * pitch - joint * 0.5, yTop - h, yTop, zc - width * 0.5, zc + width * 0.5, surfStone, col);
+  }
+}
+
+function paverCourseZ(acc, z0, z1, xc, yTop, width, segLen, surfStone, h = 0.026) {
+  const L = z1 - z0, n = Math.max(1, Math.round(L / segLen)), pitch = L / n, joint = 0.075;
+  acc.box(xc - width * 0.5 - 0.03, xc + width * 0.5 + 0.03, yTop - h - 0.008, yTop - h + 0.006, z0 - 0.03, z1 + 0.03, 10);
+  for (let k = 0; k < n; k++) {
+    const col = k % 2 ? [0.93, 0.92, 0.89] : [1.0, 1.0, 0.98];
+    acc.box(xc - width * 0.5, xc + width * 0.5, yTop - h, yTop, z0 + k * pitch + joint * 0.5, z0 + (k + 1) * pitch - joint * 0.5, surfStone, col);
+  }
+}
+
+function ringPavers(acc, cx, cz, yTop, rIn, rOut, segs, surfStone) {
+  const h = 0.022, da = (2 * Math.PI / segs);
+  acc.ringFlat(cx, cz, yTop - h + 0.005, rIn - 0.04, rOut + 0.04, segs, 10);
+  for (let i = 0; i < segs; i++) {
+    const a0 = (i * da) + da * 0.055, a1 = ((i + 1) * da) - da * 0.055;
+    const col = i % 2 ? [0.92, 0.91, 0.88] : [1.0, 1.0, 0.98];
+    const o00 = [cx + rOut * Math.cos(a0), yTop - h, cz + rOut * Math.sin(a0)];
+    const o10 = [cx + rOut * Math.cos(a1), yTop - h, cz + rOut * Math.sin(a1)];
+    const o01 = [o00[0], yTop, o00[2]], o11 = [o10[0], yTop, o10[2]];
+    const i00 = [cx + rIn * Math.cos(a0), yTop - h, cz + rIn * Math.sin(a0)];
+    const i10 = [cx + rIn * Math.cos(a1), yTop - h, cz + rIn * Math.sin(a1)];
+    const i01 = [i00[0], yTop, i00[2]], i11 = [i10[0], yTop, i10[2]];
+    const am = (a0 + a1) * 0.5, nx = Math.cos(am), nz = Math.sin(am);
+    acc.quadOut(o01, o11, i11, i01, [0, 1, 0], surfStone, col);
+    acc.quadOut(o00, o10, o11, o01, [nx, 0, nz], surfStone, col);
+    acc.quadOut(i00, i10, i11, i01, [-nx, 0, -nz], surfStone, col);
+    acc.quadOut(i00, o00, o01, i01, [Math.sin(a0), 0, -Math.cos(a0)], surfStone, col);
+    acc.quadOut(i10, o10, o11, i11, [-Math.sin(a1), 0, Math.cos(a1)], surfStone, col);
   }
 }
 
@@ -638,11 +676,11 @@ function makeTempleMaterial(atlasTex, localU, sharedU) {
           njMetal = 0.66;
         } else if (vSurf < 2.5) {
           float stLum = dot(njTex.rgb, vec3(0.299, 0.587, 0.114));
-          vec3 stDesat = mix(vec3(stLum), njTex.rgb, 0.72);
+          vec3 stDesat = mix(vec3(stLum), njTex.rgb, 0.36) * vec3(1.05, 1.0, 0.91);
           float eDist = min(min(vMapUv.x, 1.0 - vMapUv.x), min(vMapUv.y, 1.0 - vMapUv.y));
-          float grout = 1.0 - smoothstep(0.010, 0.032, eDist);
-          float bevel = mix(0.76, 1.05, smoothstep(0.02, 0.09, eDist));
-          diffuseColor.rgb = stDesat * vColor.rgb * bevel * mix(1.0, 0.40, grout);
+          float grout = 1.0 - smoothstep(0.018, 0.052, eDist);
+          float bevel = mix(0.66, 1.07, smoothstep(0.03, 0.14, eDist));
+          diffuseColor.rgb = stDesat * vColor.rgb * bevel * mix(1.0, 0.42, grout);
           njEmi = njTex.rgb * (0.006 + 0.016 * uNight);
           njRough = 0.32 + 0.08 * njN1;
           njMetal = 0.04;
@@ -690,7 +728,7 @@ function makeTempleMaterial(atlasTex, localU, sharedU) {
           njRough = 0.08;
           njMetal = 0.10;
         } else {
-          diffuseColor.rgb = vec3(0.28, 0.255, 0.215) * vColor.rgb;
+          diffuseColor.rgb = vec3(0.075, 0.068, 0.056) * vColor.rgb;
           njEmi = vec3(0.0);
           njRough = 0.90;
           njMetal = 0.0;
@@ -912,25 +950,24 @@ export function installTwelveTemples(options = {}) {
 
     // 2) Stone identity inlay mesh (13 placements + inlaid stone dedication plaque) — one merged mesh, one draw
     const ia = new FAcc(24000, 64000);
-    // A. Foundation & plinth courses on L0 & L2 terrace floors
-    ia.flatQuadStrip([-42.4, 0.025, 101.5], [42.4, 0.025, 101.5], [42.4, 0.025, 102.3], [-42.4, 0.025, 102.3], 2);
-    ia.flatQuadStrip([-42.5, 0.025, 88.6], [-41.7, 0.025, 88.6], [-41.7, 0.025, 101.5], [-42.5, 0.025, 101.5], 2);
-    ia.flatQuadStrip([41.7, 0.025, 88.6], [42.5, 0.025, 88.6], [42.5, 0.025, 101.5], [41.7, 0.025, 101.5], 2);
-    for (const sx of [-1, 1]) {
-      ia.boxSplit(sx * 41.5 - 0.4, sx * 41.5 + 0.4, 10.2, 10.27, -60.0, 55.0, 2, CREAM_TINT, 2.0);
-    }
-    ia.boxSplit(-41.5, -22.6, 10.2, 10.27, 55.0, 55.75, 2, CREAM_TINT, 2.0);
-    ia.boxSplit(22.6, 41.5, 10.2, 10.27, 55.0, 55.75, 2, CREAM_TINT, 2.0);
-    // B. Step nosings — lower 24 and upper 27 steps flush stone strips
+    // A. Foundation & terrace ashlar border courses — individual 3D stone blocks on recessed dark mortar beds (no tape ribbons)
+    paverCourseX(ia, -42.4, 42.4, 101.9, 0.028, 0.74, 1.22, 2);
+    paverCourseZ(ia, 88.7, 101.5, -42.1, 0.028, 0.74, 1.22, 2);
+    paverCourseZ(ia, 88.7, 101.5, 42.1, 0.028, 0.74, 1.22, 2);
+    paverCourseZ(ia, -60.0, 55.0, -41.5, 10.228, 0.78, 1.3, 2);
+    paverCourseZ(ia, -60.0, 55.0, 41.5, 10.228, 0.78, 1.3, 2);
+    paverCourseX(ia, -41.5, -22.6, 55.38, 10.228, 0.78, 1.3, 2);
+    paverCourseX(ia, 22.6, 41.5, 55.38, 10.228, 0.78, 1.3, 2);
+    // B. Step nosing cap blocks — segmented cut-stone tread caps with mortar gaps on lower 24 & upper 27 steps
     for (let k = 0; k < 24; k++) {
       const lzA = 74.0 + (k / 24) * 14.0;
       const lyTop = 4.80 * ((88.0 - lzA) / 14.0);
-      ia.flatQuadStrip([-15.05, lyTop + 0.012, lzA], [15.05, lyTop + 0.012, lzA], [15.05, lyTop + 0.012, lzA + 0.26], [-15.05, lyTop + 0.012, lzA + 0.26], 2);
+      paverCourseX(ia, -15.05, 15.05, lzA + 0.14, lyTop + 0.014, 0.27, 1.05, 2, 0.016);
     }
     for (let k = 0; k < 27; k++) {
       const lzA = 56.0 + (k / 27) * 18.0;
       const lyTop = 10.20 - 5.40 * ((lzA - 56.0) / 18.0);
-      ia.flatQuadStrip([-21.9, lyTop + 0.012, lzA], [21.9, lyTop + 0.012, lzA], [21.9, lyTop + 0.012, lzA + 0.24], [-21.9, lyTop + 0.012, lzA + 0.24], 2);
+      paverCourseX(ia, -21.9, 21.9, lzA + 0.13, lyTop + 0.014, 0.25, 1.08, 2, 0.016);
     }
     // C. Door surround + arch voussoirs + keystone on portico arch wall front face z=44.6
     ia.box(6.18, 6.80, 10.2, 24.0, 44.58, 44.80, 2);
@@ -1039,19 +1076,15 @@ export function installTwelveTemples(options = {}) {
       }
     }
 
-    // I. Terrace & hall floor real stone tile inlay (mosaic rings + tiled panels on dark grout beds; no tape stripes)
+    // I. Terrace & hall floor cut-stone inlays — radial paver rings, ashlar medallion panels & central forecourt medallion on dark mortar beds
     for (const fx of [-27.5, 27.5]) {
-      ia.ringFlat(fx, 94.5, 0.016, 4.36, 5.15, 48, 10);
-      ia.ringFlat(fx, 94.5, 0.024, 4.42, 5.09, 48, 2);
-      tiledPanel(ia, fx > 0 ? 15.5 : -15.5, 95.0, 2.1, 0.02, 3, 2);
+      ringPavers(ia, fx, 94.5, 0.026, 4.36, 5.24, 48, 2);
+      paverPanel(ia, fx > 0 ? 14.2 : -14.2, 95.0, 4.8, 3.8, 0.028, 4, 3, 2);
     }
-    ia.ringFlat(0, 0, 10.638, 3.50, 4.50, 48, 10);
-    ia.ringFlat(0, 0, 10.646, 3.56, 4.44, 48, 2);
-    ia.ringFlat(0, 0, 10.218, 11.80, 12.90, 64, 10);
-    ia.ringFlat(0, 0, 10.226, 11.86, 12.84, 64, 2);
-    for (const [px, pz] of [[-6.5, 20], [6.5, 20], [-6.5, -14], [6.5, -14]]) {
-      tiledPanel(ia, px, pz, 2.4, 10.222, 3, 2);
-    }
+    ringPavers(ia, 0, 95.0, 0.028, 1.85, 2.55, 32, 2);
+    ringPavers(ia, 0, 95.0, 0.028, 2.85, 3.65, 40, 2);
+    ringPavers(ia, 0, 0, 10.652, 3.50, 4.44, 48, 2);
+    ringPavers(ia, 0, 0, 10.232, 11.80, 12.84, 64, 2);
 
     // J. Dedication plaque on portico entablature frieze face (front z=54.935 clear of all overhang geometry <=54.42)
     ia.boxSplit(-5.65, 5.65, 33.28, 34.94, 53.90, 54.90, 2, CREAM_TINT, 1.5);
