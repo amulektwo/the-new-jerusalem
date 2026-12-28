@@ -1192,7 +1192,7 @@
         {
           "t": 0.34,
           "name": "Western & Northern Shores",
-          "text": "Far-shore peaks, sister cities, and arched spans unified under warm celestial light."
+          "text": "Far-shore peaks, twelve temples, and arched spans unified under warm celestial light."
         },
         {
           "t": 0.68,
@@ -1204,7 +1204,7 @@
     {
       "id": "tour_sister_jasper_haven",
       "title": "Jasper Haven \u00b7 Gate of Reuben",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "South Shore",
       "tribe": "Reuben",
       "stone": "Jasper",
@@ -1302,7 +1302,7 @@
     {
       "id": "tour_sister_sapphire_quay",
       "title": "Sapphire Quay \u00b7 Gate of Simeon",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "South-Southwest Shore",
       "tribe": "Simeon",
       "stone": "Sapphire",
@@ -1400,7 +1400,7 @@
     {
       "id": "tour_sister_chalcedony_port",
       "title": "Chalcedony Port \u00b7 Gate of Levi",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "Southwest Shore",
       "tribe": "Levi",
       "stone": "Chalcedony",
@@ -1498,7 +1498,7 @@
     {
       "id": "tour_sister_emerald_terrace",
       "title": "Emerald Terrace \u00b7 Gate of Judah",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "West-Southwest Shore",
       "tribe": "Judah",
       "stone": "Emerald",
@@ -1596,7 +1596,7 @@
     {
       "id": "tour_sister_sardonyx_citadel",
       "title": "Sardonyx Citadel \u00b7 Gate of Dan",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "West Shore",
       "tribe": "Dan",
       "stone": "Sardonyx",
@@ -1694,7 +1694,7 @@
     {
       "id": "tour_sister_sardius_sanctuary",
       "title": "Sardius Sanctuary \u00b7 Gate of Naphtali",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "Northwest Shore",
       "tribe": "Naphtali",
       "stone": "Sardius",
@@ -1792,7 +1792,7 @@
     {
       "id": "tour_sister_chrysolite_crown",
       "title": "Chrysolite Crown \u00b7 Gate of Gad",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "North Shore",
       "tribe": "Gad",
       "stone": "Chrysolite",
@@ -1890,7 +1890,7 @@
     {
       "id": "tour_sister_beryl_harbor",
       "title": "Beryl Harbor \u00b7 Gate of Asher",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "Northeast Shore",
       "tribe": "Asher",
       "stone": "Beryl",
@@ -1988,7 +1988,7 @@
     {
       "id": "tour_sister_topaz_spire",
       "title": "Topaz Spire \u00b7 Gate of Issachar",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "East Shore",
       "tribe": "Issachar",
       "stone": "Topaz",
@@ -2086,7 +2086,7 @@
     {
       "id": "tour_sister_chrysoprase_gardens",
       "title": "Chrysoprase Gardens \u00b7 Gate of Zebulun",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "East-Southeast Shore",
       "tribe": "Zebulun",
       "stone": "Chrysoprase",
@@ -2184,7 +2184,7 @@
     {
       "id": "tour_sister_jacinth_promenade",
       "title": "Jacinth Promenade \u00b7 Gate of Joseph",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "Southeast Shore",
       "tribe": "Joseph",
       "stone": "Jacinth",
@@ -2282,7 +2282,7 @@
     {
       "id": "tour_sister_amethyst_heights",
       "title": "Amethyst Heights \u00b7 Gate of Benjamin",
-      "category": "Sister Cities",
+      "category": "Twelve Temples",
       "shore": "South-Southeast Shore",
       "tribe": "Benjamin",
       "stone": "Amethyst",
