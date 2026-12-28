@@ -47,7 +47,7 @@ import { installNeonDrawBudget } from './neon-draw-budget.0eeb5f6f.js';
 import { installKimiSolomonTempleStaging } from './kimi-solomon-temple-detail.16e590b6.js';
 import { installKimiInteriorsP1Fixes } from './kimi-interiors-p1-fixes.ea2aa179.js';
 import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify.cdc255fb.js';
-import { installTwelveTemples } from './kimi-twelve-temples.7cad13fa.js';
+import { installTwelveTemples } from './kimi-twelve-temples.421aa6b6.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).

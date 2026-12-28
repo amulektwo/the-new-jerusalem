@@ -958,17 +958,7 @@ export function installTwelveTemples(options = {}) {
     paverCourseZ(ia, -60.0, 55.0, 41.5, 10.228, 0.78, 1.3, 2);
     paverCourseX(ia, -41.5, -22.6, 55.38, 10.228, 0.78, 1.3, 2);
     paverCourseX(ia, 22.6, 41.5, 55.38, 10.228, 0.78, 1.3, 2);
-    // B. Step nosing cap blocks — segmented cut-stone tread caps with mortar gaps on lower 24 & upper 27 steps
-    for (let k = 0; k < 24; k++) {
-      const lzA = 74.0 + (k / 24) * 14.0;
-      const lyTop = 4.80 * ((88.0 - lzA) / 14.0);
-      paverCourseX(ia, -15.05, 15.05, lzA + 0.14, lyTop + 0.014, 0.27, 1.05, 2, 0.016);
-    }
-    for (let k = 0; k < 27; k++) {
-      const lzA = 56.0 + (k / 27) * 18.0;
-      const lyTop = 10.20 - 5.40 * ((lzA - 56.0) / 18.0);
-      paverCourseX(ia, -21.9, 21.9, lzA + 0.13, lyTop + 0.014, 0.25, 1.08, 2, 0.016);
-    }
+    // B. Stair treads left as original clean flush stone (no applied tape/nosing ribbons; zero Moire)
     // C. Door surround + arch voussoirs + keystone on portico arch wall front face z=44.6
     ia.box(6.18, 6.80, 10.2, 24.0, 44.58, 44.80, 2);
     ia.box(-6.80, -6.18, 10.2, 24.0, 44.58, 44.80, 2);
@@ -1076,13 +1066,13 @@ export function installTwelveTemples(options = {}) {
       }
     }
 
-    // I. Terrace & hall floor cut-stone inlays — radial paver rings, ashlar medallion panels & central forecourt medallion on dark mortar beds
+    // I. Terrace & hall floor cut-stone inlays on verified bare floor — double radial paver rings per fountain + symmetric ashlar panels
     for (const fx of [-27.5, 27.5]) {
-      ringPavers(ia, fx, 94.5, 0.026, 4.36, 5.24, 48, 2);
-      paverPanel(ia, fx > 0 ? 14.2 : -14.2, 95.0, 4.8, 3.8, 0.028, 4, 3, 2);
+      ringPavers(ia, fx, 94.5, 0.030, 4.38, 4.98, 48, 2);
+      ringPavers(ia, fx, 94.5, 0.030, 5.22, 5.90, 56, 2);
+      ia.ringFlat(fx, 94.5, 0.012, 5.03, 5.17, 56, 10);
+      paverPanel(ia, fx > 0 ? 16.0 : -16.0, 94.5, 4.4, 3.6, 0.034, 4, 3, 2);
     }
-    ringPavers(ia, 0, 95.0, 0.028, 1.85, 2.55, 32, 2);
-    ringPavers(ia, 0, 95.0, 0.028, 2.85, 3.65, 40, 2);
     ringPavers(ia, 0, 0, 10.652, 3.50, 4.44, 48, 2);
     ringPavers(ia, 0, 0, 10.232, 11.80, 12.84, 64, 2);
 
