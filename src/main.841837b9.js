@@ -53,6 +53,10 @@ import { installCityWalls } from './city-walls.3ef2b60b.js';
 import { installReubenExterior } from './reuben-exterior.00c8347e.js';
 import { installCourtOverlookExterior } from './court-overlook-exterior.02f9e9d2.js';
 import { installInteriorsRealism } from './interiors-realism.32bbeef4.js';
+import { installThroneCourtInterior } from './throne-court-interior.acccc4ca.js';
+import { installCityOverlookInterior } from './city-overlook-interior.d662d356.js';
+import { installTempleHallsInterior } from './temple-halls-interior.ef686497.js';
+import { installSolomonHallsInterior } from './solomon-halls-interior.b8a9ea55.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).
@@ -704,6 +708,10 @@ async function boot() {
   installReubenExterior({ scene, camera, quality, stage12Celestial });
   installCourtOverlookExterior({ scene, camera, quality, stage12Celestial });
   installInteriorsRealism({ scene, camera, pipeline, quality, stage12Celestial });
+  installThroneCourtInterior({ scene, camera, pipeline, quality, stage12Celestial });
+  installCityOverlookInterior({ scene, camera, pipeline, controls, quality, stage12Celestial });
+  installTempleHallsInterior({ scene, camera, pipeline, quality, stage12Celestial });
+  installSolomonHallsInterior({ scene, camera, pipeline, quality, stage12Celestial });
   // These parts wait for the finished city on their own, so they load beside it.
   for (const part of ['./scenery.1f12a0af.js', './facades.6f5c7edf.js', './tree-of-life.e1a22477.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
