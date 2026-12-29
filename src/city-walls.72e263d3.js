@@ -26,7 +26,7 @@ const GATES = [
 const RING = [[-180, 361], [-175, 362], [-165, 361.5], [-160, 360], [-155, 357.7], [-145, 350.8], [-135, 347.3], [-125, 342.7], [-120, 337.8], [-115, 332.6], [-105, 327], [-100, 321.2], [-90, 307], [-80, 306.4], [-70, 296.2], [-60, 299.5], [-50, 295], [-40, 301.6], [-30, 294.5], [-20, 282.9], [-10, 248.2], [0, 240]];
 const CENTER = -240, EDGE = 17.2, BAY = 26, TOWER = 8.4;
 const SIDES = { west: [2, 3, 4], north: [5, 6, 7], east: [8, 9, 10], south: [11, 0, 1] };
-const ACTIVE = ['west', 'north'];   // sides already rebuilt; a stretch of wall is replaced only when the gates at both its ends are
+const ACTIVE = ['west', 'north', 'east', 'south'];   // sides already rebuilt; a stretch of wall is replaced only when the gates at both its ends are
 // bridges: rebuilt from the landing out to the last pier (meters from the gate); the far temple islands are left as they are
 const REACH = [0, 958, 890, 710, 756, 926, 720, 920, 754, 710, 892, 958], LAND = 24, SPAN = 40;
 const ringRadius = (deg) => { const d = -Math.abs(deg); for (let i = 0; i < RING.length - 1; i++) { const [a, r] = RING[i], [b, q] = RING[i + 1]; if (d >= a && d <= b) return r + (q - r) * (d - a) / (b - a); } return 300; };
@@ -35,6 +35,12 @@ const ringRadius = (deg) => { const d = -Math.abs(deg); for (let i = 0; i < RING
 export function layoutCircuit(active = ACTIVE) {
   const on = new Set(active.flatMap((s) => SIDES[s])), out = { gate: [], bay: [], tower: [], plaza: [], span: [], lane: [], path: [] };
   GATES.forEach((g, i) => { if (on.has(i)) { out.gate.push({ x: g.x, z: g.z, nx: g.nx, nz: g.nz, id: g.id });
+    if (i === 0) {   // gate 01 stands 1.14 m lower, on its own walking height; its two flights of marble steps stay, and the new bridge stops at the edge of Solomon's court
+      const b = { x: g.x, z: g.z, nx: g.nx, nz: g.nz, id: g.id }, add = (o0, o1, y0, y1) => out.span.push({ ...b, o: (o0 + o1) / 2, sz: (o1 - o0) / SPAN, y: (y0 + y1) / 2 - 0.02, k: (y1 - y0) / SPAN });
+      out.gate[out.gate.length - 1].y = -1.14; out.plaza.push({ ...b, y: -1.14, sx: 1.28, sz: 0.594, o: 1.75 }, { ...b, y: -1.14, sx: 1, sz: 0.62, o: 175.0 }, { x: g.x, z: g.z + 179.04, nx: 0, nz: -1, id: g.id, y: -1.2, sx: 1, sz: 0.06 }); out.main = true;
+      for (let k = 0; k < 4; k++) add(22 + k * 37.5, 22 + (k + 1) * 37.5, -1.23, -1.23);
+      add(190, 226, 1.24, 1.14); add(226, 262, 1.14, 0.76); add(262, 298, 0.76, 0.15); add(16, 22, 1.24, -1.23); add(172, 178, -1.23, 1.24);
+    }
     if (REACH[i]) { out.plaza.push({ ...g }); const n = Math.floor((REACH[i] - LAND) / SPAN + 0.2), end = LAND + n * SPAN; out.lane.push({ ...g, end }); for (let k = 0; k < n; k++) out.span.push({ x: g.x, z: g.z, nx: g.nx, nz: g.nz, id: g.id, o: LAND + (k + 0.5) * SPAN }); } out.path.push([g.x + g.nz * EDGE, g.z - g.nx * EDGE, g.x - g.nz * EDGE, g.z + g.nx * EDGE]); } });
   for (let i = 0; i < 12; i++) {
     const j = (i + 1) % 12; if (!on.has(i) || !on.has(j)) continue; const g = GATES[i], h = GATES[j], A = [g.x - g.nz * EDGE, g.z + g.nx * EDGE], B = [h.x + h.nz * EDGE, h.z - h.nx * EDGE];
@@ -132,36 +138,63 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
   const BRIDGE = /^(MAT_Wave1_BridgePearl|RiverOfLife_FonsVitae_Gold|MAT_Wave1_TwelveGems|MAT_NJ2_FloatFix_(PearlFooting|GoldWaterline)|MAT_Wave1_FoundationPearl)$/;
   const lanes = plan.lane.map((g) => [g.x, g.z, g.nx, g.nz, g.end + 1.5]);
   const onLane = (x, y, z) => { if (y > 8 || x * x + (z - CENTER) * (z - CENTER) < 52900) return false; for (const g of lanes) { const dx = x - g[0], dz = z - g[1], o = dx * g[2] + dz * g[3]; if (o < 4.6 || o > g[4]) continue; const a = dx * g[3] - dz * g[2]; if (a < 14 && a > -14) return true; } return false; };
-  const strips = plan.path.map(([ax, az, bx, bz]) => { const L = Math.hypot(bx - ax, bz - az), tx = (bx - ax) / L, tz = (bz - az) / L; let nx = -tz, nz = tx; if (nx * ax + nz * (az - CENTER) < 0) { nx = -nx; nz = -nz; } return [ax, az, tx, tz, nx, nz, L]; });
+  const paths = plan.path.map(([ax, az, bx, bz]) => { const L = Math.hypot(bx - ax, bz - az), tx = (bx - ax) / L, tz = (bz - az) / L; let nx = -tz, nz = tx; if (nx * ax + nz * (az - CENTER) < 0) { nx = -nx; nz = -nz; } return [ax, az, tx, tz, nx, nz, L]; });
+  // 16 m lookup grid: which wall runs can matter at a spot
+  const cells = new Map(), none = [], cell = (x, z) => Math.floor(x / 16) * 4096 + Math.floor(z / 16);
+  for (const q of paths) for (let t = -0.12 * q[6] - 12; t <= 1.12 * q[6] + 12; t += 6) for (let o = -30; o <= 36; o += 6) { const c = cell(q[0] + q[2] * t + q[4] * o, q[1] + q[3] * t + q[5] * o); if (!cells.has(c)) cells.set(c, []); if (!cells.get(c).includes(q)) cells.get(c).push(q); }
+  const stripsAt = (x, z) => cells.get(cell(x, z)) || none;
   const onBase = (x, y, z) => {
     if (y > 5.2 || y < -30 || x * x + (z - CENTER) * (z - CENTER) < 52900) return false;
     for (const g of plan.gate) { const dx = x - g.x, dz = z - g.z; if (dx * g.nx + dz * g.nz > 0 && Math.abs(dx * g.nz - dz * g.nx) < 9.5) return false; }
-    for (const s of strips) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > -5 && o < 19) return true; } return false;
+    for (const s of stripsAt(x, z)) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > -5 && o < 19) return true; } return false;
   };
 
-  // shared city batches that also carry the old foundation skin: only their outer face below the wall is hidden, and nothing near gate 01
+  // shared city batches that also carry the old foundation skin: only their outer face below the wall is hidden; blocks that run out from inside the city are drawn back behind the wall
   const SKIN = /^MAT_(RoyalGold|AshlarTerrace|IvoryMarble)_Unified$/, isSkin = (o) => SKIN.test(o.material?.name || '') || o.name === 'SkyRebuild_SkylineAndFoundation';
   const onSkin = (x, y, z) => {
-    if (y > 4.5 || y < -30 || x * x + (z - CENTER) * (z - CENTER) < 52900 || (Math.abs(x) < 60 && z > -40)) return false;
-    for (const s of strips) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > 0.6 && o < 19) return true; } return false;
+    if (y > 4.5 || y < -30 || x * x + (z - CENTER) * (z - CENTER) < 52900) return false;
+    for (const s of stripsAt(x, z)) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > 0.6 && o < 19) return true; } return false;
   };
+  const drawBack = (w) => { for (const s of stripsAt(w.x, w.z)) { const dx = w.x - s[0], dz = w.z - s[1], t = dx * s[2] + dz * s[3], o = dx * s[4] + dz * s[5]; if (t < -0.12 * s[6] || t > 1.12 * s[6] || o <= 0.6 || o >= 19) continue; w.x -= s[4] * (o + 1); w.z -= s[5] * (o + 1); return w; } return w; };
+  // the old gate 01 with its terrace and causeway (its marble steps are a separate mesh and stay)
+  const MAIN = /^(MAT_CarraraMarble_4K|MAT_LanternGlow|MAT_CathedralEmerald_Glass|MAT_EmeraldBanner)$/;
+  const onMain = (x, y, z) => { const ax = Math.abs(x); if (!plan.main || y < -30 || y > 45) return false; return (ax < 35.5 && z > -5 && z < 24.6) || (ax < 46 && y < 4.5 && z > 5 && z < 40) || (ax < 20 && y < 8 && z > 165 && z < 193) || (ax < 15 && y > 1.6 && z > -10 && z < 0) || (ax < 14.5 && z > 15 && z < 299 && y < 8); };
   function hideOld() {
     if (!enabled) return;
+    for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && (!u.o.parent || u.o.geometry?.attributes?.position !== u.a)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
     scene.traverse((o) => {
       if (!o.isMesh || !o.geometry?.attributes?.position) return;
-      const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o);
-      if (!o.isInstancedMesh && (base || span || skin || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
-        const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; seen.set(o, a); o.updateMatrixWorld(true); const idx = g.index, n = idx ? idx.count : a.count, saved = []; const at = (i) => (idx ? idx.getX(i) : i);
+      const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o), pool = plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial', main = pool || (plan.main && MAIN.test(o.material?.name || ''));
+      if (!o.isInstancedMesh && (base || span || skin || main || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
+        const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; seen.set(o, a); o.updateMatrixWorld(true);
+        const idx = g.index, n = idx ? idx.count : a.count, saved = [], drawn = [], e = o.matrixWorld.elements, w = new Float64Array(9), wall = !base && !span && !skin && !main, inv = m4.copy(o.matrixWorld).invert().clone();
+        const at = (i) => (idx ? idx.getX(i) : i), pull = new THREE.Vector3();
+        const all = (f) => f(w[0], w[1], w[2]) && f(w[3], w[4], w[5]) && f(w[6], w[7], w[8]);
         for (let i = 0; i + 2 < n; i += 3) {
-          let inside = true; for (let k = 0; k < 3 && inside; k++) { v.fromBufferAttribute(a, at(i + k)).applyMatrix4(o.matrixWorld); inside = skin ? onSkin(v.x, v.y, v.z) : base || span ? (base && onBase(v.x, v.y, v.z)) || (span && onLane(v.x, v.y, v.z)) : v.y > -1 && v.y < 46 && onPath(v.x, v.z); }
-          if (!inside) continue;
-          if (idx) { saved.push([i, idx.getX(i + 1), idx.getX(i + 2)]); idx.setX(i + 1, idx.getX(i)); idx.setX(i + 2, idx.getX(i)); }
-          else { saved.push([i, ...[1, 2].flatMap((k) => [a.getX(i + k), a.getY(i + k), a.getZ(i + k)])]); for (const k of [1, 2]) a.setXYZ(i + k, a.getX(i), a.getY(i), a.getZ(i)); }
+          let far = 0;
+          for (let k = 0; k < 3; k++) {
+            const j = at(i + k), x = a.getX(j), y = a.getY(j), z = a.getZ(j), X = e[0] * x + e[4] * y + e[8] * z + e[12], Y = e[1] * x + e[5] * y + e[9] * z + e[13], Z = e[2] * x + e[6] * y + e[10] * z + e[14];
+            w[k * 3] = X; w[k * 3 + 1] = Y; w[k * 3 + 2] = Z; if (Y > 46 || Y < -30 || (X * X + (Z - CENTER) * (Z - CENTER) < 52900)) far++;
+          }
+          if (far === 3 || (far && !skin)) continue;
+          const inside = wall ? all((x, y, z) => y > -1 && onPath(x, z)) : pool ? all((x, y, z) => y < 0 && y > -3 && x * x < 1225 && z > 8 && z < 24) : all(onMain) || (skin && all(onSkin)) || (base && all(onBase)) || (span && all(onLane));
+          if (!inside) {
+            if (skin) for (let k = 0; k < 3; k++) if (onSkin(w[k * 3], w[k * 3 + 1], w[k * 3 + 2])) { const j = at(i + k); drawn.push(j, a.getX(j), a.getY(j), a.getZ(j)); drawBack(pull.set(w[k * 3], w[k * 3 + 1], w[k * 3 + 2])).applyMatrix4(inv); a.setXYZ(j, pull.x, pull.y, pull.z); }
+            continue;
+          }
+          if (idx) { saved.push(i, idx.getX(i + 1), idx.getX(i + 2)); idx.setX(i + 1, idx.getX(i)); idx.setX(i + 2, idx.getX(i)); }
+          else { saved.push(i, a.getX(i + 1), a.getY(i + 1), a.getZ(i + 1), a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); for (const k of [1, 2]) a.setXYZ(i + k, a.getX(i), a.getY(i), a.getZ(i)); }
         }
-        if (saved.length) { (idx || a).needsUpdate = true; st.hiddenTris += saved.length; undo.push(() => { for (const r of saved) { if (idx) { idx.setX(r[0] + 1, r[1]); idx.setX(r[0] + 2, r[2]); } else { a.setXYZ(r[0] + 1, r[1], r[2], r[3]); a.setXYZ(r[0] + 2, r[4], r[5], r[6]); } } (idx || a).needsUpdate = true; st.hiddenTris -= saved.length; seen.delete(o); }); }
-      } else if (o.isInstancedMesh && /^Mat_Kit_bastion_pier/.test(o.material?.name || '') && !seen.has(o)) {
+        const tris = saved.length / (idx ? 3 : 7), moved = drawn.length / 4;
+        if (moved) a.needsUpdate = true; if (tris) (idx || a).needsUpdate = true; st.hiddenTris += tris; st.drawnBack = (st.drawnBack || 0) + moved;
+        if (tris || moved) undo.push({ o, a, tris, moved, run() {
+          for (let q = drawn.length - 4; q >= 0; q -= 4) a.setXYZ(drawn[q], drawn[q + 1], drawn[q + 2], drawn[q + 3]);
+          if (idx) for (let q = 0; q < saved.length; q += 3) { idx.setX(saved[q] + 1, saved[q + 1]); idx.setX(saved[q] + 2, saved[q + 2]); }
+          else for (let q = 0; q < saved.length; q += 7) { a.setXYZ(saved[q] + 1, saved[q + 1], saved[q + 2], saved[q + 3]); a.setXYZ(saved[q] + 2, saved[q + 4], saved[q + 5], saved[q + 6]); }
+          a.needsUpdate = true; if (idx) idx.needsUpdate = true; st.hiddenTris -= tris; st.drawnBack -= moved; seen.delete(o); } });
+      } else if (o.isInstancedMesh && (/^Mat_Kit_bastion_pier/.test(o.material?.name || '') || (plan.main && /^Mat_Kit_(crown_balustrade|gate_pier_ornament|gate_crown_filigree)/.test(o.material?.name || ''))) && !seen.has(o)) {
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
-        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); o.geometry.boundingBox.getCenter(v).applyMatrix4(m4).applyMatrix4(o.matrixWorld); if (onBase(v.x, 0, v.z)) { list.push([i, m4.clone()]); o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } }
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); o.geometry.boundingBox.getCenter(v).applyMatrix4(m4).applyMatrix4(o.matrixWorld); if (onBase(v.x, 0, v.z) || onMain(v.x, 0, v.z)) { list.push([i, m4.clone()]); o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } }
         seen.set(o, true); if (list.length) { o.instanceMatrix.needsUpdate = true; st.hiddenPiers = (st.hiddenPiers || 0) + list.length; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; st.hiddenPiers -= list.length; seen.delete(o); }); }
       } else if (o.isInstancedMesh && /^Stage8_PearlGates_|^Astra63_TwelveGatePlaques/.test(o.name) && !seen.has(o)) {
         const plaque = /Plaque/.test(o.name); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
@@ -176,11 +209,11 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
     });
   }
   // meshes the city rebuilds on the move are cleaned in the same frame they first appear, before they are drawn
-  const TARGET = (n) => SKIN.test(n) || BASE.test(n) || BRIDGE.test(n) || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(n); let holders = null;
+  const TARGET = (n) => SKIN.test(n) || (plan.main && MAIN.test(n)) || BASE.test(n) || BRIDGE.test(n) || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(n); let holders = null;
   const fresh = () => { if (!holders || holders.some((h) => !h.parent)) { holders = ['NeonDrawBudget_StaticBatches', 'SkyRebuild_StaticBatches', 'Wave1_FoundationBridges_Root'].map((n) => scene.getObjectByName(n)).filter(Boolean); }
-    for (const h of [scene, ...holders]) for (const o of h.children) if (o.isMesh && !o.isInstancedMesh && TARGET(o.material?.name || '') && seen.get(o) !== o.geometry?.attributes?.position) return true; return false; };
+    for (const h of [scene, ...holders]) for (const o of h.children) if (o.isMesh && !o.isInstancedMesh && (TARGET(o.material?.name || '') || (plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial')) && seen.get(o) !== o.geometry?.attributes?.position) return true; return false; };
   const guard = () => { const was = scene.onBeforeRender; scene.onBeforeRender = function (...a) { was?.apply(this, a); if (enabled && fresh()) { const t = performance.now(); hideOld(); st.lastPassMs = +(performance.now() - t).toFixed(1); st.passes = (st.passes || 0) + 1; } }; };
-  st.restore = () => { enabled = false; root.visible = false; while (undo.length) undo.pop()(); };
+  st.restore = () => { enabled = false; root.visible = false; while (undo.length) { const u = undo.pop(); u.run ? u.run() : u(); } };
   st.enable = () => { enabled = true; root.visible = true; hideOld(); };
 
   async function build() {
@@ -197,9 +230,9 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
     const mesh = new THREE.BatchedMesh(all.length * 2, sum((g) => g.attributes.position.count), sum((g) => g.index.count), mat); mesh.name = 'CityWallsKit'; mesh.frustumCulled = false; mesh.sortObjects = false;
     // deck heights come from the city's own walking surface, so feet meet the new floor
     const deck = (s, o) => { const at = (q) => window.__WAVE3_GROUND_AT?.(s.x + s.nx * q, s.z + s.nz * q); if (o <= LAND) return 2.4; if (o <= 250) { const y = at(o); if (Number.isFinite(y)) return y; } const a = at(200), b = at(250); return Number.isFinite(a) && Number.isFinite(b) ? b + (b - a) / 50 * (o - 250) : 2.4 - o * 0.017; };
-    for (const s of plan.span) { const a = deck(s, s.o - SPAN / 2), b = deck(s, s.o + SPAN / 2); s.y = (a + b) / 2 - 0.02; s.k = (b - a) / SPAN; }
+    for (const s of plan.span) { if (s.y !== undefined) continue; const a = deck(s, s.o - SPAN / 2), b = deck(s, s.o + SPAN / 2); s.y = (a + b) / 2 - 0.02; s.k = (b - a) / SPAN; }
     const ids = Object.fromEntries(Object.entries(parts).map(([k, g]) => [k, mesh.addGeometry(g)])), items = all.map(([k, s]) => {
-      const m = new THREE.Matrix4().set(s.nz * (s.sx || 1), 0, s.nx, s.x + s.nx * (s.o || 0), 0, 1, s.k || 0, s.y || 0, -s.nx * (s.sx || 1), 0, s.nz, s.z + s.nz * (s.o || 0), 0, 0, 0, 1), color = new THREE.Color(s.id ? GATE_JEWEL[s.id].hex : 0xffffff);
+      const m = new THREE.Matrix4().set(s.nz * (s.sx || 1), 0, s.nx * (s.sz || 1), s.x + s.nx * (s.o || 0), 0, 1, s.k || 0, s.y || 0, -s.nx * (s.sx || 1), 0, s.nz * (s.sz || 1), s.z + s.nz * (s.o || 0), 0, 0, 0, 1), color = new THREE.Color(s.id ? GATE_JEWEL[s.id].hex : 0xffffff);
       const put = (key) => { if (ids[key] === undefined) return -1; const id = mesh.addInstance(ids[key]); mesh.setMatrixAt(id, m); mesh.setColorAt(id, color); return id; }; return { x: s.x + s.nx * (s.o || 0), z: s.z + s.nz * (s.o || 0), near: put(k), far: put('far_' + k), isNear: null };
     });
     const cull = mesh.onBeforeRender, eye = new THREE.Vector3(); st.nearRange = direct ? 0 : 130;
