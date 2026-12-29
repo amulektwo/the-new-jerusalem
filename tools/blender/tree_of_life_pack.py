@@ -31,16 +31,30 @@ fn = np.cross(co[li[tri[:, 1]]] - co[li[tri[:, 0]]], co[li[tri[:, 2]]] - co[li[t
 ln = nv[li].copy(); flat = part[li[tri[:, 0]]] > 1.5; ln[tri[flat].ravel()] = np.repeat(fn[flat], 3, axis=0)
 key = np.column_stack([li, np.round(uv*65535).astype(int), np.round(ln*127).astype(int)])
 _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
+tri = tri[np.argsort(part[li[tri[:, 0]]] > 1.5, kind='stable')]; body_n = int((part[li[tri[:, 0]]] < 1.5).sum())*3   # plaza last: the mirror skips it
 idx = inv[tri].astype('u4').ravel(); vi = li[first]; lo, hi = co.min(0), co.max(0)
 pos = np.round((co[vi] - lo)/(hi - lo)*65535).astype('u2'); pos4 = np.column_stack([pos, np.round(part[vi]).astype('u2')])
 nrm = np.column_stack([np.round(ln[first]*127), 0*vi]).astype('i1'); tuv = np.clip(np.round(uv[first]*65535), 0, 65535).astype('u2')
+# fibre space: offset from the nearest strand's centre line (metres, in a frame carried along it) and the distance run along it
+fc, fn_ = s['fibre'], s['fibre_n']; Cp, Cr, Cu, Cv, Cs, Ct = [], [], [], [], [], []; at = 0
+for k, n in enumerate(fn_):
+    f = fc[at:at+n]; at += n; tt = np.linspace(0, n-1, (n-1)*6 + 1); pts = np.column_stack([np.interp(tt, np.arange(n), f[:, j]) for j in range(4)])
+    tg = np.gradient(pts[:, :3], axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; u = np.cross(tg[0], [.3, .2, .93]); u /= np.linalg.norm(u); us = []
+    for q in tg: u = u - q*(u @ q); u /= np.linalg.norm(u); us.append(u)
+    us = np.array(us); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts[:, :3], axis=0), axis=1))] + k*37.7 % 90
+    Cp.append(pts[:, :3]); Cr.append(pts[:, 3]); Cu.append(us); Cv.append(np.cross(tg, us)); Cs.append(run); Ct.append(tg)
+Cp, Cr, Cu, Cv, Cs, Ct = map(np.concatenate, (Cp, Cr, Cu, Cv, Cs, Ct)); pv = co[vi]; fib = np.zeros((len(vi), 4))
+for a in range(0, len(vi), 1500):
+    dv = pv[a:a+1500, None] - Cp[None]; j = np.argmin(np.linalg.norm(dv, axis=2) - Cr[None], axis=1); w_ = dv[np.arange(len(j)), j]
+    fib[a:a+1500] = np.column_stack([(w_*Cu[j]).sum(1), (w_*Cv[j]).sum(1), Cs[j] + (w_*Ct[j]).sum(1), Cr[j]])
+fib = np.clip(np.round(fib/np.array([12, 12, 220, 12])*32767), -32767, 32767).astype('i2')
 ld, lnn = b['leaf_day'], lum(b['leaf_night']); kld = 1/np.percentile(lum(ld), 97); kln = 1/np.percentile(lnn, 95)
 P = s['P']; plo, phi = P.min(0), P.max(0)
 inst = np.column_stack([np.round((P - plo)/(phi - plo)*65535), np.round((s['S'] - .8)/.5*65535)]).astype('u2')
 q = np.round(s['Q']*32767).astype('i2'); lit = np.round(np.clip(np.column_stack([ld*kld*.8, lnn*kln*.8]), 0, 1)*255).astype('u1')
-arrays = {'index': idx, 'position': pos4, 'normal': nrm, 'uv': tuv, 'leafPos': inst, 'leafQuat': q, 'leafLight': lit,
-          'sprigPos': np.column_stack([b['sv'], b['st']]).astype('f4'), 'sprigIndex': b['sf'].astype('u2').ravel(), 'pearls': s['pearls'].astype('f4')}
-blob = b''; meta = {'lo': lo.tolist(), 'hi': hi.tolist(), 'leafLo': plo.tolist(), 'leafHi': phi.tolist(), 'views': {}}
+arrays = {'index': idx, 'position': pos4, 'normal': nrm, 'uv': tuv, 'fibre': fib, 'leafPos': inst, 'leafQuat': q, 'leafLight': lit,
+          'sprigPos': b['sv'].astype('f4'), 'sprigUv': b['suv'].astype('f4'), 'sprigNormal': b['snn'].astype('f4'), 'sprigSide': b['ssd'].astype('f4'), 'sprigIndex': b['sf'].astype('u2').ravel(), 'pearls': s['pearls'].astype('f4')}
+blob = b''; meta = {'bodyCount': body_n, 'lo': lo.tolist(), 'hi': hi.tolist(), 'leafLo': plo.tolist(), 'leafHi': phi.tolist(), 'views': {}}
 for k, a in arrays.items():
     blob += b'\0'*(-len(blob) % 4); a = np.ascontiguousarray(a); meta['views'][k] = [len(blob), a.size, a.dtype.str[1:]]; blob += a.tobytes()
 n = f'tree-of-life.{hashlib.sha256(blob).hexdigest()[:8]}.bin'; open(os.path.join(out, n), 'wb').write(blob); files['bin'] = n

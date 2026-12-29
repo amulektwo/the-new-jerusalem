@@ -65,7 +65,7 @@ def tube(path, rad, sides=10, ridge=0.0, phase=0.0):
 
 
 def trunk_R(h):
-    return 7.3 + 8.2*np.exp(-h/6.5) + 2.4*smooth(26, 44, h)
+    return 7.2 + 5.2*np.exp(-h/5.6) + 2.4*smooth(26, 44, h)
 
 
 def twist_at(h):
@@ -137,7 +137,10 @@ def build_sprigs(lobes, pearls, count):
     for q in pearls:
         o = q[:3] - heart; o /= np.linalg.norm(o)
         v = P - q[:3]; along = v @ o; side = np.linalg.norm(v - np.outer(along, o), axis=1)
-        keep &= ~((along > -1.2) & (side < q[3]*1.05 + 0.9))
+        keep &= ~((along > -.6*q[3]) & (side < q[3] + 0.35 + .12*np.clip(along, 0, 8)))
+        for cam in ((0, 7, 150), (0, 4, 76), (-70, 14, -118), (150, 40, 20), (-150, 40, 20)):     # and toward the places people stand
+            e = np.array(cam, float) - q[:3]; e /= np.linalg.norm(e); t = v @ e; sd = np.linalg.norm(v - np.outer(t, e), axis=1)
+            if (sd[(t > 0)] < q[3]).any() and t[(sd < q[3]) & (t > 0)].max() < 11 and e @ o > .1: keep &= ~((t > .4*q[3]) & (sd < q[3] + .2))
     return P[keep], Nn[keep]
 
 
@@ -157,23 +160,24 @@ def rotate(q, v):
     return v + 2*np.cross(u, np.cross(u, v) + w*v)
 
 
-def sprig_geometry(leaves=13, seed=5):
-    """A spray of small cupped oval leaves around a twig, +Y outward. 4 triangles a leaf."""
-    r = np.random.default_rng(seed); V = []; F = []; tip = []
+def sprig_geometry(leaves=25, seed=5, full=False):
+    """A spray of small oval leaves around a twig, +Y outward. Two triangles a leaf, folded on the midrib."""
+    r = np.random.default_rng(seed); V = []; F = []; UV = []; NN = []; SD = []
     for i in range(leaves):
-        az = i*2.399 + r.uniform(-.3, .3); el = r.uniform(-.25, 1.25)
-        L = r.uniform(1.05, 1.60); W = L*r.uniform(.70, .84)
+        az = i*2.399 + r.uniform(-.3, .3); el = r.uniform(-.35, 1.3)
+        L = r.uniform(.86, 1.30); W = L*r.uniform(.50, .60)
         d = np.array([math.cos(az)*math.cos(el), math.sin(el), math.sin(az)*math.cos(el)])
-        base = d*r.uniform(.4, 1.75) + r.normal(size=3)*.30
+        base = d*r.uniform(.3, 2.0) + r.normal(size=3)*.36
+        d = d + r.normal(size=3)*.35; d /= np.linalg.norm(d)
         side = np.cross(d, [0, 1, 0]); side /= np.linalg.norm(side) + 1e-9
-        nn = np.cross(side, d); roll = r.uniform(-.8, .8)
+        nn = np.cross(side, d); roll = r.uniform(-.9, .9)
         side, nn = side*math.cos(roll) + nn*math.sin(roll), nn*math.cos(roll) - side*math.sin(roll)
         o = len(V)
-        V += [base, base + d*L*.34 + side*W*.5 + nn*.16*W, base + d*L*.34 - side*W*.5 + nn*.16*W,
-              base + d*L*.74 + side*W*.40 + nn*.02*W, base + d*L*.74 - side*W*.40 + nn*.02*W, base + d*L - nn*.16*L]
-        F += [(o, o+2, o+1), (o+1, o+2, o+3), (o+2, o+4, o+3), (o+3, o+4, o+5)]
-        tip += [0, .45, .45, .8, .8, 1]
-    return np.array(V), np.array(F), np.array(tip)
+        V += [base, base + d*L*.45 - side*W + nn*.16*L, base + d*L*.45 + side*W + nn*.16*L, base + d*L - nn*.10*L]
+        F += [(o, o+3, o+1), (o, o+2, o+3)]
+        UV += [(0, 0), (-1, .45), (1, .45), (0, 1)]; NN += [nn]*4; SD += [side]*4
+    if full: return np.array(V), np.array(F), np.array(UV), np.array(NN), np.array(SD)
+    return np.array(V), np.array(F), None
 
 
 # ---------------------------------------------------------------- blender helpers
@@ -201,17 +205,30 @@ def apply_mod(ob, kind, **kw):
     bpy.ops.object.modifier_apply(modifier=m.name)
 
 
-def load_pearls():
+def load_pearls(lobes):
     d = json.load(open(os.path.join(REPO, 'assets/manifests/fruit-anchors.json')))['anchors']
     r = np.random.default_rng(12); out = []
     for a in d:
         p = np.array(a['position']) - ORIGIN
         out.append([*p, 2.7 if a['tier'] == 'primary' else float(r.choice([1.0, 1.25, 1.5, 1.9], p=[.3, .35, .25, .1]))])
-    out = np.array(out)
+    out = np.array(out); home = out[:, :3].copy(); heart = np.array([0, 62, 0])
+    want = np.array([3.0 if a['tier'] == 'primary' else float(r.choice([1.45, 1.75, 2.1, 2.5], p=[.25, .35, .28, .12])) for a in d]); out[:, 3] = want
+    o = home - heart; o /= np.linalg.norm(o, axis=1)[:, None]; C = lobes[:, :3]; R = lobes[:, 3]
+    nn = np.linalg.norm(home[:, None] - home[None], axis=2) + np.eye(len(home))*99; reach = np.minimum(2.0, .24*nn.min(1))
+    for i in range(len(out)):                          # out to the leaves' surface
+        for t in np.arange(0, reach[i], .05):
+            q = home[i] + o[i]*t; out[i, :3] = q
+            if (np.linalg.norm((q - C)/np.array([1, .86, 1]), axis=1) - R).min() > .2: break
+    for _ in range(60):                                # and gently apart, so they hang singly
+        for i in range(len(out)):
+            v = out[i, :3] - out[:, :3]; dd = np.linalg.norm(v, axis=1); dd[i] = 1e9; k = dd < (out[i, 3] + out[:, 3])*1.12
+            if k.any(): out[i, :3] += ((v[k]/dd[k, None])*((out[i, 3] + out[k, 3])*1.12 - dd[k])[:, None]).sum(0)*.25
+            m = out[i, :3] - home[i]; n = np.linalg.norm(m)
+            if n > reach[i]: out[i, :3] = home[i] + m*reach[i]/n
     for _ in range(12):                                # neighbours touch at most, never merge
         for i in range(len(out)):
             dd = np.linalg.norm(out[:, :3] - out[i, :3], axis=1); dd[i] = 1e9; j = int(np.argmin(dd - out[:, 3]))
-            ex = out[i, 3] + out[j, 3] - dd[j]*.94
+            ex = out[i, 3] + out[j, 3] - dd[j]*.86
             if ex > 0:
                 k = i if out[i, 3] < out[j, 3] else j; out[k, 3] = max(.55, out[k, 3] - ex)
     return out
@@ -220,14 +237,14 @@ def load_pearls():
 # ---------------------------------------------------------------- stage: geometry
 def stage_geo():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    pearls = load_pearls(); lobes = build_lobes(); extra = []
+    lobes = build_lobes(); pearls = load_pearls(lobes); extra = []
     for q in pearls:                                   # foliage always reaches out to hold its fruit
         dl = np.linalg.norm(lobes[:, :3] - q[:3], axis=1) - lobes[:, 3]
         if dl.min() > -1.5:
             o = q[:3] - np.array([0, 62, 0]); o /= np.linalg.norm(o); extra.append((*(q[:3] - o*7.5), 9.5))
     if extra: lobes = np.vstack([lobes, extra])
     print('lobes', len(lobes), 'fruit-holding', len(extra))
-    thick, twigs, gold = [], [], []
+    thick, twigs, gold, fibre = [], [], [], []
     theta = np.arange(N_STRANDS)*2*math.pi/N_STRANDS + RNG.uniform(-.05, .05, N_STRANDS)
     core_h = np.linspace(-1.5, 44, 30)
     thick.append(tube(np.column_stack([0*core_h, core_h + BASE_Y, 0*core_h]) + CENTER,
@@ -236,12 +253,17 @@ def stage_geo():
     order = RNG.permutation(N_STRANDS); tiers = [(56, 50), (74, 44), (92, 27)]
     for i, th0 in enumerate(theta):
         # root: creeps outward over the plaza, thinning, with a slow swirl
-        r_tip = RNG.uniform(17.2, 19.3); swirl = RNG.uniform(.30, .55)
-        s = np.linspace(1, 0, 26); rs0 = strand_radius(np.array([.9]))[0][0]; r0 = trunk_R(np.array([.9]))[0] - rs0
-        root_r = (rs0 - .16)*(1 - s)**.92 + .16              # long taper that sinks into the floor
-        rr = r0 + (r_tip - r0)*s; ths = th0 + twist_at(np.array([.9]))[0] - swirl*s + .10*np.sin(s*6 + i)
-        yy = BASE_Y + root_r*.28 - .30*smooth(.80, 1, s) + (.9 - rs0*.28)*(1 - s)**4 + .22*np.sin(s*7 + i*1.7)*s*(1 - s)*4
+        r_tip = RNG.uniform(17.0, 19.6); swirl = RNG.uniform(.34, .52)
+        s = np.linspace(1, 0, 34); rs0 = strand_radius(np.array([.9]))[0][0]; r0 = trunk_R(np.array([.9]))[0] - rs0
+        root_r = (rs0 - .14)*(1 - s)**1.25 + .14              # long taper that sinks into the floor
+        rr = r0 + (r_tip - r0)*s; ths = th0 + twist_at(np.array([.9]))[0] - swirl*s + .04*np.sin(s*6 + i*1.9)*s
+        yy = BASE_Y + root_r*(.28 - .30*smooth(.35, .8, s)) - .16*smooth(.82, 1, s) + (.9 - rs0*.28)*(1 - s)**4
         root = np.column_stack([np.sin(ths)*rr, yy, np.cos(ths)*rr]) + CENTER
+        # one slim root of its own rises between this strand and the next: single, unforked, always tapering
+        t = np.linspace(1, 0, 40); hs = 4.6*(1 - smooth(0, .50, t)); r0s = 8.3; r1 = r0s + (RNG.uniform(16.2, 19.4) - r0s)*t**1.15
+        a1 = th0 + math.pi/N_STRANDS + twist_at(.9 + hs) - RNG.uniform(.34, .56)*t + RNG.uniform(.02, .045)*np.sin(t*6 + i*2.1)*t; q1 = RNG.uniform(1.15, 1.45)*(1 - t)**.95 + .10
+        slim = np.column_stack([np.sin(a1)*r1, BASE_Y + q1*(.28 - .30*smooth(.35, .8, t)) - .16*smooth(.82, 1, t) + hs, np.cos(a1)*r1]) + CENTER
+        thick.append(tube(slim, q1, 10, .05, i*3)); fibre.append(np.column_stack([slim, q1]))
         h_top = RNG.uniform(37, 44); h = np.linspace(.9, h_top, 46)
         rs = strand_radius(h)[0]
         body = strand_center(th0, h, rs)
@@ -258,7 +280,7 @@ def stage_geo():
         bough = wobble(bezier(body[-1], p1, p2, end, 34), 1.5, .07, i)[1:]
         br = np.linspace(rs[-1]*1.02, .80, len(bough))
         path = np.concatenate([root[:-1], body, bough]); rad = np.concatenate([root_r[:-1], rs, br])
-        thick.append(tube(path, rad, 14, .07, i))
+        thick.append(tube(path, rad, 14, .07, i)); fibre.append(np.column_stack([path, rad]))
         # secondary limbs and twigs
         for j, sj in enumerate([.34, .50, .64, .78, .90, .99]):
             k = int(sj*(len(bough)-1)); b0 = bough[k]
@@ -268,7 +290,7 @@ def stage_geo():
             e = b0 + dirn*Ls
             if e[1] < 50 or np.hypot(e[0], e[2]) > 66: continue
             lim = wobble(bezier(b0, b0 + tb*Ls*.3, e - q*Ls*.25, e, 14), 1.0, .11, i*9 + j)
-            thick.append(tube(lim, np.linspace(br[k]*.62, .34, 14), 9))
+            thick.append(tube(lim, np.linspace(br[k]*.62, .34, 14), 9)); fibre.append(np.column_stack([lim, np.linspace(br[k]*.62, .34, 14)]))
             for m in range(4):
                 kk = RNG.integers(5, 14); a0 = lim[kk]
                 dv = dirn + RNG.normal(size=3)*.75; dv /= np.linalg.norm(dv); Lt = RNG.uniform(6, 12)
@@ -276,14 +298,11 @@ def stage_geo():
                 twigs.append(tube(tw, np.linspace(.30, .09, 7), 5))
         # raised gold in the groove after this strand, root to first fork
         nxt = theta[(i+1) % N_STRANDS] + (2*math.pi if i == N_STRANDS-1 else 0)   # neighbour
-        mid = (th0 + nxt)/2; hg = np.linspace(.25, h_top + 1.5, 90)
+        mid = (th0 + nxt)/2; hg = np.linspace(4.4, h_top + 1.5, 90)
         thg = mid + twist_at(hg) + .025*np.sin(hg*.8 + i*2)
-        fat = i % 3 != 1; gr = (.40 if fat else .27)*(1 + .14*np.sin(hg*1.1 + i))*(.12 + .88*smooth(0, 3.5, hg)*(1 - smooth(h_top - 5, h_top + 1.5, hg)))
-        Rg = valley(hg) + .27
+        fat = i % 3 != 1; gr = (.31 if fat else .20)*(1 + .14*np.sin(hg*1.1 + i))*(.12 + .88*smooth(4.4, 9.5, hg)*(1 - smooth(h_top - 5, h_top + 1.5, hg)))
+        Rg = valley(hg) + .23
         gold.append(tube(np.column_stack([np.sin(thg)*Rg, hg + BASE_Y, np.cos(thg)*Rg]) + CENTER, gr, 7))
-        crest = root + np.array([0, .80, 0])*root_r[:, None]       # and gold runs down the crest of each root
-        side = np.column_stack([np.cos(ths), 0*ths, -np.sin(ths)])*root_r[:, None]*.52
-        gold.append(tube((crest + side)[:-3], np.linspace(.09, .24, 23), 6))
         if i % 2 == 0:                                 # some gold keeps climbing its bough
             off = bough + np.array([0, .74, 0])*br[:, None]
             gold.append(tube(off[:24], np.linspace(.24, .07, 24), 6))
@@ -292,7 +311,7 @@ def stage_geo():
     apply_mod(body, 'REMESH', mode='VOXEL', voxel_size=.24)
     apply_mod(body, 'SMOOTH', factor=.4, iterations=1)
     print('voxel verts', len(body.data.vertices))
-    apply_mod(body, 'DECIMATE', ratio=min(1, 60000/ (len(body.data.polygons)*2)))
+    apply_mod(body, 'DECIMATE', ratio=min(1, 78000/ (len(body.data.polygons)*2)))
     # round plaza over the pool, with an open ring of the existing water around it
     prof = [(12, BASE_Y), (PLAZA_R - .35, BASE_Y), (PLAZA_R, BASE_Y - .10), (PLAZA_R, .1)]
     ns = 144; V = [np.array([0, BASE_Y, 0]) + CENTER]; F = []; a = np.linspace(0, 2*math.pi, ns, endpoint=False)
@@ -327,10 +346,10 @@ def stage_geo():
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0012, area_weight=.3)
     bpy.ops.object.mode_set(mode='OBJECT')
     print('tree tris', len(tree.data.polygons), 'verts', len(tree.data.vertices))
-    P, Nn = build_sprigs(lobes, pearls, 17000)
+    P, Nn = build_sprigs(lobes, pearls, 20800)
     perm = RNG.permutation(len(P)); P, Nn = P[perm], Nn[perm]     # any prefix is an even thinning, for LOD
     Q = quat_from_normal(Nn, RNG.uniform(0, 2*math.pi, len(P))); S = RNG.uniform(.82, 1.28, len(P))
-    np.savez(os.path.join(WORK, 'sprigs.npz'), P=P, N=Nn, Q=Q, S=S, pearls=pearls)
+    np.savez(os.path.join(WORK, 'sprigs.npz'), P=P, N=Nn, Q=Q, S=S, pearls=pearls, fibre=np.concatenate(fibre), fibre_n=np.array([len(f) for f in fibre]))
     print('sprigs', len(P), 'bounds', P.min(0).round(1), P.max(0).round(1))
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(WORK, 'tree_geo.blend'))
 
@@ -509,7 +528,7 @@ def stage_bake():
     li = np.empty(nl, 'i'); me.loops.foreach_get('vertex_index', li); uv = np.empty(nl*2, 'f'); me.uv_layers[0].data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
     part = np.empty(len(me.vertices), 'f'); me.attributes['part'].data.foreach_get('value', part)
     tri = np.empty(len(me.loop_triangles)*3, 'i'); me.loop_triangles.foreach_get('loops', tri)
-    sv, sf, st = sprig_geometry(); res.update(sv=sv, sf=sf, st=st)
+    sv, sf, suv, snn, ssd = sprig_geometry(full=True); res.update(sv=sv, sf=sf, suv=suv, snn=snn, ssd=ssd)
     res.update(co=co, nv=nv, li=li, uv=uv, part=part, tri=tri.reshape(-1, 3))
     np.savez(os.path.join(WORK, 'bake.npz'), **res); print('BAKE DONE')
 
