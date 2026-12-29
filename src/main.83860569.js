@@ -48,7 +48,7 @@ import { installKimiSolomonTempleStaging } from './kimi-solomon-temple-detail.16
 import { installKimiInteriorsP1Fixes } from './kimi-interiors-p1-fixes.ea2aa179.js';
 import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify.cdc255fb.js';
 import { installTwelveTemples } from './kimi-twelve-temples.17a13f19.js';
-import { installCityWalls } from './city-walls.3b509f02.js';
+import { installCityWalls } from './city-walls.0893cccd.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).

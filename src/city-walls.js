@@ -26,7 +26,7 @@ const GATES = [
 const RING = [[-180, 361], [-175, 362], [-165, 361.5], [-160, 360], [-155, 357.7], [-145, 350.8], [-135, 347.3], [-125, 342.7], [-120, 337.8], [-115, 332.6], [-105, 327], [-100, 321.2], [-90, 307], [-80, 306.4], [-70, 296.2], [-60, 299.5], [-50, 295], [-40, 301.6], [-30, 294.5], [-20, 282.9], [-10, 248.2], [0, 240]];
 const CENTER = -240, EDGE = 17.2, BAY = 26, TOWER = 8.4;
 const SIDES = { west: [2, 3, 4], north: [5, 6, 7], east: [8, 9, 10], south: [11, 0, 1] };
-const ACTIVE = ['west'];   // sides already rebuilt; a stretch of wall is replaced only when the gates at both its ends are
+const ACTIVE = ['west', 'north'];   // sides already rebuilt; a stretch of wall is replaced only when the gates at both its ends are
 // bridges: rebuilt from the landing out to the last pier (meters from the gate); the far temple islands are left as they are
 const REACH = [0, 958, 890, 710, 756, 926, 720, 920, 754, 710, 892, 958], LAND = 24, SPAN = 40;
 const ringRadius = (deg) => { const d = -Math.abs(deg); for (let i = 0; i < RING.length - 1; i++) { const [a, r] = RING[i], [b, q] = RING[i + 1]; if (d >= a && d <= b) return r + (q - r) * (d - a) / (b - a); } return 300; };
@@ -139,15 +139,21 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
     for (const s of strips) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > -5 && o < 19) return true; } return false;
   };
 
+  // shared city batches that also carry the old foundation skin: only their outer face below the wall is hidden, and nothing near gate 01
+  const SKIN = /^MAT_(RoyalGold|AshlarTerrace|IvoryMarble)_Unified$/, isSkin = (o) => SKIN.test(o.material?.name || '') || o.name === 'SkyRebuild_SkylineAndFoundation';
+  const onSkin = (x, y, z) => {
+    if (y > 4.5 || y < -30 || x * x + (z - CENTER) * (z - CENTER) < 52900 || (Math.abs(x) < 60 && z > -40)) return false;
+    for (const s of strips) { const dx = x - s[0], dz = z - s[1], t = dx * s[2] + dz * s[3]; if (t < -0.12 * s[6] || t > 1.12 * s[6]) continue; const o = dx * s[4] + dz * s[5]; if (o > 0.6 && o < 19) return true; } return false;
+  };
   function hideOld() {
     if (!enabled) return;
     scene.traverse((o) => {
       if (!o.isMesh || !o.geometry?.attributes?.position) return;
-      const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || '');
-      if (!o.isInstancedMesh && (base || span || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
+      const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o);
+      if (!o.isInstancedMesh && (base || span || skin || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
         const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; seen.set(o, a); o.updateMatrixWorld(true); const idx = g.index, n = idx ? idx.count : a.count, saved = []; const at = (i) => (idx ? idx.getX(i) : i);
         for (let i = 0; i + 2 < n; i += 3) {
-          let inside = true; for (let k = 0; k < 3 && inside; k++) { v.fromBufferAttribute(a, at(i + k)).applyMatrix4(o.matrixWorld); inside = base || span ? (base && onBase(v.x, v.y, v.z)) || (span && onLane(v.x, v.y, v.z)) : v.y > -1 && v.y < 46 && onPath(v.x, v.z); }
+          let inside = true; for (let k = 0; k < 3 && inside; k++) { v.fromBufferAttribute(a, at(i + k)).applyMatrix4(o.matrixWorld); inside = skin ? onSkin(v.x, v.y, v.z) : base || span ? (base && onBase(v.x, v.y, v.z)) || (span && onLane(v.x, v.y, v.z)) : v.y > -1 && v.y < 46 && onPath(v.x, v.z); }
           if (!inside) continue;
           if (idx) { saved.push([i, idx.getX(i + 1), idx.getX(i + 2)]); idx.setX(i + 1, idx.getX(i)); idx.setX(i + 2, idx.getX(i)); }
           else { saved.push([i, ...[1, 2].flatMap((k) => [a.getX(i + k), a.getY(i + k), a.getZ(i + k)])]); for (const k of [1, 2]) a.setXYZ(i + k, a.getX(i), a.getY(i), a.getZ(i)); }
@@ -170,7 +176,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
     });
   }
   // meshes the city rebuilds on the move are cleaned in the same frame they first appear, before they are drawn
-  const TARGET = (n) => BASE.test(n) || BRIDGE.test(n) || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(n); let holders = null;
+  const TARGET = (n) => SKIN.test(n) || BASE.test(n) || BRIDGE.test(n) || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(n); let holders = null;
   const fresh = () => { if (!holders || holders.some((h) => !h.parent)) { holders = ['NeonDrawBudget_StaticBatches', 'SkyRebuild_StaticBatches', 'Wave1_FoundationBridges_Root'].map((n) => scene.getObjectByName(n)).filter(Boolean); }
     for (const h of [scene, ...holders]) for (const o of h.children) if (o.isMesh && !o.isInstancedMesh && TARGET(o.material?.name || '') && seen.get(o) !== o.geometry?.attributes?.position) return true; return false; };
   const guard = () => { const was = scene.onBeforeRender; scene.onBeforeRender = function (...a) { was?.apply(this, a); if (enabled && fresh()) { const t = performance.now(); hideOld(); st.lastPassMs = +(performance.now() - t).toFixed(1); st.passes = (st.passes || 0) + 1; } }; };
