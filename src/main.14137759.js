@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createAtmosphereAndWater } from './water-glsl.035fec04.js';
 import { detectQualityTier, createRendererAndPipeline, loadPMREMEnvironment, createCityStreamer } from './scene-loader.110b8404.js';
 import { createCityControls } from './controls.03a4d7ac.js';
-import { createTourSystem } from './tours.f7ffe5f0.js';
+import { createTourSystem } from './tours.78926c03.js';
 import { installStageToursSanctuary } from './stage-tours-sanctuary.6856bb4a.js';
 import { installStage7TreeHero } from './stage7-tree-hero.ae395039.js';
 import { installStage8GatesSeaGlass } from './stage8-gates-seaglass.b07a0019.js';
@@ -30,11 +30,11 @@ import { installWave3SisterCities } from './wave3-sister-cities.21025b21.js';
 import { installStage15SisterCityPalace } from './stage15-sister-city-palace.0f92716a.js';
 import { installStairDashesFix } from './stair-dashes-fix.c3ade8cd.js';
 import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.eaa703c7.js';
-import { installStage17UiAtlas } from './stage17-ui-atlas.ffc72707.js';
+import { installStage17UiAtlas } from './stage17-ui-atlas.8d201c6f.js';
 import { installStage18HarborsStars } from './stage18-harbors-stars.c6294115.js';
 import { installStage20SisterCities } from './stage20-sister-cities.dff92e5d.js';
 import { installVoyageNarration } from './voyage-narration.086760ac.js';
-import { installNeonVoyages } from './neon-voyages.0fbe46a9.js';
+import { installNeonVoyages } from './neon-voyages.d1afd690.js';
 import { installChalcedonyPalaceStory } from './palace-story-card.33e62b98.js';
 import { installKimiInteriorsProof } from './kimi-interiors-proof.7e7bc989.js';
 import { installKimiInteriorsEmerald } from './kimi-interiors-emerald.abe895fc.js';
@@ -67,7 +67,7 @@ const ASSET_URLS = {
   manifests: {
     chunks: 'assets/manifests/chunks-manifest.json',
     water: 'assets/manifests/water-manifest.json',
-    nav: 'assets/manifests/city-nav-and-tours.json',
+    nav: 'assets/manifests/city-nav-and-tours.4d5be15c.json',
     fruits: 'assets/manifests/fruit-anchors.json',
     kits: 'assets/manifests/kit-instances.json',
     pack: 'content-pack/manifest.json',
@@ -295,6 +295,7 @@ async function boot() {
   });
 
   tourSystem = createTourSystem({
+    reducedMotion,
     camera,
     controls,
     navManifest,

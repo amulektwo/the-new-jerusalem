@@ -413,6 +413,9 @@ body.s17-stage17-ui .menu-row-btn.active {
   color: var(--s17-ink) !important;
   border-color: var(--s17-border-strong) !important;
 }
+html[data-theme="dark"] body.s17-stage17-ui #hudMenuPanel .menu-row-btn { background: var(--s17-card) !important; color: var(--s17-ink) !important; }
+html[data-theme="dark"] body.s17-stage17-ui #hudMenuPanel .menu-row-btn:hover { background: var(--s17-card-hover) !important; }
+html[data-theme="dark"] body.s17-stage17-ui #hudMenuPanel .hud-menu-kicker { color: var(--s17-accent) !important; }
 body.s17-stage17-ui .menu-row-btn small,
 body.s17-stage17-ui .menu-row-btn span:not(.menu-row-title) { color: var(--s17-ink2) !important; }
 
