@@ -49,6 +49,7 @@ import { installKimiInteriorsP1Fixes } from './kimi-interiors-p1-fixes.ea2aa179.
 import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify.cdc255fb.js';
 import { installTwelveTemples } from './kimi-twelve-temples.17a13f19.js';
 import { installSolomonNorthTemple } from './solomon-north-temple.01128010.js';
+import { installCityWalls } from './city-walls.3ef2b60b.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).
@@ -696,6 +697,7 @@ async function boot() {
   installKimiCityExteriorsBeautify({ scene, camera, renderer: pipeline.renderer, controls, quality, reducedMotion, pipeline });
   installTwelveTemples({ scene, camera, renderer: pipeline.renderer, controls, pipeline, quality, reducedMotion, stage12Celestial });
   installSolomonNorthTemple({ scene, controls, renderer: pipeline.renderer });
+  installCityWalls({ scene, camera, pipeline, quality, stage12Celestial });
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
     const fixStyle = document.createElement('style');
     fixStyle.id = 'arielFountainMobileLayoutFix';
