@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createAtmosphereAndWater } from './water-glsl.035fec04.js';
 import { detectQualityTier, createRendererAndPipeline, loadPMREMEnvironment, createCityStreamer } from './scene-loader.110b8404.js';
-import { createCityControls } from './controls.232e4bf6.js';
+import { createCityControls } from './controls.03a4d7ac.js';
 import { createTourSystem } from './tours.f7ffe5f0.js';
 import { installStageToursSanctuary } from './stage-tours-sanctuary.6856bb4a.js';
 import { installStage7TreeHero } from './stage7-tree-hero.ae395039.js';
@@ -14,7 +14,7 @@ import { installStage13LightingArchitecture } from './stage13-lighting-architect
 import { installStage14LivingWatersAudio } from './stage14-living-waters-audio.e5cc42c8.js';
 import { installStage14LivingWatersOcean } from './stage14-living-waters-ocean.ecfbac09.js';
 import { createReaderAndVaults } from './reader.f40f415c.js';
-import { createHudAndAtlas } from './hud.06f7848a.js';
+import { createHudAndAtlas } from './hud.93e81a75.js';
 import { registerCityApis } from './city-api.375b7184.js';
 import { installStreetLife } from './street-life.e2d63359.js';
 import { createInteriorsAndLecterns } from './interiors-and-lecterns.66998dbe.js';
@@ -30,7 +30,7 @@ import { installWave3SisterCities } from './wave3-sister-cities.21025b21.js';
 import { installStage15SisterCityPalace } from './stage15-sister-city-palace.0f92716a.js';
 import { installStairDashesFix } from './stair-dashes-fix.c3ade8cd.js';
 import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.eaa703c7.js';
-import { installStage17UiAtlas } from './stage17-ui-atlas.dc62e88d.js';
+import { installStage17UiAtlas } from './stage17-ui-atlas.ffc72707.js';
 import { installStage18HarborsStars } from './stage18-harbors-stars.c6294115.js';
 import { installStage20SisterCities } from './stage20-sister-cities.dff92e5d.js';
 import { installVoyageNarration } from './voyage-narration.086760ac.js';
@@ -57,6 +57,7 @@ import { installThroneCourtInterior } from './throne-court-interior.acccc4ca.js'
 import { installCityOverlookInterior } from './city-overlook-interior.d662d356.js';
 import { installTempleHallsInterior } from './temple-halls-interior.ef686497.js';
 import { installSolomonHallsInterior } from './solomon-halls-interior.b8a9ea55.js';
+import { installLaneFit } from './lane-fit.cf9261c9.js';
 import { installCityLife } from './city-life.f87e60d7.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
@@ -713,6 +714,7 @@ async function boot() {
   installCityOverlookInterior({ scene, camera, pipeline, controls, quality, stage12Celestial });
   installTempleHallsInterior({ scene, camera, pipeline, quality, stage12Celestial });
   installSolomonHallsInterior({ scene, camera, pipeline, quality, stage12Celestial });
+  installLaneFit({ scene, camera, controls });
   installCityLife({ scene, camera, renderer: pipeline.renderer, quality, reducedMotion, stage12Celestial });
   // These parts wait for the finished city on their own, so they load beside it.
   for (const part of ['./scenery.1f12a0af.js', './facades.6f5c7edf.js', './tree-of-life.e1a22477.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
@@ -739,11 +741,12 @@ async function boot() {
   function animate(now) {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - prev) / 1000);
+    const moveDt = Math.min(0.2, (now - prev) / 1000); // true speed on slow devices, for walking and voyages only
     prev = now;
     const elapsed = now * 0.001;
 
-    controls.update(dt);
-    tourSystem.update(dt);
+    controls.update(moveDt);
+    tourSystem.update(moveDt);
     waterSystem.update(elapsed);
     if (interiorsSystem) interiorsSystem.update(elapsed);
     if (treeSpring) treeSpring.update(elapsed);
