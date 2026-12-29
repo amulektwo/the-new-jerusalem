@@ -15,6 +15,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 const DIR = 'assets/interiors/throne-court/';
 const O = new THREE.Vector3(0, 25.6, -358);
 const FLOOR = { x: 37.1, z0: -388.05, z1: -317.85, y: 25.612 };
+const COURT_FLOOR = [FLOOR.x, FLOOR.z0 - O.z, FLOOR.z1 - O.z, FLOOR.y - O.y];
 const DECK = 30.25, STAIR_Z = -341, NEAR = 46, FAR = 420;
 const COURT = new THREE.Box3(new THREE.Vector3(-52, 25.4, -421), new THREE.Vector3(52, 62, -316));
 
@@ -25,19 +26,39 @@ const COMMON = /* glsl */ `
   const float PI_ = 3.14159265;
   vec2 dirUv(vec3 d) { return vec2(atan(d.z, d.x) / (2.0 * PI_) + 0.5, asin(clamp(d.y, -1.0, 1.0)) / PI_ + 0.5); }
   vec3 parallax(vec3 p, vec3 d) { vec3 a = (uBoxMax - p) / d, b = (uBoxMin - p) / d; vec3 m = max(a, b); return normalize(p + d * max(min(min(m.x, m.y), m.z), 0.5) - uProbePos); }
+  #ifdef HALL
+    uniform mat3 uRoom;                                               // world directions into the turned room
+    #define ROOM(d) (uRoom * (d))
+    #define RPOS vP
+  #else
+    #define ROOM(d) (d)
+    #define RPOS vW
+  #endif
   vec3 dec(vec3 c, float s) { return c * c * s; }
   vec3 sunMix() { return mix(vec3(0.095, 0.110, 0.205), vec3(1.06, 0.97, 0.84), uDay); }             // by night the same bounce, dim and blue
-  vec3 lampTint() { return vec3(1.0, 0.80, 0.54) * mix(2.6, 1.15, uDay); }
-  vec3 probe(vec3 d, float lod) {
+  #ifdef HALL
+    const vec2 LAMP = vec2(1.02, 0.30), GLOW = vec2(0.85, 0.16);        // three great chandeliers: soft by day, candle-lit by night
+  #else
+    const vec2 LAMP = vec2(2.6, 1.15), GLOW = vec2(1.7, 0.6);
+  #endif
+  vec3 lampTint() { return vec3(1.0, 0.80, 0.54) * mix(LAMP.x, LAMP.y, uDay); }
+  vec3 probeRoom(vec3 d, float lod) {
     vec2 uv = dirUv(d);
-    return dec(textureLod(uProbeDay, uv, lod).rgb, 16.0) * sunMix() + dec(textureLod(uProbeLamp, uv, lod).rgb, 16.0) * vec3(1.0, 0.84, 0.60) * mix(1.7, 0.6, uDay);
+    return dec(textureLod(uProbeDay, uv, lod).rgb, 16.0) * sunMix() + dec(textureLod(uProbeLamp, uv, lod).rgb, 16.0) * vec3(1.0, 0.84, 0.60) * mix(GLOW.x, GLOW.y, uDay);
   }
+  vec3 probe(vec3 d, float lod) { return probeRoom(ROOM(d), lod); }
   vec3 depth(vec3 e) { float l = max(dot(e, vec3(0.3, 0.55, 0.15)), 1e-4); return e * mix(1.0, pow(l / 1.6, 0.36), 0.85); }                        // keep shade deep and sunlight bright
-  vec3 shoulder(vec3 c) { float l = max(c.r, max(c.g, c.b)); float k = 0.60; float m = l > k ? k + (1.0 - exp(-(l - k) / 0.55)) * 0.42 : l; return c * (m / max(l, 1e-4)); }
+  vec3 shoulder(vec3 c) { float l = max(c.r, max(c.g, c.b)); float k = 0.60; float m = l > k ? k + (1.0 - exp(-(l - k) / 0.55)) * 0.42 : l; c *= m / max(l, 1e-4); c.g = max(c.g, c.r > c.b ? mix(c.b, c.r, 0.36) : 2.0 * c.r - c.b); return c; }      // warm tones stay gold, never copper
 `;
-const OUT = (direct) => (direct ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>' : '');
+const GRADE = /* glsl */ `
+  vec3 cityGrade(vec3 col) {                                          // the desktop finishing pass, for phones that draw straight to the screen
+    col = clamp(col, 0.0, 1.0); vec3 v = mix(0.70 * pow(max(col / 0.70, vec3(0.0001)), vec3(1.13)), 1.0 - 0.30 * pow(max((1.0 - col) / 0.30, vec3(0.0001)), vec3(1.13)), step(vec3(0.70), col)); const vec3 L = vec3(0.2126, 0.7152, 0.0722);
+    float l = dot(v, L); v += vec3(0.012, 0.009, 0.003) * (1.0 - smoothstep(0.0, 0.35, l)); float w = smoothstep(0.02, 0.14, v.r - v.b) * smoothstep(0.15, 0.78, l);
+    v = mix(v, vec3(min(1.0, v.r * 1.035), v.g * 1.005, v.b * 0.965), w * vec3(0.45, 0.35, 0.45)); l = dot(v, L); return clamp(mix(vec3(l), v, mix(1.06, 1.0, smoothstep(0.76, 0.96, l))), 0.0, 0.992);
+  }`;
+const OUT = (direct, veil) => (direct ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>\n' + (veil ? '' : 'gl_FragColor.rgb = cityGrade(gl_FragColor.rgb);') : '');
 
-const SURFACE_VERT = /* glsl */ `
+export const SURFACE_VERT = /* glsl */ `
   varying vec3 vP, vN, vW; varying vec4 vL; varying vec2 vM;
   #if defined(KIT)
     attribute vec3 iPos, iScl; attribute float iVar; uniform highp sampler2D uKitLight; uniform int uBase, uVerts, uRows;
@@ -63,7 +84,13 @@ const SURFACE_VERT = /* glsl */ `
 
 const GLASS_GLSL = /* glsl */ `
   float leadLine(float d, float w) { float a = fwidth(d) * 0.8; return 1.0 - smoothstep(w - a, w + a, abs(d)); }
+  vec3 borderGlass(vec2 p, float s) {                                 // violet-blue border panes: gold lattice between two gilded edges
+    vec2 q = vec2(mod(p.x, 1.0) - 0.5, p.y - 0.5); float lead = max(leadLine(abs(q.x) + abs(q.y) - 0.5, 0.022), leadLine(abs(q.x) + abs(q.y) - 0.17, 0.018)), h = fract(sin(dot(vec2(floor(p.x), step(0.5, abs(q.x) + abs(q.y))), vec2(27.1, 61.7)) + s * 40.0) * 4375.5);
+    vec3 tint = mix(vec3(0.30, 0.34, 1.0), vec3(0.50, 0.34, 0.98), 0.5 + 0.5 * sin(p.x * 0.9 + s * 9.0)) * (0.84 + 0.30 * h); tint = mix(tint, vec3(0.86, 0.78, 1.0), step(abs(q.x) + abs(q.y), 0.17) * 0.6); float w = texture2D(uVeins, p * 0.21 + s).g;
+    return shoulder(mix(mix(tint * vec3(0.12, 0.13, 0.17) * (0.6 + w), tint * 0.62 * (0.78 + 0.45 * w), uDay), vec3(0.62, 0.44, 0.18) * mix(0.32, 0.50, uDay), lead));
+  }
   vec3 leadedGlass(vec2 p, float spr, float s) {
+    if (s > 1.95) return borderGlass(p, s);
     vec2 q = vec2(p.x, p.y - spr); float r = length(q), a = atan(q.y, q.x);
     float lead = max(leadLine(abs(p.x) - 0.34, 0.020), 0.0), cellY = fract(p.y / 0.42);
     if (q.y > 0.0) { lead = max(leadLine(r - 0.62, 0.022), leadLine(r - 0.30, 0.018)); float k = fract(a / PI_ * 8.0 + 0.5) - 0.5; lead = max(lead, step(0.30, r) * leadLine(k * r * 0.39, 0.011)); }
@@ -81,6 +108,39 @@ const FLOOR_GLSL = /* glsl */ `
   uniform sampler2D uFloorDay, uFloorLamp, uMirror; uniform mat4 uMirrorVP; uniform float uMirrorOn;
   float floorLine(float d, float w) { float a = fwidth(d); return (1.0 - smoothstep(w - a, w + a, abs(d))) * min(1.0, w * 2.4 / max(a, 1e-5)); }
   float floorBox(vec2 p, vec2 c, vec2 h) { vec2 d = abs(p - c) - h; return max(d.x, d.y); }
+  uniform vec3 uFloorRect;
+  vec3 floorFinish(vec3 alb, vec3 F0, float gold, vec3 v, vec3 Vw) {
+    vec2 fuv = vec2((RPOS.x + uFloorRect.x) / (2.0 * uFloorRect.x), 1.0 - (RPOS.z - uFloorRect.y) / (uFloorRect.z - uFloorRect.y));
+    vec3 E = depth(dec(texture2D(uFloorDay, fuv).rgb, 8.0)) * sunMix() + dot(dec(texture2D(uFloorLamp, fuv).rgb, 8.0), vec3(0.3, 0.55, 0.15)) * lampTint();
+    float ndv = max(Vw.y, 0.0); vec3 refl;
+    if (uMirrorOn > 0.5) {
+      vec4 mm = uMirrorVP * vec4(vW, 1.0); vec2 uv = mm.xy / mm.w * 0.5 + 0.5 + (v.gb - 0.5) * 0.005; float bl = 0.0012 + 0.0026 * v.g; refl = vec3(0.0);
+      for (int i = 0; i < 6; i++) { float t = float(i) * 1.047 + 0.4; refl += min(texture2D(uMirror, uv + vec2(cos(t), sin(t) * 2.4) * bl).rgb, vec3(1.0)); } refl /= 6.0;
+    } else refl = shoulder(probeRoom(parallax(RPOS, ROOM(reflect(-Vw, vec3(0.0, 1.0, 0.0)))), 2.0) * uGain);
+    vec3 F = F0 + (vec3(0.90) - F0) * pow(1.0 - ndv, 3.6); F = max(F, vec3(0.20));
+    #ifdef HALL
+      refl = mix(refl, vec3(dot(refl, vec3(0.3, 0.55, 0.15))) + 0.16, gold * 0.75);          // inlaid gold keeps its own warmth under a dark sky
+    #endif
+    vec3 c = shoulder(alb * E * (1.0 - gold * 0.5) * uGain) * (1.0 - F * 0.82) + refl * F * 0.94;
+    return c;
+  }
+  #ifdef HALL
+  vec3 polishedFloor() {                                              // broad veined slabs, curving gold lines, pale violet inlay
+    vec2 p = vec2(vP.x, vP.z - 2.0); vec3 Vw = normalize(cameraPosition - vW); float az = abs(p.y);
+    const float T = 3.5; vec2 cell = floor(p / T), f = fract(p / T) - 0.5; float rnd = fract(sin(dot(cell, vec2(12.98, 78.23))) * 43758.5);
+    vec2 q = rnd > 0.5 ? p : p.yx * vec2(1.0, -1.0); vec3 v = texture2D(uVeins, q * 0.115 + rnd * 7.0).rgb, w = texture2D(uVeins, p * 0.041).rgb; float cloud = v.g * 0.6 + w.g * 0.4;
+    vec3 alb = mix(vec3(0.76, 0.715, 0.655), vec3(0.88, 0.85, 0.80), cloud); alb = mix(alb, vec3(0.40, 0.35, 0.36), clamp(v.r * 0.80 + w.r * 0.25, 0.0, 0.8)); alb = mix(alb, vec3(0.76, 0.58, 0.34), max(v.b * 0.38, w.b * 0.2));
+    float joint = max(floorLine((abs(f.x) - 0.5) * T, 0.008), floorLine((abs(f.y) - 0.5) * T, 0.008)), viol = 0.0, gold = 0.0, inn = step(az, 4.55) * step(abs(p.x), 23.2);
+    float bd = abs(floorBox(abs(p), vec2(0.0), vec2(23.6, 4.95))); viol = floorLine(bd, 0.26); gold = max(floorLine(bd - 0.33, 0.035), floorLine(bd - 0.62, 0.022));
+    float s1 = 1.75 + 1.35 * cos(p.x * 0.8976), s2 = 1.75 - 1.35 * cos(p.x * 0.8976), k = 1.0 / sqrt(1.0 + pow(1.21 * sin(p.x * 0.8976), 2.0)); gold = max(gold, inn * max(floorLine((az - s1) * k, 0.030), floorLine((az - s2) * k, 0.030)));
+    vec2 c0 = vec2(p.x - 7.0 * floor(p.x / 7.0 + 0.5), p.y); float r0 = length(c0); gold = max(gold, inn * max(floorLine(r0 - 3.45, 0.032), floorLine(r0 - 3.25, 0.014)));
+    vec2 d = vec2(p.x - 14.0 * clamp(floor(p.x / 14.0 + 0.5), -1.0, 1.0), p.y); float r = length(d), a = atan(d.y, d.x), e1 = 1.15 + 0.95 * abs(cos(a * 4.0)), e2 = 0.55 + 0.55 * abs(sin(a * 4.0));
+    if (r < 2.62) { joint = 0.0; gold = 0.0; viol = step(r, e1) * step(e2, r) * 0.85; gold = max(max(floorLine(r - 2.50, 0.045), floorLine(r - 2.32, 0.018)), max(floorLine((r - e1) * 0.5, 0.020), floorLine((r - e2) * 0.6, 0.018))); }
+    else { float lens = step(az, min(s1, s2)) * inn; viol = max(viol, lens * step(3.45, r0 + 0.0) * 0.7); }
+    alb *= 1.0 - 0.30 * joint; alb = mix(alb, mix(vec3(0.36, 0.27, 0.62), vec3(0.66, 0.58, 0.84), v.g), viol); alb = mix(alb, vec3(0.90, 0.66, 0.30), gold);
+    return floorFinish(alb, mix(vec3(0.05), vec3(0.95, 0.69, 0.32), gold), gold, v, Vw);
+  }
+  #else
   vec3 polishedFloor() {
     vec2 p = vec2(vW.x, vW.z + 358.0), ap = vec2(abs(p.x), p.y); vec3 Vw = normalize(cameraPosition - vW);
     const float T = 2.4; vec2 cell = floor(p / T), f = fract(p / T) - 0.5; float rnd = fract(sin(dot(cell, vec2(12.98, 78.23))) * 43758.5);
@@ -97,20 +157,13 @@ const FLOOR_GLSL = /* glsl */ `
       gold = max(max(max(floorLine(r - 8.05, 0.07), floorLine(r - 7.75, 0.03)), max(floorLine(r - 6.45, 0.07), floorLine(r - 0.98, 0.06))), step(r, 6.3) * max(floorLine((r - e1) * 0.35, 0.026), floorLine((r - e2) * 0.4, 0.022) * (1.0 - star))); grey *= 1.0 - step(abs(r - 7.1), 0.32) * step(0.5, fract(a / PI_ * 16.0)) * 0.7;
     }
     alb *= 1.0 - 0.38 * joint; alb = mix(alb, mix(vec3(0.42, 0.40, 0.46), vec3(0.66, 0.63, 0.66), v.r), grey); alb = mix(alb, mix(vec3(0.055, 0.075, 0.32), vec3(0.17, 0.20, 0.54), v.g), lapis); alb = mix(alb, vec3(0.90, 0.66, 0.30), gold); vec3 F0 = mix(vec3(0.05), vec3(0.95, 0.69, 0.32), gold);
-    vec2 fuv = vec2((vW.x + ${FLOOR.x.toFixed(2)}) / ${(2 * FLOOR.x).toFixed(2)}, 1.0 - (vW.z - (${FLOOR.z0.toFixed(2)})) / ${(FLOOR.z1 - FLOOR.z0).toFixed(2)});
-    vec3 E = depth(dec(texture2D(uFloorDay, fuv).rgb, 8.0)) * sunMix() + dot(dec(texture2D(uFloorLamp, fuv).rgb, 8.0), vec3(0.3, 0.55, 0.15)) * lampTint();
-    float ndv = max(Vw.y, 0.0); vec3 refl;
-    if (uMirrorOn > 0.5) {
-      vec4 mm = uMirrorVP * vec4(vW, 1.0); vec2 uv = mm.xy / mm.w * 0.5 + 0.5 + (v.gb - 0.5) * 0.005; float bl = 0.0012 + 0.0026 * v.g; refl = vec3(0.0);
-      for (int i = 0; i < 6; i++) { float t = float(i) * 1.047 + 0.4; refl += min(texture2D(uMirror, uv + vec2(cos(t), sin(t) * 2.4) * bl).rgb, vec3(1.0)); } refl /= 6.0;
-    } else refl = shoulder(probe(parallax(vW, reflect(-Vw, vec3(0.0, 1.0, 0.0))), 2.0) * uGain);
-    vec3 F = F0 + (vec3(0.90) - F0) * pow(1.0 - ndv, 3.6); F = max(F, vec3(0.20));
-    vec3 c = shoulder(alb * E * (1.0 - gold * 0.5) * uGain) * (1.0 - F * 0.82) + refl * F * 0.94;
-    return c;
-  }`;
+    return floorFinish(alb, F0, gold, v, Vw);
+  }
+  #endif`;
 
-const SURFACE_FRAG = (direct) => /* glsl */ `
+export const SURFACE_FRAG = (direct) => /* glsl */ `
   ${COMMON}
+  ${GRADE}
   varying vec3 vP, vN, vW; varying vec4 vL; varying vec2 vM;
   #ifdef CRYSTAL
     varying vec3 vAccent;
@@ -132,7 +185,7 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
     #endif
     vec3 N = normalize(vN), Vw = normalize(cameraPosition - vW); if (dot(N, Vw) < 0.0) N = -N;
     vec3 off = vec3(tone * 13.1, tone * 7.7, tone * 3.3);
-    vec3 big = tri(vP * 0.071 + off, N), v = tri(vP.yzx * 0.193 + off.zxy + big * 0.05, N.yzx), fine = tri(vP * 0.83 + tone * 5.0, N);      // three unrelated scales, so no repeat is seen
+    vec3 Nr = ROOM(N), big = tri(vP * 0.071 + off, Nr), v = tri(vP.yzx * 0.193 + off.zxy + big * 0.05, Nr.yzx), fine = tri(vP * 0.83 + tone * 5.0, Nr);      // three unrelated scales, so no repeat is seen
     vec3 alb = vec3(0.8), F0 = vec3(0.045); float rough = 0.3, metal = 0.0, sheen = 0.0;
     float vein = clamp(big.r * 0.62 + v.r * 0.52 + fine.r * 0.05, 0.0, 1.0), cloud = big.g * 0.5 + v.g * 0.5, gild = max(big.b * 0.8, v.b * 0.7);
     if (id < 0.5) {                                                 // white marble, grey-violet veins, a little gold
@@ -146,7 +199,12 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
     } else if (id < 4.5) {                                          // lapis with gold flecks
       alb = mix(vec3(0.050, 0.070, 0.30), vec3(0.17, 0.20, 0.56), clamp(cloud * 1.1 + v.r * 0.35 - 0.15, 0.0, 1.0)); alb = mix(alb, vec3(0.80, 0.60, 0.28), smoothstep(0.45, 0.9, fine.b) * 0.55); rough = 0.12;
     } else if (id < 5.5) {                                          // vault plaster: ivory into violet-blue
-      alb = mix(vec3(0.80, 0.76, 0.73), vec3(0.44, 0.43, 0.74), clamp(0.42 + (cloud - 0.5) * 0.9 + big.r * 0.25, 0.0, 1.0)); alb = mix(alb, vec3(0.82, 0.64, 0.36), gild * 0.28); rough = 0.5;
+      #ifdef HALL
+        alb = mix(vec3(0.79, 0.725, 0.63), vec3(0.88, 0.835, 0.76), cloud); alb = mix(alb, vec3(0.62, 0.56, 0.72), big.r * 0.22);                 // warm ivory overhead
+      #else
+      alb = mix(vec3(0.80, 0.76, 0.73), vec3(0.44, 0.43, 0.74), clamp(0.42 + (cloud - 0.5) * 0.9 + big.r * 0.25, 0.0, 1.0));
+      #endif
+      alb = mix(alb, vec3(0.82, 0.64, 0.36), gild * 0.28); rough = 0.5;
     } else if (id < 6.5) {                                          // dove-grey plinths
       alb = mix(vec3(0.47, 0.45, 0.51), vec3(0.62, 0.60, 0.64), cloud); alb = mix(alb, vec3(0.84, 0.81, 0.79), vein * 0.7); rough = 0.18;
     }
@@ -158,19 +216,20 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
         return; }
         vec3 r1 = refract(-Vw, N, 0.64), r2 = refract(-Vw, N, 0.70), q = refract(-Vw, N, 0.67); vec3 tr = vec3(probe(r1, 1.0).r, probe(q, 1.0).g, probe(r2, 1.0).b);
         vec3 rf = probe(reflect(-Vw, N), 0.0); float sp = pow(max(0.0, sin(dot(N, vec3(17.0, 23.0, 13.0)) + dot(Vw, vec3(31.0, 19.0, 27.0)))), 22.0);
-        vec3 c = tr * tint * 0.55 + rf * fr * 0.8 + lampTint() * tint * (0.20 + sp * 0.9); if (tone < 0.15) c = mix(c, vec3(0.93, 0.89, 0.86) * (0.55 + 0.45 * ndv) + rf * fr * 0.7, 0.85);
+        vec3 c = tr * tint * 0.55 + rf * fr * 0.8 + vec3(1.0, 0.80, 0.54) * mix(2.6, 1.15, uDay) * tint * (0.20 + sp * 0.9); if (tone < 0.15) c = mix(c, vec3(0.93, 0.89, 0.86) * (0.55 + 0.45 * ndv) + rf * fr * 0.7, 0.85);
         gl_FragColor = vec4(shoulder(c * uGain), 1.0);
         ${OUT(direct)}
         return;
       }
-      vec3 E = vec3(0.55, 0.54, 0.62) * sunMix() + lampTint() * 0.42;
+      vec3 E = vec3(0.55, 0.54, 0.62) * sunMix() + vec3(1.0, 0.80, 0.54) * mix(2.6, 1.15, uDay) * 0.42;
     #else
-      if (id > 6.5) { vec3 c = tone > 0.5 ? vec3(1.0, 0.80, 0.46) * (0.94 + 0.06 * sin(uTime * 3.1 + vW.x * 9.0 + vW.z * 7.0)) : vec3(0.80, 0.72, 0.58) * mix(0.75, 0.95, uDay); gl_FragColor = vec4(shoulder(c), 1.0);
+      if (id > 6.5 && tone > 0.55 && tone < 0.85) { alb = tone < 0.68 ? vec3(0.93, 0.90, 0.86) : mix(vec3(0.10, 0.20, 0.07), vec3(0.22, 0.34, 0.12), fine.g); rough = 0.7; }      // white blossoms and their leaves
+      else if (id > 6.5) { vec3 c = tone > 0.5 ? vec3(1.0, 0.80, 0.46) * (0.94 + 0.06 * sin(uTime * 3.1 + vW.x * 9.0 + vW.z * 7.0)) : vec3(0.80, 0.72, 0.58) * mix(0.75, 0.95, uDay); gl_FragColor = vec4(shoulder(c), 1.0);
         ${OUT(direct)}
         return; }
       vec3 E = depth(vL.rgb * vL.rgb * 8.0) * sunMix() + vL.a * vL.a * 4.0 * lampTint();
     #endif
-    float ndv = max(dot(N, Vw), 0.0); vec3 spec = probe(parallax(vW, reflect(-Vw, N)), 0.8 + rough * 6.0); float occ = clamp(dot(E, vec3(0.33)) * mix(5.0, 1.5, uDay), 0.08, 1.0); if (metal > 0.5) { float up = reflect(-Vw, N).y; spec *= mix(0.22, 1.25, smoothstep(-0.55, 0.75, up)) * mix(0.75, 1.25, smoothstep(0.35, 0.75, fine.g)); }
+    float ndv = max(dot(N, Vw), 0.0); vec3 spec = probeRoom(parallax(RPOS, ROOM(reflect(-Vw, N))), 0.8 + rough * 6.0); float occ = clamp(dot(E, vec3(0.33)) * mix(5.0, 1.5, uDay), 0.08, 1.0); if (metal > 0.5) { float up = reflect(-Vw, N).y; spec *= mix(0.22, 1.25, smoothstep(-0.55, 0.75, up)) * mix(0.75, 1.25, smoothstep(0.35, 0.75, fine.g)); }
     vec3 F = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - ndv, 5.0);
     vec3 c = alb * E * (1.0 - metal) + spec * F * occ * (1.0 - sheen) + alb * E * metal * 0.34 + vec3(0.36, 0.30, 0.85) * E * sheen * pow(1.0 - ndv, 2.5) * 0.5;
     gl_FragColor = vec4(shoulder(c * uGain), 1.0);
@@ -180,14 +239,14 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
 
 
 // silk, radiance and window light share one transparent mesh: kind 0 silk, 1 radiance, 2 window light
-const VEIL_VERT = /* glsl */ `
+export const VEIL_VERT = /* glsl */ `
   attribute vec3 aK; varying vec3 vK, vW; varying vec2 vU; uniform float uTime;
   void main() {
     vK = aK; vU = uv; vec4 w = modelMatrix * vec4(position, 1.0);
     if (aK.x < 0.5) { float h = 1.0 - uv.y, t = uTime * 0.55 + aK.y * 6.0; w.z += h * (0.34 * sin(t + uv.y * 4.0) + 0.14 * sin(t * 1.7 + uv.x * 5.0)); w.x += h * h * 0.30 * sin(t * 0.8 + 1.0); }
     vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
   }`;
-const VEIL_FRAG = (direct) => /* glsl */ `
+export const VEIL_FRAG = (direct) => /* glsl */ `
   uniform float uDay, uTime; uniform sampler2D uVeins; varying vec3 vK, vW; varying vec2 vU;
   void main() {
     vec3 c = vec3(0.0); float a = 0.0;
@@ -197,13 +256,13 @@ const VEIL_FRAG = (direct) => /* glsl */ `
       s = mix(s * (0.42 + 0.55 * fold), vec3(0.86, 0.66, 0.32), min(hem, 1.0) * 0.8); a = mix(0.50 + 0.34 * (1.0 - fold), 0.95, min(hem, 1.0)) * smoothstep(0.0, 0.01, vU.y); c = s * mix(0.34, 0.86, uDay) * a;
     } else if (vK.x < 1.5) {
       vec2 p = vU * 2.0 - 1.0; float r = length(p), th = atan(p.y, p.x), ry = 0.0; ry = texture2D(uVeins, vec2(th * 0.55 + 0.13, 0.31 + uTime * 0.0012)).g * 0.6 + texture2D(uVeins, vec2(th * 1.9, 0.77 - uTime * 0.0016)).g * 0.5; ry = smoothstep(0.42, 0.78, ry);
-      float g = exp(-r * r * 16.0) * 0.85 + exp(-r * 3.6) * 0.55 + ry * exp(-r * 2.0) * 0.80; g *= smoothstep(1.0, 0.55, r); a = clamp(g * mix(0.80, 1.05, uDay), 0.0, 0.92); c = mix(vec3(1.0, 0.70, 0.32), vec3(1.0, 0.92, 0.74), exp(-r * 4.0)) * a * 0.92;
+      float g = exp(-r * r * 16.0) * 0.85 + exp(-r * 3.6) * 0.55 + ry * exp(-r * 2.0) * 0.80; g *= smoothstep(1.0, 0.55, r); a = clamp(g * mix(0.80, 1.05, uDay), 0.0, 0.92); c = mix(vec3(1.0, 0.70, 0.32), vec3(1.0, 0.92, 0.74), exp(-r * 4.0)) * a * 0.92;${direct ? ' a *= 0.62; c *= 0.50;' : ''}
     } else {
       float e = smoothstep(0.0, 0.42, vU.x) * smoothstep(1.0, 0.58, vU.x), l = smoothstep(0.0, 0.08, vU.y) * pow(1.0 - vU.y, 1.3), d = 0.65 + 0.7 * texture2D(uVeins, vec2(vU.x * 0.4 + uTime * 0.004, vU.y * 0.12 - uTime * 0.003)).g;
-      float nr = smoothstep(1.0, 5.0, distance(cameraPosition, vW)); a = 0.0; c = vec3(0.52, 0.50, 1.0) * e * l * d * nr * uDay * 0.10;
+      float nr = smoothstep(1.0, 5.0, distance(cameraPosition, vW)); a = 0.0; c = (vK.x > 2.5 ? vec3(1.0, 0.80, 0.52) * 0.95 : vec3(0.52, 0.50, 1.0)) * e * l * d * nr * uDay * 0.10;
     }
     gl_FragColor = vec4(c, a);
-    ${direct ? OUT(true) : ''}
+    ${OUT(direct, true)}
   }`;
 
 // ---------------------------------------------------------------- temple chandelier master (from the Reuben Library standard)
@@ -263,6 +322,50 @@ function veilGeometry() {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 3)); g.setIndex(I); return g;
 }
 
+export const assembleRoom = (g, w, extra, floor) => {                    // one draw for the room, its windows and its floor
+    const a = g.attributes, b = w.attributes, n = a.position.count, m = w.attributes.position.count, e = extra ? extra.attributes.position.count : 0, all = n + m + 4 + e;
+    const P = new Float32Array(all * 3), N = new Float32Array(all * 3), U = new Float32Array(all * 2), L = new Float32Array(all * 4), base = g.index.count + w.index.count + 6, I = new Uint32Array(base + (extra ? extra.index.count : 0));
+    const v3 = (T, i, q, k) => { T[i * 3] = q.getX(k); T[i * 3 + 1] = q.getY(k); T[i * 3 + 2] = q.getZ(k); };
+    for (let i = 0; i < n; i++) { v3(P, i, a.position, i); v3(N, i, a.normal, i); U[i * 2] = a.uv.getX(i); U[i * 2 + 1] = a.uv.getX(i) > 0.87 ? 1 - a.uv.getY(i) : a.uv.getY(i); L[i * 4] = a.color.getX(i); L[i * 4 + 1] = a.color.getY(i); L[i * 4 + 2] = a.color.getZ(i); L[i * 4 + 3] = a.color.getW(i); }
+    for (let k = 0; k < m; k++) { const i = n + k; v3(P, i, b.position, k); N[i * 3] = 1; U[i * 2] = 8.5 / 8; L[i * 4] = b.uv.getX(k); L[i * 4 + 1] = 1 - b.uv.getY(k); L[i * 4 + 2] = b.uv1.getX(k); L[i * 4 + 3] = 1 - b.uv1.getY(k); }
+    [[-1, 0], [-1, 1], [1, 1], [1, 0]].forEach(([x, z], k) => { const i = n + m + k; P.set([x * floor[0], floor[3], z ? floor[2] : floor[1]], i * 3); N[i * 3 + 1] = 1; U[i * 2] = 9.5 / 8; });
+    for (let k = 0; k < e; k++) { const i = n + m + 4 + k; v3(P, i, extra.attributes.position, k); v3(N, i, extra.attributes.normal, k); U[i * 2] = extra.attributes.uv.getX(k); U[i * 2 + 1] = extra.attributes.uv.getY(k); L.set([0.36, 0.34, 0.36, 0.60], i * 4); }
+    I.set(g.index.array); const f = n + m; for (let k = 0; k < w.index.count; k++) I[g.index.count + k] = n + w.index.getX(k); I.set([f, f + 1, f + 2, f, f + 2, f + 3], base - 6); if (extra) for (let k = 0; k < extra.index.count; k++) I[base + k] = n + m + 4 + extra.index.getX(k);
+    const make = (count) => { const out = new THREE.BufferGeometry(); for (const [k, q] of Object.entries(att)) out.setAttribute(k, q); out.setIndex(index); out.setDrawRange(0, count); out.computeBoundingSphere(); return out; };
+    const att = { position: new THREE.BufferAttribute(P, 3), normal: new THREE.BufferAttribute(N, 3), uv: new THREE.BufferAttribute(U, 2), aLight: new THREE.BufferAttribute(L, 4) }, index = new THREE.BufferAttribute(I, 1);
+    return [make(base), extra ? make(I.length) : null];
+  };
+export function simpleChandeliers(places) {                                 // enough shape and glow for a soft reflection
+    const P = [], N = [], U = [], I = []; const add = (g, id, tone, m) => { g.applyMatrix4(m); const o = P.length / 3, p = g.attributes.position, q = g.attributes.normal; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(q.getX(i), q.getY(i), q.getZ(i)); U.push((id + 0.5) / 8, tone); } for (const k of g.index.array) I.push(o + k); g.dispose(); };
+    for (const { pos: [x, y, z], scale: c } of places) { const at = (dy) => new THREE.Matrix4().makeScale(c, c, c).setPosition(x, y + dy * c, z);
+      for (const [rad, dy] of [[1, 0], [0.74, 0.46], [0.48, 0.88], [0.26, 1.24]]) { add(new THREE.CylinderGeometry(rad, rad, 0.13, 24, 1, true), 1, 0.5, at(dy)); add(new THREE.CylinderGeometry(rad, rad, 0.09, 24, 1, true), 7, 0.95, at(dy + 0.2)); }
+      add(new THREE.CylinderGeometry(0.95, 0.12, 0.42, 20, 1, true), 7, 0.2, at(-0.34)); add(new THREE.CylinderGeometry(0.05, 0.08, 4.2, 6, 1, true), 1, 0.5, at(1.9)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
+  }
+
+export function kitParts(buf, light, surface) {                  // instanced shared parts, one baked light texel per vertex of every copy
+    const n = new Uint32Array(buf, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at = 4 + n; const out = [];
+    for (const p of head.parts) {
+      const g = new THREE.InstancedBufferGeometry(); g.instanceCount = p.count; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, at + p.pos, p.verts * 3), 3)); g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(buf, at + p.nrm, p.verts * 4), 4), 3, 0, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, at + p.uv, p.verts * 2), 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, at + p.idx, p.index), 1));
+      const ib = new THREE.InstancedInterleavedBuffer(new Float32Array(buf, at + p.inst, p.count * 7), 7); g.setAttribute('iPos', new THREE.InterleavedBufferAttribute(ib, 3, 0)); g.setAttribute('iScl', new THREE.InterleavedBufferAttribute(ib, 3, 3)); g.setAttribute('iVar', new THREE.InterleavedBufferAttribute(ib, 1, 6));
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 10, 0), 80); const m = new THREE.Mesh(g, surface('MAT_InteriorKit', { KIT: 1 }, { uKitLight: { value: light }, uBase: { value: p.base }, uVerts: { value: p.verts }, uRows: { value: light.image.height / 2 } })); out.push([m, p.name, p.index / 3 * p.count]);
+    }
+    return out;
+}
+
+export function floorMirror({ scene, camera, mat, geometry, matrixWorld, y, mvp, twins, plan }) {      // true planar reflection; plan(cam) says what joins it and the sky tone
+    const rt = new THREE.WebGLRenderTarget(1024, 576, { type: THREE.HalfFloatType, samples: 0 }), ms = new THREE.Scene(); ms.matrixWorldAutoUpdate = false; const mc = new THREE.PerspectiveCamera(); mc.matrixAutoUpdate = false; mc.matrixWorldAutoUpdate = false; const flip = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1);
+    const twin = (src, order = 0) => { const m = src.isInstancedMesh ? Object.assign(new THREE.InstancedMesh(src.geometry, src.material, src.count), { instanceMatrix: src.instanceMatrix, boundingSphere: src.boundingSphere }) : new THREE.Mesh(src.geometry, src.material); m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; m.matrixWorld = src.matrixWorld; m.renderOrder = order; m.frustumCulled = src.frustumCulled; ms.add(m); return m; };
+    twin({ geometry, material: mat, matrixWorld, frustumCulled: false }); const keep = new THREE.Color(), city = new Map(), clip = new THREE.Vector4(), pl = new THREE.Plane(), q = new THREE.Vector4(); let guard = false;
+    return (r, s, cam) => {
+      if (guard || cam !== camera) return; const now = plan(cam); mat.uniforms.uMirrorOn.value = now ? 1 : 0; if (!now) return; guard = true;
+      for (const nm of twins) { const src = scene.getObjectByName(nm); let t = city.get(nm); if (src?.isMesh && (!t || t.src !== src)) { if (t) ms.remove(t.m); t = { src, m: twin(src, /Sky/.test(nm) ? -10 : /Horizon/.test(nm) ? -9 : 0) }; city.set(nm, t); } if (t) t.m.visible = now.shows(nm, src); }
+      mc.matrixWorld.multiplyMatrices(flip, cam.matrixWorld); mc.matrixWorldInverse.copy(mc.matrixWorld).invert(); mc.projectionMatrix.copy(cam.projectionMatrix); mc.projectionMatrixInverse.copy(cam.projectionMatrixInverse); mvp.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse);
+      pl.setComponents(0, 1, 0, -(y - 0.01)).applyMatrix4(mc.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const e = mc.projectionMatrix.elements; q.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); clip.multiplyScalar(2 / clip.dot(q)); e[2] = clip.x; e[6] = clip.y; e[10] = clip.z + 1; e[14] = clip.w;
+      const prev = r.getRenderTarget(), au = r.autoClear, tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.autoClear = true; mat.uniforms.uMirror.value = null; r.setRenderTarget(rt); r.getClearColor(keep); const ka = r.getClearAlpha(); r.setClearColor(now.haze, 1); r.clear(); r.render(ms, mc); r.setClearColor(keep, ka); mat.uniforms.uMirror.value = rt.texture; r.setRenderTarget(prev); r.autoClear = au; r.toneMapping = tm; guard = false;
+    };
+}
+
 export function installThroneCourtInterior({ scene, camera, pipeline, quality, stage12Celestial }) {
   const mobile = Boolean(quality?.mobileSafe), direct = mobile;
   const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
@@ -273,64 +376,27 @@ export function installThroneCourtInterior({ scene, camera, pipeline, quality, s
   const shared = { uVeins: { value: null }, uProbeDay: { value: null }, uProbeLamp: { value: null }, uDay: { value: 1 }, uTime: { value: 0 }, uGain: { value: 0.33 }, uBoxMin: { value: new THREE.Vector3(-51, 25.6, -401) }, uBoxMax: { value: new THREE.Vector3(51, 95, -300) }, uProbePos: { value: new THREE.Vector3(0, 32.5, -362) } };
   const surface = (name, defines = {}, extra = {}) => new THREE.ShaderMaterial({ name, defines, uniforms: { ...shared, ...extra }, vertexShader: SURFACE_VERT, fragmentShader: SURFACE_FRAG(direct), side: THREE.DoubleSide });
   const put = (m, name) => { m.name = name; m.matrixAutoUpdate = false; m.updateMatrix(); kit.group.add(m); m.updateMatrixWorld(true); return m; };
-  const assemble = (g, w, extra = null) => {                    // one draw for the room, its windows and its floor
-    const a = g.attributes, b = w.attributes, n = a.position.count, m = w.attributes.position.count, e = extra ? extra.attributes.position.count : 0, all = n + m + 4 + e;
-    const P = new Float32Array(all * 3), N = new Float32Array(all * 3), U = new Float32Array(all * 2), L = new Float32Array(all * 4), base = g.index.count + w.index.count + 6, I = new Uint32Array(base + (extra ? extra.index.count : 0));
-    const v3 = (T, i, q, k) => { T[i * 3] = q.getX(k); T[i * 3 + 1] = q.getY(k); T[i * 3 + 2] = q.getZ(k); };
-    for (let i = 0; i < n; i++) { v3(P, i, a.position, i); v3(N, i, a.normal, i); U[i * 2] = a.uv.getX(i); U[i * 2 + 1] = a.uv.getY(i); L[i * 4] = a.color.getX(i); L[i * 4 + 1] = a.color.getY(i); L[i * 4 + 2] = a.color.getZ(i); L[i * 4 + 3] = a.color.getW(i); }
-    for (let k = 0; k < m; k++) { const i = n + k; v3(P, i, b.position, k); N[i * 3] = 1; U[i * 2] = 8.5 / 8; L[i * 4] = b.uv.getX(k); L[i * 4 + 1] = b.uv.getY(k); L[i * 4 + 2] = b.uv1.getX(k); L[i * 4 + 3] = b.uv1.getY(k); }
-    [[-1, 0], [-1, 1], [1, 1], [1, 0]].forEach(([x, z], k) => { const i = n + m + k; P.set([x * FLOOR.x, FLOOR.y - O.y, (z ? FLOOR.z1 : FLOOR.z0) - O.z], i * 3); N[i * 3 + 1] = 1; U[i * 2] = 9.5 / 8; });
-    for (let k = 0; k < e; k++) { const i = n + m + 4 + k; v3(P, i, extra.attributes.position, k); v3(N, i, extra.attributes.normal, k); U[i * 2] = extra.attributes.uv.getX(k); U[i * 2 + 1] = extra.attributes.uv.getY(k); L.set([0.36, 0.34, 0.36, 0.60], i * 4); }
-    I.set(g.index.array); const f = n + m; for (let k = 0; k < w.index.count; k++) I[g.index.count + k] = n + w.index.getX(k); I.set([f, f + 1, f + 2, f, f + 2, f + 3], base - 6); if (extra) for (let k = 0; k < extra.index.count; k++) I[base + k] = n + m + 4 + extra.index.getX(k);
-    const make = (count) => { const out = new THREE.BufferGeometry(); for (const [k, q] of Object.entries(att)) out.setAttribute(k, q); out.setIndex(index); out.setDrawRange(0, count); out.computeBoundingSphere(); return out; };
-    const att = { position: new THREE.BufferAttribute(P, 3), normal: new THREE.BufferAttribute(N, 3), uv: new THREE.BufferAttribute(U, 2), aLight: new THREE.BufferAttribute(L, 4) }, index = new THREE.BufferAttribute(I, 1);
-    return [make(base), extra ? make(I.length) : null];
-  };
-  function simpleChandeliers() {                                 // enough shape and glow for a soft reflection
-    const P = [], N = [], U = [], I = []; const add = (g, id, tone, m) => { g.applyMatrix4(m); const o = P.length / 3, p = g.attributes.position, q = g.attributes.normal; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(q.getX(i), q.getY(i), q.getZ(i)); U.push((id + 0.5) / 8, tone); } for (const k of g.index.array) I.push(o + k); g.dispose(); };
-    for (const { pos: [x, y, z], scale: c } of chandelierPlaces()) { const at = (dy) => new THREE.Matrix4().makeScale(c, c, c).setPosition(x, y + dy * c, z);
-      for (const [rad, dy] of [[1, 0], [0.74, 0.46], [0.48, 0.88], [0.26, 1.24]]) { add(new THREE.CylinderGeometry(rad, rad, 0.13, 24, 1, true), 1, 0.5, at(dy)); add(new THREE.CylinderGeometry(rad, rad, 0.09, 24, 1, true), 7, 0.95, at(dy + 0.2)); }
-      add(new THREE.CylinderGeometry(0.95, 0.12, 0.42, 20, 1, true), 7, 0.2, at(-0.34)); add(new THREE.CylinderGeometry(0.05, 0.08, 4.2, 6, 1, true), 1, 0.5, at(1.9)); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
-  }
-
   async function loadLite() {
     st.lite = 'loading';
     const [gltf, veins, fd, fl, pd, pl] = await Promise.all([loader.loadAsync(DIR + 'court_lite.glb'), tex('marble_veins.webp', { repeat: 1 }), tex('court_floor_day.webp'), tex('court_floor_lamp.webp'), tex('court_probe_day.webp'), tex('court_probe_lamp.webp')]);
-    shared.uVeins.value = veins; shared.uProbeDay.value = pd; shared.uProbeLamp.value = pl; const mvp = new THREE.Matrix4(); kit.surf = surface('MAT_InteriorCourt', {}, { uFloorDay: { value: fd }, uFloorLamp: { value: fl }, uMirror: { value: null }, uMirrorVP: { value: mvp }, uMirrorOn: { value: mobile ? 0 : 1 } });
-    gltf.scene.traverse((o) => { if (!o.isMesh) return; if (/Glass/.test(o.name)) kit.glassGeo = o.geometry; else kit.liteGeo = o.geometry; }); [kit.liteGeo, kit.mirrorGeo] = assemble(kit.liteGeo, kit.glassGeo, mobile ? null : simpleChandeliers());
+    shared.uVeins.value = veins; shared.uProbeDay.value = pd; shared.uProbeLamp.value = pl; const mvp = new THREE.Matrix4(); kit.surf = surface('MAT_InteriorCourt', {}, { uFloorDay: { value: fd }, uFloorLamp: { value: fl }, uMirror: { value: null }, uMirrorVP: { value: mvp }, uMirrorOn: { value: mobile ? 0 : 1 }, uFloorRect: { value: new THREE.Vector3(FLOOR.x, FLOOR.z0, FLOOR.z1) } });
+    gltf.scene.traverse((o) => { if (!o.isMesh) return; if (/Glass/.test(o.name)) kit.glassGeo = o.geometry; else kit.liteGeo = o.geometry; }); [kit.liteGeo, kit.mirrorGeo] = assembleRoom(kit.liteGeo, kit.glassGeo, mobile ? null : simpleChandeliers(chandelierPlaces()), COURT_FLOOR);
     kit.lite = put(new THREE.Mesh(kit.liteGeo, kit.surf), 'ThroneCourt_Light'); st.tris.lite = kit.liteGeo.drawRange.count / 3;
     kit.lamps = put(createTempleChandeliers(surface('MAT_InteriorCrystal', { CRYSTAL: 1 }), chandelierPlaces()), 'ThroneCourt_Chandeliers'); st.tris.chandeliers = kit.lamps.geometry.index.count / 3 * kit.lamps.count;
     kit.veil = put(new THREE.Mesh(veilGeometry(), new THREE.ShaderMaterial({ name: 'MAT_InteriorVeil', uniforms: shared, vertexShader: VEIL_VERT, fragmentShader: VEIL_FRAG(direct), transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor })), 'ThroneCourt_Veil'); kit.veil.renderOrder = 6; kit.veil.frustumCulled = false;
-    if (!mobile) buildReflection(mvp); st.lite = 'ready';
+    if (!mobile) {
+      const haze = new THREE.Color(), day = new THREE.Color().setRGB(0.52, 0.50, 0.50);
+      kit.reflect = floorMirror({ scene, camera, mat: kit.surf, geometry: kit.mirrorGeo, matrixWorld: kit.lite.matrixWorld, y: FLOOR.y, mvp, twins: ['CelestialSkyDome_NeonWorld', 'Section_40_GoldenCanopy'], plan: (cam) => {      // from a gallery the Tree crown falls outside the visible floor; from the throne the floor is far off
+        if (cam.position.z < -398) return null; const side = Math.abs(cam.position.x) > 38; haze.setRGB(0.05, 0.06, 0.13).lerp(day, shared.uDay.value); return { haze, shows: (nm, src) => Boolean(src?.visible) && (!side || /Sky/.test(nm)) }; } });
+      kit.lite.onBeforeRender = kit.reflect;
+    } st.lite = 'ready';
   }
   async function loadFull() {
     st.full = 'loading';
     const [gltf, buf, light] = await Promise.all([loader.loadAsync(DIR + 'court.glb'), fetch(DIR + 'court_kit.bin').then((r) => { if (!r.ok) throw new Error('kit ' + r.status); return r.arrayBuffer(); }), tex('court_kit_light.webp', { data: 1 })]);
-    let geo = null; gltf.scene.traverse((o) => { if (o.isMesh && !/Glass/.test(o.name)) [geo] = assemble(o.geometry, kit.glassGeo); }); kit.body = put(new THREE.Mesh(geo, kit.surf), 'ThroneCourt_Body'); st.tris.body = geo.index.count / 3; if (kit.reflect) kit.body.onBeforeRender = kit.reflect;
-    const n = new Uint32Array(buf, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at = 4 + n; kit.parts = [];
-    for (const p of head.parts) {
-      const g = new THREE.InstancedBufferGeometry(); g.instanceCount = p.count; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, at + p.pos, p.verts * 3), 3)); g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(buf, at + p.nrm, p.verts * 4), 4), 3, 0, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, at + p.uv, p.verts * 2), 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, at + p.idx, p.index), 1));
-      const ib = new THREE.InstancedInterleavedBuffer(new Float32Array(buf, at + p.inst, p.count * 7), 7); g.setAttribute('iPos', new THREE.InterleavedBufferAttribute(ib, 3, 0)); g.setAttribute('iScl', new THREE.InterleavedBufferAttribute(ib, 3, 3)); g.setAttribute('iVar', new THREE.InterleavedBufferAttribute(ib, 1, 6));
-      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 10, 0), 80); const m = put(new THREE.Mesh(g, surface('MAT_InteriorKit', { KIT: 1 }, { uKitLight: { value: light }, uBase: { value: p.base }, uVerts: { value: p.verts }, uRows: { value: light.image.height / 2 } })), 'ThroneCourt_Kit_' + p.name); kit.parts.push(m); st.tris[p.name] = p.index / 3 * p.count;
-    }
+    let geo = null; gltf.scene.traverse((o) => { if (o.isMesh && !/Glass/.test(o.name)) [geo] = assembleRoom(o.geometry, kit.glassGeo, null, COURT_FLOOR); }); kit.body = put(new THREE.Mesh(geo, kit.surf), 'ThroneCourt_Body'); st.tris.body = geo.index.count / 3; if (kit.reflect) kit.body.onBeforeRender = kit.reflect;
+    kit.parts = kitParts(buf, light, surface).map(([m, name, n]) => { st.tris[name] = n; return put(m, 'ThroneCourt_Kit_' + name); });
     st.full = 'ready';
-  }
-
-  function buildReflection(mvp) {
-    const rt = new THREE.WebGLRenderTarget(1024, 576, { type: THREE.HalfFloatType, samples: 0 }), mat = kit.surf;
-    const ms = new THREE.Scene(); ms.matrixWorldAutoUpdate = false; const mc = new THREE.PerspectiveCamera(); mc.matrixAutoUpdate = false; mc.matrixWorldAutoUpdate = false; const flip = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * FLOOR.y, 0, 0, 1, 0, 0, 0, 0, 1);
-    const twin = (src, order = 0) => { const m = src.isInstancedMesh ? Object.assign(new THREE.InstancedMesh(src.geometry, src.material, src.count), { instanceMatrix: src.instanceMatrix, boundingSphere: src.boundingSphere }) : new THREE.Mesh(src.geometry, src.material); m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; m.matrixWorld = src.matrixWorld; m.renderOrder = order; m.frustumCulled = src.frustumCulled; ms.add(m); return m; };
-    twin({ geometry: kit.mirrorGeo, material: kit.surf, matrixWorld: kit.lite.matrixWorld, frustumCulled: false }); const haze = new THREE.Color(), keep = new THREE.Color(); const city = new Map(); kit.mirrorTwins = city;
-    const clip = new THREE.Vector4(), pl = new THREE.Plane(), q = new THREE.Vector4(); let guard = false;
-    kit.reflect = (r, s, cam) => {
-      if (guard || cam !== camera) return; guard = true; const far = cam.position.z < -398, up = far || Math.abs(cam.position.x) > 38;      // from a gallery the Tree crown falls outside the visible floor   // from the throne the floor is far off: reflect the architecture against a plain sky tone
-      for (const nm of ['CelestialSkyDome_NeonWorld', 'Section_40_GoldenCanopy']) { const src = scene.getObjectByName(nm); let t = city.get(nm); if (src?.isMesh && (!t || t.src !== src)) { if (t) ms.remove(t.m); t = { src, m: twin(src, /Sky/.test(nm) ? -10 : 0) }; city.set(nm, t); } if (t) t.m.visible = Boolean(src?.visible) && !far && (!up || /Sky/.test(nm)); }
-      mc.matrixWorld.multiplyMatrices(flip, cam.matrixWorld); mc.matrixWorldInverse.copy(mc.matrixWorld).invert(); mc.projectionMatrix.copy(cam.projectionMatrix); mc.projectionMatrixInverse.copy(cam.projectionMatrixInverse); mvp.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse);
-      pl.setComponents(0, 1, 0, -(FLOOR.y - 0.01)).applyMatrix4(mc.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const e = mc.projectionMatrix.elements; q.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); clip.multiplyScalar(2 / clip.dot(q)); e[2] = clip.x; e[6] = clip.y; e[10] = clip.z + 1; e[14] = clip.w;
-      const prev = r.getRenderTarget(), au = r.autoClear, tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.autoClear = true; mat.uniforms.uMirror.value = null; r.setRenderTarget(rt); r.getClearColor(keep); const ka = r.getClearAlpha(); haze.setRGB(...(far ? [0.10, 0.20, 0.30] : [0.05, 0.06, 0.13])).lerp(new THREE.Color().setRGB(0.52, 0.50, 0.50), shared.uDay.value); r.setClearColor(haze, 1); r.clear(); r.render(ms, mc); r.setClearColor(keep, ka); mat.uniforms.uMirror.value = rt.texture; r.setRenderTarget(prev); r.autoClear = au; r.toneMapping = tm; guard = false;
-    };
-    kit.lite.onBeforeRender = kit.reflect;
   }
 
   // ---- the original court stays in memory; only its replaced triangles are left out while the new one is drawn
@@ -366,6 +432,7 @@ export function installThroneCourtInterior({ scene, camera, pipeline, quality, s
   const WALLS = [[-51.2, -399.9, -320.9], [51.2, -399.9, -320.9]];
   function behindWall() { const e = camera.position; for (const [x, z0, z1] of WALLS) { if ((e.x - x) * Math.sign(x) > -0.5) continue; let all = true; for (const c of c8) { if ((c.x - x) * Math.sign(x) < 0.7) { all = false; break; } const t = (x - e.x) / (c.x - e.x); ray.lerpVectors(e, c, t); if (ray.y > 42.5 || ray.y < 25.6 || ray.z < z0 || ray.z > z1) { all = false; break; } } if (all) return true; } return false; }
   let culling = true; const spared = new Set();                 // test hooks: prove by pixels that nothing visible is dropped
+  // parts are dropped by render layer, never by .visible: the city's batcher reads .visible and would rebuild its batches around the gap
   function cull(inCourt) {
     st.culledNames.length = 0;
     const visit = (o) => {
@@ -373,11 +440,11 @@ export function installThroneCourtInterior({ scene, camera, pipeline, quality, s
       if ((o.isMesh || o.isPoints || o.isLine) && !o.children.length) {
         const nm = o.name || '', g = o.geometry; let out = Boolean(g?.index && g.index.count === 0);
         if (!out && inCourt) { if (o.isMesh && g?.attributes?.position && !/Sky|Horizon|Mountain/.test(nm)) { if (o.isInstancedMesh) { if (!o.boundingBox) o.computeBoundingBox(); bb.copy(o.boundingBox); } else { if (!g.boundingBox) g.computeBoundingBox(); bb.copy(g.boundingBox); } if (!bb.isEmpty()) { bb.applyMatrix4(o.matrixWorld); for (let i = 0; i < 8; i++) c8[i].set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z); out = behindWall(); } } }
-        if (out && !spared.has(o.uuid)) { o.visible = false; hidden.push(o); st.culledNames.push((nm || o.material?.name || o.type) + '|' + o.uuid); return; }
+        if (out && !spared.has(o.uuid)) { hidden.push(o, o.layers.mask); o.layers.mask = 0; st.culledNames.push((nm || o.material?.name || o.type) + '|' + o.uuid); return; }
       }
       for (const c of o.children) visit(c);
     };
-    for (const o of scene.children) visit(o); st.culled = hidden.length;
+    for (const o of scene.children) visit(o); st.culled = hidden.length / 2;
   }
 
   // ---- walking: galleries, side stairs, balustrades and the throne steps, through the city's own runtime hooks
@@ -407,7 +474,7 @@ export function installThroneCourtInterior({ scene, camera, pipeline, quality, s
     shared.uDay.value = 1 - THREE.MathUtils.clamp(stage12Celestial?.getAudit?.().modeMix ?? 0, 0, 1); shared.uTime.value = frozen || now * 0.001;
     kit.group.visible = true; kit.lite.visible = !full; if (kit.body) { kit.body.visible = full; for (const m of kit.parts) m.visible = full; } kit.lamps.visible = kit.veil.visible = near;
     for (const h of hosts.values()) h.mesh.geometry = h.shell; if (inCourt) for (const q of intruders.values()) if (q.shell) q.mesh.geometry = q.shell; if (culling) cull(inCourt); else st.culled = 0;
-    try { return inner.call(pipeline, bypass); } finally { for (const o of hidden) o.visible = true; hidden.length = 0; for (const h of hosts.values()) h.mesh.geometry = h.full; for (const q of intruders.values()) q.mesh.geometry = q.full; kit.group.visible = false; }
+    try { return inner.call(pipeline, bypass); } finally { for (let i = 0; i < hidden.length; i += 2) hidden[i].layers.mask = hidden[i + 1]; hidden.length = 0; for (const h of hosts.values()) h.mesh.geometry = h.full; for (const q of intruders.values()) q.mesh.geometry = q.full; kit.group.visible = false; }
   };
   const api = { getStatus: () => ({ ...st, culledNames: [...st.culledNames], hosts: [...hosts.values()].map((h) => [h.mesh.name, h.left || 0]), intruders: [...intruders.values()].filter((q) => q.n).map((q) => [q.mesh.name, q.n]) }), setEnabled: (v) => { enabled = Boolean(v); }, renderFrame: () => pipeline.render(false), setCulling: (v) => { culling = Boolean(v); }, spare: (ids) => { spared.clear(); for (const k of ids || []) spared.add(k); }, freeze: (t) => { frozen = t || 0; }, uniforms: shared, kit, colliders }; window.__THRONE_COURT = api; return api;
 }
