@@ -703,7 +703,7 @@ async function boot() {
   installReubenExterior({ scene, camera, quality, stage12Celestial });
   installCourtOverlookExterior({ scene, camera, quality, stage12Celestial });
   // These parts wait for the finished city on their own, so they load beside it.
-  for (const part of ['./scenery.1f12a0af.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
+  for (const part of ['./scenery.1f12a0af.js', './facades.6f5c7edf.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
     const fixStyle = document.createElement('style');
     fixStyle.id = 'arielFountainMobileLayoutFix';
