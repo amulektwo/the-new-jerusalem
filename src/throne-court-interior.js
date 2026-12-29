@@ -123,8 +123,12 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
   void main() {
     float id = floor(vM.x * 8.0), tone = vM.y;
     #if !defined(KIT) && !defined(CRYSTAL)
-      if (id > 8.5) { if (cameraPosition.y < vW.y) discard; gl_FragColor = vec4(polishedFloor(), 1.0); ${OUT(direct)} return; }                      // the floor, seen only from above
-      if (id > 7.5) { gl_FragColor = vec4(leadedGlass(vL.xy, vL.z, vL.w), 1.0); ${OUT(direct)} return; }      // violet-blue window glass: its pattern rides in the light channel
+      if (id > 8.5) { if (cameraPosition.y < vW.y) discard; gl_FragColor = vec4(polishedFloor(), 1.0);
+        ${OUT(direct)}
+        return; }                      // the floor, seen only from above
+      if (id > 7.5) { gl_FragColor = vec4(leadedGlass(vL.xy, vL.z, vL.w), 1.0);
+        ${OUT(direct)}
+        return; }      // violet-blue window glass: its pattern rides in the light channel
     #endif
     vec3 N = normalize(vN), Vw = normalize(cameraPosition - vW); if (dot(N, Vw) < 0.0) N = -N;
     vec3 off = vec3(tone * 13.1, tone * 7.7, tone * 3.3);
@@ -149,15 +153,21 @@ const SURFACE_FRAG = (direct) => /* glsl */ `
     #ifdef CRYSTAL
       if (id > 6.5) {                                               // cut crystal / accent stones / candle light, by tone
         float ndv = max(dot(N, Vw), 0.0), fr = 0.05 + 0.95 * pow(1.0 - ndv, 4.0); vec3 tint = tone > 0.30 && tone < 0.60 ? vAccent : vec3(1.0);
-        if (tone > 0.8) { vec3 c = vec3(1.0, 0.80, 0.48) * (0.95 + 0.05 * sin(uTime * 3.0 + vW.x * 9.0 + vW.z * 7.0)) * mix(1.15, 0.95, uDay); gl_FragColor = vec4(shoulder(c * (0.65 + 0.5 * ndv)), 1.0); ${OUT(direct)} return; }
+        if (tone > 0.8) { vec3 c = vec3(1.0, 0.80, 0.48) * (0.95 + 0.05 * sin(uTime * 3.0 + vW.x * 9.0 + vW.z * 7.0)) * mix(1.15, 0.95, uDay); gl_FragColor = vec4(shoulder(c * (0.65 + 0.5 * ndv)), 1.0);
+        ${OUT(direct)}
+        return; }
         vec3 r1 = refract(-Vw, N, 0.64), r2 = refract(-Vw, N, 0.70), q = refract(-Vw, N, 0.67); vec3 tr = vec3(probe(r1, 1.0).r, probe(q, 1.0).g, probe(r2, 1.0).b);
         vec3 rf = probe(reflect(-Vw, N), 0.0); float sp = pow(max(0.0, sin(dot(N, vec3(17.0, 23.0, 13.0)) + dot(Vw, vec3(31.0, 19.0, 27.0)))), 22.0);
         vec3 c = tr * tint * 0.55 + rf * fr * 0.8 + lampTint() * tint * (0.20 + sp * 0.9); if (tone < 0.15) c = mix(c, vec3(0.93, 0.89, 0.86) * (0.55 + 0.45 * ndv) + rf * fr * 0.7, 0.85);
-        gl_FragColor = vec4(shoulder(c * uGain), 1.0); ${OUT(direct)} return;
+        gl_FragColor = vec4(shoulder(c * uGain), 1.0);
+        ${OUT(direct)}
+        return;
       }
       vec3 E = vec3(0.55, 0.54, 0.62) * sunMix() + lampTint() * 0.42;
     #else
-      if (id > 6.5) { vec3 c = tone > 0.5 ? vec3(1.0, 0.80, 0.46) * (0.94 + 0.06 * sin(uTime * 3.1 + vW.x * 9.0 + vW.z * 7.0)) : vec3(0.80, 0.72, 0.58) * mix(0.75, 0.95, uDay); gl_FragColor = vec4(shoulder(c), 1.0); ${OUT(direct)} return; }
+      if (id > 6.5) { vec3 c = tone > 0.5 ? vec3(1.0, 0.80, 0.46) * (0.94 + 0.06 * sin(uTime * 3.1 + vW.x * 9.0 + vW.z * 7.0)) : vec3(0.80, 0.72, 0.58) * mix(0.75, 0.95, uDay); gl_FragColor = vec4(shoulder(c), 1.0);
+        ${OUT(direct)}
+        return; }
       vec3 E = depth(vL.rgb * vL.rgb * 8.0) * sunMix() + vL.a * vL.a * 4.0 * lampTint();
     #endif
     float ndv = max(dot(N, Vw), 0.0); vec3 spec = probe(parallax(vW, reflect(-Vw, N)), 0.8 + rough * 6.0); float occ = clamp(dot(E, vec3(0.33)) * mix(5.0, 1.5, uDay), 0.08, 1.0); if (metal > 0.5) { float up = reflect(-Vw, N).y; spec *= mix(0.22, 1.25, smoothstep(-0.55, 0.75, up)) * mix(0.75, 1.25, smoothstep(0.35, 0.75, fine.g)); }
