@@ -127,7 +127,8 @@ const STONES = [0xe79a34, 0x1440d8, 0x76b2ee, 0x0c9a58, 0xd97f2c, 0xd2101c, 0xb6
 export function installCityWalls({ scene, camera, quality, stage12Celestial, pipeline }) {
   const st = { version: 'city-walls-v1', status: 'loading', hiddenTris: 0, meshes: 0, errors: 0 }; window.__CITY_WALLS = st;
   const direct = Boolean(quality?.mobileSafe), root = new THREE.Group(); root.name = 'CityWallsKit'; scene.add(root);
-  const undo = [], seen = new Map(), v = new THREE.Vector3(), m4 = new THREE.Matrix4(); let uniforms = null, enabled = true;
+  const live = (o) => { while (o.parent) { if (!o.parent.children.includes(o)) return false; o = o.parent; } return o === scene; };   // still in the city: thrown-away batches keep pointing at a parent that no longer lists them
+  const undo = [], seen = new WeakMap(), v = new THREE.Vector3(), m4 = new THREE.Matrix4(); let uniforms = null, enabled = true;
   const plan = layoutCircuit(); st.plan = plan; const local = (g, p) => { const dx = p.x - g.x, dz = p.z - g.z; return [dx * g.nz - dz * g.nx, p.y, dx * g.nx + dz * g.nz]; };
   // a point belongs to the wall being replaced when it stands within reach of the new line
   const onPath = (x, z) => plan.path.some(([ax, az, bx, bz]) => { const ux = bx - ax, uz = bz - az, L = ux * ux + uz * uz, t = ((x - ax) * ux + (z - az) * uz) / L; if (t < -0.02 || t > 1.02) return false; return Math.abs((x - ax) * uz - (z - az) * ux) / Math.sqrt(L) < 9; });
@@ -161,12 +162,13 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
   const onMain = (x, y, z) => { const ax = Math.abs(x); if (!plan.main || y < -30 || y > 45) return false; return (ax < 35.5 && z > -5 && z < 24.6) || (ax < 46 && y < 4.5 && z > 5 && z < 40) || (ax < 20 && y < 8 && z > 165 && z < 193) || (ax < 31 && y > 1.0 && z > -10 && z < 0) || (ax < 14.5 && z > 15 && z < 299 && y < 8); };
   function hideOld() {
     if (!enabled) return;
-    for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && !u.o.parent && /_Batch_|FloatFix_/.test(u.o.name)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
+    for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && !live(u.o) && /_Batch_|FloatFix_/.test(u.o.name)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
     scene.traverse((o) => {
       if (!o.isMesh || !o.geometry?.attributes?.position) return;
       const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o), pool = plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial', main = pool || (plan.main && MAIN.test(o.material?.name || ''));
       if (!o.isInstancedMesh && (base || span || skin || main || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
-        const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; seen.set(o, a); o.updateMatrixWorld(true);
+        const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; for (let q = o; q; q = q.parent) if (!q.visible) return;   // sources behind the merged batches are never drawn: leave them whole
+        seen.set(o, a); o.updateMatrixWorld(true);
         const idx = g.index, n = idx ? idx.count : a.count, saved = [], drawn = [], e = o.matrixWorld.elements, w = new Float64Array(9), wall = !base && !span && !skin && !main, gems = plan.main && o.material.name === 'MAT_Gems_VertexColored', inv = m4.copy(o.matrixWorld).invert().clone();
         const at = (i) => (idx ? idx.getX(i) : i), pull = new THREE.Vector3();
         const all = (f) => f(w[0], w[1], w[2]) && f(w[3], w[4], w[5]) && f(w[6], w[7], w[8]);
@@ -214,9 +216,11 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
     for (const h of [scene, ...holders]) for (const o of h.children) if (o.isMesh && !o.isInstancedMesh && (TARGET(o.material?.name || '') || (plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial')) && seen.get(o) !== o.geometry?.attributes?.position) return true; return false; };
   const guard = () => { const was = scene.onBeforeRender; scene.onBeforeRender = function (...a) { was?.apply(this, a); if (enabled && fresh()) { const t = performance.now(); hideOld(); st.lastPassMs = +(performance.now() - t).toFixed(1); st.passes = (st.passes || 0) + 1; } }; };
   // the city's merged batches are copies of the source meshes, so after an undo they are built again from the whole sources
-  const rebatch = () => { window.__SKY_REBUILD?.updateStaticBatches?.(true); const n = window.__NEON_DRAW_BUDGET; (n?.rebuildBatches || n?.forceRebuild || n?.rebuild)?.(true); };
+  const rebatch = () => { window.__SKY_REBUILD?.updateStaticBatches?.(true); const n = window.__NEON_DRAW_BUDGET; n?.rebuildBatches?.(true);
+    for (const k of ['NJ2_FloatFix_PearlFootings', 'NJ2_FloatFix_GoldWaterline']) scene.getObjectByName(k)?.removeFromParent(); };   // generated footings: the city makes them again from the whole walls within two seconds
   st.restore = () => { enabled = false; root.visible = false; while (undo.length) { const u = undo.pop(); u.run ? u.run() : u(); } rebatch(); };
-  st.enable = () => { enabled = true; root.visible = true; hideOld(); };
+  st.records = () => { const r = {}; for (const u of undo) if (u.o) { const k = `${u.o.name || u.o.material?.name}${live(u.o) ? '' : ' (detached)'}`; r[k] = (r[k] || 0) + 1; } return r; };   // for checks: what the undo list holds
+  st.enable = () => { if (st.status !== 'ready') return; enabled = true; root.visible = true; hideOld(); };
 
   async function build() {
     const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/'); const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
