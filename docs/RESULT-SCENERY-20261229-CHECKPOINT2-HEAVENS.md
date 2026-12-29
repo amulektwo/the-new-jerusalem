@@ -101,7 +101,7 @@ The vision picture has a violet and gold cloudy sunset. This order asked for cle
 
 1. Take this branch after the walls. Keep the single `src/scenery.1f12a0af.js` line in `index.html`.
 2. Rebuild with `tools/build-scenery.sh` if either source changes.
-3. The city code states a rule of zero shadow casters. Jason's order for soft true shadows overrides it here; no light or mesh was set to cast, so the rule's own checks still hold.
+3. The city code states a rule of zero shadow casters. Jason's order for soft true shadows overrides it here; no light or mesh was set to cast. Any city check for that rule was NOT RUN by me.
 4. Already in the base and not mine: soaring doves and fish schools. They may conflict with "no creatures". Jason's decision; I left them alone.
 
 **Standing from checkpoint 1:** combined draws 94 to 103 with 6 to 12 silent skips, the dark arch joint (walls lane), bridges 02 and 12 awaiting the Solomon court decision, the walls pier red check, and that RESULT's NOT RUN list.
