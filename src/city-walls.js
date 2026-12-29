@@ -161,7 +161,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
   const onMain = (x, y, z) => { const ax = Math.abs(x); if (!plan.main || y < -30 || y > 45) return false; return (ax < 35.5 && z > -5 && z < 24.6) || (ax < 46 && y < 4.5 && z > 5 && z < 40) || (ax < 20 && y < 8 && z > 165 && z < 193) || (ax < 15 && y > 1.6 && z > -10 && z < 0) || (ax < 14.5 && z > 15 && z < 299 && y < 8); };
   function hideOld() {
     if (!enabled) return;
-    for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && (!u.o.parent || u.o.geometry?.attributes?.position !== u.a)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
+    for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && !u.o.parent && /_Batch_|FloatFix_/.test(u.o.name)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
     scene.traverse((o) => {
       if (!o.isMesh || !o.geometry?.attributes?.position) return;
       const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o), pool = plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial', main = pool || (plan.main && MAIN.test(o.material?.name || ''));
@@ -195,7 +195,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
       } else if (o.isInstancedMesh && (/^Mat_Kit_bastion_pier/.test(o.material?.name || '') || (plan.main && /^Mat_Kit_(crown_balustrade|gate_pier_ornament|gate_crown_filigree)/.test(o.material?.name || ''))) && !seen.has(o)) {
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
         for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); o.geometry.boundingBox.getCenter(v).applyMatrix4(m4).applyMatrix4(o.matrixWorld); if (onBase(v.x, 0, v.z) || onMain(v.x, 0, v.z)) { list.push([i, m4.clone()]); o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } }
-        seen.set(o, true); if (list.length) { o.instanceMatrix.needsUpdate = true; st.hiddenPiers = (st.hiddenPiers || 0) + list.length; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; st.hiddenPiers -= list.length; seen.delete(o); }); }
+        seen.set(o, true); if (list.length) { o.instanceMatrix.needsUpdate = true; st.hiddenPiers = (st.hiddenPiers || 0) + list.length; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; o.boundingSphere = null; o.boundingBox = null; st.hiddenPiers -= list.length; seen.delete(o); }); }
       } else if (o.isInstancedMesh && /^Stage8_PearlGates_|^Astra63_TwelveGatePlaques/.test(o.name) && !seen.has(o)) {
         const plaque = /Plaque/.test(o.name); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
         for (let i = 0; i < o.count; i++) {
@@ -204,7 +204,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
             if (plaque) { const k = 0.56, q = new THREE.Matrix4().makeTranslation(v.x + s.nx * (6.00 - l[2]), 26.42, v.z + s.nz * (6.00 - l[2])).multiply(new THREE.Matrix4().makeScale(k, k, k)).multiply(new THREE.Matrix4().makeTranslation(-v.x, -v.y, -v.z)); o.setMatrixAt(i, q.multiply(was)); }
             else o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); }
         }
-        if (list.length) { seen.set(o, true); o.instanceMatrix.needsUpdate = true; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; seen.delete(o); }); }
+        if (list.length) { seen.set(o, true); o.instanceMatrix.needsUpdate = true; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; o.boundingSphere = null; o.boundingBox = null; seen.delete(o); }); }
       }
     });
   }
@@ -213,7 +213,9 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
   const fresh = () => { if (!holders || holders.some((h) => !h.parent)) { holders = ['NeonDrawBudget_StaticBatches', 'SkyRebuild_StaticBatches', 'Wave1_FoundationBridges_Root'].map((n) => scene.getObjectByName(n)).filter(Boolean); }
     for (const h of [scene, ...holders]) for (const o of h.children) if (o.isMesh && !o.isInstancedMesh && (TARGET(o.material?.name || '') || (plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial')) && seen.get(o) !== o.geometry?.attributes?.position) return true; return false; };
   const guard = () => { const was = scene.onBeforeRender; scene.onBeforeRender = function (...a) { was?.apply(this, a); if (enabled && fresh()) { const t = performance.now(); hideOld(); st.lastPassMs = +(performance.now() - t).toFixed(1); st.passes = (st.passes || 0) + 1; } }; };
-  st.restore = () => { enabled = false; root.visible = false; while (undo.length) { const u = undo.pop(); u.run ? u.run() : u(); } };
+  // the city's merged batches are copies of the source meshes, so after an undo they are built again from the whole sources
+  const rebatch = () => { window.__SKY_REBUILD?.updateStaticBatches?.(true); const n = window.__NEON_DRAW_BUDGET; (n?.rebuildBatches || n?.forceRebuild || n?.rebuild)?.(true); };
+  st.restore = () => { enabled = false; root.visible = false; while (undo.length) { const u = undo.pop(); u.run ? u.run() : u(); } rebatch(); };
   st.enable = () => { enabled = true; root.visible = true; hideOld(); };
 
   async function build() {
