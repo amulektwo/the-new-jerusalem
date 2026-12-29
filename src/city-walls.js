@@ -52,7 +52,7 @@ export function layoutCircuit(active = ACTIVE) {
     for (let s = 0; s < n; s++) {
       const p = nodes[s], q = nodes[s + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]), tx = (q[0] - p[0]) / L, tz = (q[1] - p[1]) / L, lo = s === 0 ? -0.6 : TOWER / 2 - 0.5, hi = s === n - 1 ? L + 0.6 : L - TOWER / 2 + 0.5, c = (lo + hi) / 2;   // t runs from gate i to gate j, so outward is t turned
       let nx = -tz, nz = tx; const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2; if (nx * mx + nz * (mz - CENTER) < 0) { nx = -nx; nz = -nz; }
-      out.bay.push({ x: p[0] + tx * c, z: p[1] + tz * c, nx, nz, sx: (hi - lo) / BAY * (s % 2 ? -1 : 1) }); out.path.push([...p, ...q]);
+      out.bay.push({ x: p[0] + tx * c, z: p[1] + tz * c, nx, nz, sx: (hi - lo + 0.5) / BAY * (s % 2 ? -1 : 1) }); out.path.push([...p, ...q]);   // 25 cm of overlap at each end closes the joints
       if (s > 0) { const o = nodes[s - 1], ux = q[0] - o[0], uz = q[1] - o[1], U = Math.hypot(ux, uz); let ax = -uz / U, az = ux / U; if (ax * p[0] + az * (p[1] - CENTER) < 0) { ax = -ax; az = -az; } out.tower.push({ x: p[0], z: p[1], nx: ax, nz: az }); }
     }
   }
@@ -158,7 +158,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
   const drawBack = (w) => { for (const s of stripsAt(w.x, w.z)) { const dx = w.x - s[0], dz = w.z - s[1], t = dx * s[2] + dz * s[3], o = dx * s[4] + dz * s[5]; if (t < -0.12 * s[6] || t > 1.12 * s[6] || o <= 0.6 || o >= 19) continue; w.x -= s[4] * (o + 1); w.z -= s[5] * (o + 1); return w; } return w; };
   // the old gate 01 with its terrace and causeway (its marble steps are a separate mesh and stay)
   const MAIN = /^(MAT_CarraraMarble_4K|MAT_LanternGlow|MAT_CathedralEmerald_Glass|MAT_EmeraldBanner)$/;
-  const onMain = (x, y, z) => { const ax = Math.abs(x); if (!plan.main || y < -30 || y > 45) return false; return (ax < 35.5 && z > -5 && z < 24.6) || (ax < 46 && y < 4.5 && z > 5 && z < 40) || (ax < 20 && y < 8 && z > 165 && z < 193) || (ax < 15 && y > 1.6 && z > -10 && z < 0) || (ax < 14.5 && z > 15 && z < 299 && y < 8); };
+  const onMain = (x, y, z) => { const ax = Math.abs(x); if (!plan.main || y < -30 || y > 45) return false; return (ax < 35.5 && z > -5 && z < 24.6) || (ax < 46 && y < 4.5 && z > 5 && z < 40) || (ax < 20 && y < 8 && z > 165 && z < 193) || (ax < 31 && y > 1.0 && z > -10 && z < 0) || (ax < 14.5 && z > 15 && z < 299 && y < 8); };
   function hideOld() {
     if (!enabled) return;
     for (let i = undo.length - 1; i >= 0; i--) { const u = undo[i]; if (u.o && !u.o.parent && /_Batch_|FloatFix_/.test(u.o.name)) { st.hiddenTris -= u.tris; st.drawnBack -= u.moved; undo.splice(i, 1); } }   // batches the city has thrown away
@@ -167,7 +167,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
       const base = BASE.test(o.material?.name || ''), span = BRIDGE.test(o.material?.name || ''), skin = isSkin(o), pool = plan.main && o.name === 'NeonDrawBudget_Batch_ShaderMaterial', main = pool || (plan.main && MAIN.test(o.material?.name || ''));
       if (!o.isInstancedMesh && (base || span || skin || main || /^MAT_WallGates_(PearlStone|TwelveGems|DuskyGold)$/.test(o.material?.name || ''))) {
         const g = o.geometry, a = g.attributes.position; if (seen.get(o) === a) return; seen.set(o, a); o.updateMatrixWorld(true);
-        const idx = g.index, n = idx ? idx.count : a.count, saved = [], drawn = [], e = o.matrixWorld.elements, w = new Float64Array(9), wall = !base && !span && !skin && !main, inv = m4.copy(o.matrixWorld).invert().clone();
+        const idx = g.index, n = idx ? idx.count : a.count, saved = [], drawn = [], e = o.matrixWorld.elements, w = new Float64Array(9), wall = !base && !span && !skin && !main, gems = plan.main && o.material.name === 'MAT_Gems_VertexColored', inv = m4.copy(o.matrixWorld).invert().clone();
         const at = (i) => (idx ? idx.getX(i) : i), pull = new THREE.Vector3();
         const all = (f) => f(w[0], w[1], w[2]) && f(w[3], w[4], w[5]) && f(w[6], w[7], w[8]);
         for (let i = 0; i + 2 < n; i += 3) {
@@ -177,7 +177,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
             w[k * 3] = X; w[k * 3 + 1] = Y; w[k * 3 + 2] = Z; if (Y > 46 || Y < -30 || (X * X + (Z - CENTER) * (Z - CENTER) < 52900)) far++;
           }
           if (far === 3 || (far && !skin)) continue;
-          const inside = wall ? all((x, y, z) => y > -1 && onPath(x, z)) : pool ? all((x, y, z) => y < 0 && y > -3 && x * x < 1225 && z > 8 && z < 24) : all(onMain) || (skin && all(onSkin)) || (base && all(onBase)) || (span && all(onLane));
+          const inside = wall ? all((x, y, z) => y > -1 && onPath(x, z)) : pool ? all((x, y, z) => y < 0 && y > -3 && x * x < 1225 && z > 8 && z < 24) : all((x, y, z) => onMain(x, y, z) || (gems && x * x < 961 && z > -10 && z < 0) || (skin && onSkin(x, y, z)) || (base && onBase(x, y, z)) || (span && onLane(x, y, z)));
           if (!inside) {
             if (skin) for (let k = 0; k < 3; k++) if (onSkin(w[k * 3], w[k * 3 + 1], w[k * 3 + 2])) { const j = at(i + k); drawn.push(j, a.getX(j), a.getY(j), a.getZ(j)); drawBack(pull.set(w[k * 3], w[k * 3 + 1], w[k * 3 + 2])).applyMatrix4(inv); a.setXYZ(j, pull.x, pull.y, pull.z); }
             continue;
@@ -194,7 +194,7 @@ export function installCityWalls({ scene, camera, quality, stage12Celestial, pip
           a.needsUpdate = true; if (idx) idx.needsUpdate = true; st.hiddenTris -= tris; st.drawnBack -= moved; seen.delete(o); } });
       } else if (o.isInstancedMesh && (/^Mat_Kit_bastion_pier/.test(o.material?.name || '') || (plan.main && /^Mat_Kit_(crown_balustrade|gate_pier_ornament|gate_crown_filigree)/.test(o.material?.name || ''))) && !seen.has(o)) {
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
-        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); o.geometry.boundingBox.getCenter(v).applyMatrix4(m4).applyMatrix4(o.matrixWorld); if (onBase(v.x, 0, v.z) || onMain(v.x, 0, v.z)) { list.push([i, m4.clone()]); o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } }
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); o.geometry.boundingBox.getCenter(v).applyMatrix4(m4).applyMatrix4(o.matrixWorld); if (onBase(v.x, 0, v.z) || onMain(v.x, 2, v.z)) { list.push([i, m4.clone()]); o.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } }
         seen.set(o, true); if (list.length) { o.instanceMatrix.needsUpdate = true; st.hiddenPiers = (st.hiddenPiers || 0) + list.length; undo.push(() => { for (const [i, w] of list) o.setMatrixAt(i, w); o.instanceMatrix.needsUpdate = true; o.boundingSphere = null; o.boundingBox = null; st.hiddenPiers -= list.length; seen.delete(o); }); }
       } else if (o.isInstancedMesh && /^Stage8_PearlGates_|^Astra63_TwelveGatePlaques/.test(o.name) && !seen.has(o)) {
         const plaque = /Plaque/.test(o.name); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const list = [];
