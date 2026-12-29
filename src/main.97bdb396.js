@@ -50,6 +50,8 @@ import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify
 import { installTwelveTemples } from './kimi-twelve-temples.17a13f19.js';
 import { installSolomonNorthTemple } from './solomon-north-temple.01128010.js';
 import { installCityWalls } from './city-walls.3ef2b60b.js';
+import { installReubenExterior } from './reuben-exterior.00c8347e.js';
+import { installCourtOverlookExterior } from './court-overlook-exterior.02f9e9d2.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).
@@ -698,6 +700,8 @@ async function boot() {
   installTwelveTemples({ scene, camera, renderer: pipeline.renderer, controls, pipeline, quality, reducedMotion, stage12Celestial });
   installSolomonNorthTemple({ scene, controls, renderer: pipeline.renderer });
   installCityWalls({ scene, camera, pipeline, quality, stage12Celestial });
+  installReubenExterior({ scene, camera, quality, stage12Celestial });
+  installCourtOverlookExterior({ scene, camera, quality, stage12Celestial });
   // These parts wait for the finished city on their own, so they load beside it.
   for (const part of ['./scenery.1f12a0af.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
