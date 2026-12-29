@@ -322,7 +322,8 @@ function makeMirror(body, leaves, pearls, near) {
   return (renderer, scene, camera) => {
     if (busy || !camera.isPerspectiveCamera) return;
     at.setFromMatrixPosition(camera.matrixWorld);
-    const away = Math.hypot(at.x, at.y - y, at.z - (ORIGIN.z + PLAZA.cz)), seen = at.y > y + 0.2 && away < 80;
+    const away = Math.hypot(at.x, at.y - y, at.z - (ORIGIN.z + PLAZA.cz)), court = Math.abs(at.x) < 52 && at.z > -401 && at.z < -319 && at.y < 36,   // inside the court the throne platform hides the plaza
+      seen = at.y > y + 0.2 && away < 80 && !court;
     body.material.uniforms.uMirror.value = seen ? Math.min(1, (80 - away) / 14) : 0;
     if (!seen || frame === renderer.info.render.frame) return;
     busy = true;
@@ -354,6 +355,10 @@ async function install() {
   root.position.copy(ORIGIN);
   const body = makeBody(buf, U, { day, night }, light), leaves = makeLeaves(buf, U, near), pearls = makePearls(buf, U, light), glory = makeGlory(buf, U, light);
   root.add(body, leaves, pearls, glory);
+  // Neighbours that mirror the Tree look the canopy up by its old name. This stand-in answers with the new leaves and is never drawn itself.
+  const link = new THREE.Group(), standIn = new THREE.Mesh(leaves.geometry, leaves.material);
+  link.name = 'TreeOfLife_NeighbourLinks'; standIn.name = 'Section_40_GoldenCanopy'; standIn.layers.mask = 0; standIn.frustumCulled = false;
+  link.add(standIn); root.add(link);
   root.traverse((o) => { o.castShadow = o.receiveShadow = false; o.matrixAutoUpdate = false; o.updateMatrix(); });
   if (!light) body.onBeforeRender = makeMirror(body, leaves, pearls, near);
   // Uploading and compiling before the swap keeps the change seamless
@@ -421,7 +426,7 @@ async function install() {
 
   function enable() {
     if (on) return;
-    scene.add(root); root.updateMatrixWorld(true); hideOld(); hideStreamed(scene); followPearls(); on = true;
+    hideOld(); scene.add(root); root.updateMatrixWorld(true); hideStreamed(scene); followPearls(); on = true;
     if (!Array.isArray(window.__WAVE3_BRIDGE_COLLIDERS)) window.__WAVE3_BRIDGE_COLLIDERS = [];
     window.__WAVE3_BRIDGE_COLLIDERS.push(...colliders);
   }
@@ -459,8 +464,8 @@ async function install() {
   window.__TREE_OF_LIFE = {
     enable, restoreOld,
     audit: () => ({
-      on, light, draws: root.children.length, replacedDraws: OLD_NAMES.length, sprigs: leaves.geometry.instanceCount, sprigsTotal: total,
-      pearls: pearls.geometry.instanceCount, streamedHidden: streamed.size, pearlTouch: touch.size, night: blend, root: root.name, meshes: root.children.map((o) => o.name),
+      on, light, draws: root.children.filter((o) => o.isMesh).length, replacedDraws: OLD_NAMES.length, sprigs: leaves.geometry.instanceCount, sprigsTotal: total,
+      pearls: pearls.geometry.instanceCount, streamedHidden: streamed.size, pearlTouch: touch.size, night: blend, root: root.name, meshes: root.children.filter((o) => o.isMesh).map((o) => o.name),
       old: [...old].map(([o, s]) => ({ was: s.name, now: o.name, visible: o.visible, layer: o.layers.mask })),
       colliders: (window.__WAVE3_BRIDGE_COLLIDERS || []).filter((c) => c.kind === 'tree_of_life_trunk').length,
     }),
