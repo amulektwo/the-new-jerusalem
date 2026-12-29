@@ -144,6 +144,13 @@ for n, o, mid, ratio in (('body', ob, mb, .24), ('cols', oc, mdc, .075), ('bals'
         for i in dull:
             q = kd.find_n(c2[i], 600); j = np.array([a[1] for a in q]); w = np.array([a[2] for a in q]); ok = (lu[j] > .30) & (no[j] @ n2[i] > .6)
             if ok.sum() > 3: soft[i] = np.average(G[j[ok]], axis=0, weights=1 / (w[ok] + .3))
+        if globals().get('LITE_LIT') and n == 'body' and m in (MARBLE, GOLD, LAPIS):      # broad plain walls and long lintels: search lit surfaces only, so a corner buried in a wall never darkens the whole run
+            lit = ids[lu[ids] > (.62 if m == MARBLE else .40)]; kl = kdtree.KDTree(len(lit)); [kl.insert(co[i], int(i)) for i in lit]; kl.balance(); fixed = 0
+            for i in np.flatnonzero(soft[:, :3].mean(1) + soft[:, 3] < (.62 if m == MARBLE else .36)):
+                q = kl.find_n(c2[i], 160); j = np.array([a[1] for a in q]); w = np.array([a[2] for a in q]); ok = no[j] @ n2[i] > .5
+                if not ok.any(): ok[:] = True
+                soft[i] = np.average(G[j[ok]], axis=0, weights=1 / (w[ok] + .3)); fixed += 1
+            print('LITE LIT', m, fixed, 'of', len(c2))
         if 'bake' not in me.color_attributes: me.color_attributes.new('bake', 'FLOAT_COLOR', 'POINT')
         me.color_attributes.active_color = me.color_attributes['bake']; finish(ox, soft, np.full(len(c2), m), tone[pick]); lite.append(ox)
 bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in lite]; bpy.context.view_layer.objects.active = lite[0]; bpy.ops.object.join(); lt = bpy.context.object; lt.name = lt.data.name = 'CourtLite'; ca = lt.data.color_attributes; print('LAYERS', [(a.name, a.domain, a.data_type) for a in ca]); ca.active_color = ca['bake']; ca.render_color_index = ca.active_color_index; print('LITE', len(lt.data.vertices), len(lt.data.polygons)); export([lt, go], OUT + '/' + NAME + '_lite.glb')
