@@ -50,6 +50,7 @@ import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify
 import { installTwelveTemples } from './kimi-twelve-temples.17a13f19.js';
 import { installThroneCourtInterior } from './throne-court-interior.acccc4ca.js';
 import { installCityOverlookInterior } from './city-overlook-interior.d662d356.js';
+import { installTempleHallsInterior } from './temple-halls-interior.ef686497.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).
@@ -698,6 +699,7 @@ async function boot() {
   installTwelveTemples({ scene, camera, renderer: pipeline.renderer, controls, pipeline, quality, reducedMotion, stage12Celestial });
   installThroneCourtInterior({ scene, camera, pipeline, quality, stage12Celestial });
   installCityOverlookInterior({ scene, camera, pipeline, controls, quality, stage12Celestial });
+  installTempleHallsInterior({ scene, camera, pipeline, quality, stage12Celestial });
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
     const fixStyle = document.createElement('style');
     fixStyle.id = 'arielFountainMobileLayoutFix';
