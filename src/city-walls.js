@@ -57,6 +57,7 @@ const FRAG = (direct) => /* glsl */ `
       } else if (id < 1.5) { alb = vec3(0.90, 0.53, 0.13) * (0.82 + 0.3 * fine.g); F0 = vec3(1.0, 0.63, 0.20); metal = 1.0; rough = 0.26 + 0.18 * fine.g; }
       else if (id < 3.5) { float i = dot(N, V) * 5.0 + v.g * 3.0; alb = vec3(0.93, 0.90, 0.89) + 0.07 * cos(i + vec3(0.0, 2.1, 4.2)); F0 = vec3(0.16); rough = 0.18; }
       else { alb = mix(vec3(0.10, 0.09, 0.16), vec3(1.0, 0.70, 0.34), 1.0 - uDay); }
+      E += vL.rgb * vL.rgb * 8.0 * (1.0 - uDay) * vec3(0.30, 0.33, 0.45) + (1.0 - uDay) * vec3(0.10, 0.11, 0.15);   // moon and aurora light: the baked day light, dimmed and cooled, so nothing falls to black at night
       float occ = clamp(dot(E, vec3(0.4)) * 1.2, 0.18, 1.0); vec3 F = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - ndv, 5.0);
       c = alb * E * (1.0 - metal) + sky(R, rough) * F * occ * mix(0.45, 0.70, metal) + alb * E * metal * 0.60; if (id > 4.5 && id < 5.5) c += alb * 0.55 * (1.0 - uDay);
       gl_FragColor = vec4(shoulder(c * uGain), 1.0);
