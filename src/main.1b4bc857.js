@@ -698,6 +698,8 @@ async function boot() {
   installTwelveTemples({ scene, camera, renderer: pipeline.renderer, controls, pipeline, quality, reducedMotion, stage12Celestial });
   installSolomonNorthTemple({ scene, controls, renderer: pipeline.renderer });
   installCityWalls({ scene, camera, pipeline, quality, stage12Celestial });
+  // These parts wait for the finished city on their own, so they load beside it.
+  for (const part of ['./scenery.1f12a0af.js']) import(part).catch((e) => console.error('City part did not load:', part, e));
   if (!document.getElementById('arielFountainMobileLayoutFix')) {
     const fixStyle = document.createElement('style');
     fixStyle.id = 'arielFountainMobileLayoutFix';
