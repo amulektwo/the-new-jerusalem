@@ -6,7 +6,8 @@ import numpy as np
 from math import pi, sin, cos, sqrt
 OUT = sys.argv[sys.argv.index('--') + 1]; MODE = (sys.argv + ['final'])[sys.argv.index('--') + 2]
 os.makedirs(OUT, exist_ok=True); random.seed(21)
-MARBLE, GOLD, GEM, PEARL, LEAF, DARK, GREY = range(7)
+MARBLE, GOLD, GEM, PEARL, LEAF, DARK, GREY, FLOOR = range(8)
+APPROACH = 'approach' in sys.argv   # bake only the landing plaza and bridge span; wall and gate stand by to cast light
 V, FC, MID, TONE = [], [], [], []
 def part(vs, fs, mid, tone=None, toward=None, away=None):
     vs = np.asarray(vs, float); tone = random.random() if tone is None else tone
@@ -368,14 +369,79 @@ for sx in (-1, 1):
 for i, (x, y, z) in enumerate(V): V[i] = (x * 1.25, y if y < FL else FL + (y - FL) * 1.25, z * 1.12)
 finish('gate')
 
+# ================================================================ LANDING PLAZA (gate frame, floor at the walking height 2.4)
+def turned(fn, c, s_, ox, oz):   # build facing +z, then turn about y and move
+    n = len(V); fn()
+    for i in range(n, len(V)): x, y, z = V[i]; V[i] = (x * c + z * s_ + ox, y, -x * s_ + z * c + oz)
+PX, PZ0, PZ1, PY = 18.0, 4.8, 24.0, 2.38
+if APPROACH:
+    grid(lambda u, v: (-PX + 2 * PX * u, PY, PZ0 + (PZ1 - PZ0) * v), 36, 20, FLOOR, .5, away=(0, -50, 14))
+    flat = lambda pts, w, m=GOLD, closed=False: sweep(pts, (0, 1, 0), BAND(.02, w), m, .5, closed=closed)
+    fy = PY + .008
+    for x in (-7.4, 7.4): flat(line((x, fy, PZ0), (x, fy, PZ1), 1.2), .34)
+    for x in (-1.0, 1.0): flat(line((x, fy, PZ0), (x, fy, PZ1), 1.2), .16)
+    for sx in (-1, 1):
+        cx, cz = sx * 12.4, 14.2
+        for r, w in ((4.1, .26), (3.6, .10), (1.5, .16)): flat([(cx + r * cos(t), fy, cz + r * sin(t)) for t in np.linspace(0, 2 * pi, 49)[:-1]], w, closed=True)
+        for k in range(8):   # flush star of the tribe's stone and gold palm leaves
+            a = k * pi / 4; q = lambda r, b: (cx + r * cos(a + b), fy + .004, cz + r * sin(a + b)); part([q(1.65, 0), q(2.5, .20), q(3.45, 0), q(2.5, -.20)], [(0, 1, 2, 3)], GEM, TRIBE, away=(cx, -50, cz))
+            b0 = a + pi / 8; part([(cx + r * cos(b0 + d), fy + .004, cz + r * sin(b0 + d)) for r, d in ((1.7, 0), (2.4, .11), (3.3, 0), (2.4, -.11))], [(0, 1, 2, 3)], GOLD, .5, away=(cx, -50, cz))
+        part([(cx + 1.3 * cos(t), fy + .004, cz + 1.3 * sin(t)) for t in np.linspace(0, 2 * pi, 17)[:-1]], [tuple(range(16))], GEM, TRIBE, away=(cx, -50, cz))
+        rect_ = [(sx * 8.0, fy, PZ0 + .9), (sx * 17.0, fy, PZ0 + .9), (sx * 17.0, fy, PZ1 - 1.0), (sx * 8.0, fy, PZ1 - 1.0)]
+        for i in range(4): flat(line(rect_[i], rect_[(i + 1) % 4], 1.2), .18)
+    def face(x0, x1, n):   # one side of the landing: four jewel courses between gold, marble to the water
+        courses(x0, x1, 0, n, 4, y0=-5.2, rows=4); box((x0 + x1) / 2, -5.45, .2, x1 - x0 + .5, .5, 1.5, GOLD, .5, seg=1.2)
+        box((x0 + x1) / 2, 2.02, -.1, x1 - x0 + .5, .5, 1.5, MARBLE, .4, seg=1); hmold(x0 - .1, x1 + .1, 2.02, .5, 2.6, GOLD, h=.5)
+        k = max(2, round((x1 - x0) / 3.3)); p = (x1 - x0) / k   # pierced parapet: palms between posts
+        for i in range(k + 1): x = x0 + i * p; box(x, 3.05, -.35, .46, 1.35, .46, MARBLE, .5, seg=.8); box(x, 3.78, -.35, .62, .14, .62, GOLD, .5, seg=.8); lathe(x, 3.84, -.35, [(.22, 0), (.27, .16), (.16, .36), (0, .62)], 8, GEM if i % 2 == 0 else GOLD, TRIBE)
+        box((x0 + x1) / 2, 3.52, -.35, x1 - x0, .16, .36, GOLD, .5, seg=1.2); box((x0 + x1) / 2, 2.46, -.35, x1 - x0, .16, .36, GOLD, .5, seg=1.2)
+        for i in range(k):
+            c = x0 + (i + .5) * p; palm(c, 2.52, -.35, .94, n=7)
+            for q in (-1, 1): scroll(c + q * p * .28, 3.0, -.35, .36, q, turns=1.1, th=.06, dep=.09, n=14)
+    for sx in (-1, 1): x0, x1 = sorted((sx * 7.7, sx * PX)); turned(lambda: face(x0, x1, 4), 1, 0, 0, PZ1)
+    for sx in (-1, 1): turned(lambda: face(-(PZ1 - PZ0) / 2, (PZ1 - PZ0) / 2, 8), 0, sx, sx * PX, (PZ0 + PZ1) / 2)
+    box(0, -14.2, (PZ0 + PZ1) / 2, PX * 2, 17.2, PZ1 - PZ0, MARBLE, .55, seg=1.4, skip='y-z-y+'); box(0, -1.8, PZ1 - .3, 15.6, 8, .6, MARBLE, .5, seg=1.4, skip='y-z-')
+    for y in (-19, -15.4, -11.8, -8.2): box(0, y, (PZ0 + PZ1) / 2, PX * 2 + .16, .2, PZ1 - PZ0 + .16, GOLD, .5, seg=1.4, skip='z-')
+    finish('plaza')
+
+    # ================================================================ BRIDGE SPAN, 40 m along z, pier in the middle, deck top at 0
+    BW, HL, PW = 7.35, 20.0, 2.6
+    box(0, -.30, 0, BW * 2, .6, HL * 2, FLOOR, .3, seg=1.8, skip='z-z+y-')
+    for x, w in ((-6.55, .22), (6.55, .22), (-1.0, .14), (1.0, .14)): flat(line((x, .008, -HL), (x, .008, HL), 2.0), w)
+    for z in np.arange(-16, 17, 8): flat(line((-6.4, .008, z), (6.4, .008, z), 2.0), .10); part([(0, .012, z - .8), (.55, .012, z), (0, .012, z + .8), (-.55, .012, z)], [(0, 1, 2, 3)], GEM, TRIBE, away=(0, -50, z))
+    low = lambda z: -1.75 - 8.6 * (1 - sqrt(max(0, 1 - ((HL - abs(z)) / (HL - PW)) ** 2)))
+    def flank(s):
+        X = s * (BW - .1)
+        for h in (-1, 1):
+            zz = lambda u: h * (PW + (HL - PW) * u ** 1.6)
+            grid(lambda u, v: (X, -.5 + (low(zz(u)) + .5) * v, zz(u)), 22, 4, MARBLE, .35, away=(0, np.nan, np.nan)); arc_ = [(X + s * .08, low(zz(u)), zz(u)) for u in np.linspace(0, 1, 25)]
+            sweep(arc_, (s, 0, 0), BAND(.46, .30), GOLD, .5); sweep([(X + s * .06, y + .62, z) for _, y, z in arc_[1:]], (s, 0, 0), BAND(.16, .09), GOLD, .5)
+        turned(lambda: (disc(0, -4.3, .02, .95, 1, GEM, TRIBE, .2), palm(0, -3.2, .02, 1.7, n=9), palm(0, -5.5, .02, 1.7, up=-1, n=9)), 0, s, X, 0)
+        def rail():
+            hmold(-HL, HL, -.62, 0, 2.4, GOLD, h=.5); box(0, .12, -.30, HL * 2, .24, .42, MARBLE, .5, seg=1.6); box(0, 1.16, -.30, HL * 2, .15, .44, GOLD, .5, seg=1.6)
+            for i in range(10):
+                c = -HL + (i + .5) * 4; box(c - 2 + .001, .72, -.30, .5, 1.44, .5, MARBLE, .5, seg=.9); box(c - 2, 1.50, -.30, .66, .12, .66, GOLD, .5, seg=.9); lathe(c - 2, 1.55, -.30, [(.22, 0), (.27, .16), (.15, .36), (0, .6)], 8, GEM if i % 2 else GOLD, TRIBE)
+                palm(c, .26, -.30, .86, n=7)
+                for q in (-1, 1): scroll(c + q * 1.05, .66, -.30, .36, q, turns=1.1, th=.06, dep=.09, n=12)
+            for i in range(20): rosette((-HL + (i + .5) * 2, -1.0, .02), (0, 0, 1), .26)
+        turned(rail, 0, s, s * (BW - .02), 0)
+    for s in (1, -1): flank(s)
+    for h in (-1, 1): grid(lambda u, v: (-BW + .2 + (2 * BW - .4) * v, low(h * (PW + (HL - PW) * u)), h * (PW + (HL - PW) * u)), 20, 6, MARBLE, .45, away=(0, 9, h * HL))
+    for s in (1, -1):   # pier with its own four jewel courses
+        turned(lambda: (courses(-PW - .5, PW + .5, 0, 3, 7, y0=-17.4, rows=4), box(0, -10.25, 0, 2 * PW + 1.6, .5, 1.6, GOLD, .5, seg=1), box(0, -17.65, .1, 2 * PW + 1.8, .5, 1.6, GOLD, .5, seg=1)), 0, s, s * (BW + .5), 0)
+        turned(lambda: (courses(-BW - .5, BW + .5, 0, 6, 2, y0=-17.4, rows=4), box(0, -10.25, 0, 2 * BW + 1.6, .5, 1.4, GOLD, .5, seg=1), box(0, -17.65, .1, 2 * BW + 1.8, .5, 1.6, GOLD, .5, seg=1)), s, 0, 0, s * (PW + .5))
+    box(0, -22.5, 0, 2 * BW + 1.4, 9.8, 2 * PW + 1.4, MARBLE, .5, seg=1.8, skip='y-'); box(0, -9.95, 0, 2 * BW + .8, .5, 2 * PW + .8, MARBLE, .4, seg=1.4)
+    box(0, -5.3, 0, 2 * BW - .24, 9.4, 2 * PW, MARBLE, .4, seg=.9, skip='y+y-')
+    finish('span')
+
 # ================================================================ to Blender: bake every part in place
 from mathutils import Vector, kdtree
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 def B(p): return (p[0], -p[2], p[1])
-ALB = [(.80, .77, .72), (.80, .58, .25), (.30, .32, .36), (.85, .82, .80), (.3, .4, .2), (.10, .09, .12), (.62, .60, .60)]
+ALB = [(.80, .77, .72), (.80, .58, .25), (.30, .32, .36), (.85, .82, .80), (.3, .4, .2), (.10, .09, .12), (.62, .60, .60), (.78, .74, .68)]
 mats = []
 for i, c in enumerate(ALB): m = bpy.data.materials.new('m%d' % i); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Roughness'].default_value = .8; mats.append(m)
-OB = {}; PLACE = {'gate': 0, 'bay': 28.75, 'tower': 44.2}
+OB = {}; PLACE = {'gate': 0, 'bay': 28.75, 'tower': 44.2, 'plaza': 0, 'span': 0}
 for name, (vv, ff, mm, tt) in KIT.items():
     me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in vv], [], ff)
     for n, d in (('mid', mm), ('tone', tt)): me.attributes.new(n, 'FLOAT', 'POINT').data.foreach_set('value', np.array(d, np.float32))
@@ -384,10 +450,12 @@ for name, (vv, ff, mm, tt) in KIT.items():
     me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), bool)); [me.materials.append(m) for m in mats]
     mv = np.empty(len(me.vertices), np.float32); me.attributes['mid'].data.foreach_get('value', mv); lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv); me.polygons.foreach_set('material_index', mv[lv[::3]].round().astype(np.int32))
     ob = bpy.data.objects.new(name, me); ob.location = B((PLACE[name], 0, 0)); ob.scale.x = .8654 if name == 'bay' else 1; sc.collection.objects.link(ob); OB[name] = (ob, mv, lv); print('MESH', name, len(me.vertices), len(me.polygons))
-    if name != 'gate': dup = bpy.data.objects.new(name + '_l', me); dup.location = B((-PLACE[name], 0, 0)); dup.scale.x = ob.scale.x; sc.collection.objects.link(dup)
+    if name == 'span': ob.location = B((0, 2.38, 44)); d2 = bpy.data.objects.new('span_2', me); d2.location = B((0, 1.6, 84)); sc.collection.objects.link(d2)
+    if name in ('bay', 'tower'): dup = bpy.data.objects.new(name + '_l', me); dup.location = B((-PLACE[name], 0, 0)); dup.scale.x = ob.scale.x; sc.collection.objects.link(dup)
 def plane(n, y, z0, z1, col, x=300):
     me = bpy.data.meshes.new(n); me.from_pydata([B(p) for p in ((-x, y, z0), (-x, y, z1), (x, y, z1), (x, y, z0))], [], [(0, 1, 2, 3)]); m = bpy.data.materials.new(n); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*col, 1); me.materials.append(m); sc.collection.objects.link(bpy.data.objects.new(n, me))
-plane('sea', -21.9, 3, 300, (.35, .55, .62)); plane('court', 1.6, -200, -3.4, (.75, .70, .62)); plane('deck', 2.3, 4.5, 90, (.75, .72, .66), 6.6)
+plane('sea', -21.9, 3, 300, (.35, .55, .62)); plane('court', 1.6, -200, -3.4, (.75, .70, .62)); 
+if not APPROACH: plane('deck', 2.3, 4.5, 90, (.75, .72, .66), 6.6)
 sc.render.engine = 'CYCLES'; pf = bpy.context.preferences.addons['cycles'].preferences
 try: pf.compute_device_type = 'METAL'; pf.get_devices(); [setattr(d, 'use', True) for d in pf.devices]; sc.cycles.device = 'GPU'
 except Exception as e: print('CPU bake', e)
@@ -395,9 +463,12 @@ sc.cycles.samples = 48 if MODE == 'preview' else 220; sc.cycles.diffuse_bounces 
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
 sun = bpy.data.lights.new('sun', 'SUN'); sun.angle = .05; sun.color = (1, .86, .64); so = bpy.data.objects.new('sun', sun); so.rotation_euler = Vector(B((-.52, -.66, -.62))).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(so)
 lamps = []
-for p, e in [((sx * 11, 3.4, 9.5), 1500) for sx in (-1, 1)] + [((0, 10.5, 0), 1300), ((0, 24, 10), 1500), ((0, 9, -8), 900)] + [((x, 4.6, 10), 1500) for x in (-44, -33, -21, 21, 33, 44)] + [((x, -3.5, 8.5), 700) for x in (-40, -27, -14, 14, 27, 40)]:
+if APPROACH: LX = [((sx * 9.5, 5.5, z), 700) for sx in (-1, 1) for z in (30, 44, 58)] + [((sx * 12, -12, 44), 900) for sx in (-1, 1)] + [((sx * 14, 5.5, 14), 600) for sx in (-1, 1)] + [((sx * 23, -2, 14), 900) for sx in (-1, 1)] + [((sx * 13, -2, 29), 900) for sx in (-1, 1)]
+else: LX = []
+for p, e in [((sx * 11, 3.4, 9.5), 1500) for sx in (-1, 1)] + [((0, 10.5, 0), 1300), ((0, 24, 10), 1500), ((0, 9, -8), 900)] + [((x, 4.6, 10), 1500) for x in (-44, -33, -21, 21, 33, 44)] + [((x, -3.5, 8.5), 700) for x in (-40, -27, -14, 14, 27, 40)] + LX:
     l = bpy.data.lights.new('l', 'POINT'); l.energy = e; l.shadow_soft_size = .8; o = bpy.data.objects.new('l', l); o.location = B(p); sc.collection.objects.link(o); lamps.append(o)
 ENC = 8.0; enc = lambda x: np.sqrt(np.clip(x / ENC, 0, 1))
+if APPROACH: OB = {k: v for k, v in OB.items() if k in ('plaza', 'span')}
 for name, (ob, mv, lv) in OB.items():
     me = ob.data; att = me.color_attributes.new('bake', 'FLOAT_COLOR', 'POINT'); me.color_attributes.active_color = att; res = {}
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
@@ -410,7 +481,7 @@ for name, (ob, mv, lv) in OB.items():
         near = kd.find_n(co[i], 6); ww = [1 / (d + .05) for _, _, d in near]
         for k in res: res[k][i] = sum(res[k][j] * q for (_, j, _), q in zip(near, ww)) / sum(ww) * .55
     # large faces whose corner happens to sit under an ornament: take the light of their open neighbors
-    no = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('normal', no); no = no.reshape(-1, 3); key = np.round(no).astype(int); fixed = 0; stone = np.isin(mv.round().astype(int), (MARBLE, GREY))
+    no = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('normal', no); no = no.reshape(-1, 3); key = np.round(no).astype(int); fixed = 0; stone = np.isin(mv.round().astype(int), (MARBLE, GREY, FLOOR))
     for ax in {tuple(k) for k in key[stone]}:
         ids = np.flatnonzero(stone & (key == ax).all(1))
         if len(ids) < 14: continue
@@ -426,5 +497,5 @@ for name, (ob, mv, lv) in OB.items():
     bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(bpy.data.materials.new('MAT_CityWalls_' + name)); me.polygons.foreach_set('material_index', np.zeros(len(me.polygons), np.int32)); print('EXPORT', name, len(me.polygons))
 bpy.ops.object.select_all(action='DESELECT')
 for ob, _, _ in OB.values(): ob.location = (0, 0, 0); ob.scale = (1, 1, 1); ob.select_set(True)
-bpy.ops.export_scene.gltf(filepath=OUT + '/city_walls_kit.glb', export_format='GLB', use_selection=True, export_yup=True, export_normals=True, export_texcoords=True, export_vertex_color='ACTIVE', export_materials='EXPORT', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7, export_draco_position_quantization=14, export_draco_normal_quantization=8, export_draco_texcoord_quantization=12, export_draco_color_quantization=10)
+bpy.ops.export_scene.gltf(filepath=OUT + ('/city_walls_approach.glb' if APPROACH else '/city_walls_kit.glb'), export_format='GLB', use_selection=True, export_yup=True, export_normals=True, export_texcoords=True, export_vertex_color='ACTIVE', export_materials='EXPORT', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7, export_draco_position_quantization=14, export_draco_normal_quantization=8, export_draco_texcoord_quantization=12, export_draco_color_quantization=10)
 print('DONE')
