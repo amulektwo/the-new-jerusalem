@@ -1,0 +1,59 @@
+// Steady lamps. The 3D engine writes the number of lamps into the code of every lit surface, so one lamp more or less
+// makes it rebuild every surface in a single frame: a freeze of several seconds on a first visit, when a library or temple
+// lamp arrives. Here the number never changes: lamps that give no light, or are too far away to be seen, step aside, and
+// empty places are held by lamps that are switched off. What is lit, and how, stays the same.
+// On tablets and phones, a surface seen for the first time is also prepared in the background and shown a moment later,
+// when its code is ready. Before, the whole page stood still until the graphics chip had finished it.
+import * as THREE from 'three';
+
+const PLACES = 7;   // two for the houses, one for the Reuben library, four for a temple
+
+export function installSteadyLamps({ renderer, scene, camera, quality }) {
+  const spare = Array.from({ length: PLACES }, (_, i) => { const l = new THREE.PointLight(0xffffff, 0, 1, 2); l.name = `SteadyLamp_${i}`; l.visible = false; scene.add(l); return l; });
+  const own = new Set(spare), at = new THREE.Vector3(), eye = new THREE.Vector3(), st = { places: PLACES, lamps: 0, lit: 0, over: 0 };
+  const lamps = [];
+  const find = (o) => { if (!o.visible) return; if (o.isPointLight && !own.has(o)) lamps.push(o); const c = o.children; for (let i = 0; i < c.length; i++) find(c[i]); };
+  const draw = renderer.render, away = [];
+  const steady = (cam, work) => {
+    lamps.length = 0; find(scene); st.lamps = lamps.length;
+    eye.setFromMatrixPosition(cam.matrixWorld); const on = [];
+    for (const l of lamps) { if (l.intensity > 0) { l.getWorldPosition(at); on.push([at.distanceTo(eye) - (l.distance || 1e9), l]); } else { l.visible = false; away.push(l); } }
+    if (on.length > PLACES) { on.sort((a, b) => a[0] - b[0]); st.over++; for (const [, l] of on.splice(PLACES)) { l.visible = false; away.push(l); } }
+    st.lit = on.length; for (let i = 0; i < PLACES; i++) spare[i].visible = i >= on.length;
+    try { return work(); } finally { for (const l of away) l.visible = true; away.length = 0; }
+  };
+  if (quality?.mobileSafe) {   // made once at the start and never thrown away; every later temple uses the same code
+    const maker = new THREE.PMREMGenerator(renderer), room = new THREE.Scene(), ball = new THREE.SphereGeometry(50, 8, 6), wall = new THREE.PlaneGeometry(20, 20);
+    ball.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(ball.attributes.position.count * 3).fill(0.5), 3));
+    const card = new THREE.Mesh(wall, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); card.position.set(0, 4, -30);
+    room.add(new THREE.Mesh(ball, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })), card);
+    maker.fromScene(room, 0.04).dispose(); maker._pingPongRenderTarget?.dispose(); ball.dispose(); wall.dispose(); st.reflections = maker;
+  }
+  const ahead = quality?.mobileSafe && renderer.getContext().getExtension('KHR_parallel_shader_compile') ? prepareAhead() : null;
+  renderer.render = function (what, cam) {
+    if (what !== scene) return draw.call(this, what, cam);
+    const r = steady(cam, () => draw.call(this, what, cam)); ahead?.(cam); return r;
+  };
+  function prepareAhead() {
+    const ready = new WeakMap(), asked = new WeakMap(), todo = [], busy = [], show = renderer.renderBufferDirect; st.waiting = 0; st.prepared = 0;
+    const kind = (o, g) => (o.isInstancedMesh ? 1 : 0) + (o.instanceColor ? 2 : 0) + (o.isSkinnedMesh ? 4 : 0) + (o.isBatchedMesh ? 8 : 0) + (g.attributes.color ? 16 : 0) + (g.attributes.color?.itemSize === 4 ? 32 : 0) + (g.attributes.tangent ? 64 : 0) + (g.attributes.uv1 ? 128 : 0) + (g.morphAttributes.position ? 256 : 0) + (o.isPoints ? 512 : 0);
+    const has = (map, m, k) => map.get(m)?.has(k), put = (map, m, k) => { let s = map.get(m); if (!s) map.set(m, s = new Set()); s.add(k); };
+    renderer.renderBufferDirect = function (cam, sc, g, m, o, group) {
+      if (sc === scene) { const k = kind(o, g); if (!has(ready, m, k)) { if (!has(asked, m, k)) { put(asked, m, k); todo.push({ m, k, o }); st.waiting++; } return; } }
+      return show.call(this, cam, sc, g, m, o, group);
+    };
+    return (cam) => {
+      if (todo.length && !renderer.getRenderTarget()) {
+        const t = performance.now(), live = document.body.classList.contains('city-started');
+        do {   // one round prepares many surfaces, each kind of surface once
+          const round = [], seen = new Set(); for (let i = 0; i < todo.length && round.length < (live ? 2 : 16);) { if (seen.has(todo[i].m)) { i++; continue; } seen.add(todo[i].m); round.push(todo.splice(i, 1)[0]); }
+          try { steady(cam, () => renderer.compile({ traverse: (f) => round.forEach((q) => f({ __proto__: q.o, material: q.m })), traverseVisible() {} }, cam, scene)); } catch (e) { console.warn('Surface prepared when first drawn instead:', e); }
+          for (const q of round) { q.p = renderer.properties.get(q.m).currentProgram; busy.push(q); }
+        } while (todo.length && performance.now() - t < (live ? 4 : 30));
+      }
+      const one = document.body.classList.contains('city-started');
+      for (let i = 0; i < busy.length;) { const q = busy[i]; if (q.p && !q.p.isReady()) { i++; continue; } put(ready, q.m, q.k); busy.splice(i, 1); st.waiting--; st.prepared++; if (one) break; }
+    };
+  }
+  window.__STEADY_LAMPS = st; return st;
+}
