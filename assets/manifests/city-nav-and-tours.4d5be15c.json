@@ -1,0 +1,3006 @@
+{
+  "contractVersion": "v10-stage-tours-nav-24",
+  "spawn": {
+    "position": [
+      0,
+      2.2,
+      78
+    ],
+    "lookAt": [
+      0,
+      12,
+      0
+    ],
+    "eyeHeightM": 1.75
+  },
+  "walkableZones": [
+    {
+      "id": "causeway_approach",
+      "xRange": [
+        -14,
+        14
+      ],
+      "zRange": [
+        45,
+        140
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "gate_plaza",
+      "xRange": [
+        -36,
+        36
+      ],
+      "zRange": [
+        -25,
+        45
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "grand_boulevard",
+      "xRange": [
+        -26,
+        26
+      ],
+      "zRange": [
+        -210,
+        -25
+      ],
+      "elevationY": 0.35
+    },
+    {
+      "id": "districts_terrace",
+      "xRange": [
+        -185,
+        185
+      ],
+      "zRange": [
+        -250,
+        20
+      ],
+      "elevationY": 0.3
+    },
+    {
+      "id": "crown_sanctuary",
+      "xRange": [
+        -62,
+        62
+      ],
+      "zRange": [
+        -315,
+        -210
+      ],
+      "elevationY": 24.5
+    },
+    {
+      "id": "reuben_gate_library_approach",
+      "xRange": [
+        26,
+        40
+      ],
+      "zRange": [
+        -42,
+        -26
+      ],
+      "elevationY": 0.25
+    },
+    {
+      "id": "reuben_gate_library_interior",
+      "xRange": [
+        40,
+        57
+      ],
+      "zRange": [
+        -43,
+        -25
+      ],
+      "elevationY": 0.33
+    },
+    {
+      "id": "throne_court_stairs",
+      "xRange": [
+        -40,
+        40
+      ],
+      "zRange": [
+        -355,
+        -315
+      ],
+      "elevationY": 14.5
+    },
+    {
+      "id": "throne_court_plaza",
+      "xRange": [
+        -52,
+        52
+      ],
+      "zRange": [
+        -428,
+        -355
+      ],
+      "elevationY": 25.6
+    },
+    {
+      "id": "throne_dais_apron",
+      "xRange": [
+        -15,
+        15
+      ],
+      "zRange": [
+        -424,
+        -402
+      ],
+      "elevationY": 28.15
+    },
+    {
+      "id": "tree_of_life_sanctuary",
+      "xRange": [
+        -68,
+        68
+      ],
+      "zRange": [
+        -485,
+        -428
+      ],
+      "elevationY": 25.16
+    }
+  ],
+  "cameras": {
+    "CAM_WorldV4_Hero": {
+      "position": [
+        72,
+        78,
+        225
+      ],
+      "lookAt": [
+        63.7998,
+        72.0776,
+        181.1516
+      ],
+      "fovDeg": 49.55
+    },
+    "CAM_WorldV4_GateClose": {
+      "position": [
+        0,
+        16,
+        62
+      ],
+      "lookAt": [
+        0,
+        18.4289,
+        17.0656
+      ],
+      "fovDeg": 46.4
+    },
+    "CAM_Crown_Audit": {
+      "position": [
+        185,
+        145,
+        -215
+      ],
+      "lookAt": [
+        151.8235,
+        121.8661,
+        -234.7266
+      ],
+      "fovDeg": 46.4
+    },
+    "CAM_Crown_TreeHero": {
+      "position": [
+        38,
+        58,
+        -315
+      ],
+      "lookAt": [
+        25.379,
+        67.2997,
+        -357.1808
+      ],
+      "fovDeg": 49.55
+    },
+    "CAM_Tree_MacroFruits": {
+      "position": [
+        14.5958,
+        63.1241,
+        -399.4176
+      ],
+      "lookAt": [
+        38.0465,
+        58.752,
+        -437.5745
+      ],
+      "fovDeg": 31.89
+    },
+    "CAM_ReubenLibrary_Interior": {
+      "position": [
+        38.0,
+        2.55,
+        -34
+      ],
+      "lookAt": [
+        50.5,
+        2.45,
+        -34
+      ],
+      "fovDeg": 68
+    },
+    "CAM_ThroneCourt_Hero": {
+      "position": [
+        0,
+        28.2,
+        -364
+      ],
+      "lookAt": [
+        0,
+        33,
+        -412.5
+      ],
+      "fovDeg": 66
+    }
+  },
+  "flightTours": [
+    {
+      "id": "tour_gate_of_pearl",
+      "title": "Approach & Gate of Pearl",
+      "category": "Core City",
+      "durationSec": 26,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            22,
+            155
+          ],
+          "lookAt": [
+            0,
+            18,
+            0
+          ]
+        },
+        {
+          "t": 0.38,
+          "pos": [
+            0,
+            14,
+            52
+          ],
+          "lookAt": [
+            0,
+            16,
+            -18
+          ]
+        },
+        {
+          "t": 0.72,
+          "pos": [
+            0,
+            14,
+            -18
+          ],
+          "lookAt": [
+            0,
+            28,
+            -150
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            20,
+            22,
+            -68
+          ],
+          "lookAt": [
+            0,
+            56,
+            -420
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Causeway over the Sea of Glass",
+          "text": "Approaching the grand marble causeway across the mirror-calm Sea of Glass. (Revelation 4:6)"
+        },
+        {
+          "t": 0.38,
+          "name": "The Gate of Pearl",
+          "text": "Burnished gold filigree crowns the single-pearl archway of entry. (Revelation 21:21)"
+        },
+        {
+          "t": 0.72,
+          "name": "The Golden Avenue",
+          "text": "Entering the pure-gold avenue ascending toward the Crown Sanctuary and Tree of Life."
+        }
+      ]
+    },
+    {
+      "id": "tour_grand_avenue_crown",
+      "title": "Grand Avenue to the Crown",
+      "category": "Core City",
+      "durationSec": 34,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -24,
+            44,
+            45
+          ],
+          "lookAt": [
+            0,
+            26,
+            -120
+          ]
+        },
+        {
+          "t": 0.35,
+          "pos": [
+            0,
+            32,
+            -85
+          ],
+          "lookAt": [
+            0,
+            48,
+            -300
+          ]
+        },
+        {
+          "t": 0.72,
+          "pos": [
+            34,
+            58,
+            -260
+          ],
+          "lookAt": [
+            0,
+            82,
+            -435
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0,
+            52,
+            -350
+          ],
+          "lookAt": [
+            0,
+            84,
+            -441
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Grand Avenue Ascent",
+          "text": "Soaring above the golden domes and pearl balustrades of the inner districts."
+        },
+        {
+          "t": 0.35,
+          "name": "River of the Water of Life",
+          "text": "Following the crystal stream descending from the Crown Sanctuary. (Revelation 22:1)"
+        },
+        {
+          "t": 0.72,
+          "name": "Crown Terrace",
+          "text": "Arriving before the radiant Tree of Life bearing 252 luminous Scripture fruits."
+        }
+      ]
+    },
+    {
+      "id": "tour_sea_of_glass_causeway",
+      "title": "Sea of Glass & South Causeway",
+      "category": "Core City",
+      "durationSec": 28,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -68,
+            26,
+            260
+          ],
+          "lookAt": [
+            0,
+            22,
+            40
+          ]
+        },
+        {
+          "t": 0.34,
+          "pos": [
+            -28,
+            16,
+            130
+          ],
+          "lookAt": [
+            0,
+            18,
+            -10
+          ]
+        },
+        {
+          "t": 0.68,
+          "pos": [
+            38,
+            22,
+            95
+          ],
+          "lookAt": [
+            0,
+            34,
+            -220
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            82,
+            44,
+            210
+          ],
+          "lookAt": [
+            0,
+            46,
+            -260
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Mirror Waters of Crystal",
+          "text": "And before the throne there was a sea of glass like unto crystal. (Revelation 4:6)"
+        },
+        {
+          "t": 0.34,
+          "name": "South Causeway Parapet",
+          "text": "Gliding beside the pearl-and-gold balustrades rising cleanly above the waters."
+        },
+        {
+          "t": 0.68,
+          "name": "Reuben Gate Skyline",
+          "text": "Behold the twelve-gated wall gleaming in pearl, emerald glass, and burnished gold."
+        }
+      ]
+    },
+    {
+      "id": "tour_twelve_foundations_rim",
+      "title": "Twelve Foundation Stones Rim Flight",
+      "category": "Core City",
+      "durationSec": 44,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            56,
+            145
+          ],
+          "lookAt": [
+            0,
+            22,
+            -40
+          ]
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            -385,
+            58,
+            -160
+          ],
+          "lookAt": [
+            -220,
+            22,
+            -220
+          ]
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0,
+            62,
+            -685
+          ],
+          "lookAt": [
+            0,
+            32,
+            -440
+          ]
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            385,
+            58,
+            -160
+          ],
+          "lookAt": [
+            220,
+            22,
+            -220
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0,
+            56,
+            145
+          ],
+          "lookAt": [
+            0,
+            22,
+            -40
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Jasper, Sapphire & Chalcedony",
+          "text": "The foundations of the wall were garnished with all manner of precious stones. (Rev 21:19)"
+        },
+        {
+          "t": 0.25,
+          "name": "Emerald, Sardonyx & Sardius",
+          "text": "Orbiting the western bastions where jewel bands meet stepped pearl plinths."
+        },
+        {
+          "t": 0.5,
+          "name": "Chrysolite, Beryl & Topaz",
+          "text": "Sweeping past the northern crown wall behind the luminous Tree of Life."
+        },
+        {
+          "t": 0.75,
+          "name": "Chrysoprasus, Jacinth & Amethyst",
+          "text": "Completing the twelve-stone circuit in radiant pearl and dusky gold."
+        }
+      ]
+    },
+    {
+      "id": "tour_golden_boulevards",
+      "title": "Golden Boulevards & Seven Districts",
+      "category": "Core City",
+      "durationSec": 34,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -115,
+            50,
+            -55
+          ],
+          "lookAt": [
+            40,
+            20,
+            -145
+          ]
+        },
+        {
+          "t": 0.34,
+          "pos": [
+            -85,
+            46,
+            -210
+          ],
+          "lookAt": [
+            75,
+            28,
+            -230
+          ]
+        },
+        {
+          "t": 0.68,
+          "pos": [
+            115,
+            72,
+            -195
+          ],
+          "lookAt": [
+            -60,
+            24,
+            -135
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            95,
+            52,
+            -45
+          ],
+          "lookAt": [
+            0,
+            46,
+            -340
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "In My Father's House",
+          "text": "In my Father's house are many mansions: I go to prepare a place for you. (John 14:2)"
+        },
+        {
+          "t": 0.34,
+          "name": "Seven Distinct Districts",
+          "text": "Every terraced district bears its own architectural crown, tint, and jewel accent."
+        },
+        {
+          "t": 0.68,
+          "name": "Streets of Pure Gold",
+          "text": "The street of the city was pure gold, as it were transparent glass. (Revelation 21:21)"
+        }
+      ]
+    },
+    {
+      "id": "tour_royal_bridges_panorama",
+      "title": "Royal Arched Bridges Panorama",
+      "category": "Core City",
+      "durationSec": 38,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -210,
+            96,
+            175
+          ],
+          "lookAt": [
+            0,
+            18,
+            -220
+          ]
+        },
+        {
+          "t": 0.33,
+          "pos": [
+            -460,
+            112,
+            -260
+          ],
+          "lookAt": [
+            0,
+            28,
+            -280
+          ]
+        },
+        {
+          "t": 0.66,
+          "pos": [
+            440,
+            112,
+            -290
+          ],
+          "lookAt": [
+            0,
+            28,
+            -280
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            210,
+            96,
+            175
+          ],
+          "lookAt": [
+            0,
+            18,
+            -220
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Twelve Radial Bridges",
+          "text": "Twelve arched pearl-and-gold spans radiate from every Pearl Gate to the twelve shores."
+        },
+        {
+          "t": 0.33,
+          "name": "Western Shore Approaches",
+          "text": "Walkable end-to-end with cambered marble decks and jewel-accented crowns."
+        },
+        {
+          "t": 0.66,
+          "name": "Eastern Shore Approaches",
+          "text": "The nations of them which are saved shall walk in the light of it. (Revelation 21:24)"
+        }
+      ]
+    },
+    {
+      "id": "tour_tree_of_life_orbit",
+      "title": "Tree of Life Canopy Orbit",
+      "category": "Sanctuary",
+      "durationSec": 32,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            96,
+            -335
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            106,
+            108,
+            -441
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0,
+            114,
+            -547
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            -106,
+            104,
+            -441
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0,
+            96,
+            -335
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "The Living Canopy",
+          "text": "On either side of the river was the tree of life, bearing twelve manner of fruits. (Rev 22:2)"
+        },
+        {
+          "t": 0.25,
+          "name": "252 Luminous Fruits",
+          "text": "Every luminous fruit opens a Scripture passage spanning all 66 canonical books."
+        },
+        {
+          "t": 0.5,
+          "name": "Pillar of Glory",
+          "text": "The golden pillar ascends cleanly above the white-and-gold living trunk."
+        },
+        {
+          "t": 0.75,
+          "name": "Healing of the Nations",
+          "text": "And the leaves of the tree were for the healing of the nations. (Revelation 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_river_of_life",
+      "title": "River of the Water of Life Promenade",
+      "category": "Sanctuary",
+      "durationSec": 30,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            42,
+            -322
+          ],
+          "lookAt": [
+            0,
+            32,
+            -407
+          ]
+        },
+        {
+          "t": 0.34,
+          "pos": [
+            12,
+            20,
+            -262
+          ],
+          "lookAt": [
+            0,
+            14,
+            -335
+          ]
+        },
+        {
+          "t": 0.68,
+          "pos": [
+            -12,
+            16,
+            -128
+          ],
+          "lookAt": [
+            0,
+            8,
+            -240
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            0,
+            18,
+            -25
+          ],
+          "lookAt": [
+            0,
+            42,
+            -395
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Crystal Springhead",
+          "text": "He shewed me a pure river of water of life, clear as crystal. (Revelation 22:1)"
+        },
+        {
+          "t": 0.34,
+          "name": "Emerald Banks & Lecterns",
+          "text": "Flowing down the heart of the city between pearl walkways and open Scripture lecterns."
+        },
+        {
+          "t": 0.68,
+          "name": "Living Waters",
+          "text": "Whosoever will, let him take the water of life freely. (Revelation 22:17)"
+        }
+      ]
+    },
+    {
+      "id": "tour_crown_springhead",
+      "title": "Crown Sanctuary & Crystal Springhead",
+      "category": "Sanctuary",
+      "durationSec": 30,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -24,
+            34,
+            -326
+          ],
+          "lookAt": [
+            0,
+            31,
+            -405
+          ]
+        },
+        {
+          "t": 0.36,
+          "pos": [
+            -23,
+            37,
+            -362
+          ],
+          "lookAt": [
+            0,
+            32,
+            -408
+          ]
+        },
+        {
+          "t": 0.55,
+          "pos": [
+            0,
+            43,
+            -378
+          ],
+          "lookAt": [
+            0,
+            33,
+            -409
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            23,
+            42,
+            -362
+          ],
+          "lookAt": [
+            0,
+            34,
+            -412
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            0,
+            56,
+            -340
+          ],
+          "lookAt": [
+            0,
+            70,
+            -441
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "The Elevated Sanctuary",
+          "text": "Entering the Throne Court in the stillness of the Crown Sanctuary."
+        },
+        {
+          "t": 0.36,
+          "name": "Waters Under the Steps",
+          "text": "Crystal waters well forth from beneath the white-marble throne."
+        },
+        {
+          "t": 0.7,
+          "name": "Glory of the Sanctuary",
+          "text": "For the Lord God Almighty and the Lamb are the temple of it. (Revelation 21:22)"
+        }
+      ]
+    },
+    {
+      "id": "tour_twelve_harvests",
+      "title": "Twelve Monthly Harvests Close-Up",
+      "category": "Sanctuary",
+      "durationSec": 34,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -68,
+            76,
+            -370
+          ],
+          "lookAt": [
+            0,
+            84,
+            -441
+          ]
+        },
+        {
+          "t": 0.3,
+          "pos": [
+            68,
+            92,
+            -378
+          ],
+          "lookAt": [
+            0,
+            98,
+            -441
+          ]
+        },
+        {
+          "t": 0.62,
+          "pos": [
+            56,
+            126,
+            -488
+          ],
+          "lookAt": [
+            0,
+            124,
+            -441
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            -58,
+            118,
+            -490
+          ],
+          "lookAt": [
+            0,
+            112,
+            -441
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Lower Boughs — Creation & Covenant",
+          "text": "Click or tap any glowing fruit to open its Scripture Card and full chapter."
+        },
+        {
+          "t": 0.3,
+          "name": "Mid-Canopy — Psalms & Prophets",
+          "text": "Yielding her fruit every month across all twelve celestial harvests. (Rev 22:2)"
+        },
+        {
+          "t": 0.62,
+          "name": "Crown Apex — Gospels & Revelation",
+          "text": "Twelve primary golden globes crown the summit in living nacreous light."
+        }
+      ]
+    },
+    {
+      "id": "tour_sanctuary_doors_arc",
+      "title": "Sanctuary Doors & Scripture Chambers",
+      "category": "Sanctuary",
+      "durationSec": 32,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            22,
+            12,
+            -34
+          ],
+          "lookAt": [
+            44,
+            6,
+            -36
+          ]
+        },
+        {
+          "t": 0.17,
+          "pos": [
+            7,
+            16,
+            -78
+          ],
+          "lookAt": [
+            32,
+            6,
+            -108
+          ]
+        },
+        {
+          "t": 0.34,
+          "pos": [
+            0,
+            18,
+            -118
+          ],
+          "lookAt": [
+            26,
+            6,
+            -142
+          ]
+        },
+        {
+          "t": 0.51,
+          "pos": [
+            0,
+            19,
+            -178
+          ],
+          "lookAt": [
+            0,
+            10,
+            -262
+          ]
+        },
+        {
+          "t": 0.68,
+          "pos": [
+            0,
+            18,
+            -236
+          ],
+          "lookAt": [
+            -26,
+            6,
+            -262
+          ]
+        },
+        {
+          "t": 0.84,
+          "pos": [
+            0,
+            31,
+            -292
+          ],
+          "lookAt": [
+            -16,
+            24,
+            -372
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            0,
+            38,
+            -333
+          ],
+          "lookAt": [
+            0,
+            33,
+            -407
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate 1 · Reuben Scripture Vault",
+          "text": "Thirty-six interactive gold-and-pearl Sanctuary Doors invite study across the city."
+        },
+        {
+          "t": 0.34,
+          "name": "Boulevard Chambers",
+          "text": "Approach any gilded threshold and click or press E to enter its Scripture chamber."
+        },
+        {
+          "t": 0.68,
+          "name": "Crown Sanctuary Alcoves",
+          "text": "Knock, and it shall be opened unto you. (Matthew 7:7)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sky_realms_horizon",
+      "title": "Celestial Horizon & Four Shores",
+      "category": "Sanctuary",
+      "durationSec": 36,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            148,
+            210
+          ],
+          "lookAt": [
+            0,
+            56,
+            -420
+          ]
+        },
+        {
+          "t": 0.34,
+          "pos": [
+            -280,
+            152,
+            -260
+          ],
+          "lookAt": [
+            0,
+            62,
+            -360
+          ]
+        },
+        {
+          "t": 0.68,
+          "pos": [
+            280,
+            152,
+            -260
+          ],
+          "lookAt": [
+            0,
+            62,
+            -360
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0,
+            138,
+            -680
+          ],
+          "lookAt": [
+            0,
+            48,
+            -180
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Pearl & Gold Skyline",
+          "text": "The city had no need of the sun, for the glory of God did lighten it. (Rev 21:23)"
+        },
+        {
+          "t": 0.34,
+          "name": "Western & Northern Shores",
+          "text": "Far-shore peaks, twelve temples, and arched spans unified under warm celestial light."
+        },
+        {
+          "t": 0.68,
+          "name": "Eastern & Southern Shores",
+          "text": "Switch Sky Realms anytime inside Sanctuary Menu or press H for pure vista mode."
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_jasper_haven",
+      "title": "Jasper Haven · Gate of Reuben",
+      "category": "Twelve Temples",
+      "shore": "South Shore",
+      "tribe": "Reuben",
+      "stone": "Jasper",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            16,
+            36.0,
+            -18.0
+          ],
+          "lookAt": [
+            0,
+            18,
+            1094
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            28.0,
+            84,
+            469.9
+          ],
+          "lookAt": [
+            0,
+            22,
+            1094
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            9.0,
+            124,
+            894.2
+          ],
+          "lookAt": [
+            0,
+            26,
+            1094
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            20.5,
+            68,
+            983.9
+          ],
+          "lookAt": [
+            0,
+            30,
+            1094
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            78.2,
+            40,
+            1069.4
+          ],
+          "lookAt": [
+            0,
+            32,
+            1094
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            48.6,
+            44,
+            1157.5
+          ],
+          "lookAt": [
+            0,
+            33,
+            1094
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -44.8,
+            50,
+            1169.8
+          ],
+          "lookAt": [
+            0,
+            30,
+            1094
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Reuben (Jasper)",
+          "text": "Departing the Jasper foundation gate of Reuben across the Sea of Glass toward the South Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Reuben",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Jasper Haven."
+        },
+        {
+          "t": 0.54,
+          "name": "Jasper Haven Arrival Plaza",
+          "text": "Entering Jasper Haven (SC-01), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Jasper Haven",
+          "text": "Circling the luminous sanctuary tree of Jasper Haven — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_sapphire_quay",
+      "title": "Sapphire Quay · Gate of Simeon",
+      "category": "Twelve Temples",
+      "shore": "South-Southwest Shore",
+      "tribe": "Simeon",
+      "stone": "Sapphire",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -96,
+            36.0,
+            0.0
+          ],
+          "lookAt": [
+            -112,
+            18,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            -84.0,
+            56,
+            476.9
+          ],
+          "lookAt": [
+            -112,
+            22,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            -102.9,
+            96,
+            889.2
+          ],
+          "lookAt": [
+            -112,
+            26,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            -91.4,
+            50,
+            978.9
+          ],
+          "lookAt": [
+            -112,
+            30,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            -33.7,
+            40,
+            1064.5
+          ],
+          "lookAt": [
+            -112,
+            32,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            -63.4,
+            44,
+            1152.6
+          ],
+          "lookAt": [
+            -112,
+            33,
+            1089.0
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -156.8,
+            50,
+            1164.7
+          ],
+          "lookAt": [
+            -112,
+            30,
+            1089.0
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Simeon (Sapphire)",
+          "text": "Departing the Sapphire foundation gate of Simeon across the Sea of Glass toward the South-Southwest Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Simeon",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Sapphire Quay."
+        },
+        {
+          "t": 0.54,
+          "name": "Sapphire Quay Arrival Plaza",
+          "text": "Entering Sapphire Quay (SC-02), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Sapphire Quay",
+          "text": "Circling the luminous sanctuary tree of Sapphire Quay — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_chalcedony_port",
+      "title": "Chalcedony Port · Gate of Levi",
+      "category": "Twelve Temples",
+      "shore": "Southwest Shore",
+      "tribe": "Levi",
+      "stone": "Chalcedony",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -197.9,
+            36.0,
+            -45.2
+          ],
+          "lookAt": [
+            -993.1,
+            18,
+            596.6
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            -531.8,
+            34.0,
+            248.6
+          ],
+          "lookAt": [
+            -993.1,
+            22,
+            596.6
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            -833.4,
+            62,
+            476.2
+          ],
+          "lookAt": [
+            -993.1,
+            26,
+            596.6
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            -895.2,
+            46,
+            542.2
+          ],
+          "lookAt": [
+            -993.1,
+            30,
+            596.6
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            -924.3,
+            40,
+            641.2
+          ],
+          "lookAt": [
+            -993.1,
+            32,
+            596.6
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            -1011.1,
+            44,
+            674.6
+          ],
+          "lookAt": [
+            -993.1,
+            33,
+            596.6
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -1080.0,
+            50,
+            610.4
+          ],
+          "lookAt": [
+            -993.1,
+            30,
+            596.6
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Levi (Chalcedony)",
+          "text": "Departing the Chalcedony foundation gate of Levi across the Sea of Glass toward the Southwest Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Levi",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Chalcedony Port."
+        },
+        {
+          "t": 0.54,
+          "name": "Chalcedony Port Arrival Plaza",
+          "text": "Entering Chalcedony Port (SC-03), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Chalcedony Port",
+          "text": "Circling the luminous sanctuary tree of Chalcedony Port — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_emerald_terrace",
+      "title": "Emerald Terrace · Gate of Judah",
+      "category": "Twelve Temples",
+      "shore": "West-Southwest Shore",
+      "tribe": "Judah",
+      "stone": "Emerald",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -251.9,
+            36.0,
+            -123.3
+          ],
+          "lookAt": [
+            -1017.8,
+            18,
+            225.7
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            -569.6,
+            34.0,
+            42.2
+          ],
+          "lookAt": [
+            -1017.8,
+            22,
+            225.7
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            -832.7,
+            62,
+            149.9
+          ],
+          "lookAt": [
+            -1017.8,
+            26,
+            225.7
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            -909.3,
+            46,
+            198.1
+          ],
+          "lookAt": [
+            -1017.8,
+            30,
+            225.7
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            -962.7,
+            40,
+            286.4
+          ],
+          "lookAt": [
+            -1017.8,
+            32,
+            225.7
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            -1055.0,
+            44,
+            296.5
+          ],
+          "lookAt": [
+            -1017.8,
+            33,
+            225.7
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -1105.4,
+            50,
+            216.9
+          ],
+          "lookAt": [
+            -1017.8,
+            30,
+            225.7
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Judah (Emerald)",
+          "text": "Departing the Emerald foundation gate of Judah across the Sea of Glass toward the West-Southwest Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Judah",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Emerald Terrace."
+        },
+        {
+          "t": 0.54,
+          "name": "Emerald Terrace Arrival Plaza",
+          "text": "Entering Emerald Terrace (SC-04), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Emerald Terrace",
+          "text": "Circling the luminous sanctuary tree of Emerald Terrace — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_sardonyx_citadel",
+      "title": "Sardonyx Citadel · Gate of Dan",
+      "category": "Twelve Temples",
+      "shore": "West Shore",
+      "tribe": "Dan",
+      "stone": "Sardonyx",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -286.6,
+            36.0,
+            -218.7
+          ],
+          "lookAt": [
+            -1165.2,
+            18,
+            -87.0
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            -659.8,
+            34.0,
+            -143.7
+          ],
+          "lookAt": [
+            -1165.2,
+            22,
+            -87.0
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            -966.4,
+            62,
+            -109.3
+          ],
+          "lookAt": [
+            -1165.2,
+            26,
+            -87.0
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            -1053.2,
+            46,
+            -83.9
+          ],
+          "lookAt": [
+            -1165.2,
+            30,
+            -87.0
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            -1128.7,
+            40,
+            -13.6
+          ],
+          "lookAt": [
+            -1165.2,
+            32,
+            -87.0
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            -1220.4,
+            44,
+            -29.1
+          ],
+          "lookAt": [
+            -1165.2,
+            33,
+            -87.0
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -1247.0,
+            50,
+            -119.4
+          ],
+          "lookAt": [
+            -1165.2,
+            30,
+            -87.0
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Dan (Sardonyx)",
+          "text": "Departing the Sardonyx foundation gate of Dan across the Sea of Glass toward the West Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Dan",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Sardonyx Citadel."
+        },
+        {
+          "t": 0.54,
+          "name": "Sardonyx Citadel Arrival Plaza",
+          "text": "Entering Sardonyx Citadel (SC-05), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Sardonyx Citadel",
+          "text": "Circling the luminous sanctuary tree of Sardonyx Citadel — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_sardius_sanctuary",
+      "title": "Sardius Sanctuary · Gate of Naphtali",
+      "category": "Twelve Temples",
+      "shore": "Northwest Shore",
+      "tribe": "Naphtali",
+      "stone": "Sardius",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -211.3,
+            36.0,
+            -495.8
+          ],
+          "lookAt": [
+            -906.8,
+            18,
+            -1292.1
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            -529.1,
+            34.0,
+            -830.8
+          ],
+          "lookAt": [
+            -906.8,
+            22,
+            -1292.1
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            -780.1,
+            62,
+            -1137.4
+          ],
+          "lookAt": [
+            -906.8,
+            26,
+            -1292.1
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            -848.6,
+            46,
+            -1196.4
+          ],
+          "lookAt": [
+            -906.8,
+            30,
+            -1292.1
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            -948.7,
+            40,
+            -1221.6
+          ],
+          "lookAt": [
+            -906.8,
+            32,
+            -1292.1
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            -985.4,
+            44,
+            -1306.9
+          ],
+          "lookAt": [
+            -906.8,
+            33,
+            -1292.1
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -924.1,
+            50,
+            -1378.4
+          ],
+          "lookAt": [
+            -906.8,
+            30,
+            -1292.1
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Naphtali (Sardius)",
+          "text": "Departing the Sardius foundation gate of Naphtali across the Sea of Glass toward the Northwest Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Naphtali",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Sardius Sanctuary."
+        },
+        {
+          "t": 0.54,
+          "name": "Sardius Sanctuary Arrival Plaza",
+          "text": "Entering Sardius Sanctuary (SC-06), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Sardius Sanctuary",
+          "text": "Circling the luminous sanctuary tree of Sardius Sanctuary — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_chrysolite_crown",
+      "title": "Chrysolite Crown · Gate of Gad",
+      "category": "Twelve Temples",
+      "shore": "North Shore",
+      "tribe": "Gad",
+      "stone": "Chrysolite",
+      "durationSec": 52,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            -16,
+            37,
+            -583
+          ],
+          "lookAt": [
+            -120,
+            20,
+            -800
+          ]
+        },
+        {
+          "t": 0.14,
+          "pos": [
+            130,
+            42,
+            -665
+          ],
+          "lookAt": [
+            260,
+            22,
+            -900
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            268,
+            46,
+            -850
+          ],
+          "lookAt": [
+            190,
+            20,
+            -1150
+          ]
+        },
+        {
+          "t": 0.4,
+          "pos": [
+            272,
+            46,
+            -1100
+          ],
+          "lookAt": [
+            40,
+            28,
+            -1400
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            150,
+            40,
+            -1300
+          ],
+          "lookAt": [
+            0,
+            30,
+            -1434.5
+          ]
+        },
+        {
+          "t": 0.66,
+          "pos": [
+            62,
+            38,
+            -1370
+          ],
+          "lookAt": [
+            0,
+            32,
+            -1434.5
+          ]
+        },
+        {
+          "t": 0.78,
+          "pos": [
+            58,
+            40,
+            -1455
+          ],
+          "lookAt": [
+            0,
+            33,
+            -1434.5
+          ]
+        },
+        {
+          "t": 0.89,
+          "pos": [
+            2,
+            44,
+            -1505
+          ],
+          "lookAt": [
+            0,
+            33,
+            -1434.5
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            -66,
+            50,
+            -1462
+          ],
+          "lookAt": [
+            0,
+            30,
+            -1434.5
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Gad (Chrysolite)",
+          "text": "Departing the Chrysolite foundation gate of Gad across the Sea of Glass toward the North Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Gad",
+          "text": "Passing the court of the north temple along the way of Gad, which links the Holy City to Chrysolite Crown."
+        },
+        {
+          "t": 0.54,
+          "name": "Chrysolite Crown Arrival Plaza",
+          "text": "Entering Chrysolite Crown (SC-07), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Chrysolite Crown",
+          "text": "Circling the luminous sanctuary tree of Chrysolite Crown — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_beryl_harbor",
+      "title": "Beryl Harbor · Gate of Asher",
+      "category": "Twelve Temples",
+      "shore": "Northeast Shore",
+      "tribe": "Asher",
+      "stone": "Beryl",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            187.5,
+            36.0,
+            -517.2
+          ],
+          "lookAt": [
+            903.4,
+            18,
+            -1288.3
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            485.8,
+            34.0,
+            -866.4
+          ],
+          "lookAt": [
+            903.4,
+            22,
+            -1288.3
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            762.7,
+            62,
+            -1146.2
+          ],
+          "lookAt": [
+            903.4,
+            26,
+            -1288.3
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            814.3,
+            46,
+            -1220.4
+          ],
+          "lookAt": [
+            903.4,
+            30,
+            -1288.3
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            828.9,
+            40,
+            -1322.6
+          ],
+          "lookAt": [
+            903.4,
+            32,
+            -1288.3
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            910.0,
+            44,
+            -1368.0
+          ],
+          "lookAt": [
+            903.4,
+            33,
+            -1288.3
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            987.4,
+            50,
+            -1314.5
+          ],
+          "lookAt": [
+            903.4,
+            30,
+            -1288.3
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Asher (Beryl)",
+          "text": "Departing the Beryl foundation gate of Asher across the Sea of Glass toward the Northeast Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Asher",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Beryl Harbor."
+        },
+        {
+          "t": 0.54,
+          "name": "Beryl Harbor Arrival Plaza",
+          "text": "Entering Beryl Harbor (SC-08), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Beryl Harbor",
+          "text": "Circling the luminous sanctuary tree of Beryl Harbor — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_topaz_spire",
+      "title": "Topaz Spire · Gate of Issachar",
+      "category": "Twelve Temples",
+      "shore": "East Shore",
+      "tribe": "Issachar",
+      "stone": "Topaz",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            291.9,
+            36.0,
+            -250.3
+          ],
+          "lookAt": [
+            1162.7,
+            18,
+            -87.4
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            667.9,
+            34.0,
+            -199.1
+          ],
+          "lookAt": [
+            1162.7,
+            22,
+            -87.4
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            967.6,
+            62,
+            -131.4
+          ],
+          "lookAt": [
+            1162.7,
+            26,
+            -87.4
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            1057.9,
+            46,
+            -127.0
+          ],
+          "lookAt": [
+            1162.7,
+            30,
+            -87.4
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            1152.3,
+            40,
+            -168.7
+          ],
+          "lookAt": [
+            1162.7,
+            32,
+            -87.4
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            1233.8,
+            44,
+            -124.1
+          ],
+          "lookAt": [
+            1162.7,
+            33,
+            -87.4
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            1229.4,
+            50,
+            -30.0
+          ],
+          "lookAt": [
+            1162.7,
+            30,
+            -87.4
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Issachar (Topaz)",
+          "text": "Departing the Topaz foundation gate of Issachar across the Sea of Glass toward the East Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Issachar",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Topaz Spire."
+        },
+        {
+          "t": 0.54,
+          "name": "Topaz Spire Arrival Plaza",
+          "text": "Entering Topaz Spire (SC-09), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Topaz Spire",
+          "text": "Circling the luminous sanctuary tree of Topaz Spire — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_chrysoprase_gardens",
+      "title": "Chrysoprase Gardens · Gate of Zebulun",
+      "category": "Twelve Temples",
+      "shore": "East-Southeast Shore",
+      "tribe": "Zebulun",
+      "stone": "Chrysoprase",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            265.7,
+            36.0,
+            -152.2
+          ],
+          "lookAt": [
+            1017.8,
+            18,
+            225.7
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            593.8,
+            34.0,
+            -8.3
+          ],
+          "lookAt": [
+            1017.8,
+            22,
+            225.7
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            842.7,
+            62,
+            129.1
+          ],
+          "lookAt": [
+            1017.8,
+            26,
+            225.7
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            928.2,
+            46,
+            158.5
+          ],
+          "lookAt": [
+            1017.8,
+            30,
+            225.7
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            1030.5,
+            40,
+            144.7
+          ],
+          "lookAt": [
+            1017.8,
+            32,
+            225.7
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            1096.3,
+            44,
+            210.3
+          ],
+          "lookAt": [
+            1017.8,
+            33,
+            225.7
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            1065.9,
+            50,
+            299.4
+          ],
+          "lookAt": [
+            1017.8,
+            30,
+            225.7
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Zebulun (Chrysoprase)",
+          "text": "Departing the Chrysoprase foundation gate of Zebulun across the Sea of Glass toward the East-Southeast Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Zebulun",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Chrysoprase Gardens."
+        },
+        {
+          "t": 0.54,
+          "name": "Chrysoprase Gardens Arrival Plaza",
+          "text": "Entering Chrysoprase Gardens (SC-10), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Chrysoprase Gardens",
+          "text": "Circling the luminous sanctuary tree of Chrysoprase Gardens — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_jacinth_promenade",
+      "title": "Jacinth Promenade · Gate of Joseph",
+      "category": "Twelve Temples",
+      "shore": "Southeast Shore",
+      "tribe": "Joseph",
+      "stone": "Jacinth",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            218.4,
+            36.0,
+            -69.8
+          ],
+          "lookAt": [
+            994.1,
+            18,
+            597.4
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            568.1,
+            34.0,
+            206.0
+          ],
+          "lookAt": [
+            994.1,
+            22,
+            597.4
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            846.8,
+            62,
+            462.1
+          ],
+          "lookAt": [
+            994.1,
+            26,
+            597.4
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            923.0,
+            46,
+            510.9
+          ],
+          "lookAt": [
+            994.1,
+            30,
+            597.4
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            1025.6,
+            40,
+            521.7
+          ],
+          "lookAt": [
+            994.1,
+            32,
+            597.4
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            1074.0,
+            44,
+            601.0
+          ],
+          "lookAt": [
+            994.1,
+            33,
+            597.4
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            1023.4,
+            50,
+            680.4
+          ],
+          "lookAt": [
+            994.1,
+            30,
+            597.4
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Joseph (Jacinth)",
+          "text": "Departing the Jacinth foundation gate of Joseph across the Sea of Glass toward the Southeast Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Joseph",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Jacinth Promenade."
+        },
+        {
+          "t": 0.54,
+          "name": "Jacinth Promenade Arrival Plaza",
+          "text": "Entering Jacinth Promenade (SC-11), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Jacinth Promenade",
+          "text": "Circling the luminous sanctuary tree of Jacinth Promenade — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_sister_amethyst_heights",
+      "title": "Amethyst Heights · Gate of Benjamin",
+      "category": "Twelve Temples",
+      "shore": "South-Southeast Shore",
+      "tribe": "Benjamin",
+      "stone": "Amethyst",
+      "durationSec": 46,
+      "keyframes": [
+        {
+          "t": 0,
+          "pos": [
+            128,
+            36.0,
+            0.0
+          ],
+          "lookAt": [
+            112,
+            18,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.28,
+          "pos": [
+            140.0,
+            56,
+            476.9
+          ],
+          "lookAt": [
+            112,
+            22,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.42,
+          "pos": [
+            121.1,
+            96,
+            889.2
+          ],
+          "lookAt": [
+            112,
+            26,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.54,
+          "pos": [
+            132.6,
+            50,
+            978.9
+          ],
+          "lookAt": [
+            112,
+            30,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.7,
+          "pos": [
+            190.3,
+            40,
+            1064.5
+          ],
+          "lookAt": [
+            112,
+            32,
+            1089.0
+          ]
+        },
+        {
+          "t": 0.85,
+          "pos": [
+            160.6,
+            44,
+            1152.6
+          ],
+          "lookAt": [
+            112,
+            33,
+            1089.0
+          ]
+        },
+        {
+          "t": 1,
+          "pos": [
+            67.2,
+            50,
+            1164.7
+          ],
+          "lookAt": [
+            112,
+            30,
+            1089.0
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "Gate of Benjamin (Amethyst)",
+          "text": "Departing the Amethyst foundation gate of Benjamin across the Sea of Glass toward the South-Southeast Shore."
+        },
+        {
+          "t": 0.28,
+          "name": "Royal Bridge of Benjamin",
+          "text": "Gliding high above the pearl-and-gold arched span linking the Holy City to Amethyst Heights."
+        },
+        {
+          "t": 0.54,
+          "name": "Amethyst Heights Arrival Plaza",
+          "text": "Entering Amethyst Heights (SC-12), where pearl courts and emerald lancets greet the pilgrim."
+        },
+        {
+          "t": 0.78,
+          "name": "Mini Tree of Amethyst Heights",
+          "text": "Circling the luminous sanctuary tree of Amethyst Heights — leaves for the healing of the nations. (Rev 22:2)"
+        }
+      ]
+    },
+    {
+      "id": "tour_solomon_north_temple",
+      "title": "Solomon's North Temple",
+      "category": "Sanctuary",
+      "durationSec": 84,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            18,
+            -700
+          ],
+          "lookAt": [
+            0,
+            6,
+            -800
+          ]
+        },
+        {
+          "t": 0.1,
+          "pos": [
+            0,
+            8,
+            -772
+          ],
+          "lookAt": [
+            0,
+            0,
+            -853
+          ]
+        },
+        {
+          "t": 0.19,
+          "pos": [
+            10,
+            12,
+            -812
+          ],
+          "lookAt": [
+            0,
+            -2,
+            -853
+          ]
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            34,
+            14,
+            -853
+          ],
+          "lookAt": [
+            0,
+            -2,
+            -855
+          ]
+        },
+        {
+          "t": 0.31,
+          "pos": [
+            10,
+            12,
+            -900
+          ],
+          "lookAt": [
+            0,
+            16,
+            -1030
+          ]
+        },
+        {
+          "t": 0.39,
+          "pos": [
+            0,
+            6,
+            -950
+          ],
+          "lookAt": [
+            0,
+            28,
+            -1040
+          ]
+        },
+        {
+          "t": 0.47,
+          "pos": [
+            0,
+            18,
+            -996
+          ],
+          "lookAt": [
+            0,
+            34,
+            -1045
+          ]
+        },
+        {
+          "t": 0.55,
+          "pos": [
+            0,
+            24,
+            -1026
+          ],
+          "lookAt": [
+            0,
+            32,
+            -1070
+          ]
+        },
+        {
+          "t": 0.63,
+          "pos": [
+            -2,
+            24,
+            -1070
+          ],
+          "lookAt": [
+            0,
+            30,
+            -1126
+          ]
+        },
+        {
+          "t": 0.69,
+          "pos": [
+            -3,
+            25,
+            -1100
+          ],
+          "lookAt": [
+            0,
+            34,
+            -1126
+          ]
+        },
+        {
+          "t": 0.72,
+          "pos": [
+            3,
+            27,
+            -1100
+          ],
+          "lookAt": [
+            0,
+            34,
+            -1126
+          ]
+        },
+        {
+          "t": 0.8,
+          "pos": [
+            2,
+            26,
+            -1050
+          ],
+          "lookAt": [
+            0,
+            34,
+            -1126
+          ]
+        },
+        {
+          "t": 0.86,
+          "pos": [
+            4,
+            38,
+            -990
+          ],
+          "lookAt": [
+            0,
+            40,
+            -1075
+          ]
+        },
+        {
+          "t": 0.93,
+          "pos": [
+            46,
+            120,
+            -890
+          ],
+          "lookAt": [
+            0,
+            42,
+            -1075
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            96,
+            215,
+            -790
+          ],
+          "lookAt": [
+            0,
+            30,
+            -1070
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "t": 0.0,
+          "name": "The Bridge Gate",
+          "text": "“Enter into his gates with thanksgiving, and into his courts with praise.” (Psalm 100:4)"
+        },
+        {
+          "t": 0.19,
+          "name": "The Great Sea Fountain",
+          "text": "“And he made a molten sea, ten cubits from the one brim to the other.” (1 Kings 7:23)"
+        },
+        {
+          "t": 0.39,
+          "name": "The Great Stair",
+          "text": "“Who shall ascend into the hill of the LORD? or who shall stand in his holy place?” (Psalm 24:3)"
+        },
+        {
+          "t": 0.55,
+          "name": "The Porch",
+          "text": "“And he set up the pillars in the porch of the temple.” (1 Kings 7:21)"
+        },
+        {
+          "t": 0.66,
+          "name": "The Holy Hall",
+          "text": "“The glory of the LORD had filled the house of the LORD.” (1 Kings 8:11)"
+        },
+        {
+          "t": 0.9,
+          "name": "The House From Above",
+          "text": "“I have surely built thee an house to dwell in, a settled place for thee to abide in for ever.” (1 Kings 8:13)"
+        }
+      ]
+    }
+  ]
+}

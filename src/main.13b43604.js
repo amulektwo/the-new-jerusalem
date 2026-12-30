@@ -1,37 +1,51 @@
 import * as THREE from 'three';
 import { createAtmosphereAndWater } from './water-glsl.035fec04.js';
 import { detectQualityTier, createRendererAndPipeline, loadPMREMEnvironment, createCityStreamer } from './scene-loader.b4144375.js';
-import { createCityControls } from './controls.5735ee0d.js';
+import { createCityControls } from './controls.232e4bf6.js';
 import { createTourSystem } from './tours.aac2311f.js';
 import { installStageToursSanctuary } from './stage-tours-sanctuary.8452d886.js';
 import { installStage7TreeHero } from './stage7-tree-hero.ae395039.js';
 import { installStage8GatesSeaGlass } from './stage8-gates-seaglass.b07a0019.js';
-import { installStage10SkyHorizon } from './stage10-sky-horizon.81ddc45e.js';
+import { installStage10SkyHorizon } from './stage10-sky-horizon.0c29dd1b.js';
 import { installStage11LivingSanctuary } from './stage11-living-sanctuary.72a62470.js';
 import { createCelestialPhenomena } from './stage12-celestial-phenomena.e3da2d37.js';
 import { installStage9ThemeMode } from './stage9-theme-mode.3a5e2c59.js';
 import { installStage13LightingArchitecture } from './stage13-lighting-architecture.d264a048.js';
 import { installStage14LivingWatersAudio } from './stage14-living-waters-audio.e5cc42c8.js';
-import { installStage14LivingWatersOcean } from './stage14-living-waters-ocean.976eb795.js';
+import { installStage14LivingWatersOcean } from './stage14-living-waters-ocean.c1949bb9.js';
 import { createReaderAndVaults } from './reader.f40f415c.js';
-import { createHudAndAtlas } from './hud.4df5b450.js';
+import { createHudAndAtlas } from './hud.06f7848a.js';
 import { registerCityApis } from './city-api.375b7184.js';
-import { installStreetLife } from './street-life.eb9f9593.js';
+import { installStreetLife } from './street-life.e2d63359.js';
 import { createInteriorsAndLecterns } from './interiors-and-lecterns.66998dbe.js';
 import { createNJ2InteriorsRollout } from './nj2-interiors-rollout.d4d910a4.js';
 import { scheduleFloatingGeometryFix } from './nj2-floating-fix.002d7b6f.js';
 import { installTreeSpringFountain } from './tree-spring-fountain.a9767d1a.js';
 import { installMorningBeauty } from './nj2-morning-beauty.10091079.js';
 import { installSkyRebuild } from './sky-rebuild.be37176b.js';
-import { installWave1FoundationBridges } from './wave1-foundation-bridges.89bf3c2a.js';
-import { installOuterCitiesRebuild } from './outer-cities-rebuild.ad026d17.js';
+import { installWave1FoundationBridges } from './wave1-foundation-bridges.e02c5ee1.js';
+import { installOuterCitiesRebuild } from './outer-cities-rebuild.ab85e14b.js';
 import { installWave2ResumeDistrictsGems } from './wave2-resume-districts-gems.d9f82a7a.js';
-import { installWave3SisterCities } from './wave3-sister-cities.6b614df6.js';
-import { installStage15SisterCityPalace } from './stage15-sister-city-palace.ae17ca1c.js';
-import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.db4471d6.js';
+import { installWave3SisterCities } from './wave3-sister-cities.65b80264.js';
+import { installStage15SisterCityPalace } from './stage15-sister-city-palace.96be8e48.js';
+import { installStairDashesFix } from './stair-dashes-fix.c3ade8cd.js';
+import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.eaa703c7.js';
 import { installStage17UiAtlas } from './stage17-ui-atlas.6df1460f.js';
-import { installStage18HarborsStars } from './stage18-harbors-stars.e908059d.js';
-import { installStage19RiverGarden } from './stage19-river-garden.04344ea5.js';
+import { installStage18HarborsStars } from './stage18-harbors-stars.abbb2fc8.js';
+import { installStage20SisterCities } from './stage20-sister-cities.a2054aca.js';
+import { installVoyageNarration } from './voyage-narration.7705d597.js';
+import { installNeonVoyages } from './neon-voyages.a6fd685c.js';
+import { installChalcedonyPalaceStory } from './palace-story-card.33e62b98.js';
+import { installKimiInteriorsProof } from './kimi-interiors-proof.4a97c3f1.js';
+import { installKimiInteriorsEmerald } from './kimi-interiors-emerald.a3bfffb1.js';
+import { installNeonInteriorsSardonyx } from './neon-interiors-sardonyx.4ba1825b.js';
+import { installNeonInteriorsSardius } from './neon-interiors-sardius.bef65882.js';
+import { installNeonInteriorsChrysolite } from './neon-interiors-chrysolite.b7ca2016.js';
+import { installKimiFountainProof } from './kimi-fountain-proof.10e42cf7.js';
+import { installArielUxRedesign, installCanvasFullBleed } from './ariel-ux-redesign.245fb9f6.js';
+import { installNeonDrawBudget } from './neon-draw-budget.0eeb5f6f.js';
+import { installKimiSolomonTempleStaging } from './kimi-solomon-temple-staging.25346125.js';
+import { installKimiCityExteriorsBeautify } from './kimi-city-exteriors-beautify.29127462.js';
 
 // WAVE 3A: All chunk URLs & budgets come strictly from assets/manifests/chunks-manifest.json
 // (zero hardcoded chunk filenames in client code).
@@ -196,6 +210,8 @@ async function boot() {
   let interiorsSystem = null;
   let c2Proofs = null;
   let stageToursSanctuary = null;
+  let palaceStory = null;
+  let arielGuide = null;
 
   const controls = createCityControls({
     canvas,
@@ -218,6 +234,18 @@ async function boot() {
       document.getElementById('pausemsg')?.classList.toggle('hidden', !controls.state.paused);
     },
     onLayeredEscape: () => {
+      if (arielGuide?.isOpen?.() && arielGuide?.isTopmostOverPalace?.()) {
+        arielGuide.dismiss('escape');
+        return true;
+      }
+      if (palaceStory?.isOpen?.()) {
+        palaceStory.closeCard('escape');
+        return true;
+      }
+      if (arielGuide?.isOpen?.()) {
+        arielGuide.dismiss('escape');
+        return true;
+      }
       if (hudSystem?.isMenuOpen?.()) {
         hudSystem.setMenuOpen(false);
         return true;
@@ -424,7 +452,7 @@ async function boot() {
       readerSystem.openFruitCard(upAnchor);
       return;
     }
-    const inter = stageToursSanctuary?.pickInteractive?.(e.clientX, e.clientY) || interiorsSystem?.pickInteractive?.(e.clientX, e.clientY) || c2Proofs?.pickInteractive?.(e.clientX, e.clientY);
+    const inter = stageToursSanctuary?.pickInteractive?.(e.clientX, e.clientY) || interiorsSystem?.pickInteractive?.(e.clientX, e.clientY) || c2Proofs?.pickInteractive?.(e.clientX, e.clientY) || palaceStory?.pickInteractive?.(e.clientX, e.clientY);
     if (inter) inter.onActivate();
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -435,7 +463,7 @@ async function boot() {
       hoverTip.classList.remove('hidden');
       canvas.style.cursor = 'pointer';
     } else {
-      const inter = stageToursSanctuary?.pickInteractive?.(e.clientX, e.clientY) || interiorsSystem?.pickInteractive?.(e.clientX, e.clientY) || c2Proofs?.pickInteractive?.(e.clientX, e.clientY);
+      const inter = stageToursSanctuary?.pickInteractive?.(e.clientX, e.clientY) || interiorsSystem?.pickInteractive?.(e.clientX, e.clientY) || c2Proofs?.pickInteractive?.(e.clientX, e.clientY) || palaceStory?.pickInteractive?.(e.clientX, e.clientY, { hover: true });
       if (inter && hoverTip) {
         hoverTip.textContent = `✦ ${inter.label}`;
         hoverTip.classList.remove('hidden');
@@ -486,7 +514,8 @@ async function boot() {
   }
   if (params.get('fly') === '1') controls.setFreeFly(true);
 
-  window.addEventListener('resize', () => pipeline.resize());
+  const fullBleed = installCanvasFullBleed({ canvas, pipeline, camera });
+  window.addEventListener('resize', () => fullBleed.syncNow('main-window-resize'));
 
   await streamer.startStreaming(camera);
   scheduleFloatingGeometryFix(scene, streamer);
@@ -522,6 +551,8 @@ async function boot() {
     stage12Celestial: window.__STAGE12_CELESTIAL || null,
     gatesManifest,
   });
+  const stairDashesFix = installStairDashesFix({ scene });
+  window.__STAIR_DASHES_FIX = stairDashesFix;
   stageToursSanctuary = installStageToursSanctuary({
     scene, camera, controls, streamer, readerSystem, fruitAnchors, gatesManifest, quality, reducedMotion,
     onToast: showToast,
@@ -608,15 +639,63 @@ async function boot() {
     stage12Celestial: window.__STAGE12_CELESTIAL || null, onToast: showToast,
   });
   window.__STAGE17_UI = stage17UiAtlas;
+
+  // Mobile-only UI cadence & static portico cache: on mobileSafe, stage17UiAtlas.update()
+  // reads only flagshipCourtsPorticos via stage17City.getAudit(), which otherwise runs a
+  // full-scene vertex audit every frame. Cache that static array strictly during mobileSafe
+  // UI ticks after allQuartersBuilt, keeping all external getAudit() calls 100% live.
+  let inMobileStage17UiTick = false;
+  let cachedMobilePorticos = null;
+  if (quality.mobileSafe && stage17City && typeof stage17City.getAudit === 'function') {
+    const origStage17GetAudit = stage17City.getAudit.bind(stage17City);
+    stage17City.getAudit = () => {
+      if (inMobileStage17UiTick && cachedMobilePorticos) {
+        return { flagshipCourtsPorticos: cachedMobilePorticos };
+      }
+      const fresh = origStage17GetAudit();
+      if (fresh?.allQuartersBuilt && Array.isArray(fresh.flagshipCourtsPorticos) && fresh.flagshipCourtsPorticos.length > 0) {
+        cachedMobilePorticos = fresh.flagshipCourtsPorticos;
+      }
+      return fresh;
+    };
+  }
   const stage18HarborsStars = installStage18HarborsStars({
     scene, camera, renderer: pipeline.renderer,
-    stage12Celestial: window.__STAGE12_CELESTIAL || null, gatesManifest, quality, reducedMotion,
+    stage12Celestial: window.__STAGE12_CELESTIAL || null, gatesManifest, tourSystem, quality, reducedMotion,
   });
   window.__STAGE18_HARBORS_STARS = stage18HarborsStars;
-  // STAGE 19 (Checkpoint 1): River Garden on both banks between the south and mid canal bridges (Revelation 22:2)
-  const stage19RiverGarden = installStage19RiverGarden({
-    scene, stage12Celestial: window.__STAGE12_CELESTIAL || null, quality, reducedMotion,
+
+  // STAGE 20: Sister Cities Made Real — Mini Tree of Life courts, reclaimed empty draws, Tree-first arrivals
+  const stage20SisterCities = installStage20SisterCities({
+    scene, camera, controls, tourSystem, hudSystem,
+    quality, reducedMotion, stage12Celestial, onToast: showToast,
   });
+  window.__STAGE20_SISTER_CITIES = stage20SisterCities;
+  installKimiInteriorsProof({ scene, camera, controls, renderer: pipeline.renderer });
+  installKimiInteriorsEmerald({ scene, camera, controls, renderer: pipeline.renderer });
+  installNeonInteriorsSardonyx({ scene, camera, controls, renderer: pipeline.renderer });
+  installNeonInteriorsSardius({ scene, camera, controls, renderer: pipeline.renderer });
+  installNeonInteriorsChrysolite({ scene, camera, controls, renderer: pipeline.renderer });
+
+  installVoyageNarration({ tourSystem, controls });
+  installNeonVoyages({ tourSystem, controls, stage9Theme });
+  stage18HarborsStars.syncVoyageElevations?.(tourSystem);
+  palaceStory = installChalcedonyPalaceStory({ scene, camera, canvas, controls, quality, reducedMotion });
+  arielGuide = installArielUxRedesign({ scene, camera, controls, quality, reducedMotion, palaceStory, stage9Theme, tourSystem, hudSystem });
+
+  const fountainProof = installKimiFountainProof({
+    scene, camera, renderer: pipeline.renderer, controls, quality, reducedMotion,
+  });
+  window.__KIMI_FOUNTAIN__ = fountainProof;
+  installNeonDrawBudget({ scene, camera, renderer: pipeline.renderer, pipeline, quality, skyRebuild, stage9Theme, stage13Lighting });
+  installKimiSolomonTempleStaging({ scene, camera, renderer: pipeline.renderer, controls, quality, reducedMotion, stage12Celestial });
+  installKimiCityExteriorsBeautify({ scene, camera, renderer: pipeline.renderer, controls, quality, reducedMotion, pipeline });
+  if (!document.getElementById('arielFountainMobileLayoutFix')) {
+    const fixStyle = document.createElement('style');
+    fixStyle.id = 'arielFountainMobileLayoutFix';
+    fixStyle.textContent = '@media (max-width: 640px) { #fountainSoundBtn { left: auto; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 45; background: rgba(252,248,236,0.92); color: #2b2112; border-color: rgba(184,141,45,0.48); } body.nj-night-mode #fountainSoundBtn { background: rgba(18,28,44,0.88); color: #f6ecd4; border-color: rgba(218,181,88,0.55); } body.ariel-summoned #fountainSoundBtn { opacity: 0; pointer-events: none; } }';
+    document.head.appendChild(fixStyle);
+  }
 
   if (params.get('autostart') === '1') enterCity(false);
   const chapParam = params.get('chapter') || params.get('scroll');
@@ -629,6 +708,7 @@ async function boot() {
   let fpsAccum = 0;
   let fpsFrames = 0;
   let lastCompassUpdate = 0;
+  let lastMobileStage17UiUpdate = -Infinity;
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -659,6 +739,8 @@ async function boot() {
     if (stage14Ocean) stage14Ocean.update(dt, elapsed);
     if (stage14Audio) stage14Audio.update(dt, elapsed);
     if (stage9Theme) stage9Theme.update(elapsed, dt);
+    if (fountainProof) fountainProof.update(elapsed, dt);
+    if (arielGuide) arielGuide.update(elapsed, dt);
 
     if (now - lastCompassUpdate > 160) {
       hudSystem.updateCompass();
@@ -666,9 +748,24 @@ async function boot() {
     }
 
     stage17City.update(elapsed, dt);
-    stage17UiAtlas.update(elapsed, dt);
+    if (quality.mobileSafe) {
+      if (now - lastMobileStage17UiUpdate >= 160) {
+        const uiDt = Number.isFinite(lastMobileStage17UiUpdate)
+          ? Math.min(0.5, (now - lastMobileStage17UiUpdate) / 1000)
+          : dt;
+        lastMobileStage17UiUpdate = now;
+        inMobileStage17UiTick = true;
+        try {
+          stage17UiAtlas.update(elapsed, uiDt);
+        } finally {
+          inMobileStage17UiTick = false;
+        }
+      }
+    } else {
+      stage17UiAtlas.update(elapsed, dt);
+    }
     stage18HarborsStars.update(elapsed, dt);
-    stage19RiverGarden.update(elapsed);
+    stage20SisterCities.update(elapsed, dt);
 
     pipeline.render(false);
 
