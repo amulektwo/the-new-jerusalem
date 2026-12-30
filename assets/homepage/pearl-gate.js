@@ -6,15 +6,17 @@
   var root = document.getElementById('loadingScreen');
   if (!root || !root.classList.contains('gate-home')) return;
 
-  /* place: 'halo' sets the words inside the rainbow; 'side' beside the subject. */
+  /* Verses are word-for-word KJV, copied from data/scrolls: no word added,
+     dropped inside the excerpt, re-cased or re-punctuated.
+     place: 'halo' sets the words inside the rainbow; 'side' beside the subject. */
   var VIEWS = [
-    { name: 'Pearl Gate', title: 'The Pearl Gate', ref: 'Revelation 21:21', verse: '“Each gate was made of a single pearl.”', place: 'halo' },
-    { name: 'Sea of Glass', title: 'Sea of Glass', ref: 'Revelation 4:6', verse: '“Before the throne there was a sea of glass, like crystal.”', place: 'side' },
-    { name: 'Tree of Life', title: 'Tree of Life', ref: 'Revelation 22:2', verse: '“The leaves of the tree were for the healing of the nations.”', place: 'side' },
-    { name: 'River of Life', title: 'River of Life', ref: 'Revelation 22:1', verse: '“A pure river of water of life, clear as crystal.”', place: 'halo' },
-    { name: 'Throne Court', title: 'The Throne Court', ref: 'Revelation 22:3', verse: '“The throne of God and of the Lamb shall be in it.”', place: 'side' },
+    { name: 'Pearl Gate', title: 'The Pearl Gate', ref: 'Revelation 21:21', verse: '“every several gate was of one pearl”', place: 'halo' },
+    { name: 'Sea of Glass', title: 'Sea of Glass', ref: 'Revelation 4:6', verse: '“And before the throne there was a sea of glass like unto crystal”', place: 'side' },
+    { name: 'Tree of Life', title: 'Tree of Life', ref: 'Revelation 22:2', verse: '“the leaves of the tree were for the healing of the nations.”', place: 'side' },
+    { name: 'River of Life', title: 'River of Life', ref: 'Revelation 22:1', verse: '“a pure river of water of life, clear as crystal”', place: 'halo' },
+    { name: 'Throne Court', title: 'The Throne Court', ref: 'Revelation 22:3', verse: '“the throne of God and of the Lamb shall be in it”', place: 'side' },
     { name: 'Library', title: 'Reuben Library', ref: 'Genesis 1 · Revelation 21:12', verse: '“In the beginning God created the heaven and the earth.”', place: 'side' },
-    { name: 'Overlook', title: 'City Overlook', ref: 'Revelation 21:24', verse: '“The nations shall walk in the light of it.”', place: 'side' }
+    { name: 'Overlook', title: 'City Overlook', ref: 'Revelation 21:24', verse: '“And the nations of them which are saved shall walk in the light of it”', place: 'side' }
   ];
   var DIR = 'assets/homepage/city/';
   var html = document.documentElement;
