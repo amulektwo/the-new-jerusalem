@@ -3,8 +3,8 @@
  */
 import { LESSONS, STONES } from './lessons.81e33f52.js';
 import { createBible } from './bible.20579854.js';
-import { createCity } from './city.e84817ca.js';
-import { createLearner, createTutor } from './tutor.74d2716e.js';
+import { createCity } from './city.bb7d78f9.js';
+import { createLearner, createTutor } from './tutor.9b401323.js';
 import { createVoice, PACES } from './voice.0e285e78.js';
 import { createPearl } from './pearl.5b25c74a.js';
 
@@ -76,7 +76,7 @@ export async function installAriel() {
       <form class="ariel-compose" autocomplete="off">
         <button type="button" class="ariel-mic" data-do="talk" aria-label="Talk to Ariel" title="Talk (K)">${ICONS.mic}</button>
         <div class="ariel-field">
-          <input type="text" class="ariel-input" aria-label="Write to Ariel" placeholder="Ask or answer" maxlength="400" enterkeyhint="send" />
+          <input class="ariel-input" aria-label="Write to Ariel" placeholder="Ask or answer" maxlength="400" enterkeyhint="send" />
           <button type="submit" class="ariel-send" aria-label="Send">${ICONS.send}</button>
         </div>
       </form>

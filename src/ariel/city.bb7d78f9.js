@@ -73,6 +73,8 @@ export function createCity() {
     const { x, z } = cam.position;
     let wf = null;
     try { wf = window.__STAGE17_UI?.computeWayfindingAt?.(x, z); } catch { /* the city is still building */ }
+    // The city's signs call the whole approach a causeway, right up to the gate's front steps.
+    if (wf?.key === 'causeway' && z < 34) wf = { key: 'pgate_1', name: 'Gate of Reuben' };
     const gateOrder = (api().getCompassState?.().nearestGateIdx ?? 0) + 1;
     const sister = /^sc_/.test(wf?.key || '') ? landmarks().find((m) => m.key === wf.key) : null;
     const name = wf?.name || 'The Holy City';

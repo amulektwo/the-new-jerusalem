@@ -183,7 +183,7 @@ export function createTutor({ bible, city, learner, journal, control }) {
       pending = { type: 'recall' };
       return turn([say(`${away ? `Come with me to ${l.place}. ` : ''}While we settle in, one question from “${review.title}.”`), say(review.recall.ask)], { choices: quiz.opts, open: true });
     }
-    if (away) intro.push(say(`Come with me. This is ${l.place}.`));
+    if (away) intro.push(say('Come with me.'));
     return continueLesson(intro);
   }
 
