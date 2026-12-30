@@ -21,6 +21,8 @@
  *   - Side plates of the legacy canal bridges that Stage 17 left standing across the banks
  *   - Three SL_BASIN bowls half buried in the bank slabs
  *
+ * Also carries the Throne Court podium (court-podium) in the same mesh.
+ *
  * GPU budget: +3 draws desktop / +2 draws mobileSafe, no new textures downloaded, no new asset files.
  *
  * Aesthetic law:
@@ -30,6 +32,7 @@
  */
 
 import * as THREE from 'three';
+import { addCourtPodium } from './court-podium.4c67537b.js';
 
 export const STAGE19_ORDER_ID = 'NJ2-STAGE19-RIVER-GARDEN-CP1';
 
@@ -565,7 +568,7 @@ const LIGHT = /* glsl */ `
       float r2 = dot(d, d);
       s += (0.35 + 0.65 * max(dot(N, d) / sqrt(r2 + 0.01), 0.0)) / (1.0 + r2 * 0.22);
     }
-    return vec3(1.45, 0.95, 0.42) * s * uNight;
+    return vec3(1.45, 0.95, 0.42) * s * uNight * (1.0 - smoothstep(30.0, 40.0, abs(P.x)));
   }
   vec3 ambient(vec3 N) {
     vec3 day = mix(vec3(0.46, 0.42, 0.37), vec3(0.62, 0.62, 0.63), N.y * 0.5 + 0.5);
@@ -627,6 +630,11 @@ const FRAG_SOLID = LIGHT + treeZGlsl + /* glsl */ `
     if (m < 1.0) {
       float vein = vnoise(vW.zy * 1.9 + vnoise(vW.xz * 3.0) * 2.0);
       base *= mix(0.93, 1.02, vein);
+      if (abs(vW.x) > 30.0) { // the court podium wears the city's gold-veined marble
+        vec2 q = abs(N.x) > abs(N.z) ? vW.zy : vW.xy; q += 0.9 * vec2(vnoise(q * 0.45), vnoise(q * 0.45 + 9.0));
+        float line = abs(vnoise(q * 0.55) - 0.5), fw = fwidth(line) + 0.012;
+        base = mix(base * vec3(1.0, 0.97, 0.935), vec3(0.74, 0.50, 0.25), (1.0 - smoothstep(0.0, fw + 0.012, line)) * smoothstep(0.42, 0.75, vnoise(q * 0.23 + 4.0)) * 0.62);
+      }
       col = base * (amb + sun * ndl + vec3(0.12, 0.15, 0.24) * fill + lamp * 0.85);
       col += vec3(0.98, 0.95, 0.88) * pow(max(dot(N, H), 0.0), 26.0) * 0.12;
     } else if (m < 2.0) {
@@ -764,6 +772,7 @@ export function installStage19RiverGarden({ scene, stage12Celestial = null, qual
 
   const solid = new Batch(), leaves = new Batch(), colliders = [];
   const fruitCount = buildBank(solid, leaves, 1, lo, colliders) + buildBank(solid, leaves, -1, lo, colliders);
+  addCourtPodium(solid, MT, PAL, lo); // shares this mesh, so the podium costs no draw call
   const solidGeo = solid.build(), leafGeo = leaves.build();
   const atlasSize = lo ? 512 : 1024, atlas = makeFoliageAtlas(atlasSize);
 
@@ -844,7 +853,7 @@ export function installStage19RiverGarden({ scene, stage12Celestial = null, qual
       o.geometry = ng;
       changed = true;
     });
-    if (changed) window.__SKY_REBUILD?.updateStaticBatches?.(true);
+    if (changed) { window.__SKY_REBUILD?.updateStaticBatches?.(true); window.__NEON_DRAW_BUDGET?.rebuildBatches?.(true); }
   }
 
   // ---- Retire the SL_BASIN bowls half buried in these two banks ----
