@@ -281,6 +281,13 @@ body:not(.city-started) .ariel { visibility: hidden; }
 .ariel-seat.is-near .ariel-seat-pearl { box-shadow: 0 0 0 5px rgba(226, 178, 66, 0.42); }
 #hud.hud .hud-top-right .ariel-seat[aria-pressed="true"] { border-color: transparent; }
 
+/* Small tablets: the bar has no room left, so her seat hangs just beneath it */
+@media (min-width: 681px) and (max-width: 810px) {
+  .hud-top-right .ariel-seat { position: absolute !important; top: calc(100% + 8px); right: 0; width: 48px; height: 48px; min-width: 48px !important; padding: 0 !important; border-radius: 50% !important; background: var(--s17-glass) !important; border: 1px solid var(--s17-border) !important; }
+  .ariel-seat-pearl { width: 24px; height: 24px; }
+  .ariel-seat-name { display: none; }
+}
+
 @media (max-width: 680px) {
   .ariel-says { font-size: 1.22rem; }
   .ariel-verse blockquote { font-size: 1.1rem; }
