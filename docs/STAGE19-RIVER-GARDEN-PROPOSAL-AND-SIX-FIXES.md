@@ -60,7 +60,7 @@ Fresh load of each build, 60 s to settle, then three walks out and back through 
 | First frame after loading | 14,709 ms | 4,867 ms |
 | Visible point lights during the walk | 10, then 11 | 11 throughout |
 
-This was measured before the last halo change, the wall tablets and the Sapphire Court clearing. Light count is unchanged by them; the walk itself was not timed again.
+Timed again with the wall tablets and the Sapphire Hall in place: worst main-thread time 339, 554 and 582 ms on the three walks, lights steady at 11.
 
 ## Not proven here
 
@@ -71,4 +71,4 @@ This was measured before the last halo change, the wall tablets and the Sapphire
 
 1. Is "Kimi's temple" the South Court temple? If another was meant, say which.
 2. Green trees on the river: Stage 15.3 removed small street trees. Keep these large ones?
-3. Which building for the Sapphire Court? See `sapphire-court/PLAN.md`.
+3. Approve step 1 of the Sapphire Hall? See `sapphire-court/PLAN.md`.

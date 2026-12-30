@@ -151,9 +151,10 @@ function build(b, lo) {
   for (let i = 0; i < S; i++) {
     const a = Math.PI / 2 + step * (i + 0.5), M = T(0, FLOOR, ZB, a).multiply(T(0, 0, W)); bay(M, bw + 0.01, H, 2.6, 7.2, 1.0, { sill: 1.7 }); orn(M, bw, 0.85, 0, H - 0.5, 0.03, FRIEZE(bw), MT.BLUE); mould(M, -bw / 2, bw / 2, 0, 0, 0.7, SOFT);
     mould(M, -bw / 2 - 0.2, bw / 2 + 0.2, H, 0, 1.25); mould(M, -bw / 2 - 0.1, bw / 2 + 0.1, H + 0.9, 0.2, 0.55, GOLD, MT.GOLD); b.box(M, bw, 1.0, 1.0, 0, H, -0.5); mould(M, -bw / 2, bw / 2, H - 1.2, 0, 0.35, GOLD, MT.GOLD); orn(T(0, FLOOR, ZB, a).multiply(T(0, 0, W - 1, Math.PI)), bw * 0.86, 0.9, 0, H - 0.6, 0.02, VINE(bw), MT.BLUE); { const N = T(0, FLOOR, ZB, a).multiply(T(0, 0, W - 1, Math.PI)); for (const [o, t] of [[0.14, 0.12], [0.44, 0.07]]) { arcTrim(N, 1.3 + o, t, 7.2, 0.03); for (const q of [-1, 1]) gold(N, t * 2, 5.5, t * 1.6, q * (1.3 + o), 1.7, 0.03); } mould(N, -1.75, 1.75, 1.4, 0, 0.4, GOLD, MT.GOLD); const J = T(0, FLOOR, ZB, a - step / 2).multiply(T(0, 0, (W - 1) / Math.cos(step / 2) - 0.12)); b.add(new THREE.CylinderGeometry(0.26, 0.3, H - 1.1, 10, 1, true), J.clone().multiply(T(0, (H - 1.1) / 2, 0)), PEARL, MT.SHAFT); b.add(new THREE.SphereGeometry(0.42, 8, 6), J.clone().multiply(T(0, H - 1.0, 0)), BRIGHT, MT.GOLD); }
-    if (i) { const Q = T(0, FLOOR, ZB, Math.PI / 2 + step * i).multiply(T(0, 0, W / Math.cos(step / 2))); b.box(Q, 1.1, H + 0.6, 1.6, 0, 0, 0.35); mould(Q, -0.7, 0.7, H - 0.1, 1.15, 0.5, GOLD, MT.GOLD); b.box(Q, 0.8, 1.7, 1.0, 0, H + 0.6, 0.3); finial(Q, 0, H + 2.3, 0.3, 1.15); }
   }
-  { const g = new THREE.SphereGeometry(1, lo ? 24 : 40, lo ? 10 : 18, Math.PI, Math.PI, 0, Math.PI / 2); b.add(g, new THREE.Matrix4().makeScale(W, RISE, W).setPosition(0, FLOOR + H + 1, ZB), SAPPHIRE, MT.GLASS, { uvOf: (p) => [Math.atan2(p.x, p.z) * W * 0.9, Math.asin(Math.min(1, p.y)) * W] }); }
+  // a pier at every corner of the apse, and over the two joints with the straight walls
+  for (let i = 0; i <= S; i++) { const Q = T(0, FLOOR, ZB, Math.PI / 2 + step * i).multiply(T(0, 0, W / Math.cos(step / 2))); b.box(Q, 1.1, H + 0.6, 1.6, 0, 0, 0.35); mould(Q, -0.7, 0.7, H - 0.1, 1.15, 0.5, GOLD, MT.GOLD); b.box(Q, 0.8, 1.7, 1.0, 0, H + 0.6, 0.3); finial(Q, 0, H + 2.3, 0.3, 1.15); }
+  { const g = new THREE.SphereGeometry(1, lo ? 24 : 40, lo ? 10 : 18, Math.PI, Math.PI, 0, Math.PI / 2); b.add(g, new THREE.Matrix4().makeScale(W, RISE, W).setPosition(0, FLOOR + H + 1, ZB), SAPPHIRE, MT.GLASS, { uvOf: (p) => [Math.atan2(p.x, -p.z) * W * 0.9, Math.asin(Math.min(1, p.y)) * W] }); }
   for (let i = 0; i <= S * 2; i++) { const a = Math.PI / 2 + step * i / 2, pts = [...Array(9)].map((_, k) => { const t = k / 8 * Math.PI / 2; return V(Math.sin(a) * Math.cos(t) * W, FLOOR + H + 1 + Math.sin(t) * RISE, ZB + Math.cos(a) * Math.cos(t) * W); }); tube(pts, i % 2 ? 0.1 : 0.22, lo ? 12 : 22); }
 
   // ---- front: three doors, carved porch, sunrise window
@@ -273,7 +274,7 @@ const FRAG = /* glsl */ `
 `;
 
 export function installSapphireHall({ scene, quality = {}, reducedMotion = false } = {}) {
-  const lo = Boolean(quality?.mobileSafe), b = new Batch(); build(b, lo); const geometry = b.build(), size = lo ? 512 : 1024;
+  const lo = Boolean(quality?.mobileSafe), t0 = performance.now(), b = new Batch(); build(b, lo); const geometry = b.build(), size = lo ? 512 : 1024, buildMs = Math.round(performance.now() - t0);
   const carve = new THREE.DataTexture(makeCarving(size), size, size, THREE.RedFormat); carve.wrapS = THREE.RepeatWrapping; carve.minFilter = THREE.LinearMipmapLinearFilter; carve.magFilter = THREE.LinearFilter; carve.generateMipmaps = true; carve.anisotropy = lo ? 4 : 8; carve.unpackAlignment = 1; carve.needsUpdate = true;
   document.fonts?.ready?.then(() => { carve.image.data.set(makeCarving(size)); carve.needsUpdate = true; });   // again once the city's lettering has arrived
   const uniforms = { uNight: { value: 0 }, uTime: { value: 0 }, uEye: { value: V(0, -99, 0) }, uCarve: { value: carve } };
@@ -304,7 +305,7 @@ export function installSapphireHall({ scene, quality = {}, reducedMotion = false
   const beforeRender = mesh.onBeforeRender; mesh.onBeforeRender = function (r, s, cam, ...rest) { uniforms.uEye.value.setFromMatrixPosition(cam.matrixWorld); group.worldToLocal(uniforms.uEye.value); beforeRender.call(this, r, s, cam, ...rest); };
   const api = {
     update(elapsed, night) { uniforms.uNight.value = night; if (!reducedMotion) uniforms.uTime.value = elapsed; },   // night: the garden's own eased value, so the whole city turns together
-    toWorld, toLocal, colliders, audit: () => ({ triangles: geometry.index.count / 3, draws: 1, lights: 0, colliders: colliders.length, topM: +(geometry.boundingBox.max.y + HALL.y).toFixed(1), floorY: HALL.y + FLOOR }),
+    toWorld, toLocal, colliders, audit: () => ({ buildMs, triangles: geometry.index.count / 3, draws: 1, lights: 0, colliders: colliders.length, topM: +(geometry.boundingBox.max.y + HALL.y).toFixed(1), floorY: HALL.y + FLOOR }),
   };
   window.__SAPPHIRE_HALL = api; return api;
 }

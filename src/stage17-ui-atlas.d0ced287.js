@@ -993,6 +993,16 @@ export function installStage17UiAtlas(options = {}) {
       { band: 4, title: 'Topaz Library of Light', q: 'Quarter 4', ref: 'Revelation 21:20', gem: STONE_HEX.Topaz, search: 'topaz library light quarter 4 d7 district', fallback: [191.56, -355.13] },
     ];
     for (const cm of courtMeta) {
+      if (cm.band === 1 && window.__SAPPHIRE_HALL) {
+        const H = window.__SAPPHIRE_HALL, [ex, ez] = H.toWorld(5, 58), [cx, cz] = H.toWorld(0, 27), [mx, mz] = H.toWorld(0, 0);
+        items.push({
+          id: 'lm_court_1', cat: 'landmarks', kindLabel: 'Sanctuary Hall', gem: cm.gem,
+          title: 'Hall of the Sapphire Pavement', sub: `Sapphire Court of Watchers · ${cm.q} · Exodus 24:10`,
+          search: `${cm.search} hall of the sapphire pavement worship psalms exodus 24:10 revelation 21:19 gate of levi`,
+          fly: () => flyPose([ex, 2.4, ez], [cx, 13, cz]), worldPos: [mx, 1.75, mz],
+        });
+        continue;
+      }
       const cp = courtByBand.get(cm.band);
       const px = cp ? cp.worldPos[0] : cm.fallback[0], pz = cp ? cp.worldPos[2] : cm.fallback[1];
       const py = cp ? cp.worldPos[1] : 0.25;
@@ -1916,6 +1926,11 @@ export function installStage17UiAtlas(options = {}) {
         return { key: 'd_' + nearDoor.doorId, name: nearDoor.name, label: `${nearDoor.name} · Most High God · ${nearDoor.tribe} · ${nearDoor.reference || 'Revelation 21:21'}`, named: true, toastName: nearDoor.name };
       }
       if (c) return { key: 'sc_' + c.slug, name: `Temple of the Most High God · dedicated by ${c.tribe} — ${c.name} · ${c.stone}`, label: `Temple of the Most High God · dedicated by ${c.tribe} — ${c.name} · ${c.stone}`, named: true, toastName: `Temple of the Most High God · dedicated by ${c.tribe}` };
+    }
+
+    const hallAt = window.__SAPPHIRE_HALL?.toLocal(x, z); // the hall, its steps and its forecourt
+    if (hallAt && (Math.hypot(...hallAt) < 46 || (Math.abs(hallAt[0]) < 26 && hallAt[1] > 0 && hallAt[1] < 64))) {
+      return { key: 'sapphire_hall', name: 'Hall of the Sapphire Pavement', label: 'Hall of the Sapphire Pavement · Quarter 2 · Exodus 24:10', named: true, toastName: 'the Hall of the Sapphire Pavement' };
     }
 
     // Reuben Library near OR inside (highest priority inner-city landmark — explicit in order)
