@@ -1,0 +1,618 @@
+/**
+ * ARIEL: the Twelve Stones curriculum.
+ *
+ * Twelve lessons, one per foundation stone (Revelation 21:19-20), walked from the
+ * causeway inward to the Tree of Life. Ariel's own words live here. Scripture never
+ * does: every passage is a reference, resolved at run time from data/scrolls/ in the
+ * learner's chosen translation, so she cannot misquote it.
+ *
+ * Any `say`, `ask` or `hint` may be an array [new, familiar, deep]; the learner's
+ * level picks one and falls back to the nearest simpler version.
+ *
+ * Step types: say, look, notice, read, choose, reflect.
+ * `lv: n` shows a step only to learners at level n or above; `max: n` caps it.
+ */
+
+export const STONES = [
+  { name: 'Jasper', hex: '#c9b36a' },
+  { name: 'Sapphire', hex: '#2f6fe4' },
+  { name: 'Chalcedony', hex: '#4cb9d6' },
+  { name: 'Emerald', hex: '#1fa56b' },
+  { name: 'Sardonyx', hex: '#b98645' },
+  { name: 'Sardius', hex: '#d08a34' },
+  { name: 'Chrysolite', hex: '#b9bd3e' },
+  { name: 'Beryl', hex: '#38b3bb' },
+  { name: 'Topaz', hex: '#e0b02f' },
+  { name: 'Chrysoprase', hex: '#46bd7e' },
+  { name: 'Jacinth', hex: '#dd9a36' },
+  { name: 'Amethyst', hex: '#9762dd' },
+];
+
+export const LESSONS = [
+  {
+    id: 'sea', title: 'The sea that stands still', place: 'the causeway',
+    go: { pose: [[0, 2.2, 78], [0, 9, 0]] }, zones: ['causeway'],
+    promise: 'Why heaven has a sea you could walk on.',
+    story: 'Picture a fisherman, old now, exiled on an island called Patmos. All day he hears the sea. It is what stands between him and everyone he loves. Then a door opens in heaven, and he looks in, and there is a sea there too. Only this one is not moving. No waves. No wind. It lies in front of the throne like a sheet of crystal, and nobody is afraid of it.',
+    steps: [
+      { t: 'say', say: [
+        'We are standing on the causeway, with the Sea of Glass on both sides of us. Take a moment. A real sea is never this still.',
+        'This is the Sea of Glass. In the Bible the sea is usually trouble: the deep in Genesis, the flood, the water at the Exodus. So stillness here is saying something.',
+      ] },
+      { t: 'notice', ask: 'When you think of the open sea, what is the first word that comes to you?',
+        heard: [
+          { k: ['fear', 'afraid', 'danger', 'storm', 'drown', 'wild', 'chaos', 'deep', 'dark', 'scary', 'power'], r: 'That is very close to how people in the Bible felt about it. The sea was the place nobody could control.' },
+          { k: ['peace', 'calm', 'beautiful', 'blue', 'rest', 'quiet', 'relax', 'freedom', 'free', 'vacation'], r: 'We love the sea because we can go home afterward. For people in the Bible it was mostly the thing that could not be tamed.' },
+        ],
+        other: 'Good, hold on to that word. For people in the Bible, the sea was mostly the thing nobody could tame.',
+        pass: 'That’s all right. For people in the Bible, the answer was usually fear. The sea was the thing nobody could tame.' },
+      { t: 'read', lead: 'Listen to what John saw.', ref: 'revelation-4:6', upto: 'four beasts' },
+      { t: 'choose', max: 0, ask: 'What did John compare that sea to?',
+        opts: [
+          { x: 'Crystal glass', ok: 1, r: 'Yes. Glass, clear as crystal. You can see right into it, and nothing in it is hiding.' },
+          { x: 'A roaring flood', r: 'That would be the old sea. Look at the verse once more: what is it made like?' },
+          { x: 'A field of snow', r: 'A lovely picture, but not his. Check the words just after “sea of”.' },
+        ], hint: 'It is something you might drink water from.' },
+      { t: 'choose', lv: 1, ask: 'If the sea stands for chaos, what is John telling us by turning it to glass in front of the throne?',
+        opts: [
+          { x: 'Chaos is still there, but far away', r: 'Notice where it is, though. It is right in front of the throne, as close as it can be.' },
+          { x: 'In God’s presence, chaos goes quiet', ok: 1, r: 'Yes. The same thing that terrified everyone lies perfectly calm in front of him.' },
+          { x: 'Heaven is cold', r: 'I see why glass might suggest it. But crystal here is about clearness and stillness. Try again with that in mind.' },
+        ], hint: 'Think of the disciples in the boat, and what happened to the waves when Jesus spoke.' },
+      { t: 'read', lv: 1, lead: 'Near the end of the book he goes one step further.', ref: 'revelation-21:1' },
+      { t: 'reflect', ask: 'What is the restless water in your own life right now? You can tell me, or just keep it in mind as we walk.' },
+    ],
+    asks: [
+      { k: ['why', 'glass'], a: 'The Bible does not explain it outright. John only says it looked like glass, like crystal. Many readers connect it to stillness and clearness: nothing stirring, and nothing hidden.', ref: 'revelation-4:6' },
+      { k: ['no more sea', 'no sea'], a: 'Revelation 21 says there was no more sea. Many readers hear the end of everything the sea stood for: danger, separation, and the deep. This city pictures that by making the water perfectly calm.', ref: 'revelation-21:1' },
+    ],
+    seal: 'revelation-4:6',
+    recall: { ask: 'Before the throne, John saw a sea. What was different about it?', opts: ['It was still, like glass', 'It was full of ships', 'It was dried up'], r: 'Still as glass. What frightened everyone lies calm before the throne.' },
+  },
+  {
+    id: 'pearl', title: 'A gate made of one pearl', place: 'the Gate of Reuben',
+    go: { gate: 1 }, zones: ['pgate_1'],
+    promise: 'A jewel that is made by a living thing.',
+    story: 'A merchant spent his life looking at pearls. He knew the good ones by touch. One day someone opened a cloth, and there it was, the one he had been looking for without knowing it. He did not bargain. He went home, sold the house, sold the stock, sold every other pearl he owned, and came back with everything he had. And he thought it was a bargain.',
+    steps: [
+      { t: 'look', say: 'Here is the Gate of Reuben. Lift your eyes to the arch above us. John says each gate like this was not covered in pearls. It was one pearl.', yawTo: [0, 15, 0], label: 'Look up at the arch' },
+      { t: 'read', lead: 'Here is the line itself.', ref: 'revelation-21:21' },
+      { t: 'notice', ask: ['The other jewels in this city are dug out of rock. Do you know how a pearl is made?', 'You probably know how a pearl is made. What about it seems right for a gate into this city?'],
+        heard: [
+          { k: ['oyster', 'sand', 'grain', 'layer', 'shell', 'irritat', 'wound', 'pain', 'hurt'], r: 'Yes. Something gets inside the shell and hurts it, and the oyster answers with layer after layer of beauty.' },
+          { k: ['no', 'not sure', 'dont know', 'don’t know', 'don\'t know', 'idea'], r: 'It is a good one to learn. Something gets inside an oyster and hurts it, and the oyster covers the hurt with layer after layer of pearl.' },
+        ],
+        other: 'Here is what strikes me. Something gets inside an oyster and hurts it, and the oyster covers the hurt with layer after layer of pearl.' },
+      { t: 'choose', ask: ['So of all the jewels here, what makes the pearl different?', 'A pearl is beauty made out of a wound. The text does not spell this out, but which part of the gospel does it remind you of?'],
+        optsBy: [
+          [
+            { x: 'It is made by a living creature', ok: 1, r: 'Right. The walls are stone, but the way in was made by something alive.' },
+            { x: 'It is the hardest stone', r: 'Pearls are actually quite soft. Think about where it comes from instead.' },
+            { x: 'It is the most colorful', r: 'The other stones win on color. Think about where a pearl comes from.' },
+          ],
+          [
+            { x: 'The cross: a wound that became the way in', ok: 1, r: 'That is where many readers have gone with it. Keep it as a picture, since John does not explain it himself.' },
+            { x: 'The flood', r: 'There is rescue there too, but think about beauty that comes out of a wound.' },
+            { x: 'The ten commandments', r: 'Those were cut in stone. A pearl is grown, not cut. Try once more.' },
+          ],
+        ], hint: 'Something was hurt, and out of the hurt came something beautiful.' },
+      { t: 'read', lead: 'Jesus told a very short story about a pearl.', ref: 'matthew-13:45-46' },
+      { t: 'reflect', ask: 'Is there anything you would give up everything else for? What made you think of that?' },
+    ],
+    asks: [
+      { k: ['why', 'pearl'], a: 'Scripture says each gate was one pearl, and does not say why. What we do know is that a pearl is the only jewel here made by a living creature, and Jesus once compared the kingdom of heaven to one worth everything a man had.', ref: 'matthew-13:45-46' },
+      { k: ['how big', 'gate'], a: 'John does not give the size of the gates. He gives the size of the city, measured with a golden reed, and it is enormous.', ref: 'revelation-21:16' },
+    ],
+    seal: 'revelation-21:21',
+    recall: { ask: 'How many pearls was each gate made of?', opts: ['One', 'Twelve', 'Too many to count'], r: 'Just one. Every several gate was of one pearl.' },
+  },
+  {
+    id: 'names', title: 'The names over the doors', place: 'the Gate of Judah',
+    go: { gate: 4 }, zones: ['pgate_4', 'pgate_3', 'pgate_5'],
+    promise: 'Whose names God put on his own front door.',
+    story: 'There were twelve brothers, and they were not good at being a family. They fought over a coat. They sold one of their own and lied to their father about it for years. One of them, Judah, was the one who suggested the price. Much later the same Judah stood up and offered his own life so that his youngest brother could go free. And when John sees the city of God, all their names are on the gates.',
+    steps: [
+      { t: 'say', say: 'Every one of the twelve gates has a name on it. This is the Gate of Judah. John noticed the names before he noticed the pearls.' },
+      { t: 'read', lead: 'Read it with me.', ref: 'revelation-21:12' },
+      { t: 'choose', ask: ['Whose names are written on the gates?', 'These twelve families had a messy history. What does it tell you that God wrote their names here?'],
+        optsBy: [
+          [
+            { x: 'The twelve tribes of Israel', ok: 1, r: 'Yes. Twelve brothers who became twelve families.' },
+            { x: 'The twelve apostles', r: 'Very close. The apostles’ names are in this city too, just somewhere else. Look at the end of the verse.' },
+            { x: 'Twelve kings', r: 'It would be normal for a king to put his own name on a gate. That is what makes this surprising. Look at the end of the verse.' },
+          ],
+          [
+            { x: 'They earned it in the end', r: 'If you read Genesis, it is hard to say that about these brothers. What else could explain it?' },
+            { x: 'He keeps his promises to people who fail', ok: 1, r: 'I think so too. The names are there because of who God is, not because the brothers were easy to love.' },
+            { x: 'The names are only decoration', r: 'Every person would have to walk under one of them to come in. That seems like more than decoration. Try again.' },
+          ],
+        ], hint: 'Jacob had twelve sons.' },
+      { t: 'read', lv: 1, lead: 'Long before John, Ezekiel saw a city with the same names, and he gave the city a new name as well.', ref: 'ezekiel-48:35', upto: 'The LORD is there' },
+      { t: 'read', max: 0, lead: 'On Judah’s gate, remember this blessing his father gave him.', ref: 'genesis-49:10' },
+      { t: 'reflect', ask: 'Judah went from selling his brother to offering his life for one. Who do you know who has changed that much? It could be you.' },
+    ],
+    asks: [
+      { k: ['who', 'tribes'], a: 'They come from the twelve sons of Jacob: Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Joseph and Benjamin. Their descendants became the twelve tribes of Israel.', ref: 'exodus-28:21' },
+      { k: ['angels', 'gate'], a: 'John says there were twelve angels, one at each gate. The last time an angel stood guard at an entrance in Genesis, it was to keep people out of the garden. Here the gates are open.', ref: 'genesis-3:24' },
+    ],
+    seal: 'revelation-21:12',
+    recall: { ask: 'Whose names are written on the twelve gates?', opts: ['The twelve tribes of Israel', 'Twelve angels', 'Twelve prophets'], r: 'The twelve tribes. A family with a complicated past, named on the way in.' },
+  },
+  {
+    id: 'foundations', title: 'Twelve stones under everything', place: 'the Gate of Simeon',
+    go: { gate: 2 }, zones: ['pgate_2', 'pgate_12'],
+    promise: 'Twelve jewels a priest once wore over his heart.',
+    story: 'When the high priest of Israel went in to serve before God, he went on behalf of everyone else. On his chest he wore a square of woven gold, about as wide as your outstretched hand, with twelve stones set in it. Each stone had a family’s name cut into it. So he never really walked in alone. He was carrying all of them, over his heart.',
+    steps: [
+      { t: 'say', say: ['The walls of this city stand on twelve jewels, each a different color. My ring has the same twelve. One lights up each time you finish a lesson.', 'The walls stand on twelve foundation stones. This gate is sapphire. If you look at my ring, you will see all twelve in John’s order.'] },
+      { t: 'read', lead: 'John names every one.', ref: 'revelation-21:19-20' },
+      { t: 'choose', ask: 'Foundations are normally buried where nobody sees them. Why might these be covered in jewels?',
+        opts: [
+          { x: 'What holds the city up is precious, not hidden', ok: 1, r: 'Yes. In this city even the part you would normally never see is beautiful.' },
+          { x: 'Jewels are the strongest building material', r: 'Some gems are hard, but nobody builds on them for strength. Think about value instead.' },
+          { x: 'To show who paid for it', r: 'That is how people usually do it. But whose names are on them? Look at verse 14.' },
+        ], hint: 'What do jewels say about how much someone cares?' },
+      { t: 'read', lead: ['A long time before this, God asked for twelve stones in another place: on a priest’s chest.', 'Now compare the high priest’s breastplate.'], ref: 'exodus-28:21' },
+      { t: 'choose', lv: 1, ask: 'The priest carried twelve names on stones into God’s presence. What has changed by the time we reach this city?',
+        opts: [
+          { x: 'The people no longer need someone to carry them in. They live here.', ok: 1, r: 'That is it. What one man wore on his chest is now the ground everyone lives on.' },
+          { x: 'The names have been forgotten', r: 'Just the opposite. They are on the gates. Think about who gets to be near God now.' },
+          { x: 'Nothing has changed', r: 'Think about how many people were allowed to go in with him.' },
+        ], hint: 'One man went in for everybody. And now?' },
+      { t: 'read', lv: 2, lead: 'And one more layer. The names on these foundations are not the tribes.', ref: 'revelation-21:14' },
+      { t: 'reflect', ask: 'Who has carried your name to God, in prayer or just in love? How did you find out?' },
+    ],
+    asks: [
+      { k: ['what', 'chalcedony'], a: 'Chalcedony is a milky, softly glowing quartz. It is the third foundation stone here, under the Gate of Levi.', ref: 'revelation-21:19' },
+      { k: ['jasper'], a: 'Jasper is the first foundation, and John also says the wall itself is jasper and the city shines like it, clear as crystal. Today we call a cloudy stone jasper, so he may have meant something clearer than ours.', ref: 'revelation-21:11' },
+      { k: ['apostles', 'foundation'], a: 'The twelve foundations have the names of the twelve apostles of the Lamb. Tribes on the gates, apostles underneath: the whole story, old and new, in one city.', ref: 'revelation-21:14' },
+    ],
+    seal: 'revelation-21:19',
+    recall: { ask: 'Long before this city, who wore twelve stones with twelve names?', opts: ['The high priest', 'King Solomon', 'The apostle John'], r: 'The high priest, over his heart, when he went in before God.' },
+  },
+  {
+    id: 'gold', title: 'Gold you can see through', place: 'the golden avenue',
+    go: { pose: [[0, 2.2, -62], [0, 14, -220]] }, zones: ['qgen_Quarter 1', 'qgen_Quarter 2', 'bridge_at_Quarter 1', 'bridge_at_Quarter 2'],
+    promise: 'What it means when gold is only good enough for the road.',
+    story: 'Solomon’s builders covered a whole room in gold. Floor, walls, ceiling. It was the most holy room in the temple, thirty feet each way, and almost nobody was allowed to see it. For hundreds of years that was the closest gold ever came to God: locked in the dark, behind a curtain. Then John looks into the city, and the gold is outside. It is the street. People are walking on it.',
+    steps: [
+      { t: 'look', say: 'Look down for a second. This is the street. Everywhere else in the world people lock gold away. Here you walk on it.', pitch: -0.42, label: 'Look down at the street' },
+      { t: 'read', lead: 'Listen for the strange part.', ref: 'revelation-21:21' },
+      { t: 'choose', max: 0, ask: 'There is something about this gold that no real gold can do. What is it?',
+        opts: [
+          { x: 'You can see through it', ok: 1, r: 'Yes. Gold like transparent glass. Light goes right through.' },
+          { x: 'It never gets dirty', r: 'Real gold does not tarnish much either. Look at the last few words of the verse.' },
+          { x: 'It floats', r: 'Fun, but no. Look at the last few words of the verse.' },
+        ], hint: 'John compares it to something in your window.' },
+      { t: 'read', lv: 1, lead: 'Here is the other famous room covered in gold.', ref: '1-kings-6:20-21' },
+      { t: 'choose', lv: 1, ask: 'That room was a perfect cube, the most holy place. John says this city’s length, breadth and height are equal too. What is he telling you?',
+        opts: [
+          { x: 'The whole city is now the most holy place', ok: 1, r: 'Yes. The room only one man could enter has become a city, and you are standing in its street.' },
+          { x: 'Solomon’s builders came back', r: 'No builders this time. Think about what that cube-shaped room was for.' },
+          { x: 'Cubes are strong', r: 'Think less about engineering and more about what that room was for.' },
+        ], hint: 'What was inside Solomon’s golden cube?' },
+      { t: 'notice', ask: 'If gold is only paving here, what do you suppose is worth more?',
+        heard: [
+          { k: ['god', 'jesus', 'lord', 'lamb', 'presence', 'him'], r: 'That is where John’s eyes keep going. He mentions the gold once and the Lamb again and again.' },
+          { k: ['people', 'love', 'family', 'friend', 'relationship', 'each other', 'life', 'soul'], r: 'I like that. The gold is for feet. The people walking on it are the ones God came to live with.' },
+        ],
+        other: 'Worth thinking about. John mentions the gold once, and the Lamb again and again.' },
+      { t: 'reflect', ask: 'What do people around you treat like gold that might turn out to be only pavement?' },
+    ],
+    asks: [
+      { k: ['real', 'gold'], a: 'John uses the word “like” a great deal: like glass, like crystal, like jasper. He is reaching for the best words he has. Christians differ on how literally to take the materials. What he is sure about is who lives there.', ref: 'revelation-21:3' },
+      { k: ['how big', 'city'], a: 'Twelve thousand furlongs each way, and equal in height. That is something like fourteen hundred miles. It is a cube, the same shape as the most holy room in Solomon’s temple.', ref: 'revelation-21:16' },
+    ],
+    seal: 'revelation-21:21',
+    recall: { ask: 'What is unusual about the gold in the street?', opts: ['It is clear, like glass', 'It is hidden', 'It is cold'], r: 'Clear as glass. Gold that lets light through.' },
+  },
+  {
+    id: 'light', title: 'Light before the sun', place: 'the Hall of Creation',
+    go: { door: 'door_inner_01' }, zones: ['door_door_inner_01', 'in_d_door_inner_01', 'reuben_lib'],
+    promise: 'The first thing God made, and why this city has no lamps.',
+    story: 'In the beginning it was dark. Not night, because there had never been a day. Just dark, and deep water, and the Spirit of God moving over it. Then the first words anyone ever spoke: Let there be light. And there was. No sun yet. The sun is not made until the fourth day. For three days the world was lit, and the Bible does not tell you by what.',
+    steps: [
+      { t: 'say', say: 'This is the Hall of Creation and First Light. The Bible opens in the dark and ends in this city, where it is never dark again. Let’s look at both ends.' },
+      { t: 'read', lead: 'First, the beginning.', ref: 'genesis-1:1-3' },
+      { t: 'notice', ask: ['What is the first thing God makes happen, and how does he do it?', 'The sun does not arrive until verse 16. So what do you make of light on the first day?'],
+        heard: [
+          { k: ['light', 'speak', 'spoke', 'said', 'word', 'voice', 'says'], r: 'Yes. He speaks, and there is light. Nothing else is needed.' },
+          { k: ['god', 'himself', 'glory', 'source', 'from him'], r: 'Many readers have thought the same: that light comes from God before it comes from anything he made.' },
+        ],
+        other: 'What catches me is that he only has to speak. And the light comes before there is any sun to make it.' },
+      { t: 'read', lead: 'Now the last pages.', ref: 'revelation-21:23' },
+      { t: 'choose', ask: 'Where does the light in this city come from?',
+        opts: [
+          { x: 'The glory of God, and the Lamb', ok: 1, r: 'Yes. The story ends the way it began, with light that does not need a sun.' },
+          { x: 'A brighter sun', r: 'The verse says the city had no need of the sun at all. What does it say instead?' },
+          { x: 'The gold', r: 'Gold only reflects. Something else has to be shining. Look at the second half of the verse.' },
+        ], hint: 'Read the part after “for”.' },
+      { t: 'read', lv: 1, lead: 'Jesus said something in the temple, at a festival full of lamps, that fits right between these two.', ref: 'john-8:12' },
+      { t: 'reflect', ask: 'When did light come into a dark time for you? What did it look like?' },
+    ],
+    asks: [
+      { k: ['light', 'before', 'sun'], a: 'Genesis says light came on the first day and the sun, moon and stars on the fourth. It does not say what the first light was. Revelation ends the same way, with light and no need of a sun.', ref: 'revelation-22:5' },
+      { k: ['lamb'], a: 'The Lamb is John’s name for Jesus. In chapter 5 he is told to look at a lion and turns to see a lamb that had been slain. From then on he hardly calls him anything else.', ref: 'revelation-5:5-6' },
+      { k: ['night'], a: 'There is no night here, John says, and the gates never close. In his world you shut the gates at dark because dark was dangerous.', ref: 'revelation-21:25' },
+    ],
+    seal: 'revelation-21:23',
+    recall: { ask: 'Why does the city not need the sun?', opts: ['God’s glory lights it', 'The gold glows', 'It is always summer'], r: 'The glory of God lights it, and the Lamb is its light.' },
+  },
+  {
+    id: 'river', title: 'The river that gets deeper', place: 'the River of Life',
+    go: { place: 'river' }, zones: ['qgen_Quarter 3', 'qgen_Quarter 4'],
+    promise: 'A stream that starts at a doorstep and heals a dead sea.',
+    story: 'A man with a measuring line led Ezekiel out along a trickle of water coming from under the temple door. After a thousand cubits it was up to his ankles. Another thousand, his knees. Another, his waist. Another, and he could not stand. No streams had joined it. It just kept getting deeper. It ran down to the Dead Sea, where nothing lives, and the fishermen came and spread their nets.',
+    steps: [
+      { t: 'say', say: 'This is the River of the Water of Life. Follow it upstream with your eyes. It starts at the throne.' },
+      { t: 'read', lead: 'John says where it comes from.', ref: 'revelation-22:1' },
+      { t: 'read', lead: 'More than six hundred years earlier Ezekiel saw a river too, coming from the temple. Watch the depth.', ref: 'ezekiel-47:3-5' },
+      { t: 'choose', ask: ['What happens to Ezekiel’s river the farther it flows?', 'No other streams join Ezekiel’s river. So how does it keep getting deeper?'],
+        optsBy: [
+          [
+            { x: 'It gets deeper', ok: 1, r: 'Yes. Ankles, knees, waist, and then deep enough to swim.' },
+            { x: 'It dries up', r: 'That is what desert streams normally do. This one does the opposite. Check the measurements again.' },
+            { x: 'It splits in two', r: 'Check the measurements: ankles, then knees, then what?' },
+          ],
+          [
+            { x: 'Its source is God, so distance does not thin it out', ok: 1, r: 'That is how I read it. Ordinary rivers are strongest where they are fed. This one is fed from the throne the whole way.' },
+            { x: 'It rained', r: 'Nothing in the vision mentions rain. Think about where the water started.' },
+            { x: 'Ezekiel was sinking', r: 'A practical answer! But the man was measuring the water, not Ezekiel. Think about where it started.' },
+          ],
+        ], hint: 'Ankles. Knees. Waist. Then?' },
+      { t: 'read', lead: 'And then Jesus stood up at a festival and said this.', ref: 'john-7:37-38' },
+      { t: 'choose', lv: 1, ask: 'The river came out of a temple. When Jesus says rivers will flow out of a believer, what is he saying about that person?',
+        opts: [
+          { x: 'They become a place where God lives', ok: 1, r: 'Yes. John adds that he meant the Spirit. What was true of the building becomes true of a person.' },
+          { x: 'They will never be thirsty for anything', r: 'He does promise to answer thirst. But notice the direction: this water flows out. What kind of place has a river flowing out of it?' },
+          { x: 'They will travel far', r: 'Think about where Ezekiel’s river began.' },
+        ], hint: 'Where did Ezekiel’s river begin?' },
+      { t: 'reflect', ask: 'If your life right now were that river, would you be at the ankles, the knees, or over your head?' },
+    ],
+    asks: [
+      { k: ['where', 'river', 'come'], a: 'From the throne of God and of the Lamb. In Ezekiel’s vision it came from under the temple door. In John’s there is no temple, so it comes straight from the throne.', ref: 'revelation-22:1' },
+      { k: ['heal'], a: 'In Ezekiel the river heals the salt water it reaches, and everything lives where it goes. In Revelation the leaves of the tree beside it are for the healing of the nations.', ref: 'ezekiel-47:9' },
+    ],
+    seal: 'revelation-22:1',
+    recall: { ask: 'Where does the river of life begin?', opts: ['At the throne of God', 'In the mountains', 'At the twelve gates'], r: 'At the throne of God and of the Lamb.' },
+  },
+  {
+    id: 'open', title: 'Gates that never close', place: 'the Gate of Gad',
+    go: { gate: 7 }, zones: ['pgate_6', 'pgate_7', 'pgate_8'],
+    promise: 'Why a city would build gates and then leave them open.',
+    story: 'In the walled towns John knew, the gates were shut at dark. If you were still out in the fields at sunset you ran, because once they closed you were outside until morning, with whatever else was outside. Then the bar dropped. John waits for that sound in this city, and it never comes. There is no sunset. Nobody ever has to run.',
+    steps: [
+      { t: 'say', say: 'We are at the far side of the city now, at the Gate of Gad. In John’s day a city shut its gates every night. Notice that this one is open.' },
+      { t: 'read', lead: 'He makes a point of it.', ref: 'revelation-21:24-25' },
+      { t: 'choose', ask: ['Why would an ancient city shut its gates at night?', 'So these gates are not for defense. What is a gate for when nothing is coming to hurt you?'],
+        optsBy: [
+          [
+            { x: 'To keep danger out', ok: 1, r: 'Yes. So a city that never shuts its gates has nothing left to fear.' },
+            { x: 'To save heat', r: 'Not quite. Think about who might be moving around in the dark.' },
+            { x: 'Because it was the law', r: 'It may well have been a rule, but the rule had a reason. Who might be out there at night?' },
+          ],
+          [
+            { x: 'For people to come in', ok: 1, r: 'Yes. Twelve of them, on every side, and all of them open. This is a city that expects guests.' },
+            { x: 'For showing wealth', r: 'They are certainly beautiful. But look at verse 24. What are the nations doing?' },
+            { x: 'They have no purpose', r: 'Look at verse 24. Somebody is using them.' },
+          ],
+        ], hint: 'It has to do with the dark, and who is out in it.' },
+      { t: 'read', lv: 1, lead: 'Isaiah had promised this centuries before.', ref: 'isaiah-60:11', upto: 'day nor night' },
+      { t: 'notice', ask: 'There are three gates on every side: east, north, south and west. What does that suggest to you about who is welcome?',
+        heard: [
+          { k: ['everyone', 'everybody', 'all', 'anyone', 'every', 'whole', 'world', 'nations', 'direction', 'anywhere'], r: 'I think so. Whichever direction you come from, there is a gate facing you.' },
+          { k: ['only', 'some', 'few', 'chosen'], r: 'There is a real question in that. Verse 27 does say that some things may not come in. And still there is a gate facing every direction, and none of them shut.' },
+        ],
+        other: 'What I notice is that whichever direction you come from, there is already a gate facing you.' },
+      { t: 'reflect', ask: 'Who would you most like to see walk in through one of these gates?' },
+    ],
+    asks: [
+      { k: ['who', 'enter'], a: 'John says the nations walk in its light, and that those written in the Lamb’s book of life come in. He also says nothing that defiles or deceives does. And the last invitation in the book is as wide as he can make it: whosoever will.', ref: 'revelation-22:17' },
+      { k: ['nations'], a: 'The nations means the peoples of the world. They bring their glory and honor into the city. What is good in them is not thrown away.', ref: 'revelation-21:26' },
+    ],
+    seal: 'revelation-21:25',
+    recall: { ask: 'When do the gates of this city close?', opts: ['Never', 'At sunset', 'On the Sabbath'], r: 'Never. There is no night there.' },
+  },
+  {
+    id: 'throne', title: 'A rainbow around the throne', place: 'the Throne Court',
+    go: { place: 'throne' }, zones: ['throne_court'],
+    promise: 'What John saw around the throne before he saw anything else.',
+    story: 'After the flood Noah stepped out onto wet ground. Everything he knew was gone. He built an altar, and there was a bow in the cloud. In his world a bow was a weapon. This one was hung up, pointing away from the earth, and God said: when I see it, I will remember. Thousands of years later a door opens in heaven, and John sees the throne. And there it still is, all the way around.',
+    steps: [
+      { t: 'say', say: 'This is the Throne Court. John was a writer who loved detail. But when he looks at the one on the throne he does not describe a face. He describes color and light.' },
+      { t: 'read', lead: 'This is all he says.', ref: 'revelation-4:2-3' },
+      { t: 'choose', max: 0, ask: 'What did John see going all the way around the throne?',
+        opts: [
+          { x: 'A rainbow', ok: 1, r: 'Yes, and it looked like emerald.' },
+          { x: 'A wall', r: 'There is no wall here. Look near the end of the verse, just after “there was a”.' },
+          { x: 'A crowd', r: 'The crowds come later in the book. Look near the end of the verse.' },
+        ], hint: 'You see one after rain.' },
+      { t: 'read', lead: 'The Bible has only a few rainbows. This is the first.', ref: 'genesis-9:13' },
+      { t: 'choose', ask: ['What was the first rainbow a sign of?', 'Thunder comes out of this throne two verses later. Why put a rainbow around it?'],
+        optsBy: [
+          [
+            { x: 'A promise', ok: 1, r: 'Yes, God’s promise to every living thing. And it is still there, around his throne.' },
+            { x: 'A warning', r: 'After a flood you might expect one. But look at the word in the verse that means a solemn promise.' },
+            { x: 'Good weather', r: 'It does mean the rain is ending! But look at the word “covenant”.' },
+          ],
+          [
+            { x: 'His power is surrounded by his promise', ok: 1, r: 'That is beautifully put. Whatever comes from that throne comes through the promise first.' },
+            { x: 'To hide him', r: 'John sees quite clearly. Think about what the bow meant to Noah.' },
+            { x: 'It is about the weather in heaven', r: 'Think about what the bow meant to Noah when he saw it.' },
+          ],
+        ], hint: 'Covenant is an old word for a promise you cannot take back.' },
+      { t: 'read', lv: 2, lead: 'Then John looks for a lion.', ref: 'revelation-5:5-6' },
+      { t: 'reflect', ask: 'Is there a promise you are still waiting to see kept? What helps you wait?' },
+    ],
+    asks: [
+      { k: ['great white throne'], a: 'That name comes from Revelation 20, where John sees a great white throne and the books are opened. In chapter 22 the throne of God and of the Lamb is in the city, and the river flows from it.', ref: 'revelation-20:11' },
+      { k: ['who', 'throne'], a: 'God. In the last chapters John calls it the throne of God and of the Lamb, one throne for both.', ref: 'revelation-22:3' },
+      { k: ['god', 'look'], a: 'John does not try to describe him. He says jasper, sardius and an emerald rainbow, and stops. Later there is a promise that his servants will see his face.', ref: 'revelation-22:4' },
+    ],
+    seal: 'revelation-4:3',
+    recall: { ask: 'What goes all the way around the throne?', opts: ['A rainbow like emerald', 'A golden fence', 'Twelve gates'], r: 'A rainbow, the sign of the promise, like emerald.' },
+  },
+  {
+    id: 'temple', title: 'The missing temple', place: 'the Sanctuary terrace',
+    go: { place: 'lec4' }, zones: ['crown_terrace'],
+    promise: 'The one building John expected to find, and didn’t.',
+    story: 'For more than four hundred years God’s house was a tent. When the last curtain was hung, the cloud came down and filled it so thickly that Moses could not go in. Then it was a building, and the cloud came again. Then the building burned. They built another, and that fell too. So John walks into the last city, looking for the temple. Any Jewish visitor would look for it first. He looks, and looks. And then he understands.',
+    steps: [
+      { t: 'say', say: 'John had grown up with one great building at the center of everything: the temple. He comes into the new Jerusalem and looks for it.' },
+      { t: 'read', lead: 'Listen to what he finds.', ref: 'revelation-21:22' },
+      { t: 'notice', ask: ['A temple is where people went to be near God. Why might this city not need one?', 'Before I say anything: why do you think there is no temple?'],
+        heard: [
+          { k: ['god', 'there', 'already', 'everywhere', 'with', 'himself', 'lives', 'present', 'presence', 'jesus', 'lamb', 'near'], r: 'Yes. You only need a meeting place when you have to go somewhere to meet.' },
+          { k: ['perfect', 'sin', 'sacrifice', 'finished', 'clean'], r: 'That is a strong answer. A temple was also a place of sacrifice, and here the Lamb himself is present.' },
+        ],
+        other: 'Here is how I think about it. You only need a meeting place when you have to go somewhere to meet.' },
+      { t: 'read', lead: 'Long before, when God’s house was only a tent, this happened.', ref: 'exodus-40:34-35' },
+      { t: 'choose', ask: ['When the glory filled the tent, could Moses walk in?', 'Set those two scenes side by side. What is the difference between Moses at the tent and people in this city?'],
+        optsBy: [
+          [
+            { x: 'No, he could not go in', ok: 1, r: 'Right. Even Moses had to stay outside. Here, people live inside it.' },
+            { x: 'Yes, he walked straight in', r: 'You would think so, if anyone could. Look at the second verse again.' },
+            { x: 'Only at night', r: 'Look at the second verse again. It says he was not able.' },
+          ],
+          [
+            { x: 'He was kept outside. They live inside.', ok: 1, r: 'Exactly. What was too much for Moses is now home.' },
+            { x: 'The glory is weaker now', r: 'If anything it is stronger. It lights the whole city. So what has changed about the people?' },
+            { x: 'Moses did not want to go in', r: 'The text says he was not able. What has changed by the time we get here?' },
+          ],
+        ], hint: 'Look for the words “was not able”.' },
+      { t: 'read', lv: 1, lead: 'And once, standing in the temple itself, Jesus said this.', ref: 'john-2:19-21' },
+      { t: 'reflect', ask: 'Where do you go to feel near God? What would it be like not to have to go anywhere?' },
+    ],
+    asks: [
+      { k: ['why', 'temple'], a: 'John says it plainly: the Lord God Almighty and the Lamb are its temple. The meeting place is no longer a building. It is a person.', ref: 'revelation-21:22' },
+      { k: ['tabernacle'], a: 'The tabernacle was the tent where God stayed among Israel in the wilderness. John uses the same word at the start of his gospel, and again here: the tabernacle of God is with men.', ref: 'revelation-21:3' },
+    ],
+    seal: 'revelation-21:22',
+    recall: { ask: 'What important building is missing from this city?', opts: ['The temple', 'The palace', 'The market'], r: 'The temple. God and the Lamb are the temple.' },
+  },
+  {
+    id: 'tree', title: 'The tree we lost', place: 'the Tree of Life',
+    go: { place: 'sanc' }, zones: ['tree_life'],
+    promise: 'The tree from the first garden, planted again.',
+    story: 'There was a garden with a river, and in the middle of it a tree. If you ate from it you lived. Two people were trusted with everything there, and they lost it. When they left, a sword of fire was set at the gate, turning every way, so that no one could get back to that tree. And then the Bible hardly mentions it. King after king, prophet after prophet, page after page. Until the very last page. And there it is, by the river, with no sword.',
+    steps: [
+      { t: 'look', say: 'Look up. This is the Tree of Life. You have met it before, if you have read the start of the Bible.', yawTo: [0, 82, -441], label: 'Look up at the tree' },
+      { t: 'read', lead: 'This is where it first appears.', ref: 'genesis-2:9' },
+      { t: 'read', lead: 'And this is how it was lost.', ref: 'genesis-3:24' },
+      { t: 'read', lead: 'Now the last page of the Bible.', ref: 'revelation-22:2' },
+      { t: 'choose', ask: ['What was guarding the tree in Genesis that is not here now?', 'Between those two scenes, what changed the way to the tree from guarded to open?'],
+        optsBy: [
+          [
+            { x: 'A flaming sword', ok: 1, r: 'Yes. The way back was blocked, and now it is open.' },
+            { x: 'A lion', r: 'Not a lion. Look for something that “turned every way”.' },
+            { x: 'A high wall', r: 'Something hotter than a wall. Look for what “turned every way”.' },
+          ],
+          [
+            { x: 'The Lamb', ok: 1, r: 'Yes. The river beside this tree comes from the throne of God and of the Lamb. He is how the way was opened.' },
+            { x: 'Enough time passed', r: 'Time alone never opens a locked door. Look at whose throne the river flows from.' },
+            { x: 'People got better', r: 'The books in between make that hard to argue. Look at whose throne the river flows from.' },
+          ],
+        ], hint: 'Cherubim, and something on fire.' },
+      { t: 'notice', ask: 'The leaves are for the healing of the nations. If you could take one leaf home today, what would it be for?',
+        heard: [
+          { k: ['mother', 'mom', 'father', 'dad', 'wife', 'husband', 'son', 'daughter', 'child', 'kids', 'friend', 'brother', 'sister', 'family', 'marriage'], r: 'Thank you for telling me. That is exactly the kind of thing the leaf is for.' },
+          { k: ['country', 'war', 'world', 'nation', 'peace', 'city', 'people'], r: 'That is the very word John uses. The nations. Not just private hurts, but the wounds between peoples.' },
+          { k: ['myself', 'me', 'my', 'heart', 'body', 'sick', 'pain'], r: 'Thank you for telling me. No hurt is too small for this tree, and none is too old.' },
+        ],
+        other: 'Thank you for telling me. That is what the leaves are for.',
+        pass: 'That’s all right. You can come back for one whenever you like.' },
+      { t: 'read', lv: 1, lead: 'There is one hint of the tree in between, in Proverbs. It is about wisdom.', ref: 'proverbs-3:18' },
+      { t: 'reflect', ask: 'The Bible begins and ends with this tree. If your story ended with something lost being given back, what would it be?' },
+    ],
+    asks: [
+      { k: ['fruit', 'twelve'], a: 'John says it bears twelve kinds of fruit, one every month. There is no season when the tree has nothing to give. In this city each glowing fruit opens a passage. Tap one and see.', ref: 'revelation-22:2' },
+      { k: ['adam', 'eve'], a: 'Adam and Eve were sent out of the garden so they would not eat from this tree and live for ever in a broken state. Some readers see kindness in that as well as judgment.', ref: 'genesis-3:22-23' },
+    ],
+    seal: 'revelation-22:2',
+    recall: { ask: 'Where had the Tree of Life appeared before Revelation?', opts: ['In the garden of Eden', 'On Mount Sinai', 'In Solomon’s temple'], r: 'In the garden of Eden, before it was guarded.' },
+  },
+  {
+    id: 'come', title: 'The last word is Come', place: 'the Chamber of the Water of Life',
+    go: { door: 'door_inner_12' }, zones: ['door_door_inner_12', 'in_d_door_inner_12'],
+    promise: 'How the whole Bible chooses to end.',
+    story: 'The book is almost finished. John has seen beasts and battles, bowls and trumpets, a throne and a city. You would expect a long goodbye. Instead someone says a single word, and then someone else picks it up, and then whoever is listening is asked to say it too, until everyone who can hear is saying it to everyone who is thirsty. Come.',
+    steps: [
+      { t: 'say', say: 'This is the last lesson. You have walked from the sea to the tree. Before you go, hear what this whole city is for.' },
+      { t: 'read', lead: 'First, the promise.', ref: 'revelation-21:3-4' },
+      { t: 'choose', ask: ['Who wipes away the tears?', 'Of everything on that list, tears, death, sorrow, crying, pain, only one is dealt with by hand. Which?'],
+        optsBy: [
+          [
+            { x: 'God himself', ok: 1, r: 'Yes. He does not send someone else to do it.' },
+            { x: 'The angels', r: 'There are many angels in this book, but not in this line. Look at the first words of verse 4.' },
+            { x: 'Nobody. They dry on their own.', r: 'It is much more personal than that. Look at the first words of verse 4.' },
+          ],
+          [
+            { x: 'Tears. God wipes them away himself.', ok: 1, r: 'Yes. Death is simply gone. But the tears he takes care of one face at a time.' },
+            { x: 'Death', r: 'Death is just gone: there shall be no more of it. Which one does somebody touch?' },
+            { x: 'Pain', r: 'Pain has passed away, John says. Which one does somebody touch?' },
+          ],
+        ], hint: 'You would need to be standing very close to do it.' },
+      { t: 'read', lead: 'And now nearly the last words of the Bible.', ref: 'revelation-22:17' },
+      { t: 'notice', ask: 'How many times did you hear the word “come”? And who is it said to?',
+        heard: [
+          { k: ['three', '3', 'four', '4', 'thirst', 'anyone', 'everyone', 'whosoever', 'whoever', 'all', 'me', 'us', 'thirsty'], r: 'You were listening. It is said to anyone who is thirsty, and the water is free.' },
+        ],
+        other: 'It comes again and again, and each time to more people, until it is anyone who is thirsty. And the water is free.' },
+      { t: 'read', lv: 1, lead: 'Isaiah had said almost the same thing.', ref: 'isaiah-55:1' },
+      { t: 'reflect', ask: 'You have seen the whole city now. What will you take home from it?' },
+    ],
+    asks: [
+      { k: ['how', 'end', 'bible'], a: 'With an invitation, a promise and a blessing. The Spirit and the bride say come. Jesus says, surely I come quickly. And the last line is grace.', ref: 'revelation-22:20-21' },
+      { k: ['bride'], a: 'The bride is the people of God. John sees the city itself coming down dressed as a bride. So the city is a place, and it is also a people.', ref: 'revelation-21:2' },
+    ],
+    seal: 'revelation-22:17',
+    recall: { ask: 'What word does the Bible keep repeating as it closes?', opts: ['Come', 'Wait', 'Remember'], r: 'Come. To anyone who is thirsty.' },
+  },
+];
+
+/** What each tribe's gate, stone and vault bring up when Ariel stands beside it. */
+export const GATES = [
+  { tribe: 'Reuben', ref: 'genesis-49:3', note: 'Reuben was Jacob’s firstborn. He was the brother who tried to get Joseph out of the pit.' },
+  { tribe: 'Simeon', ref: 'genesis-29:33', note: 'Simeon’s name sounds like the Hebrew word for hearing. His mother Leah named him because the Lord had heard her.' },
+  { tribe: 'Levi', ref: 'deuteronomy-33:10', note: 'Levi’s family became the priests and singers of Israel. Moses and Aaron came from this tribe.' },
+  { tribe: 'Judah', ref: 'genesis-49:10', note: 'Judah is the tribe of King David, and later of Jesus. John calls him the Lion of the tribe of Juda.' },
+  { tribe: 'Dan', ref: 'genesis-49:16', note: 'Dan means judge. Samson came from this tribe.' },
+  { tribe: 'Naphtali', ref: 'isaiah-9:1-2', note: 'Naphtali’s land was up in Galilee, where Isaiah said a great light would be seen. It is where Jesus began to teach.' },
+  { tribe: 'Gad', ref: 'genesis-49:19', note: 'Gad’s people lived out on the edge, across the Jordan, and were known for holding the line.' },
+  { tribe: 'Asher', ref: 'luke-2:36-38', note: 'Asher means happy. Anna, who welcomed the baby Jesus in the temple, came from this tribe.' },
+  { tribe: 'Issachar', ref: '1-chronicles-12:32', note: 'The people of Issachar were remembered for understanding the times and knowing what to do.' },
+  { tribe: 'Zebulun', ref: 'genesis-49:13', note: 'Zebulun was promised a harbor by the sea. Nazareth stood in his land.' },
+  { tribe: 'Joseph', ref: 'genesis-50:20', note: 'Joseph was sold by his brothers and ended up saving them. He named what happened better than anyone.' },
+  { tribe: 'Benjamin', ref: 'deuteronomy-33:12', note: 'Benjamin was the youngest, and the one everyone protected. The apostle Paul was from this tribe.' },
+];
+
+/** Short notes for named places that are not lessons. `q` is the question she leaves you with. */
+export const PLACES = {
+  reuben_lib: { ref: 'genesis-1:1', note: 'This is the Reuben Library. Genesis and Exodus are kept here, ninety chapters, from the first light to the tent in the wilderness.', q: 'Would you like to hear how it begins?' },
+  court_1: { ref: 'isaiah-62:6', note: 'This is the Sapphire Court of Watchers. A watchman stays awake so that other people can sleep.', q: 'Who has kept watch for you?' },
+  court_2: { ref: 'revelation-22:2', note: 'These are the Emerald Gardens of Healing. John says the leaves of the tree were for healing, and he says whose: the nations.', q: 'What would you want healed first?' },
+  court_3: { ref: 'revelation-15:2', note: 'This is the Beryl Terrace of Harpers. John sees people on the sea of glass, holding harps, who have come through something terrible.', q: 'What do you sing when something hard is finally finished?' },
+  court_4: { ref: 'psalms-119:105', note: 'This is the Topaz Library of Light. The psalm does not promise a floodlight. It promises a lamp for your feet.', q: 'What is the next step you can actually see?' },
+  court_5: { ref: 'matthew-5:3-5', note: 'This is the Hall of the Beatitudes. Jesus begins his longest sermon by blessing the people nobody envies.', q: 'Which of these surprises you most?' },
+  holy_city: { ref: 'revelation-21:2', note: 'We are at the edge of the city, looking in. John says he saw it coming down. We do not climb to it. It comes to us.', q: 'What do you notice first from out here?' },
+};
+
+/** Curated passages by theme. `say` is Ariel's opening line, `q` the question she asks after. */
+export const TOPICS = [
+  { k: ['afraid', 'fear', 'scared', 'anxious', 'anxiety', 'worry', 'worried', 'panic', 'nervous'], say: 'Fear is one of the things the Bible talks to most often. It never says you are silly for feeling it. It says you are not alone in it.', refs: ['isaiah-41:10', 'philippians-4:6-7', 'psalms-56:3'], q: 'What is the fear about, if you had to say it in a few words?' },
+  { k: ['sad', 'grief', 'grieving', 'mourning', 'lost someone', 'died', 'death of', 'funeral', 'crying', 'heartbroken', 'depressed', 'broken heart'], say: 'I am sorry. You do not have to hurry through this. The shortest verse in the Bible is Jesus crying at a friend’s grave.', refs: ['psalms-34:18', 'john-11:33-36', 'revelation-21:4'], q: 'Would you like to tell me about it, or just sit with one of these?' },
+  { k: ['lonely', 'alone', 'abandoned', 'nobody', 'isolated'], say: 'Feeling alone is real, and people in the Bible say so out loud. Here is one of them, and an answer.', refs: ['psalms-139:7-10', 'deuteronomy-31:8', 'psalms-25:16'], q: 'When does it feel strongest?' },
+  { k: ['tired', 'exhausted', 'weary', 'burnt out', 'burned out', 'rest', 'overwhelmed', 'stress', 'stressed'], say: 'Then this is for you, in the plainest words there are.', refs: ['matthew-11:28-30', 'isaiah-40:29-31', 'psalms-127:2'], q: 'What have you been carrying that you could set down?' },
+  { k: ['hope', 'hopeless', 'give up', 'giving up', 'despair'], say: 'Hope in the Bible is not a mood. It is waiting for something you have reason to expect.', refs: ['romans-15:13', 'lamentations-3:21-24', 'jeremiah-29:11'], q: 'What are you hoping for?' },
+  { k: ['love', 'loved', 'god love'], say: 'If you only read one page about love, read First Corinthians 13. But start here.', refs: ['1-john-4:9-10', '1-corinthians-13:4-7', 'romans-8:38-39'], q: 'Which of these is hardest to believe about yourself?' },
+  { k: ['forgive', 'forgiveness', 'forgiven', 'guilt', 'guilty', 'ashamed', 'shame', 'sinned', 'mistake', 'regret'], say: 'The Bible is honest about guilt, and then it does something surprising with it. It moves it a very long way off.', refs: ['psalms-103:10-12', '1-john-1:9', 'luke-15:20-24'], q: 'Is this about being forgiven, or about forgiving someone?' },
+  { k: ['heaven', 'afterlife', 'after death', 'when we die', 'eternal life', 'live forever'], say: 'The Bible’s last picture is not people floating up to a cloud. It is a city coming down, and God living with people.', refs: ['revelation-21:3-4', 'john-14:2-3', '1-corinthians-2:9'], q: 'What had you imagined heaven would be like?' },
+  { k: ['pray', 'prayer', 'praying', 'how to pray'], say: 'When his friends asked Jesus how to pray, he gave them something short enough to remember.', refs: ['matthew-6:9-13', 'romans-8:26', '1-thessalonians-5:16-18'], q: 'If you prayed one honest sentence right now, what would it be?' },
+  { k: ['faith', 'believe', 'belief', 'doubt', 'doubts', 'doubting', 'hard to believe'], say: 'One of my favorite prayers in the whole Bible is from a father who half believed. Jesus did not turn him away.', refs: ['mark-9:23-24', 'hebrews-11:1', 'john-20:27-29'], q: 'Where are you today: closer to belief, or closer to doubt?' },
+  { k: ['peace', 'calm', 'quiet mind'], say: 'Jesus gave his friends peace on the worst night of their lives. So it cannot depend on things going well.', refs: ['john-14:27', 'isaiah-26:3', 'philippians-4:6-7'], q: 'Where do you most need peace today?' },
+  { k: ['wisdom', 'wise', 'decision', 'decide', 'guidance', 'direction', 'what should i do', 'purpose'], say: 'You are allowed to simply ask for wisdom. There is a promise about it.', refs: ['james-1:5', 'proverbs-3:5-6', 'psalms-119:105'], q: 'What are you trying to decide?' },
+  { k: ['strength', 'strong', 'weak', 'weakness', 'courage', 'brave'], say: 'Strength in the Bible tends to show up in the place you are weakest.', refs: ['2-corinthians-12:9', 'joshua-1:9', 'psalms-46:1-3'], q: 'What do you need strength for?' },
+  { k: ['marriage', 'husband', 'wife', 'spouse', 'wedding'], say: 'The Bible ends with a wedding, so it takes this seriously.', refs: ['genesis-2:24', 'ephesians-5:25', 'colossians-3:12-14'], q: 'What would you want more of in a marriage?' },
+  { k: ['money', 'rich', 'poor', 'poverty', 'greed', 'wealth', 'generous', 'giving'], say: 'In this city gold is what you walk on. That already says something. Here is a little more.', refs: ['matthew-6:19-21', '1-timothy-6:10', '2-corinthians-9:7'], q: 'What does money promise you that it does not quite deliver?' },
+  { k: ['anger', 'angry', 'mad at', 'furious', 'revenge'], say: 'The Bible never says do not feel it. It worries about what you do with it by sundown.', refs: ['ephesians-4:26', 'james-1:19-20', 'romans-12:19-21'], q: 'What is underneath the anger, do you think?' },
+  { k: ['suffering', 'suffer', 'why does god allow', 'evil', 'unfair', 'why me', 'pain'], say: 'I will not give you a neat answer, because the Bible does not. Job asked for most of forty chapters. What it does give is company.', refs: ['romans-8:18', 'psalms-13:1-2', 'habakkuk-3:17-18'], q: 'Do you want to talk about the question, or about what happened?' },
+  { k: ['salvation', 'saved', 'gospel', 'good news', 'become a christian', 'born again'], say: 'People have written libraries about this. The Bible can also say it in a couple of lines.', refs: ['john-3:16-17', 'romans-10:9', 'ephesians-2:8-9'], q: 'Which part would you like to understand better?' },
+  { k: ['jesus', 'christ', 'messiah', 'son of god', 'lamb of god'], say: 'Everyone in this city seems to be looking at him. The Gospel of John alone gives him a whole string of names.', refs: ['john-1:14', 'colossians-1:15-17', 'isaiah-53:5'], q: 'Who would you say he is?' },
+  { k: ['holy spirit', 'spirit of god', 'comforter'], say: 'The Spirit is there in the second verse of the Bible and again in the last few lines.', refs: ['john-14:26', 'genesis-1:2', 'galatians-5:22-23'], q: 'Which of those is new to you?' },
+  { k: ['worship', 'praise', 'singing', 'sing', 'music'], say: 'In Revelation nobody has to be told to sing. They see him, and it comes out.', refs: ['revelation-5:12-13', 'psalms-95:1-2', 'john-4:23-24'], q: 'What makes you want to sing?' },
+  { k: ['joy', 'happy', 'happiness', 'glad', 'rejoice'], say: 'Joy in the Bible often turns up in places you would not expect it, like a prison.', refs: ['philippians-4:4', 'nehemiah-8:10', 'psalms-16:11'], q: 'When did you last feel that?' },
+  { k: ['thankful', 'gratitude', 'grateful', 'thanks to god'], say: 'Then you are in good company. A great many psalms are just this.', refs: ['psalms-100:4-5', '1-thessalonians-5:18', 'psalms-103:1-2'], q: 'What are you grateful for today?' },
+  { k: ['healing', 'sick', 'illness', 'cancer', 'disease', 'hospital', 'health'], say: 'I am sorry you are facing that. I cannot give medical advice, but I can stay here with you, and with these.', refs: ['jeremiah-17:14', 'james-5:14-15', 'psalms-41:3'], q: 'Is it for you, or for someone you love?' },
+  { k: ['angel', 'angels'], say: 'Angels in the Bible nearly always begin with the same words: fear not. Which tells you what they were like to meet.', refs: ['hebrews-1:14', 'luke-2:9-11', 'revelation-21:12'], q: 'What did you expect them to be like?' },
+  { k: ['creation', 'created', 'made the world', 'how did the world begin', 'evolution'], say: 'Genesis is more interested in who and why than in how long. Listen to how it sounds.', refs: ['genesis-1:1-3', 'psalms-19:1', 'john-1:1-3'], q: 'What in the natural world makes you stop and look?' },
+  { k: ['end times', 'end of the world', 'rapture', 'antichrist', 'last days', 'when will'], say: 'Christians read the details of this very differently. Jesus himself said nobody knows the day. I would rather show you where it is all heading.', refs: ['matthew-24:36', 'revelation-21:5', '2-peter-3:13'], q: 'Does this subject make you curious, or uneasy?' },
+  { k: ['work', 'job', 'career', 'boss', 'calling'], say: 'Work comes before the trouble starts in Genesis. It was a gift first.', refs: ['colossians-3:23', 'genesis-2:15', 'ecclesiastes-3:12-13'], q: 'What part of your work feels most like a gift?' },
+  { k: ['children', 'parent', 'parenting', 'my son', 'my daughter', 'kids'], say: 'Jesus told off his own friends for sending children away.', refs: ['mark-10:14', 'psalms-127:3', 'proverbs-22:6'], q: 'What do you most want them to know?' },
+  { k: ['patience', 'waiting', 'wait'], say: 'A great deal of the Bible is people waiting. They are not always good at it.', refs: ['psalms-40:1-2', 'romans-8:24-25', 'isaiah-40:31'], q: 'What are you waiting for?' },
+  { k: ['temptation', 'tempted', 'addiction', 'addicted', 'habit'], say: 'Being tempted is not the same as failing. Even Jesus was tempted. If this has a hold on you, please let a person you trust help too.', refs: ['1-corinthians-10:13', 'hebrews-4:15-16', 'galatians-5:1'], q: 'Who could you tell about it?' },
+  { k: ['justice', 'injustice', 'oppressed', 'refugee', 'the poor'], say: 'The prophets had very little patience with religion that ignored this.', refs: ['micah-6:8', 'amos-5:24', 'isaiah-1:17'], q: 'Where do you see it most needed?' },
+  { k: ['humility', 'humble', 'pride', 'proud'], say: 'Here is the picture I would start with: God, getting down to wash feet.', refs: ['philippians-2:5-8', 'john-13:3-5', 'proverbs-11:2'], q: 'Who is the humblest person you know?' },
+];
+
+/** What each foundation stone looks like. The ancient names do not always match the modern ones. */
+export const STONE_LOOKS = [
+  'Today’s jasper is cloudy, in reds, greens and browns, but John calls his “clear as crystal.”',
+  'It is a deep blue. The ancient stone by that name may have been lapis lazuli, blue flecked with gold.',
+  'It is a milky, softly glowing quartz, often a pale blue.',
+  'It is green, the same green John saw in the rainbow around the throne.',
+  'It is banded, layers of brown and white laid one over another.',
+  'It is a warm, glowing stone, somewhere between orange and red.',
+  'The name means golden stone. It is a yellow green, like sunlight through a leaf.',
+  'It is the blue green of clear, shallow sea.',
+  'It is golden, or in some ancient accounts a greenish gold.',
+  'It is a fresh apple green.',
+  'It is a glowing orange, though ancient writers sometimes meant a blue stone.',
+  'It is violet, the last color in the row.',
+];
+
+/** People and stories a learner is likely to bring up, each tied to the place to start reading. */
+export const PEOPLE = [
+  { k: ['adam', 'eve', 'garden of eden', 'eden'], say: 'Adam and Eve are the first people in Genesis. Their story begins in a garden with a river and a tree, which is also how this city ends.', ref: 'genesis-2:8-10' },
+  { k: ['ark of the covenant'], say: 'The ark of the covenant was a gold-covered chest kept in the most holy room. It held the stone tablets, and God said he would meet his people there, above its lid.', ref: 'exodus-25:21-22' },
+  { k: ['why did god make', 'why did god create', 'why are we here', 'why am i here', 'meaning of life', 'purpose of life', 'point of life'], say: 'People have asked that in every century. The Bible’s first answer is that you were made in God’s image. Its last picture is God living with the people he made.', ref: 'genesis-1:27' },
+  { k: ['pets', 'my dog', 'my cat', 'animals in heaven'], say: 'The Bible doesn’t say plainly, so I can’t promise you. It does picture a renewed world with animals in it, at peace.', ref: 'isaiah-11:6' },
+  { k: ['cain', 'abel'], say: 'Cain and Abel are the first brothers, and the first murder. Afterward God asks Cain a question that is still worth answering.', ref: 'genesis-4:9' },
+  { k: ['noah', 'the ark', 'the flood', 'noahs ark'], say: 'Noah built a boat on dry land because God told him what was coming. When it was over, God hung a bow in the cloud. That same rainbow is around the throne here.', ref: 'genesis-6:8-9' },
+  { k: ['babel'], say: 'At Babel people built a city up toward heaven to make a name for themselves. Here the city comes down, and the name on it is God’s.', ref: 'genesis-11:4' },
+  { k: ['abraham', 'abram', 'sarah'], say: 'Abraham left home without being told where he was going. The letter to the Hebrews says he was looking for a city. I like to think it was this one.', ref: 'hebrews-11:8-10' },
+  { k: ['isaac'], say: 'Isaac was the son Abraham and Sarah had stopped expecting. His name means laughter.', ref: 'genesis-21:3-6' },
+  { k: ['jacob', 'jacobs ladder', 'esau'], say: 'Jacob ran away from his brother and fell asleep with his head on a stone. He dreamed of a stairway to heaven. His twelve sons’ names are on these gates.', ref: 'genesis-28:12-17' },
+  { k: ['joseph', 'coat of many colors'], say: 'Joseph was sold by his own brothers and ended up feeding them. When they were afraid he would take revenge, this is what he said.', ref: 'genesis-50:19-20' },
+  { k: ['moses', 'burning bush', 'red sea'], say: 'Moses was a shepherd with a stammer and a past when God spoke to him out of a burning bush.', ref: 'exodus-3:2-6' },
+  { k: ['ten commandments', 'commandments'], say: 'Before the first commandment comes a sentence people often skip. God says what he has already done for them.', ref: 'exodus-20:1-3' },
+  { k: ['aaron', 'high priest', 'breastplate'], say: 'Aaron, Moses’ brother, was the first high priest. He wore twelve stones over his heart, one for each tribe.', ref: 'exodus-28:29' },
+  { k: ['joshua', 'jericho'], say: 'Joshua took over after Moses, and I think he must have been afraid, because God tells him not to be again and again.', ref: 'joshua-1:9' },
+  { k: ['gideon'], say: 'Gideon was hiding when the angel found him and called him a mighty man of valour. He did not feel like one.', ref: 'judges-6:12-15' },
+  { k: ['samson', 'delilah'], say: 'Samson was the strongest man in the Bible, and strength turned out not to be what he was missing.', ref: 'judges-16:28' },
+  { k: ['ruth', 'naomi', 'boaz'], say: 'Ruth was a foreigner and a widow with every reason to go home. She stayed with her mother-in-law instead, and became King David’s great-grandmother.', ref: 'ruth-1:16-17' },
+  { k: ['hannah'], say: 'Hannah prayed so hard, with no sound coming out, that the priest thought she was drunk. She was asking for a child.', ref: '1-samuel-1:15-17' },
+  { k: ['samuel'], say: 'Samuel was a boy asleep in the temple when he heard his name called in the night. It took him three tries to work out who it was.', ref: '1-samuel-3:8-10' },
+  { k: ['goliath', 'david and goliath'], say: 'David was the youngest son, sent to bring his brothers lunch. He went out against Goliath with a sling, and he told him why.', ref: '1-samuel-17:45-47' },
+  { k: ['david', 'king david'], say: 'David was a shepherd, a poet and a king, and he got some things terribly wrong. When he did, he wrote this.', ref: 'psalms-51:10-12' },
+  { k: ['solomon'], say: 'Solomon could have asked God for anything. He asked for this.', ref: '1-kings-3:9' },
+  { k: ['elijah'], say: 'Elijah had just won the biggest victory of his life, and he was so exhausted he wanted to die. God met him very gently.', ref: '1-kings-19:11-12' },
+  { k: ['esther'], say: 'Esther was a young queen who could have kept quiet and stayed safe. Her cousin asked her one question.', ref: 'esther-4:14' },
+  { k: ['nehemiah', 'ezra'], say: 'Nehemiah went back to rebuild Jerusalem’s broken walls. He inspected them alone, at night, before telling anyone.', ref: 'nehemiah-2:17-18' },
+  { k: ['job'], say: 'Job lost everything and argued with God about it for most of a long book. In the middle of all that, he says this.', ref: 'job-19:25-27' },
+  { k: ['isaiah'], say: 'Isaiah wrote about seven hundred years before Jesus. He saw the Lord on a throne, and his first reaction was not joy.', ref: 'isaiah-6:5-8' },
+  { k: ['jeremiah'], say: 'Jeremiah is called the weeping prophet. He watched Jerusalem fall, and still wrote down a promise of something new.', ref: 'jeremiah-31:33-34' },
+  { k: ['ezekiel', 'dry bones'], say: 'Ezekiel saw dry bones stand up and live, and later a river that kept getting deeper. John seems to have known his book very well.', ref: 'ezekiel-37:3-5' },
+  { k: ['daniel', 'lions den', 'lion’s den'], say: 'Daniel kept praying at his window when it was against the law, and spent a night with lions for it.', ref: 'daniel-6:22' },
+  { k: ['jonah', 'whale', 'big fish'], say: 'Jonah ran the other way when God sent him to Nineveh. The fish gets the attention, but the book is about whether he can bear God being kind to his enemies.', ref: 'jonah-4:2' },
+  { k: ['mary magdalene', 'magdalene'], say: 'Mary Magdalene was the first to see Jesus alive. She thought he was the gardener, until he said her name.', ref: 'john-20:15-16' },
+  { k: ['mary', 'virgin mary', 'mother of jesus'], say: 'Mary was probably very young, and nobody important, when the angel came. This was her answer.', ref: 'luke-1:38' },
+  { k: ['christmas', 'birth of jesus', 'bethlehem', 'nativity', 'born in a manger'], say: 'Jesus was born in Bethlehem, David’s town, and laid in a feeding trough. The first people told were shepherds on the night shift.', ref: 'luke-2:7-11' },
+  { k: ['john the baptist'], say: 'John the Baptist had crowds of his own. When Jesus came, he pointed away from himself.', ref: 'john-1:29' },
+  { k: ['crucified', 'crucifixion', 'the cross', 'good friday', 'why did jesus die'], say: 'He was put to death on a cross outside Jerusalem. While they did it, he said this.', ref: 'luke-23:33-34' },
+  { k: ['resurrection', 'easter', 'empty tomb', 'rise from the dead', 'rose from the dead'], say: 'On the third day some women went to the tomb with spices. They were asked a very good question.', ref: 'luke-24:5-6' },
+  { k: ['peter', 'simon peter'], say: 'Peter promised he would never deny Jesus, and did it three times before morning. Later, on a beach, Jesus asked him three times whether he loved him.', ref: 'john-21:17' },
+  { k: ['paul', 'saul of tarsus'], say: 'Paul was hunting Christians when a light knocked him down on the road to Damascus. He ended up writing a good part of the New Testament.', ref: 'acts-9:3-6' },
+  { k: ['thomas', 'doubting thomas'], say: 'Thomas would not believe it until he could touch the wounds. Jesus did not scold him. He held out his hands.', ref: 'john-20:27-28' },
+  { k: ['judas'], say: 'Judas was one of the twelve, and he sold Jesus for thirty pieces of silver. Afterward he tried to give it back.', ref: 'matthew-27:3-4' },
+  { k: ['lazarus', 'martha'], say: 'Lazarus had been dead four days when Jesus came. First Jesus wept. Then he called him by name.', ref: 'john-11:43-44' },
+  { k: ['zacchaeus'], say: 'Zacchaeus was a rich tax collector, short, and up a tree. Jesus invited himself to dinner.', ref: 'luke-19:5' },
+  { k: ['prodigal'], say: 'A son asks for his inheritance early, wastes it, and walks home rehearsing an apology. He never gets to finish it.', ref: 'luke-15:20-24' },
+  { k: ['good samaritan', 'samaritan'], say: 'Someone asked Jesus, who is my neighbour? He told a story where the hero was the last person they wanted it to be.', ref: 'luke-10:33-34' },
+  { k: ['last supper', 'communion', 'eucharist', 'lord’s supper'], say: 'On his last night Jesus took the most ordinary things on the table, bread and a cup, and gave them a meaning.', ref: 'luke-22:19-20' },
+  { k: ['sermon on the mount', 'beatitudes'], say: 'It is his longest sermon, and it opens by blessing people nobody envies. There is a hall for it here in the city.', ref: 'matthew-5:3-9' },
+  { k: ['pentecost'], say: 'At Pentecost everyone heard the good news in their own language. It is Babel turned around.', ref: 'acts-2:4-6' },
+  { k: ['stephen'], say: 'Stephen was the first Christian killed for his faith. A young man named Saul held the coats.', ref: 'acts-7:59-60' },
+  { k: ['who wrote revelation', 'wrote the book of revelation', 'patmos', 'who is john', 'who was john', 'apostle john'], say: 'The writer calls himself John. He says he was on an island called Patmos because of his faith. Many Christians believe he was the apostle; some think he was a different John.', ref: 'revelation-1:9' },
+  { k: ['who wrote the bible', 'how old is the bible', 'how was the bible'], say: 'Many people wrote it, over more than a thousand years: shepherds, kings, prisoners, a doctor, fishermen. Christians believe God was at work in all of them.', ref: '2-timothy-3:16' },
+  { k: ['satan', 'the devil', 'lucifer'], say: 'The Bible calls him the accuser and the father of lies, and gives him less space than people expect. He has no place at all in this city.', ref: 'james-4:7' },
+  { k: ['hell', 'lake of fire', 'judgment day', 'final judgment', 'last judgment'], say: 'Revelation does speak of a final judgment, and it is serious about it. Christians understand parts of it differently, and I won’t pretend it is simple. What I can show you is what it says God wants.', ref: '2-peter-3:9' },
+  { k: ['baptism', 'baptized', 'baptised'], say: 'Christians baptize in different ways and at different ages. Underneath it all is the same picture: going down into the water, and coming up into a new life.', ref: 'romans-6:4' },
+];
+
+/** Questions where the kind thing is to not play the expert. */
+export const CAREFUL = [
+  { k: ['hits me', 'beats me', 'abusing me', 'abuses me', 'abusive', 'domestic violence', 'he hurts me', 'she hurts me', 'raped', 'molested'], say: 'I’m so sorry. That is not your fault, and nothing in Scripture asks you to stay where you are being hurt. Please talk to someone who can help you today. In the United States the National Domestic Violence Hotline is 1-800-799-7233. If you are in danger now, call your emergency number.', ref: 'psalms-9:9' },
+  { k: ['divorce', 'leave my husband', 'leave my wife', 'leave him', 'leave her', 'cheated on me', 'affair'], say: 'That is a heavy thing to be carrying, and I’m not the one who should tell you what to do. You deserve a real person for this: a counselor, or a pastor you trust. And if you are not safe, that comes first.', ref: 'psalms-55:22' },
+  { k: ['homosexual', 'gay', 'lesbian', 'transgender', 'trans people', 'same sex', 'abortion', 'women pastors', 'women preach', 'politics', 'republican', 'democrat', 'trump', 'israel and palestine', 'muslim', 'islam', 'catholic', 'jehovah’s witness', 'buddhis', 'hindu'], say: 'People who love the Bible disagree about this, sometimes painfully, and I’m not the right one to settle it. I’d rather you talk it over with someone who knows you. I can tell you what comes before every argument.', ref: '1-john-4:7-8' },
+  { k: ['medication', 'medicine', 'diagnos', 'lawsuit', 'lawyer', 'invest'], say: 'That one needs a professional, not me. Please ask someone who can look at your situation. I can keep you company while you work up to it.', ref: 'proverbs-15:22' },
+];
