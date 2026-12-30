@@ -3,7 +3,7 @@ import { createAtmosphereAndWater } from './water-glsl.035fec04.js';
 import { detectQualityTier, createRendererAndPipeline, loadPMREMEnvironment, createCityStreamer } from './scene-loader.2d546b83.js';
 import { createCityControls } from './controls.03a4d7ac.js';
 import { createTourSystem } from './tours.78926c03.js';
-import { installStageToursSanctuary } from './stage-tours-sanctuary.4f015b80.js';
+import { installStageToursSanctuary } from './stage-tours-sanctuary.029c199a.js';
 import { installStage7TreeHero } from './stage7-tree-hero.ae395039.js';
 import { installStage8GatesSeaGlass } from './stage8-gates-seaglass.b07a0019.js';
 import { installStage10SkyHorizon } from './stage10-sky-horizon.281aa482.js';
@@ -16,8 +16,8 @@ import { installStage14LivingWatersOcean } from './stage14-living-waters-ocean.e
 import { createReaderAndVaults } from './reader.f40f415c.js';
 import { createHudAndAtlas } from './hud.34074b55.js';
 import { registerCityApis } from './city-api.375b7184.js';
-import { installStreetLife } from './street-life.e2d63359.js';
-import { createInteriorsAndLecterns } from './interiors-and-lecterns.45e65e37.js';
+import { installStreetLife } from './street-life.7d26e32a.js';
+import { createInteriorsAndLecterns } from './interiors-and-lecterns.a0e0d310.js';
 import { createNJ2InteriorsRollout } from './nj2-interiors-rollout.d4d910a4.js';
 import { scheduleFloatingGeometryFix } from './nj2-floating-fix.c4320164.js';
 import { installTreeSpringFountain } from './tree-spring-fountain.a9767d1a.js';
@@ -29,7 +29,7 @@ import { installWave2ResumeDistrictsGems } from './wave2-resume-districts-gems.d
 import { installWave3SisterCities } from './wave3-sister-cities.21025b21.js';
 import { installStage15SisterCityPalace } from './stage15-sister-city-palace.0f92716a.js';
 import { installStairDashesFix } from './stair-dashes-fix.c3ade8cd.js';
-import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.fdee6f6a.js';
+import { installStage17GrecoRomanCity } from './stage17-greco-roman-city.fc9d8af3.js';
 import { installStage17UiAtlas } from './stage17-ui-atlas.bb975317.js';
 import { installStage18HarborsStars } from './stage18-harbors-stars.9a1350c2.js';
 import { installStage19RiverGarden } from './stage19-river-garden.75a487f7.js';

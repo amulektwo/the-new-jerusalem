@@ -163,7 +163,8 @@ export function createInteriorsAndLecterns({
     const compiled = renderer.compileAsync(g, camera, scene);
     g.visible = false;
     renderer.setRenderTarget(before);
-    compiled.then(show, show);
+    libState.preparing = true; // not to be taken down while its materials are still being compiled
+    compiled.then(show, show).then(() => { libState.preparing = false; });
   }
 
   function loadFullReubenLibrary() {
@@ -261,7 +262,7 @@ export function createInteriorsAndLecterns({
   }
 
   function unloadFullReubenLibrary() {
-    if (libState.status !== 'loaded' || !libState.group) return;
+    if (libState.status !== 'loaded' || !libState.group || libState.preparing) return;
     // Remove hit meshes cleanly
     for (let i = interactiveHitMeshes.length - 1; i >= 0; i--) {
       const m = interactiveHitMeshes[i];

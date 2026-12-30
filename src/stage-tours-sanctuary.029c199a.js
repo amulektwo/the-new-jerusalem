@@ -9,6 +9,7 @@
 //   - 100% Twin A Bible-only purity, 0.0% crimson red, 0 floating doors.
 // ============================================================================
 import * as THREE from 'three';
+import { VAULT_SPOTS, installVaultTablets } from './vault-tablets.60981abd.js';
 
 // 12 Monthly Harvest luminous celestial jewel/fruit colors (strictly zero red: r/g <= 1.50!)
 const HARVEST_COLORS = [
@@ -29,11 +30,7 @@ const HARVEST_COLORS = [
 // 12 Inner City Promenade & Crown Sanctuary Chamber Doors
 // [Helium M1] East/West Promenade doors (01..08) face the River of Life (+-PI/2) and sit flush against
 // verified adjacent marble colonnade facades (0.075m clear of z-fighting, golden walkways 100% unobstructed!)
-// Twenty-four vault and chamber "doors" were free-standing portal props. When the Greco-Roman city replaced the
-// colonnades they had been set into, a repair pass moved each one to open ground clear of every wall, so they stood
-// alone in the plazas (the Simeon vault among them). The props are gone. Their Scripture chambers stay: the Atlas
-// still lists them, glides to the same spot, and opens the chamber there. These are the settled spots.
-const CHAMBER_SPOTS = {
+const CLEAR_SPOTS = {
   door_gate_01: [39.5, 0.29, -34],
   door_gate_02: [-94, 0.251, -4],
   door_gate_03: [-193.58, 0.251, -46.26],
@@ -162,82 +159,7 @@ const SISTER_DOOR_THEMES = [
   { chapterId: 'revelation-21', reference: 'Revelation 21:1–5', title: 'All Things New Sanctuary', excerpt: 'Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people.' },
 ];
 
-// Build ONE single vertex-colored architectural Sanctuary Door BufferGeometry (1 draw call for all 36!)
-function buildSanctuaryDoorGeometry() {
-  const parts = [];
-  const addBox = (w, h, d, cx, cy, cz, hex) => {
-    const g = new THREE.BoxGeometry(w, h, d);
-    g.translate(cx, cy, cz);
-    const col = new THREE.Color(hex);
-    const cnt = g.attributes.position.count;
-    const arr = new Float32Array(cnt * 3);
-    for (let i = 0; i < cnt; i++) {
-      arr[i * 3] = col.r;
-      arr[i * 3 + 1] = col.g;
-      arr[i * 3 + 2] = col.b;
-    }
-    g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-    parts.push(g);
-  };
-
-  // 3-step molded pearl threshold plinth (extends -0.18m below y=0 so ZERO floating gap!)
-  addBox(4.0, 0.34, 1.35, 0, -0.01, 0, 0xede4d3); // lower embedded step
-  addBox(3.6, 0.16, 1.10, 0, 0.24, 0, 0xf5efe2);  // mid pearl step
-  addBox(3.2, 0.10, 0.90, 0, 0.36, 0, 0xdcb44e);  // gold threshold nosing
-
-  // Twin burnished gold pilasters & pearl backing jambs
-  addBox(0.36, 4.10, 0.62, -1.42, 2.40, 0, 0xd8ae46);
-  addBox(0.36, 4.10, 0.62, 1.42, 2.40, 0, 0xd8ae46);
-  addBox(0.48, 0.32, 0.72, -1.42, 0.56, 0, 0xf2ead9);
-  addBox(0.48, 0.32, 0.72, 1.42, 0.56, 0, 0xf2ead9);
-  addBox(0.48, 0.26, 0.72, -1.42, 4.38, 0, 0xe8c361);
-  addBox(0.48, 0.26, 0.72, 1.42, 4.38, 0, 0xe8c361);
-
-  // Molded double pearl sanctuary door leaves + vertical gold center seam + coffered rails
-  addBox(1.16, 3.30, 0.24, -0.62, 2.06, 0, 0xf7f2e7);
-  addBox(1.16, 3.30, 0.24, 0.62, 2.06, 0, 0xf7f2e7);
-  addBox(0.10, 3.34, 0.30, 0.0, 2.06, 0, 0xdcb44e);
-  addBox(2.44, 0.14, 0.30, 0.0, 1.45, 0, 0xd8ae46);
-  addBox(2.44, 0.14, 0.30, 0.0, 2.75, 0, 0xd8ae46);
-  // Twin gold ring handles
-  addBox(0.14, 0.28, 0.36, -0.22, 1.95, 0, 0xf4cf6b);
-  addBox(0.14, 0.28, 0.36, 0.22, 1.95, 0, 0xf4cf6b);
-
-  // Emerald-gold radiant lancet transom above doors + stepped cornice + crown finial
-  addBox(2.46, 0.62, 0.26, 0.0, 4.02, 0, 0x3b9d86); // luminous emerald glass transom
-  addBox(3.48, 0.28, 0.78, 0.0, 4.60, 0, 0xf5efe2); // pearl frieze lintel
-  addBox(3.72, 0.22, 0.86, 0.0, 4.84, 0, 0xe4bc56); // gold crown cornice
-  addBox(1.30, 0.44, 0.48, 0.0, 5.14, 0, 0xdcb44e); // pediment crest
-  addBox(0.42, 0.56, 0.42, 0.0, 5.56, 0, 0xf6d87d); // crown finial
-
-  // Merge non-indexed geometries cleanly into 1 BufferGeometry
-  let totalVerts = 0;
-  const nonIndexed = parts.map((g) => {
-    const ni = g.index ? g.toNonIndexed() : g;
-    totalVerts += ni.attributes.position.count;
-    return ni;
-  });
-  const pos = new Float32Array(totalVerts * 3);
-  const norm = new Float32Array(totalVerts * 3);
-  const col = new Float32Array(totalVerts * 3);
-  let off = 0;
-  for (const g of nonIndexed) {
-    const p = g.attributes.position.array;
-    const n = g.attributes.normal.array;
-    const c = g.attributes.color.array;
-    pos.set(p, off);
-    norm.set(n, off);
-    col.set(c, off);
-    off += p.length;
-    g.dispose();
-  }
-  const merged = new THREE.BufferGeometry();
-  merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  merged.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
-  merged.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  merged.computeBoundingSphere();
-  return merged;
-}
+const ENTER_HINT = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'Tap to enter' : 'Press E or click to enter';
 
 export function installStageToursSanctuary({
   scene,
@@ -408,116 +330,39 @@ export function installStageToursSanctuary({
     });
   }
 
+  // Every vault and chamber is entered at a real wall. The free-standing portal props are gone: when the Greco-Roman
+  // city replaced the colonnades they had been set into, a repair pass moved each one to open ground clear of every
+  // wall, so they stood alone in the plazas. `clearAt` keeps those spots for the city planner, which leaves an open
+  // approach there; nothing is drawn on them.
   for (const d of doors) {
-    const spot = CHAMBER_SPOTS[d.doorId];
+    const spot = VAULT_SPOTS[d.doorId];
     if (!spot) continue;
-    d.propRetired = true;
-    d.pos = [...spot];
-    d.groundY = spot[1];
-    d.desc = /^door_gate_/.test(d.doorId) ? `The Scripture vault of the tribe of ${d.tribe}, kept beside its gate.` : `A Scripture chamber of the ${d.wing.replace(' · ', ', ')}.`;
+    d.clearAt = { pos: CLEAR_SPOTS[d.doorId] || [...d.pos], rotY: d.rotY };
+    d.onWall = true;
+    d.pos = [spot[0], spot[1], spot[2]];
+    d.rotY = Math.atan2(spot[4], spot[5]);
+    d.groundY = spot[1]; d.gapM = 0.0; d.ungrounded = false;
+    d.desc = d.isSisterCity ? `The Scripture chamber of ${d.name.split(' · ')[0]}, entered at the face of the temple.`
+      : /^door_gate_/.test(d.doorId) ? `The Scripture vault of the tribe of ${d.tribe}, entered at the inner pier of its gate.` : `A Scripture chamber of the ${d.wing.replace(' · ', ', ')}.`;
   }
-
-  // Build ONE vertex-colored InstancedMesh for all 36 doors + 36 invisible click hit boxes (0 draws)
   const doorGroup = new THREE.Group();
-  doorGroup.name = 'StageTours_SanctuaryDoors_Group';
-  const doorGeo = buildSanctuaryDoorGeometry();
-  const doorMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.32,
-    metalness: 0.28,
-    envMapIntensity: 0.75,
-    emissive: new THREE.Color(0x281e0a),
-    emissiveIntensity: 0.16,
-  });
-  const doorsInst = new THREE.InstancedMesh(doorGeo, doorMat, doors.length);
-  doorsInst.name = 'StageTours_SanctuaryDoors_Instanced';
-  doorsInst.castShadow = false;
-  doorsInst.receiveShadow = false;
-  doorsInst.frustumCulled = false;
-  doorsInst.visible = false; // Proximity + frustum driven: 0 draws at entry & mobileSafe!
-  doorGroup.add(doorsInst);
-
+  doorGroup.name = 'StageTours_VaultEntries_Group';
+  const tablets = installVaultTablets({ parent: doorGroup, doors, quality });
   const hitGeo = new THREE.BoxGeometry(4.4, 5.8, 2.2);
   const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-  const doorHitMeshes = [];
-  const dummy = new THREE.Object3D();
-
-  function syncDoorMatrices() {
-    for (let i = 0; i < doors.length; i++) {
-      const d = doors[i];
-      dummy.position.set(d.pos[0], d.pos[1], d.pos[2]);
-      dummy.rotation.set(0, d.rotY, 0);
-      dummy.scale.setScalar(d.propRetired ? 0 : 1);
-      dummy.updateMatrix();
-      doorsInst.setMatrixAt(i, dummy.matrix);
-      if (doorHitMeshes[i]) {
-        doorHitMeshes[i].position.set(d.pos[0], d.pos[1] + 2.6, d.pos[2]);
-        doorHitMeshes[i].rotation.set(0, d.rotY, 0);
-        doorHitMeshes[i].updateMatrixWorld(true);
-      }
-    }
-    doorsInst.instanceMatrix.needsUpdate = true;
-  }
-
-  for (let i = 0; i < doors.length; i++) {
-    const d = doors[i];
+  const doorHitMeshes = doors.map((d) => {
     const hit = new THREE.Mesh(hitGeo, hitMat);
     hit.name = `Hit_${d.doorId}`;
     hit.visible = true; // material.visible=false => 0 draws, raycastable!
     hit.frustumCulled = false;
     hit.userData = { door: d };
+    hit.position.set(d.pos[0], d.pos[1] + 2.6, d.pos[2]);
+    hit.rotation.set(0, d.rotY, 0);
     doorGroup.add(hit);
-    doorHitMeshes.push(hit);
-  }
-  syncDoorMatrices();
+    return hit;
+  });
   scene.add(doorGroup);
-
-  // [Helium L3] Strict live downward raycast grounding: NEVER silently mask an unhit door as gapM=0!
-  const rayDown = new THREE.Raycaster();
-  function groundAllDoorsLive() {
-    const solid = [];
-    if (doors.some((d) => !d.isSisterCity && !d.propRetired)) scene.traverse((o) => {
-      if (!o.isMesh || !o.visible || o.isInstancedMesh) return;
-      if (o.parent === doorGroup || o === doorsInst) return;
-      if (o.name.startsWith('SkyRebuild_Batch_')) {
-        if (/Water|Glass|SeaOfGlass|SkyDome|Cloud|Star|Pillar/i.test(o.name)) return;
-      } else if (/Water|Sky|Cloud|Halo|Pillar|Atmosphere|SeaOfGlass|RiverOfLife_Animated|Fruit|SL_|Hit_/i.test(o.name)) {
-        return;
-      }
-      solid.push(o);
-    });
-    for (const d of doors) {
-      if (d.isSisterCity) {
-        const w3Y = window.__WAVE3_GROUND_AT?.(d.pos[0], d.pos[2]);
-        if (Number.isFinite(w3Y)) {
-          d.pos[1] = +w3Y.toFixed(3);
-          d.groundY = d.pos[1];
-          d.gapM = 0.0;
-          d.ungrounded = false;
-        } else {
-          d.groundY = null;
-          d.gapM = null;
-          d.ungrounded = true;
-        }
-        continue;
-      }
-      if (d.propRetired) continue;
-      rayDown.set(new THREE.Vector3(d.pos[0], d.pos[1] + 18.0, d.pos[2]), new THREE.Vector3(0, -1, 0));
-      const hits = rayDown.intersectObjects(solid, false);
-      const valid = hits.find((h) => h.point.y >= -2.0 && h.point.y <= d.pos[1] + 10.0);
-      if (valid) {
-        d.pos[1] = +valid.point.y.toFixed(3);
-        d.groundY = d.pos[1];
-        d.gapM = 0.0;
-        d.ungrounded = false;
-      } else {
-        d.groundY = null;
-        d.gapM = null;
-        d.ungrounded = true;
-      }
-    }
-    syncDoorMatrices();
-  }
+  doorGroup.updateMatrixWorld(true);
 
   // [Helium L1] Targeted inner River of Life water sweep for legacy SL_BANNER & SL_BASIN (z < 0, |x| < 16.2)
   // Leaves all terrestrial solid-stone banners & basins untouched and preserves Stage UI z >= 16 causeway purge!
@@ -626,7 +471,7 @@ export function installStageToursSanctuary({
   let doorTipSuppressUntil = 0;
 
   function clearDoorTip(suppressMs = 0) {
-    if (hoverTip) hoverTip.classList.add('hidden');
+    if (hoverTip) { hoverTip.classList.add('hidden'); hoverTip.classList.remove('vault-entry-tip'); }
     showingDoorProximityTip = false;
     if (suppressMs > 0) doorTipSuppressUntil = Math.max(doorTipSuppressUntil, performance.now() + suppressMs);
   }
@@ -658,7 +503,7 @@ export function installStageToursSanctuary({
     document.getElementById('flightCtl')?.classList.add('hidden');
     clearDoorTip(900);
     const fx = Math.sin(d.rotY), fz = Math.cos(d.rotY);
-    const approachDist = d.isPromenade ? (Math.abs(d.pos[0]) < 25.0 ? 5.6 : 6.4) : 6.4;
+    const approachDist = d.isPromenade ? 4.4 : 6.0;
     const camY = d.isPromenade ? (1.08 + 1.75) : (d.pos[1] + 2.2);
     const camPos = [d.pos[0] + fx * approachDist, camY, d.pos[2] + fz * approachDist];
     const lookAt = [d.pos[0], d.pos[1] + 2.6, d.pos[2]];
@@ -673,9 +518,8 @@ export function installStageToursSanctuary({
     } else {
       controls?.teleportWithVeil?.(camPos, lookAt);
     }
-    if (d.propRetired) setTimeout(() => openDoor(d), opts.instant ? 0 : 900);
-    else if (!document.body.classList.contains('ui-hidden')) {
-      onToast?.(`Arrived at ${d.name} — Click or press E to enter`);
+    if (!document.body.classList.contains('ui-hidden')) {
+      onToast?.(`Arrived at ${d.name} — ${ENTER_HINT}`);
     }
     return true;
   }
@@ -709,7 +553,7 @@ export function installStageToursSanctuary({
   const pickNdc = new THREE.Vector2();
 
   function pickInteractive(clientX, clientY) {
-    if (!doorsInst.visible) return null;
+    if (!tablets.mesh.visible) return null;
     const canvas = document.getElementById('cityCanvas');
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
@@ -717,13 +561,13 @@ export function installStageToursSanctuary({
     pickNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pickNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     pickRay.setFromCamera(pickNdc, camera);
-    const hits = pickRay.intersectObjects(doorHitMeshes.filter((_, i) => !doors[i].propRetired), false);
+    const hits = pickRay.intersectObjects(doorHitMeshes, false);
     if (!hits.length || hits[0].distance > 42.0) return null;
     const d = hits[0].object.userData?.door;
     if (!d) return null;
     return {
       id: d.doorId,
-      label: `${d.name} — Click or press E to enter`,
+      label: `${d.name} — ${ENTER_HINT}`,
       onActivate: () => openDoor(d),
     };
   }
@@ -732,7 +576,6 @@ export function installStageToursSanctuary({
     const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
     let best = null, bestD = maxDistM;
     for (const d of doors) {
-      if (d.propRetired) continue;
       const dist = Math.hypot(cx - d.pos[0], cz - d.pos[2]);
       if (dist <= bestD && Math.abs(cy - (d.pos[1] + 2.0)) <= 6.5) {
         bestD = dist;
@@ -743,7 +586,7 @@ export function installStageToursSanctuary({
     return {
       id: best.doorId,
       dist: +bestD.toFixed(2),
-      label: `${best.name} — Press E or click to enter`,
+      label: `${best.name} — ${ENTER_HINT}`,
       onActivate: () => openDoor(best),
     };
   }
@@ -755,7 +598,15 @@ export function installStageToursSanctuary({
   const _projScreen = new THREE.Matrix4();
   const _sphere = new THREE.Sphere(new THREE.Vector3(), 6.5);
   const hoverTip = document.getElementById('fruitHoverTip');
-  let showingDoorProximityTip = false;
+  let showingDoorProximityTip = false, nearEntry = null;
+  // At a vault the prompt stands in the middle, clear of the walking stick and the side buttons, and can be tapped itself.
+  if (hoverTip && !document.getElementById('vaultEntryTipStyle')) {
+    const css = document.createElement('style');
+    css.id = 'vaultEntryTipStyle';
+    css.textContent = `#fruitHoverTip.vault-entry-tip { position: fixed !important; left: 50% !important; right: auto !important; top: auto !important; bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; transform: translateX(-50%) !important; z-index: 45 !important; pointer-events: auto !important; cursor: pointer; width: max-content !important; max-width: min(74vw, 560px) !important; padding: 14px 22px !important; font-size: 17px !important; font-weight: 600; text-align: center; color: #3a2608 !important; background: linear-gradient(#fffaf0, #f3e4bd) !important; border: 1.5px solid #c99a35 !important; border-radius: 999px !important; box-shadow: 0 10px 30px rgba(74, 50, 8, 0.28) !important; }`;
+    document.head.appendChild(css);
+    hoverTip.addEventListener('click', () => { if (showingDoorProximityTip && nearEntry) nearEntry.onActivate(); });
+  }
 
   function update(elapsed) {
     if (!fruitsUpgraded) upgradeTreeFruitsInPlace();
@@ -776,19 +627,19 @@ export function installStageToursSanctuary({
     camera.updateMatrixWorld();
     _projScreen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _frustum.setFromProjectionMatrix(_projScreen);
-    let anyDoorVisible = false;
+    let anyDoorVisible = false, nearestDoor = null, nearestD = 45.0;
     for (let i = 0; i < doors.length; i++) {
-      if (doors[i].propRetired) continue;
       const p = doors[i].pos;
       const dist = Math.hypot(cx - p[0], cz - p[2]);
       if (dist > maxVisDist) continue;
       _sphere.center.set(p[0], p[1] + 2.6, p[2]);
       if (_frustum.intersectsSphere(_sphere)) {
         anyDoorVisible = true;
-        break;
+        if (dist < nearestD) { nearestD = dist; nearestDoor = doors[i]; }
       }
     }
-    doorsInst.visible = anyDoorVisible;
+    tablets.mesh.visible = anyDoorVisible;
+    if (nearestDoor) tablets.setNearest(nearestDoor);
 
     // Proximity prompt for nearest door (<= 9.5m) when not hidden or suppressed after visitDoor/openDoor
     const uiHidden = document.body.classList.contains('ui-hidden');
@@ -800,27 +651,27 @@ export function installStageToursSanctuary({
     const near = (!uiHidden && !modalOpen && !suppressed && anyDoorVisible) ? findNearestInteractable(9.5) : null;
     if (near && hoverTip && (hoverTip.classList.contains('hidden') || showingDoorProximityTip)) {
       hoverTip.textContent = `✦ ${near.label}`;
+      nearEntry = near; hoverTip.classList.add('vault-entry-tip');
       hoverTip.classList.remove('hidden');
       showingDoorProximityTip = true;
     } else if (!near && showingDoorProximityTip && hoverTip) {
       hoverTip.classList.add('hidden');
+      hoverTip.classList.remove('vault-entry-tip');
       showingDoorProximityTip = false;
     }
   }
 
   // Initial settle passes
   upgradeTreeFruitsInPlace();
-  groundAllDoorsLive();
   sweepInnerRiverWaterBanners();
   injectAtlasDoorsDirectory();
   setTimeout(() => {
     upgradeTreeFruitsInPlace();
-    groundAllDoorsLive();
     sweepInnerRiverWaterBanners();
     injectAtlasDoorsDirectory();
     window.__SKY_REBUILD?.updateStaticBatches?.(true);
   }, 1800);
-  setTimeout(() => { sweepInnerRiverWaterBanners(); groundAllDoorsLive(); }, 3600);
+  setTimeout(() => { sweepInnerRiverWaterBanners(); }, 3600);
 
   function audit() {
     const pInst = scene.getObjectByName('TreeOfLife_PrimaryFruits_Instanced');
@@ -842,7 +693,9 @@ export function installStageToursSanctuary({
       promenadeDoorsAlignedCount: promenadeAligned,
       innerRiverWaterBannersCount: countRemainingInnerRiverWaterBanners(),
       innerRiverPurgedCount,
-      doorsInstVisible: doorsInst.visible,
+      doorsInstVisible: tablets.mesh.visible,
+      freestandingDoorCount: doors.filter((d) => !d.onWall).length,
+      wallTabletCount: tablets.count,
       doorDrawsWhenVisible: 1,
       doorCullMaxVisDistM: quality?.mobileSafe ? 72.0 : 105.0,
     };

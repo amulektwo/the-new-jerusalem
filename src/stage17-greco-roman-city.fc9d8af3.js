@@ -2298,7 +2298,7 @@ export function installStage17GrecoRomanCity(options = {}) {
     let movedNow = 0;
     const reasonsThisRun = [];
     for (const rec of doorPinRecords) {
-      if (rec.door.propRetired) continue; // nothing stands there any more, so there is nothing to re-seat
+      if (rec.door.onWall) continue; // entered at a wall now: there is no prop to re-seat
       const reasonNow = doorNeedsPhysicalFix(rec.door, rec.isSC);
       if (reasonNow) reasonsThisRun.push(rec.door.doorId + ':' + reasonNow);
       if (!reasonNow) continue;
@@ -2325,7 +2325,7 @@ export function installStage17GrecoRomanCity(options = {}) {
     const stDoors = (typeof window !== 'undefined' && window.__STAGE_TOURS?.doors) || [];
     let onBridges = 0, onStairs = 0, grounded = 0, onGoldBeams = 0;
     for (const d of stDoors) {
-      if (d.propRetired) continue;
+      if (d.onWall) continue;
       const [x, y, z] = d.pos;
       let onB = false;
       for (const bs of bridgeInfo) if (Math.abs(z - bs.zc) <= 5.5 && Math.abs(x) <= BRIDGE_HALF_LEN) onB = true;
@@ -2468,6 +2468,7 @@ export function installStage17GrecoRomanCity(options = {}) {
     ];
     const out = [];
     for (const st of sites) {
+      if (st.bandIdx === 1) continue; // Sapphire Court: the open portico is gone, its ground is kept for the court's own building
       const gyA = controls?.analyticGroundAt ? controls.analyticGroundAt(st.anchorX, st.anchorZ) : 0.25;
       let gy = Number.isFinite(gyA) ? +gyA.toFixed(3) : 0.25;
       const fh = raycastFloorNear(st.anchorX, st.anchorZ, gy, 2.4);
@@ -2908,7 +2909,7 @@ export function installStage17GrecoRomanCity(options = {}) {
     const targets = getTargets();
     if (!targets || targets.length < 140) return false;
 
-    const doors = (typeof window !== 'undefined' && window.__STAGE_TOURS?.doors) || [];
+    const doors = ((typeof window !== 'undefined' && window.__STAGE_TOURS?.doors) || []).map((d) => (d.clearAt ? { ...d, ...d.clearAt } : d));
     const cityColliders = getCityColliders();
     bridgeSpecsCached = chooseNewBridgeSites(targets, doors, { controls, cityColliders });
     bridgeInfo = bridgeSpecsCached.map((bs, i) => ({ ...bs, bridgeIndex: i, walkHalfM: 4.7, rampEndX: BRIDGE_HALF_LEN }));
