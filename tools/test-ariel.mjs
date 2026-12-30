@@ -17,6 +17,7 @@ const find = (name) => join(DIR, readdirSync(DIR).find((f) => new RegExp(`^${nam
 const load = (name) => import(pathToFileURL(find(name)).href);
 const json = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
+const { createChat } = await load('chat');
 const { LESSONS, STONES, GATES, PLACES, TOPICS, PEOPLE, CAREFUL } = await load('lessons');
 const { createBible, wordsToNumbers } = await load('bible');
 const { createTutor, createLearner, matchOption, matchHeard } = await load('tutor');
@@ -226,9 +227,9 @@ test('free questions', async () => {
   const cases = [
     ['read John 3:16', /John 3:16/], ['where am I?', /causeway/], ['what am I looking at', /Gate of Reuben/], ['who are you?', /I’m Ariel/],
     ['are you a real person?', /not a person/], ['why is the gate made of pearl?', /one pearl/], ['tell me a story', /fisherman/],
-    ['I feel so anxious lately', /Fear is/], ['who was Judah', /King David/], ['I lost my mother last year', /I am sorry/], ['tell me about the ark of the covenant', /most holy room/], ['why did God make people', /God’s image/], ['what happened to Noah', /built a boat/], ['tell me about david and goliath', /sling/], ['wait, who wrote revelation?', /Patmos/], ['should I leave my husband', /counselor/], ['is hell real?', /won’t pretend it is simple/], ['what color is sapphire', /deep blue/], ['my husband hits me', /1-800-799-7233/], ['I’m scared about my job interview', /Fear is/], ['how do I fix my bicycle?', /don’t have a good answer/], ['what is chalcedony?', /milky/], ['what can you do', /take me to/],
+    ['I feel so anxious lately', /Fear is/], ['who was Judah', /King David/], ['I lost my mother last year', /I am sorry/], ['tell me about the ark of the covenant', /most holy room/], ['why did God make people', /God’s image/], ['what happened to Noah', /built a boat/], ['tell me about david and goliath', /sling/], ['wait, who wrote revelation?', /Patmos/], ['should I leave my husband', /counselor/], ['is hell real?', /won’t pretend it is simple/], ['what color is sapphire', /deep blue/], ['my husband hits me', /1-800-799-7233/], ['I’m scared about my job interview', /Fear is/], ['how do I fix my bicycle?', /rather tell you so than guess/], ['what is chalcedony?', /milky/], ['what can you do', /take me to/],
     ['my name is Ruth', /Ruth\. I’ll remember/], ['where is the tree of life', /take you to the Tree of Life/], ['why is there no temple?', /meeting place/],
-    ['tell me about the Lamb', /John’s name for Jesus/], ['tell me about shepherds watching flocks', /closest passage/], ['zxcv qwerty?', /don’t have a good answer/],
+    ['tell me about the Lamb', /John’s name for Jesus/], ['tell me about shepherds watching flocks', /closest passage/], ['which is the tallest mountain on the moon?', /rather tell you so than guess/], ['can you explain grace', /gift you did nothing to earn/], ['what is sin', /missing the mark/], ['how was the temple built', /no hammer was heard/], ['can you tell me a story', /fisherman/],
   ];
   for (const [q, want] of cases) {
     const { tutor } = setup({ data: { met: true, skill: 1 } });
@@ -259,4 +260,67 @@ test('voice commands steer her', async () => {
   const { tutor, log } = setup({ data: { met: true } });
   for (const q of ['stop', 'hide please', 'mute', 'slower please']) await tutor.hear(q);
   assert.deepEqual(log.map((x) => x[0]), ['quiet', 'hide', 'mute', 'pace']);
+});
+
+/** Every way Ariel can say "I can't". None of these may ever answer ordinary conversation. */
+const REFUSAL = /not the right one|deserves someone|don’t know that one|won’t invent|edge of my map|only be guessing|outside my walls|not my gift|doesn’t reach me|don’t follow the games|don’t have a (good answer|lesson)|closest passage|capacity|beyond what|unable|can’t (answer|help)/i;
+
+test('greetings and small talk are never refused', async () => {
+  const lines = `Hey Ariel, how are you doing? | hi | Hi Ariel | hello there | hey | hey aerial | Hello Ariel! | good morning | Good evening, Ariel | shalom | how are you | how are you today | how are you doing today ariel | how's it going | how is your day going | how was your night | what's up | how have you been | how do you do | are you okay | you there? | can you hear me | nice to meet you | I'm back | did you miss me | do you remember me | thank you | thanks Ariel | thank you so much for your help | that was beautiful | I'm sorry | you're welcome | haha | lol | I love you | you're amazing | I like your voice | you're useless | tell me a joke | make me laugh | can you sing | what are you doing | where do you live | how old are you | who made you | are you real | are you an AI | are you DeepSeek | are you happy | do you get tired | do you believe in God | what's your favorite verse | what is your favorite place | what's my name | tell me about yourself | who are you | what's your name | what time is it | what day is it today | cool | wow | good morning ariel how was your night | can you help me | can you help me with something | do you like it here | what do you like | are you smart | can we talk | I just want to chat | talk to me | what's new | so what now | bless you | happy new year ariel | merry christmas | goodnight ariel | bye | see you later | I don't know | ok ariel | yes | no | how r u | hows it going | do you have a pet | would you be my friend | are we friends | what do you think about pineapple on pizza | would you rather fly or swim | do you know any good stories about yourself | why are you a pearl | do you ever get angry | where did you learn all this`.split('|').map((x) => x.trim());
+  for (const q of lines) {
+    const { tutor } = setup({ data: { met: true, skill: 1 } });
+    const t = await tutor.hear(q);
+    assert.ok(t && t.parts[0].say, q);
+    assert.doesNotMatch(words(t), REFUSAL, `${q} -> ${words(t)}`);
+    assert.ok(!t.parts.some((p) => p.passage), `${q} should not be answered with a passage`);
+  }
+});
+
+test('a real exchange of courtesies', async () => {
+  const { tutor, learner } = setup({ data: { met: true, skill: 1 } });
+  assert.match(words(await tutor.hear('how are you?')), /thank you.*you/i);
+  assert.match(words(await tutor.hear('not bad, and you?')), /glad to hear it/);
+  await tutor.hear('how are you');
+  assert.match(words(await tutor.hear('honestly not so great')), /sorry it’s been like that/);
+  await tutor.hear('how are you');
+  assert.doesNotMatch(words(await tutor.hear("I'm doing well, thank you")), /well too/);
+  await tutor.hear('nice to meet you');
+  assert.match(words(await tutor.hear('Jason')), /Jason\. I’ll remember/);
+  assert.equal(learner.data.name, 'Jason');
+  const a = words(await tutor.hear('hello'));
+  const b = words(await tutor.hear('hello'));
+  assert.notEqual(a, b, 'she repeats herself');
+});
+
+test('courtesy and a request in one breath get both answers', async () => {
+  const { tutor } = setup({ data: { met: true, skill: 1 } });
+  for (const q of ['how are you? tell me about Noah', 'hey ariel how are you doing today tell me about noah']) assert.match(words(await tutor.hear(q)), /I’m well.*built a boat/, q);
+  assert.match(words(await tutor.hear('hello, read John 3:16')), /John 3:16/);
+});
+
+test('small talk mid-lesson is answered, then the lesson question returns, one question at a time', async () => {
+  const { tutor } = setup({ data: { met: true, skill: 1 } });
+  await tutor.startLesson('sea');
+  const t = words(await tutor.hear('how are you?'));
+  assert.match(t, /^(I’m well|Very well|I’m good)/);
+  assert.match(t, /first word that comes to you/);
+  assert.equal(t.match(/\?/g).length, 1, t);
+  assert.equal(tutor.expecting(), 'notice');
+});
+
+test('small talk never swallows a real question', async () => {
+  const cases = [['how is life in heaven', /city coming down/], ['how are the gates made', /./], ['is there night here? there is no night?', /There is no night here/], ['I am so tired', /plainest words/], ['what is your favorite', /./]];
+  for (const [q, want] of cases) { const { tutor } = setup({ data: { met: true, skill: 1 } }); assert.match(words(await tutor.hear(q)), want, q); }
+  assert.equal(createChat().courtesy('how is life in heaven'), null);
+});
+
+test('out of scope is declined kindly, always with something she can do', async () => {
+  for (const q of ["what's the weather today?", 'who won the football game last night?', 'write me some python code', 'should I buy bitcoin?', 'can you book me a flight', 'how do I fix my bicycle?', 'who is the president?']) {
+    const { tutor } = setup({ data: { met: true, skill: 1 } });
+    const t = await tutor.hear(q);
+    assert.match(words(t), REFUSAL, q);
+    assert.match(words(t), /What I can do|Here is what I’m good for|I’ll find you something/, q);
+    assert.ok(t.actions.length >= 2, q);
+    assert.doesNotMatch(words(t), /capacity|beyond what|unable/i, q);
+  }
 });

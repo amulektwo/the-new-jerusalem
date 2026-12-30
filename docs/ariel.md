@@ -13,6 +13,9 @@ can be lifted onto another branch by copying those files and tags.
   order (Revelation 21:19-20). Her ring is the progress bar.
 - **Her name** is an old name for Jerusalem (Isaiah 29:1).
 - **She never speaks first, and never moves the learner's view without a tap.**
+- **She talks like a person.** Greetings and small talk always get a warm answer, never a refusal.
+  Anything said to her or about her is answered. She declines only what is truly outside her
+  world, and always offers something she can do.
 - **She does not bluff.** If she has no prepared answer she says so and offers the closest
   passage, or nothing.
 
@@ -35,6 +38,7 @@ can be lifted onto another branch by copying those files and tags.
 | `src/ariel/panel.*.js` | Presence: moving, hiding, states, conversation view |
 | `src/ariel/pearl.*.js` | The pearl's shader. Stops completely when hidden. |
 | `src/ariel/voice.*.js` | Browser speech in and out |
+| `src/ariel/chat.*.js` | Greetings, small talk, questions about herself, and how she declines |
 | `src/ariel/tutor.*.js` | Understanding, tutoring flow, learner model. No DOM, tested in Node. |
 | `src/ariel/lessons.*.js` | **Every word she teaches.** Review this one for doctrine and tone. |
 | `src/ariel/bible.*.js` | References and passages, read from `data/scrolls/` |
@@ -59,8 +63,9 @@ it, and she says so the first time the microphone is used.
 
 ## Known limits
 
-- Her answers are written ahead of time. She handles her lessons, places, people, about
-  thirty themes, and any Bible reference. She cannot reason freely about anything else.
+- Her answers are written ahead of time; she is **not** connected to an AI model. She handles
+  small talk, her lessons, places, people, common themes and any Bible reference. She cannot
+  reason freely about anything else, so an unusual remark gets a kind but general reply.
 - Her voice is whichever one the learner's device provides, so it varies.
 - Speech recognition is missing in some browsers, Firefox among them. The microphone is
   not offered there.

@@ -5,8 +5,9 @@
  *
  *   { parts: [{ say } | { passage }], choices: [text], actions: [{ id, label, primary }], open, tone }
  */
-import { LESSONS, STONES, STONE_LOOKS, GATES, PLACES, TOPICS, PEOPLE, CAREFUL } from './lessons.81e33f52.js';
+import { LESSONS, STONES, STONE_LOOKS, GATES, PLACES, TOPICS, PEOPLE, CAREFUL } from './lessons.a155ee77.js';
 import { normalize } from './bible.20579854.js';
+import { createChat, createDecline } from './chat.1ac5f479.js';
 
 const LEVELS = ['new to this', 'know some of it', 'know it well'];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -100,6 +101,8 @@ export function createTutor({ bible, city, learner, journal, control }) {
   let pending = null; // { type, ... } what the last turn is waiting for
   let lastTurn = null;
   let offered = null;
+  const chat = createChat();
+  const decline = createDecline();
   const topicSeen = new Map();
 
   const level = () => learner.level();
@@ -288,6 +291,8 @@ export function createTutor({ bible, city, learner, journal, control }) {
     if (pending?.type === 'choose') return turn([...parts, say(`Now, back to our question. ${L(pending.s.ask)}`)], { choices: pending.opts.map((o) => o.x), ruledOut: [...pending.out], open: true });
     if (pending?.type === 'notice' || pending?.type === 'reflect') return turn([...parts, say(`And I still want to hear your answer. ${L(pending.s.ask)}`)], { actions: [{ id: 'pass', label: 'Skip it' }], open: true });
     if (pending?.type === 'recall') return turn([...parts, say(`Now, back to our question. ${quiz.l.recall.ask}`)], { choices: quiz.opts, open: true });
+    if (pending?.type === 'level') return turn([...parts, say('And tell me, how well do you know the Bible?')], { choices: ['It’s new to me', 'I know some of it', 'I know it well'], open: true });
+    if (pending?.type === 'keep') return turn([...parts, say('Shall I keep what you told me in your journal?')], { actions: [{ id: 'keep', label: 'Keep it', primary: true }, { id: 'nokeep', label: 'No, just between us' }] });
     if (run) return turn(parts, { actions: [{ id: 'on', label: 'Back to the lesson', primary: true }], open: true });
     return null;
   }
@@ -440,15 +445,39 @@ export function createTutor({ bible, city, learner, journal, control }) {
     return respond([await read(ref)], { actions: [{ id: 'more', label: 'Another passage' }], open: true });
   }
 
-  function whoAmI(t) {
-    if (/\b(real|human|person|robot|ai|computer|program|chatbot|alive)\b/.test(t)) return respond([say('No, I’m not a person, and I’m not an angel either. I’m a guide built into this city. My lessons were written ahead of time, so I can miss things. The Scripture I read to you comes straight from the text. Hold what I say up against it.')], { actions: [act.look], open: true });
+  function whoAmI() {
     return respond([say('I’m Ariel. Isaiah uses my name for Jerusalem, the city where David dwelt. I’m here to walk with you, read with you, and ask you good questions.'), say('What brought you here today?')], { actions: [act.look, act.lessons], open: true });
   }
 
+  let lineAt = 0;
+  const pickLine = (list) => list[lineAt++ % list.length];
+
+  /** During an open lesson question a short line like "beautiful" or "peace" is an answer, not chatter. */
+  const openAnswer = (t) => ['notice', 'reflect'].includes(pending?.type) && t.split(' ').length <= 2 && !/^(hi|hello|hey|thanks|thank you)\b/.test(t);
+
   const HELP = 'You can ask what you’re looking at. You can say “take me to the Tree of Life,” or “read John 3:16.” You can bring me a word, like hope, or fear, or forgiveness. Or say “teach me,” and we’ll walk through the lessons.';
 
+  /** Ordinary talk gets an ordinary answer. If a lesson question is open, it is asked again afterward. */
+  function smallTalk(t) {
+    const busy = ['choose', 'notice', 'reflect', 'recall', 'level', 'keep', 'on'].includes(pending?.type);
+    const r = chat.reply(t, { name: learner.data.name, count: learner.doneCount(), busy });
+    if (!r) return null;
+    if (r.name) { learner.data.name = r.name; learner.save(); }
+    if (r.id === 'okay' && pending?.type === 'on') return actOn('on');
+    if (r.id === 'hard') return respond([say(r.text)], { actions: [{ id: 'comfort', label: 'Read me something gentle', primary: true }], open: true, tone: 'gentle' });
+    if (r.id === 'bye') return turn([say(r.text)], { actions: [{ id: 'away', label: 'Put Ariel away', primary: true }], open: true, tone: 'rest' });
+    const n = learner.next();
+    return respond([say(r.text)], { actions: [act.look, ...(n ? [act.lesson(n)] : [act.lessons])], open: true });
+  }
+
   async function converse(raw) {
-    raw = raw.replace(/^\s*((hey|ok|okay|so|well|um+|uh+|wait|hold on|actually|and|but|please|ariel)[\s,.!]+)+(?=\S)/i, '') || raw;
+    // Browsers hear her name several ways. Take it off either end, then any throat-clearing before a real request.
+    const NAME = '(ariel|arielle|ariell|aerial|arial|areal)';
+    raw = raw.replace(new RegExp(`^\\s*${NAME}[\\s,.!?]+(?=\\S)`, 'i'), '').replace(new RegExp(`^(\\s*(?:hey|hi|hello|ok|okay|thanks|thank you|good (?:morning|afternoon|evening|night)|so|well)[\\s,.!]+)${NAME}\\b[\\s,.!?]*`, 'i'), '$1').replace(new RegExp(`(\\S)[\\s,]+${NAME}([.!?]*)\\s*$`, 'i'), '$1$3').trim() || raw;
+    const hello = raw.match(/^\s*(hi|hello|hey|good (morning|afternoon|evening))\b[\s,.!]*/i);
+    if (hello && raw.length > hello[0].length && !/^\s*(there|again|friend|everyone|my friend|to you)\b[\s.!]*$/i.test(raw.slice(hello[0].length))) raw = raw.slice(hello[0].length);
+    raw = raw.replace(/^\s*((ok|okay|so|well|um+|uh+|wait|hold on|actually|and|but|please)[\s,.!]+)+(?=\S)/i, (m, _a, _b, _at, all) => (/^(and|what about|how about) you\b/i.test(all.trim()) ? m : '')) || raw;
+    raw = raw.replace(/^(can|could|will|would) you (please |just )?(?=(explain|tell|show|read|take|teach|find|open|describe|give me a (verse|story|psalm|lesson))\b)/i, '');
     const t = plain(raw);
     const isQuestion = ASK_WORDS.test(t) || raw.trim().endsWith('?');
 
@@ -461,9 +490,9 @@ export function createTutor({ bible, city, learner, journal, control }) {
 
     // Things that steer Ariel herself.
     if (/^(please )?(stop|quiet|hush|be quiet|shh+|pause|enough|stop talking)$/.test(t)) { control.quiet(); return null; }
-    if (/^(please )?(hide|go away|close|dismiss|leave me|goodbye|good bye|bye|see you|good night)( now| ariel| please| yourself)*$/.test(t)) { control.hide(); return null; }
+    if (/^(please )?(hide|go away|close|dismiss|leave me)( now| ariel| please| yourself)*$/.test(t)) { control.hide(); return null; }
     if (/^(please )?(mute|be silent|no voice|voice off|stop speaking)( yourself| please)?$/.test(t)) { control.mute(true); return respond([say('I’ll keep to writing. Turn my voice back on whenever you like.')], { open: true }); }
-    if (/^(unmute|voice on|speak|speak to me|talk to me)$/.test(t)) { control.mute(false); return respond([say('Here I am. Can you hear me?')], { open: true }); }
+    if (/^(unmute|voice on|speak|speak to me)$/.test(t)) { control.mute(false); return respond([say('Here I am. Can you hear me?')], { open: true }); }
     if (/\b(slower|slow down|too fast)\b/.test(t)) { control.pace(-1); return respond([say('Of course. I’ll take my time. Is this better?')], { open: true }); }
     if (/\b(faster|speed up|too slow)\b/.test(t)) { control.pace(1); return respond([say('All right, a little quicker. How is this?')], { open: true }); }
     if (/^(please )?(repeat|say that again|again|say it again|repeat that|what did you say|pardon|come again|one more time)( please)?$/.test(t)) return lastTurn ? { ...lastTurn, repeat: true } : greet();
@@ -479,6 +508,17 @@ export function createTutor({ bible, city, learner, journal, control }) {
     if (/\b(leave|quit|end|exit|stop) (the |this )?lesson\b/.test(t)) return actOn('leave');
     const careful = findIn(CAREFUL, t);
     if (careful) return respond([say(careful.say), await read(careful.ref)], { open: true, tone: 'gentle' });
+
+    if (/\b(lost|losing|buried|miss|died|passed away|passed on)\b/.test(t) && /\b(mother|mom|mum|father|dad|wife|husband|son|daughter|baby|child|brother|sister|friend|grandmother|grandfather|grandma|grandpa|him|her|passed)\b/.test(t)) return answerTopic(TOPICS.find((x) => x.k.includes('grief')));
+    const both = chat.courtesy(t);
+    if (both?.rest) {
+      const got = await converse(both.rest);
+      return got && { ...got, parts: [say(`I’m well${named()}, thank you for asking.`), ...got.parts] };
+    }
+    if (!openAnswer(t)) {
+      const talk = smallTalk(t);
+      if (talk) return talk;
+    }
 
     // Answers to whatever she just asked.
     if (pending?.type === 'level') {
@@ -540,10 +580,8 @@ export function createTutor({ bible, city, learner, journal, control }) {
     }
 
     // Who she is.
-    if (/\b(who|what) are you\b|\byour name\b|\bare you (a |an )?(real|human|person|robot|ai|computer|program|chatbot|alive|angel)\b/.test(t)) return whoAmI(t);
+    if (/\b(who|what) are you\b|\byour name\b/.test(t)) return whoAmI();
     if (/^(help|what can you do|what can i (do|say|ask)|how does this work|options)/.test(t)) return respond([say(HELP)], { actions: [act.look, act.lesson(learner.next() || LESSONS[0]), act.lessons], open: true });
-    if (/^(hi|hello|hey|shalom|good (morning|afternoon|evening)|peace)\b/.test(t) && t.split(' ').length < 5) return respond([say(`Hello${named()}. I’m here. What are you curious about?`)], { actions: [act.look, act.lesson(learner.next() || LESSONS[0])], open: true });
-    if (/^(thanks|thank you|thank you ariel|that helps|amen)\b/.test(t) && t.split(' ').length < 6) return respond([say(`You’re welcome${named()}. Is there more you’d like to see?`)], { actions: [act.look, act.lessons], open: true });
     if (/\b(is this|will it|does it) (really )?(what )?(heaven|real|accurate|look like)/.test(t)) return respond([say('Nobody can show you exactly. John kept reaching for “like”: like glass, like crystal, like jasper. This city is an artist’s attempt to take his words seriously. Where it goes past what he wrote, I’ll try to tell you.'), await read('1-corinthians-2:9')], { actions: [act.look], open: true });
 
     // Questions with a prepared answer.
@@ -560,8 +598,6 @@ export function createTutor({ bible, city, learner, journal, control }) {
       const si = STONES.findIndex((s) => has(t, s.name.toLowerCase()));
       if (si >= 0) return respond([say(`${STONES[si].name} is foundation stone number ${si + 1} in John’s list. ${STONE_LOOKS[si]} Here it’s set beneath the Gate of ${GATES[si].tribe}.`), await read('revelation-21:19-20')], { actions: [{ id: `go:pgate_${si + 1}`, label: 'Show me that gate' }], open: true });
     }
-    if (/\b(lost|losing|buried|miss|passed away|passed on)\b.*\b(my|him|her|them)\b/.test(t) && /\b(mother|mom|mum|father|dad|wife|husband|son|daughter|baby|child|brother|sister|friend|grandmother|grandfather|grandma|grandpa|him|her|passed)\b/.test(t)) return answerTopic(TOPICS.find((x) => x.k.includes('grief')));
-    if (/\b(love|like) you\b/.test(t)) return respond([say(`That’s kind of you${named()}. I’m only the guide. But I’m glad you’re here.`)], { actions: [act.look], open: true });
     if (/\bbored?\b|\bsurprise me\b|\banything\b$/.test(t)) return tellStory();
     const person = findIn(PEOPLE, t);
     const topic = findIn(TOPICS, t);
@@ -580,8 +616,8 @@ export function createTutor({ bible, city, learner, journal, control }) {
       const p = await bible.passage(v ? { ...r, v1: Number(v[1]), v2: Math.min(Number(v[2] || v[1]), Number(v[1]) + 2) } : r, { maxVerses: 3 });
       return respond([say('I don’t have a lesson on that, so I won’t guess. But I looked, and this is the closest passage I found.'), { passage: p }, say('Is that near what you meant?')], { actions: [{ id: `open:${p.chapterId}`, label: `Open ${p.chapterLabel}` }, act.look], open: true });
     }
-    if (!isQuestion && t.split(' ').length > 3) return respond([say('Thank you for telling me. I don’t want to pretend I understood more than I did. Is there one word at the center of it, like hope, or fear, or home?')], { actions: [act.look], open: true });
-    return respond([say('I don’t have a good answer to that, and I’d rather say so than make one up. Try giving me a single word, a place in the city, or a verse.')], { actions: [act.look, act.lessons], open: true });
+    if (!isQuestion && t.split(' ').length > 3 && !/^(can|could|would|will) you\b|^(write|make|give|calculate|book|order|play|translate)\b/.test(t)) return respond([say(pickLine(['Tell me more. What stayed with you from it?', 'I’m listening. What made you think of that?', 'I’d like to hear more. If you had to put it in one word, what would it be?']))], { actions: [act.look], open: true });
+    return respond(decline(t).map(say), { actions: [{ id: 'psalm', label: 'Read me a psalm' }, act.story, act.look], open: true });
   }
 
   // ---------------------------------------------------------------- taps
@@ -613,9 +649,11 @@ export function createTutor({ bible, city, learner, journal, control }) {
         return turn([say(`Come with me. ${m.kind === 'sister' ? `We’ll fly out to ${m.name}.` : `Here is ${m.name}.`}${l && !learner.isDone(l.id) ? ` ${l.promise}` : ' What do you notice first?'}`)], { actions: [...(l && !learner.isDone(l.id) ? [act.lesson(l)] : []), { id: `about:${m.key}`, label: 'Tell me about it' }], open: true });
       }
       case 'about': { const d = await describe(city.findKey(arg)); return respond(d.parts, { actions: d.actions.slice(0, 3), open: true }); }
+      case 'away': control.hide(); return null;
       case 'land': city.land(); return respond([say('And down again.')], { actions: [act.look], open: true });
       case 'open': city.openChapter(arg); return null;
       case 'door': city.openDoor(arg); return null;
+      case 'psalm': return respond([say('Here is one I come back to.'), await read(['psalms-23:1-4', 'psalms-121:1-4', 'psalms-46:1-5'][lineAt++ % 3])], { actions: [{ id: 'psalm', label: 'Another psalm' }, act.look], open: true });
       case 'comfort': return turn([await read('psalms-34:18'), say('I’m still here. Please let a real person be here too.')], { actions: [{ id: 'comfort2', label: 'One more' }], open: true, tone: 'gentle' });
       case 'comfort2': return turn([await read('psalms-139:11-12')], { open: true, tone: 'gentle' });
       case 'keep': {

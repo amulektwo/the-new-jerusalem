@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src/ariel');
 // Leaves first: a file's hash covers the hashed names it imports.
-const ORDER = ['lessons', 'bible', 'city', 'voice', 'pearl', 'tutor', 'panel', 'ariel'];
+const ORDER = ['lessons', 'bible', 'city', 'voice', 'pearl', 'chat', 'tutor', 'panel', 'ariel'];
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 const named = (n, ext) => new RegExp(`(^|/)${n}(\\.[0-9a-f]{8})?\\.${ext}$`);
 const names = {};

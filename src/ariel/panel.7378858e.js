@@ -1,10 +1,10 @@
 /**
  * ARIEL: her presence on screen. Moving, hiding, speaking, listening, and the panel.
  */
-import { LESSONS, STONES } from './lessons.81e33f52.js';
+import { LESSONS, STONES } from './lessons.a155ee77.js';
 import { createBible } from './bible.20579854.js';
 import { createCity } from './city.bb7d78f9.js';
-import { createLearner, createTutor } from './tutor.9b401323.js';
+import { createLearner, createTutor } from './tutor.d8c7f217.js';
 import { createVoice, PACES } from './voice.0e285e78.js';
 import { createPearl } from './pearl.5b25c74a.js';
 
