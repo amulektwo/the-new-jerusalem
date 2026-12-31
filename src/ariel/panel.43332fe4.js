@@ -519,7 +519,7 @@ export async function installAriel() {
   }
   function renderStatus() {
     const s = $('.ariel-status');
-    const text = STATUS[ui.state] || (ui.page === 'think' ? 'How Ariel thinks' : flash || 'Sample answers');
+    const text = STATUS[ui.state] || (ui.page === 'think' ? 'How Ariel thinks' : ui.peek && ui.peekAt ? ui.peekAt : flash || 'Sample answers');
     if (s.textContent !== text) s.textContent = text;
   }
   function flashStatus(text, ms = 9000) { flash = text; renderStatus(); clearTimeout(flashTimer); flashTimer = setTimeout(() => { flash = null; renderStatus(); }, ms); }
@@ -653,6 +653,7 @@ export async function installAriel() {
   function flyTo(m, ref = 0) {
     city.travelTo(m);
     const name = `At ${m.name}`;
+    ui.peekAt = name;
     flashStatus(name, 12000);
     if (ui.layout === 'wide') { if (ui.layout === 'wide' && ui.chats && window.innerWidth < 1240) toggleChats(false); return; }
     const p = ref && shownTurn?.passages[ref - 1];
@@ -669,6 +670,7 @@ export async function installAriel() {
     ui.page = null;
     ui.chats = false;
     ui.peek = true;
+    renderStatus();
     place();
   }
 
@@ -718,10 +720,10 @@ export async function installAriel() {
   const showLatest = () => { if (exchange) glide(log, exchange, 4); };
 
   /** Keeps a line in the saved chat, beginning one the first time the visitor says something. */
-  function keep(line) {
+  function keep(line, title = null) {
     if (!chatId) {
       if (line.you === undefined) return;
-      chatId = chats.add(line.you);
+      chatId = chats.add(title || line.you);
     }
     chats.write(chatId, line);
     if (!chats.saves()) say('This browser is out of room, so this chat may not be saved.');
@@ -747,11 +749,11 @@ export async function installAriel() {
   const NOT_FOUND = [{ p: 'I don’t find that in the Bible, so I won’t give you an answer I can’t show you.' }];
 
   /** Runs one step, checks what came back against the KJV, and shows it. */
-  async function run(step, { heard = null, tab = true } = {}) {
+  async function run(step, { heard = null, title = null, tab = true } = {}) {
     stopEverything();
     const id = turnId;
     newExchange();
-    if (heard) { learnerLine(heard); keep({ you: heard }); }
+    if (heard) { learnerLine(heard); keep({ you: heard }, title); }
     ui.page = null;
     ui.peek = false;
     if (tab) ui.tab = 'talk';
@@ -886,7 +888,7 @@ export async function installAriel() {
   /** Anything written or said to her. In a lesson, the lesson hears it first. */
   function hearText(text) {
     const s = !tutor.expecting() && !tutor.lesson() ? findSample(text) : null;
-    return run(async () => (s ? sampleTurn(s) : tutor.hear(text)), { heard: text });
+    return run(async () => (s ? sampleTurn(s) : tutor.hear(text)), { heard: text, title: s?.title });
   }
 
   // ------------------------------------------------------------------ the welcome
@@ -1282,7 +1284,7 @@ export async function installAriel() {
     why: () => openPage('think', { to: '.is-voice' }),
     closePage,
     passages: () => { prefs.passages = !prefs.passages; persist(); if (ui.page === 'think') ui.page = null; renderStatus(); place(); },
-    unpeek: () => { ui.peek = false; ui.tab = 'talk'; place(); },
+    unpeek: () => { ui.peek = false; ui.tab = 'talk'; renderStatus(); place(); },
     aa: () => { const on = root.classList.toggle('has-size'); $('.ariel-aa').setAttribute('aria-expanded', String(on)); },
   };
 
