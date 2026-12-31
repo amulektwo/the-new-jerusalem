@@ -1,0 +1,508 @@
+/* ============================================================================
+   ARIEL
+   Mother-of-pearl, not parchment: cooler and cleaner than the city's cream chrome,
+   with one living color, --stone, taken from the foundation stone nearest to you.
+   Her words are EB Garamond. Everything you operate is Inter.
+   No backdrop-filter anywhere here: it would re-blur the 3D city on every frame.
+   ============================================================================ */
+.ariel {
+  --stone: #c9b36a;
+  --surface: #fdfcfa;
+  --raised: #f4f1ec;
+  --line: rgba(74, 58, 28, 0.16);
+  --ink: #1b1712;
+  --ink-2: #5d5346;
+  --gold: #86600f;
+  --gold-line: rgba(160, 118, 28, 0.55);
+  --main-bg: #2a2114;
+  --main-ink: #fff9ea;
+  --shadow: 0 30px 70px rgba(48, 34, 8, 0.28), 0 6px 18px rgba(48, 34, 8, 0.12);
+  --tint: color-mix(in srgb, var(--stone) 14%, var(--surface));
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+html[data-theme="dark"] .ariel {
+  --surface: #101725;
+  --raised: #192234;
+  --line: rgba(226, 214, 186, 0.16);
+  --ink: #f7f3ea;
+  --ink-2: #b9b2a3;
+  --gold: #eccb78;
+  --gold-line: rgba(236, 203, 120, 0.5);
+  --main-bg: #eccb78;
+  --main-ink: #1b1406;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
+  --tint: color-mix(in srgb, var(--stone) 20%, var(--surface));
+}
+.ariel.is-under { z-index: 28; }
+.ariel.is-reading { z-index: 66; }
+.ariel.is-away,
+body.ui-hidden .ariel { display: none !important; }
+body:not(.city-started) .ariel { visibility: hidden; }
+.ariel.is-dragging, .ariel.is-dragging * { cursor: grabbing !important; }
+.ariel [hidden] { display: none !important; }
+.ariel button, .ariel input, .ariel select { font: inherit; color: inherit; }
+.ariel button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ariel button:disabled { cursor: default; }
+.ariel :focus { outline: none; }
+.ariel :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ariel h2, .ariel h3, .ariel p, .ariel figure, .ariel blockquote, .ariel ol, .ariel ul { margin: 0; padding: 0; }
+.ariel ol, .ariel ul { list-style: none; }
+
+.ariel-float { position: absolute; top: 0; left: 0; width: var(--pearl); height: var(--pearl); }
+.ariel.is-dragging .ariel-float { will-change: transform; }
+
+/* The pearl ---------------------------------------------------------------- */
+.ariel-pearl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pearl);
+  height: var(--pearl);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  pointer-events: auto;
+  touch-action: none !important;
+  cursor: grab !important;
+  z-index: 3;
+}
+.ariel-slot { position: relative; flex: none; width: var(--pearl); height: var(--pearl); }
+.ariel-slot .ariel-pearl { cursor: pointer !important; }
+.ariel-pearl:focus-visible { outline-offset: -8px; }
+.ariel-pearl canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: transform 0.3s cubic-bezier(.22,.8,.24,1); }
+.ariel-pearl canvas.is-live { opacity: 1; }
+.ariel-plain {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 3px solid #d0a546;
+  background: radial-gradient(circle at 36% 28%, #fff 0 7%, transparent 24%), radial-gradient(circle at 50% 56%, var(--stone), #f3ece0 58%, #c9bca6 100%) content-box;
+  padding: 11%;
+}
+.ariel-pearl:has(canvas.is-live) .ariel-plain { display: none; }
+@media (hover: hover) { .ariel-pearl:hover canvas { transform: scale(1.05); } }
+
+/* One tap to put her away, without opening anything first */
+.ariel-tuck {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  z-index: 4;
+  transition: opacity 0.18s ease;
+}
+.ariel-tuck svg { display: block; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); }
+.ariel-tuck:hover svg { color: var(--ink); border-color: var(--gold-line); }
+.ariel.is-open .ariel-tuck, .ariel.is-leaving .ariel-tuck, .ariel.is-dragging .ariel-tuck { display: none; }
+@media (hover: hover) {
+  .ariel-tuck { opacity: 0; }
+  .ariel:hover .ariel-tuck, .ariel-tuck:focus-visible, .ariel-pearl:focus-visible ~ .ariel-tuck { opacity: 1; }
+}
+
+/* Whisper: a short line beside the pearl ----------------------------------- */
+.ariel-whisper {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: min(268px, calc(100vw - var(--pearl) - 34px));
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(48, 34, 8, 0.18);
+  color: var(--ink);
+  font-family: var(--font-serif) !important;
+  font-size: 1.06rem !important;
+  line-height: 1.32;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: auto;
+}
+.ariel[data-side="right"] .ariel-whisper { right: calc(100% - 2px); border-bottom-right-radius: 5px; }
+.ariel[data-side="left"] .ariel-whisper { left: calc(100% - 2px); border-bottom-left-radius: 5px; }
+.ariel-whisper:hover { border-color: var(--gold-line); }
+
+/* The leaves ---------------------------------------------------------------- */
+.ariel-leaf {
+  position: absolute;
+  display: flex;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--gold-line), var(--shadow);
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ariel-main:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+.ariel[data-layout="wide"] .ariel-main { top: var(--top); bottom: calc(16px + var(--safe-b)); left: calc(16px + var(--safe-l)); border-radius: 26px 10px 10px 26px; transform-origin: left; }
+.ariel-side { top: var(--top); right: calc(16px + var(--safe-r)); width: 320px; flex-direction: column; max-height: calc(100% - var(--top) - 16px - var(--safe-b)); border-radius: 10px 26px 26px 10px; transform-origin: right; }
+.ariel-side:not(.is-short) { bottom: calc(16px + var(--safe-b)); }
+
+.ariel-talk { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; background: linear-gradient(180deg, var(--tint), var(--surface) 128px); }
+.ariel[data-layout="wide"] .ariel-talk { flex: none; width: 400px; }
+.ariel-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: var(--ink-2) !important; }
+.ariel svg { display: block; flex: none; width: 22px; height: 22px; }
+.ariel-icon[aria-expanded="true"] { color: var(--ink) !important; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (hover: hover) { .ariel-icon:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink) !important; } }
+
+.ariel-strip { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; width: 56px; padding: 10px 0; border-right: 1px solid var(--line); background: var(--raised); }
+.ariel-strip > span { flex: 1; }
+.ariel:not([data-layout="wide"]) .ariel-strip, .ariel.has-chats .ariel-strip { display: none; }
+
+/* Chats --------------------------------------------------------------------- */
+.ariel-chats { display: flex; flex-direction: column; flex: none; width: 216px; padding: 12px 10px 8px; border-right: 1px solid var(--line); background: var(--raised); }
+.ariel-chats-top { display: flex; gap: 2px; }
+.ariel-new { display: flex; align-items: center; gap: 8px; flex: 1; min-height: 44px; padding: 0 12px !important; border-radius: 14px; background: var(--main-bg) !important; color: var(--main-ink) !important; font-weight: 500 !important; }
+.ariel-find { display: flex; align-items: center; gap: 8px; flex: none; height: 44px; margin: 8px 0 2px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink-2); }
+.ariel-find:focus-within { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.ariel-find svg { width: 18px; }
+.ariel-find-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; font-size: 14px !important; color: var(--ink) !important; appearance: none; -webkit-appearance: none; }
+.ariel-find-input::placeholder { color: var(--ink-2); opacity: 1; }
+.ariel-find-input:focus-visible { outline: none !important; }
+.ariel-chat-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.ariel-day { padding: 10px 8px 2px !important; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); }
+.ariel-none { padding: 14px 8px !important; font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.4; color: var(--ink-2); }
+.ariel-chat { display: flex; flex-wrap: wrap; align-items: center; border-radius: 12px; }
+.ariel-chat.is-on { background: var(--surface); box-shadow: inset 0 0 0 1px var(--gold-line); }
+.ariel-chat-open { flex: 1; min-width: 0; min-height: 44px; padding: 6px 2px 6px 10px !important; border-radius: 12px; font-size: 0.85rem !important; line-height: 1.3 !important; text-align: left; }
+.ariel-chat-open span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ariel-chat-open small { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--ink-2); }
+.ariel-chat mark { border-radius: 3px; background: color-mix(in srgb, var(--stone) 34%, transparent); color: inherit; }
+.ariel-more { width: 36px; }
+.ariel-more svg { width: 18px; }
+.ariel-chat-menu { display: flex; gap: 6px; width: 100%; padding: 0 6px 8px; }
+.ariel-chat-menu button { flex: 1; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.81rem !important; }
+.ariel-unarchive { margin-left: 8px; }
+.ariel-nav { flex: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.ariel-nav button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border-radius: 12px; font-size: 0.85rem !important; text-align: left; }
+.ariel-nav svg { width: 20px; color: var(--ink-2); }
+@media (hover: hover) { .ariel-nav button:hover, .ariel-chat:not(.is-on):hover { background: color-mix(in srgb, var(--ink) 5%, transparent); } }
+
+/* The head ------------------------------------------------------------------- */
+.ariel-head { display: flex; align-items: center; gap: 2px; flex: none; min-height: 72px; padding: 8px 10px 6px 16px; user-select: none; -webkit-user-select: none; }
+.ariel-who { flex: 1; min-width: 0; padding-left: 12px; }
+.ariel-who h2, .ariel-side-head h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; color: var(--ink); }
+.ariel-status { font-size: 0.79rem; line-height: 1.35; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+.ariel:not([data-state="idle"]) .ariel-status { color: var(--gold); font-weight: 500; }
+.ariel-size { display: flex; align-items: center; color: var(--ink-2); font-family: var(--font-serif); }
+.ariel-size button { width: 34px; height: 44px; font-size: 1rem !important; }
+.ariel-size button:last-child { font-size: 1.28rem !important; }
+.ariel-size button:disabled { opacity: 0.4; }
+.ariel-size output { min-width: 17px; font: 500 0.75rem var(--font-ui); text-align: center; }
+.ariel-aa { font-family: var(--font-serif) !important; font-size: 1.22rem !important; }
+.ariel[data-layout="wide"] .ariel-aa, .ariel[data-layout="wide"] .ariel-only-sheet, .ariel[data-layout="wide"] .ariel-grab { display: none; }
+.ariel:not([data-layout="wide"]) .ariel-size { display: none; }
+.ariel.has-size:not([data-layout="wide"]) .ariel-size { position: absolute; top: calc(100% - 4px); right: 12px; z-index: 4; display: flex; padding: 0 8px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--gold-line), 0 10px 26px rgba(48, 34, 8, 0.2); }
+.ariel:not([data-layout="wide"]) .ariel-head { position: relative; }
+.ariel.has-size:not([data-layout="wide"]) .ariel-size button { width: 48px; height: 48px; }
+
+.ariel-tabs { display: flex; gap: 4px; flex: none; margin: 0 16px 6px; border-bottom: 1px solid var(--line); }
+.ariel-tabs button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 0.91rem !important; color: var(--ink-2) !important; }
+.ariel-tabs [aria-selected="true"] { border-color: var(--stone); color: var(--ink) !important; font-weight: 600 !important; }
+.ariel-count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 13px; background: color-mix(in srgb, var(--stone) 26%, var(--surface)); color: var(--ink); font-size: 0.81rem; font-weight: 600; }
+
+.ariel-lesson { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; flex: none; margin: 0 22px; padding-bottom: 10px; }
+.ariel-lesson-title { font-size: 0.84rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ariel-steps { grid-column: 1 / -1; order: 3; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ariel-steps i { display: block; height: 100%; border-radius: 3px; background: var(--stone); transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(.22,.8,.24,1); }
+.ariel-link { min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--gold) !important; font-size: 0.82rem !important; text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+
+
+/* The conversation ------------------------------------------------------------ */
+.ariel-log, .ariel-page, .ariel-cards { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.ariel-log, .ariel-page { padding: 4px 22px 0; }
+/* a soft lower edge says there is more to read */
+.ariel-log { mask-image: linear-gradient(#000 calc(100% - 20px), transparent); -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); }
+.ariel-exchange { padding: 4px 0 18px; }
+.ariel-exchange:last-child { min-height: 100%; padding-bottom: 24px; }
+.ariel-says, .ariel-list, .ariel-verse { font-family: var(--font-serif); font-size: var(--fs); line-height: 1.47; text-wrap: pretty; overflow-wrap: break-word; }
+.ariel-turn > * + * { margin-top: calc(var(--fs) * 0.62) !important; }
+.ariel-turn + .ariel-turn { margin-top: 18px; }
+.ariel-says strong { font-weight: 600; }
+.ariel-h { font-family: var(--font-serif); font-size: calc(var(--fs) * 1.08); font-weight: 600; line-height: 1.3; color: var(--ink); }
+.ariel-turn > .ariel-h { margin-top: calc(var(--fs) * 1.1) !important; }
+.ariel-turn > .ariel-h + * { margin-top: calc(var(--fs) * 0.24) !important; }
+.ariel-list li { position: relative; padding-left: 16px; }
+.ariel-list li + li { margin-top: 0.3em; }
+.ariel-list li::before { content: ''; position: absolute; left: 1px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--stone); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+.ariel-says.is-word-note { padding-left: 14px !important; border-left: 2px solid var(--stone); }
+.ariel-verse { padding: 12px 16px !important; border-radius: 5px 18px 18px 18px; background: var(--raised); }
+.ariel sup { margin-right: 5px; font-family: var(--font-ui); font-size: 0.6em; font-weight: 600; color: var(--gold); }
+.ariel-you { width: fit-content; max-width: 86%; margin: 0 0 14px auto !important; padding: 9px 14px !important; border-radius: 16px 16px 5px 16px; background: color-mix(in srgb, var(--stone) 18%, var(--surface)); font-size: 0.91rem; line-height: 1.45; overflow-wrap: break-word; }
+.ariel-you.is-live { color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--stone); }
+
+/* Each citation is a pearl, and the same pearl marks its passage */
+.ariel-hold { white-space: nowrap; }
+.ariel-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fff 0 14%, transparent 42%), radial-gradient(circle at 60% 76%, #f3d9d2, transparent 60%), radial-gradient(circle at 30% 70%, #d3e8e0, transparent 62%), #f6efe2; box-shadow: 0 0 0 1.5px #b98d2f; font: 600 11px/1 var(--font-ui); color: #2c2210; }
+.ariel-cite { position: relative; display: inline-block; margin: 0 2px 0 4px; vertical-align: 0.02em; line-height: 1 !important; }
+.ariel-cite::after { content: ''; position: absolute; inset: -12px -10px; }
+.ariel-cite.is-on .ariel-num { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--stone); }
+
+.ariel-starts { display: grid; gap: 8px; }
+.ariel-turn > .ariel-starts { margin-top: 16px !important; }
+.ariel-starts button { min-height: 48px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); font-size: 0.91rem !important; line-height: 1.35 !important; text-align: left; }
+.ariel-starts .is-here { border-color: var(--gold-line); background: color-mix(in srgb, var(--stone) 11%, var(--surface)); }
+@media (hover: hover) { .ariel-starts button:hover { border-color: var(--gold-line); background: var(--tint); } }
+.ariel-choices { display: grid; gap: 8px; margin-top: 16px; }
+.ariel-choices button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 9px 14px 9px 10px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); font-size: 0.93rem !important; line-height: 1.35; text-align: left; transition: border-color 0.15s ease, background 0.15s ease; }
+.ariel-choices b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--raised); font-size: 0.76rem; font-weight: 600; color: var(--ink-2); }
+.ariel-choices button:not(:disabled):hover { border-color: var(--gold-line); background: var(--tint); }
+.ariel-choices button:disabled { cursor: default; color: var(--ink-2); }
+.ariel-choices .is-out span { text-decoration: line-through; text-decoration-color: var(--ink-2); }
+.ariel-choices .is-picked { border-color: var(--gold) !important; color: var(--ink) !important; }
+.ariel-choices .is-picked b { background: var(--stone); color: #1b1406; }
+
+.ariel-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ariel-acts button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); font-size: 0.89rem !important; line-height: 1.3; text-align: left; }
+.ariel-acts button:hover { border-color: var(--gold-line); background: var(--tint); }
+.ariel-acts .is-main { border-color: transparent; background: var(--main-bg); color: var(--main-ink) !important; font-weight: 500 !important; }
+.ariel-acts .is-main:hover { background: color-mix(in srgb, var(--main-bg) 88%, var(--stone)); }
+
+
+.ariel-trace { display: flex; gap: 8px; flex: none; margin: 0 22px !important; padding: 8px 0 3px !important; border-top: 1px solid var(--line); font-size: 0.78rem; line-height: 1.4; color: var(--ink-2); }
+.ariel-trace svg { width: 17px; height: 17px; color: var(--gold); }
+.ariel-note { flex: none; margin: 8px 16px 0 !important; padding: 9px 13px !important; border-radius: 13px; background: var(--raised); font-size: 0.82rem; line-height: 1.42; color: var(--ink); }
+
+/* Passages ------------------------------------------------------------------- */
+.ariel-side-head { display: flex; align-items: center; gap: 10px; flex: none; padding: 14px 12px 8px 20px; }
+.ariel-side-head h2 { flex: 1; }
+.ariel-cards { padding: 2px 14px 14px; }
+.ariel-side.is-short .ariel-cards { flex: 0 1 auto; }
+.ariel-card { padding: 12px 14px 2px; border-radius: 5px 16px 16px 16px; background: var(--raised); }
+.ariel-card + .ariel-card { margin-top: 9px; }
+.ariel-card.is-on { background: color-mix(in srgb, var(--stone) 14%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--stone); }
+.ariel-card h3 { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; line-height: 1.3; }
+.ariel-card h3 small { flex: 1; min-width: 0; font-size: 0.75rem; font-weight: 400; color: var(--ink-2); text-align: right; }
+.ariel-find-cite { position: relative; display: flex; align-items: center; gap: 9px; font-weight: 600 !important; text-align: left; }
+.ariel-find-cite::after { content: ''; position: absolute; inset: -12px -14px -10px; }
+.ariel-card blockquote { margin-top: 7px; font-family: var(--font-serif); font-size: calc(var(--fs) * 0.9); line-height: 1.42; text-wrap: pretty; }
+.ariel-card-acts { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.ariel-card-acts button { min-height: 44px; font-family: var(--font-ui) !important; color: var(--gold) !important; font-size: 0.82rem !important; font-weight: 600 !important; }
+@media (hover: hover) { .ariel-card-acts button:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.ariel-empty { padding: 4px 6px 8px !important; font-family: var(--font-serif); font-size: calc(var(--fs) * 0.95); line-height: 1.45; color: var(--ink-2); }
+.ariel-side-page { overflow-y: auto; padding: 2px 14px 14px; }
+
+/* Answer first, then each passage arrives beside it */
+@keyframes ariel-in { from { opacity: 0; } }
+.ariel-turn.is-new > *, .ariel-card { animation: ariel-in 0.36s ease backwards; animation-delay: calc(var(--i, 9) * 70ms); }
+
+/* Ask ------------------------------------------------------------------------ */
+.ariel-foot { flex: none; padding: 8px 14px calc(8px + var(--foot-safe, 0px)); }
+.ariel-modes { display: flex; gap: 8px; margin-bottom: 8px; }
+.ariel-modes .ariel-seg { flex: 1; }
+.ariel-seg { display: flex; padding: 2px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); }
+.ariel-seg button { flex: 1; min-height: 38px; padding: 0 12px; border-radius: 12px; font-size: 0.84rem !important; color: var(--ink-2) !important; }
+.ariel-seg [aria-checked="true"] { background: var(--surface); color: var(--ink) !important; font-weight: 600 !important; box-shadow: 0 0 0 1px var(--gold-line); }
+@media (pointer: coarse) { .ariel-seg button { min-height: 44px; } }
+.ariel-compose { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ariel-mic { flex: none; position: relative; display: grid !important; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--main-bg) !important; color: var(--main-ink) !important; transition: background 0.2s ease; }
+.ariel-mic svg { width: 24px; height: 24px; }
+.ariel[data-state="listening"] .ariel-mic { background: var(--stone) !important; color: #161006 !important; }
+.ariel[data-state="listening"] .ariel-mic::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--stone); animation: ariel-wait 1.8s ease-in-out infinite; }
+@keyframes ariel-wait { 50% { transform: scale(1.07); opacity: 0.35; } }
+.ariel.no-mic .ariel-mic { display: none !important; }
+.ariel-field { flex: 1; min-width: 0; display: flex; align-items: center; height: 50px; padding: 0 3px 0 17px; border: 1px solid var(--gold-line); border-radius: 25px; background: var(--surface); }
+.ariel-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.ariel-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; font-size: 16px !important; }
+.ariel-input::placeholder { color: var(--ink-2); opacity: 1; }
+.ariel-input:focus-visible { outline: none !important; }
+.ariel-send { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--gold) !important; }
+.ariel-voice { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 4px !important; font-size: 0.79rem; color: var(--ink-2); }
+.ariel-voice svg { width: 17px; height: 17px; }
+.ariel-voice .ariel-link { margin-left: auto; position: relative; }
+.ariel-voice .ariel-link::after { content: ''; position: absolute; inset: -7px -14px; }
+
+/* Lessons, how she thinks, options ------------------------------------------- */
+.ariel-page { padding-bottom: 16px; }
+.ariel-page-head { display: flex; gap: 4px; padding-bottom: 10px; }
+.ariel-page-head .ariel-icon { margin-left: -10px; }
+.ariel-page-head > div { padding-top: 8px; }
+.ariel-page-head h3 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
+.ariel-page-head p { margin-top: 3px; font-size: 0.85rem; line-height: 1.42; color: var(--ink-2); }
+.ariel-think > * + * { margin-top: calc(var(--fs) * 0.62) !important; }
+.ariel-method { display: grid; gap: 12px; }
+.ariel-method li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+.ariel-method .ariel-num { width: 24px; height: 24px; margin: 3px 0 0 2px; }
+.ariel-fact { padding: 14px; border-radius: 5px 16px 16px 16px; background: var(--raised); }
+.ariel-fact + .ariel-fact { margin-top: 10px; }
+.ariel-think + .ariel-fact { margin-top: 18px; }
+.ariel-fact h3 { font-size: 0.88rem; line-height: 1.35; }
+.ariel-fact p { margin-top: 6px; font-size: 0.84rem; line-height: 1.45; color: var(--ink-2); }
+.ariel-lessons { list-style: none; }
+.ariel-lessons button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 15px; background: none; text-align: left; }
+.ariel-lessons button:hover { background: var(--raised); }
+.ariel-lessons .is-next button { background: var(--tint); }
+.ariel-lessons button > span { flex: 1; min-width: 0; }
+.ariel-lessons strong { display: block; font-family: var(--font-serif); font-size: 1.14rem; font-weight: 500; line-height: 1.25; }
+.ariel-lessons small { font-size: 0.78rem; color: var(--ink-2); }
+.ariel-lessons em { font-size: 0.78rem; font-style: normal; color: var(--gold); }
+.ariel-gem { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #c79c3d; background: rgba(90, 62, 20, 0.22); }
+.is-done .ariel-gem { background: radial-gradient(circle at 36% 28%, #fff 0 9%, transparent 30%), radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--gem) 60%, #fff), var(--gem) 70%); }
+.ariel-opt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 13px 0 !important; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 1.4; }
+.ariel-opt p { grid-column: 1 / -1; font-size: 0.8rem; color: var(--ink-2); }
+.ariel-opt select { max-width: 186px; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 16px; }
+.ariel-opt select option { background: var(--surface); color: var(--ink); }
+.ariel-check { appearance: none; -webkit-appearance: none; position: relative; width: 50px; height: 30px; margin: 7px 0; border-radius: 15px; background: color-mix(in srgb, var(--ink) 30%, var(--surface)); cursor: pointer; transition: background 0.2s ease; }
+.ariel-check::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.2s cubic-bezier(.22,.8,.24,1); }
+.ariel-check:checked { background: var(--gold); }
+.ariel-check:checked::after { transform: translateX(20px); }
+.ariel-fine { margin-top: 8px !important; font-size: 0.78rem; line-height: 1.5; color: var(--ink-2); }
+
+
+/* One sheet from the bottom edge ------------------------------------------------ */
+.ariel[data-layout="sheet"] .ariel-main { left: 0; right: 0; bottom: var(--below, 0px); height: var(--sheet); border-radius: 26px 26px 0 0; --foot-safe: var(--safe-b); transition: height 0.32s cubic-bezier(.22,.8,.24,1); }
+.ariel.is-sizing .ariel-main, .ariel.is-typing .ariel-main { transition: none !important; }
+.ariel.is-typing .ariel-modes, .ariel.is-typing .ariel-voice, .ariel.is-typing .ariel-trace { display: none; }
+.ariel.is-typing .ariel-main { --foot-safe: 0px !important; }
+.ariel-grab { flex: none; display: grid; place-items: center; width: 100%; height: 20px; cursor: ns-resize !important; touch-action: none !important; }
+.ariel-grab i { width: 40px; height: 4px; border-radius: 2px; background: var(--ink-2); opacity: 0.5; }
+.ariel-grab:focus-visible { outline-offset: -4px; }
+.ariel[data-layout="sheet"] .ariel-head { min-height: 58px; padding-top: 0; cursor: ns-resize; touch-action: none; }
+.ariel:not([data-layout="wide"]) .ariel-chats { position: fixed; top: var(--top); bottom: 0; left: 0; z-index: 5; width: min(312px, 84vw); padding: 14px 14px calc(8px + var(--safe-b)) calc(14px + var(--safe-l)); border-radius: 0 26px 0 0; box-shadow: 0 0 0 1px var(--gold-line), var(--shadow); }
+.ariel.has-chats:not([data-layout="wide"])::before { content: ''; position: fixed; inset: var(--top) 0 0; z-index: 4; background: rgba(27, 20, 6, 0.36); pointer-events: auto; }
+.ariel:not([data-layout="wide"]) .ariel-find-input { font-size: 16px !important; }
+.ariel-peek { flex: 0 1 auto; min-height: 0; overflow: hidden auto; padding: 0 22px calc(4px + var(--safe-b)); font-family: var(--font-serif); }
+.ariel.is-peek .ariel-main { height: auto !important; max-height: 46%; }
+.ariel-peek-words { font-size: calc(var(--fs) * 0.95); line-height: 1.4; }
+.ariel-peek-ref { margin-top: 3px !important; font: 400 0.82rem var(--font-ui); color: var(--ink-2); }
+.ariel.is-peek .ariel-foot, .ariel.is-peek .ariel-lesson, .ariel.is-peek .ariel-note { display: none; }
+.ariel.has-page .ariel-lesson { display: none; }
+.ariel.is-passages .ariel-foot, .ariel.is-passages .ariel-lesson, .ariel.has-page:not([data-layout="wide"]) .ariel-foot { display: none; }
+/* Small phones: the words come first. The modes move to Options. */
+.ariel.is-tight .ariel-modes, .ariel.is-tight .ariel-voice, .ariel.is-tight .ariel-trace { display: none; }
+
+/* A tablet held upright has room for two columns of passages */
+@media (min-width: 681px) {
+  .ariel[data-layout="sheet"] .ariel-log, .ariel[data-layout="sheet"] .ariel-page { padding-inline: 36px; }
+  .ariel[data-layout="sheet"] .ariel-trace { margin-inline: 24px !important; }
+  .ariel[data-layout="sheet"] .ariel-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+  .ariel[data-layout="sheet"] .ariel-card { margin: 0; }
+  .ariel[data-layout="sheet"] .ariel-empty { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .ariel-status { -webkit-line-clamp: 1; }
+}
+@media (max-width: 359px) {
+  .ariel-status { -webkit-line-clamp: 2; }
+  .ariel-who { padding-left: 8px; }
+}
+
+/* A phone on its side: one narrow leaf, the city beside it */
+.ariel[data-layout="short"] .ariel-main { top: var(--top); right: calc(8px + var(--safe-r)); bottom: calc(8px + var(--below, 0px)); width: min(400px, 52vw); border-radius: 18px; }
+.ariel[data-layout="short"] .ariel-grab, .ariel[data-layout="short"] .ariel-modes, .ariel[data-layout="short"] .ariel-voice, .ariel[data-layout="short"] .ariel-trace { display: none; }
+.ariel[data-layout="short"] .ariel-head { min-height: 48px; padding: 2px 6px 0 10px; }
+.ariel[data-layout="short"] .ariel-tabs { margin-bottom: 2px; }
+.ariel[data-layout="short"] .ariel-foot { padding: 4px 10px 6px; }
+.ariel[data-layout="short"] .ariel-mic, .ariel[data-layout="short"] .ariel-field { height: 44px; }
+.ariel[data-layout="short"] .ariel-mic { width: 44px; }
+
+.ariel.is-peek[data-layout="short"] .ariel-main { top: auto; max-height: 60%; }
+.ariel[data-layout="short"] .ariel-nav { display: grid; grid-template-columns: 1fr 1fr; }
+.ariel[data-layout="short"] .ariel-nav button { gap: 7px; padding: 0 4px; font-size: 0.78rem !important; }
+.ariel[data-layout="short"] .ariel-status { -webkit-line-clamp: 1; }
+.ariel.is-peek[data-layout="short"] .ariel-peek { padding: 0 16px 4px; }
+
+/* City controls that would lie underneath her, put aside until she closes */
+.ariel-aside, .ariel-aside * { visibility: hidden !important; }
+
+/* Her seat in the city's top bar --------------------------------------------- */
+.ariel-seat { gap: 8px !important; }
+.ariel-seat-pearl { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #b98d2f; background: rgba(90, 62, 20, 0.16); transition: background 0.3s ease, box-shadow 0.3s ease; }
+.ariel-seat.is-home .ariel-seat-pearl { background: radial-gradient(circle at 35% 28%, #fff 0 14%, transparent 34%), radial-gradient(circle at 50% 58%, #ffe9b4, #f6efe6 60%, #cbbda6); box-shadow: 0 0 10px rgba(226, 178, 66, 0.6); }
+.ariel-seat.is-near .ariel-seat-pearl { box-shadow: 0 0 0 5px rgba(226, 178, 66, 0.42); }
+#hud.hud .hud-top-right .ariel-seat[aria-pressed="true"] { border-color: transparent; }
+
+/* Small tablets: the bar has no room left, so her seat hangs just beneath it */
+@media (min-width: 681px) and (max-width: 810px) {
+  .hud-top-right .ariel-seat { position: absolute !important; top: calc(100% + 8px); right: 0; width: 48px; height: 48px; min-width: 48px !important; padding: 0 !important; border-radius: 50% !important; background: var(--s17-glass) !important; border: 1px solid var(--s17-border) !important; }
+  .ariel-seat-pearl { width: 24px; height: 24px; }
+  .ariel-seat-name { display: none; }
+}
+
+@media (max-width: 680px) {
+  /* The top bar is full on a phone, so her seat sits beside the place name instead */
+  .hud-top-right .ariel-seat { position: absolute !important; top: -56px; right: 2px; width: 48px; height: 48px; min-width: 48px !important; flex: none !important; border-radius: 50% !important; background: var(--s17-glass) !important; border: 1px solid var(--s17-border) !important; }
+  .ariel-seat-pearl { width: 24px; height: 24px; }
+  .ariel-seat-name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ariel *, .ariel *::after, .ariel-seat * { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .ariel-leaf, .ariel-whisper, .ariel-card, .ariel-choices button, .ariel-acts button, .ariel-starts button { border: 1px solid CanvasText; }
+}
+@media print { .ariel { display: none; } }
+
+/* NJ-FIX-VERIFIER-DEFECTS-20261231 — Compact Ariel pearl, whisper & seat on phones (portrait + landscape) */
+@media (max-width: 680px), (max-height: 480px) and (max-width: 960px) {
+  .ariel-tuck {
+    top: -8px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+  .ariel-tuck svg {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+  }
+  .ariel-whisper {
+    max-width: min(192px, calc(100vw - var(--pearl) - 28px));
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 0.82rem !important;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 680px) {
+  .hud-top-right .ariel-seat {
+    top: -42px !important;
+    right: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+  .ariel-seat-pearl {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+@media (max-height: 480px) and (max-width: 960px) {
+  .hud-top-right .ariel-seat {
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 8px !important;
+    border-radius: 8px !important;
+    gap: 5px !important;
+  }
+  .ariel-seat-pearl {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .ariel-seat-name {
+    display: inline !important;
+  }
+}

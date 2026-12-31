@@ -27,7 +27,7 @@ const fruitBindings = json('content-pack/anchors/fruit-bindings.json').bindings;
 const makeBible = (trans = 'kjv') => createBible({ booksDoc, fruitBindings, loadJson: async (p) => json(p), getTranslation: () => trans });
 const bible = makeBible();
 
-function setup({ at = 'causeway', data = {} } = {}) {
+function setup({ at = 'causeway', data = {}, speaks = false } = {}) {
   const log = [];
   let where = at;
   const mark = (key, kind, id, name, extra) => ({ key, kind, id, name, ...extra });
@@ -46,6 +46,7 @@ function setup({ at = 'causeway', data = {} } = {}) {
   };
   const kept = [];
   const control = Object.fromEntries(['quiet', 'hide', 'mute', 'pace', 'showLessons'].map((k) => [k, (v) => log.push([k, v])]));
+  control.canSpeak = () => speaks; // Voice 1 connected or not
   const learner = createLearner({ load: () => data, save: () => {} });
   const tutor = createTutor({ bible, city, learner, journal: { add: (...a) => kept.push(a) }, control });
   return { tutor, learner, log, kept };
@@ -257,7 +258,7 @@ test('a person in danger is pointed to real help, even mid-lesson', async () => 
 });
 
 test('voice commands steer her', async () => {
-  const { tutor, log } = setup({ data: { met: true } });
+  const { tutor, log } = setup({ data: { met: true }, speaks: true });
   for (const q of ['stop', 'hide please', 'mute', 'slower please']) await tutor.hear(q);
   assert.deepEqual(log.map((x) => x[0]), ['quiet', 'hide', 'mute', 'pace']);
 });
@@ -323,4 +324,131 @@ test('out of scope is declined kindly, always with something she can do', async 
     assert.ok(t.actions.length >= 2, q);
     assert.doesNotMatch(words(t), /capacity|beyond what|unable/i, q);
   }
+});
+
+// ------------------------------------------------------------------ sample answers, the check, saved chats
+
+const { SAMPLES, MODES, findSample, buildSample, VERSE_PLACES } = await load('samples');
+const { parse, verify } = await load('verify');
+const { createChats, dayOf, plainText } = await load('chats');
+const { verseOnly } = await load('bible');
+const kjv = json('data/sources/kjv.json');
+const kjvVerse = (id) => { const r = bible.parseId(id); return kjv[booksDoc.books.findIndex((b) => b.slug === r.book.slug)].chapters[r.chapter - 1][r.v1 - 1]; };
+const flat = (s) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+
+test('every sample answer passes the check in every mode, with nothing left out', async () => {
+  for (const s of SAMPLES) for (const v of MODES.voice) for (const p of MODES.pace) {
+    const got = await verify(buildSample(s, v, p), bible);
+    assert.ok(got.found, `${s.id} ${v} ${p}`);
+    assert.equal(got.removed, 0, `${s.id} ${v} ${p}`);
+    assert.ok(got.passages.length >= 2, `${s.id} ${v} ${p} has ${got.passages.length}`);
+    if (v === 'scholar' && p === 'deep') assert.ok(got.passages.length >= 9, `${s.id} gathers ${got.passages.length}`);
+  }
+});
+
+test('every quoted word is in the KJV source text, checked without Ariel’s own code', () => {
+  let n = 0;
+  for (const s of SAMPLES) for (const line of s.parts.flatMap((x) => x.li || (x.p ? [x.p] : []))) for (const t of parse(line)) {
+    if (t.type !== 'cite') continue;
+    const verse = kjvVerse(t.ref);
+    assert.ok(verse, t.ref);
+    if (t.words) { n += 1; assert.ok(flat(verse).includes(flat(t.words)), `${t.ref}: ${t.words}`); }
+  }
+  assert.ok(n > 30, `${n} quotations`);
+});
+
+test('each starter question finds its own sample, and each deep answer ends humbly', () => {
+  for (const s of SAMPLES) {
+    assert.equal(findSample(s.ask)?.id, s.id);
+    const deep = buildSample(s, 'scholar', 'deep');
+    assert.ok(deep.some((x) => x.p?.startsWith('**One reading:**')), s.id);
+    assert.match(deep.at(-1).p, /not mine to .*(ask the Lord|ask him)\.$/, s.id);
+  }
+  for (const t of ['how are you', 'take me to the Tree of Life', 'read John 3:16', 'where are we standing', 'tell me about the Gate of Judah']) assert.equal(findSample(t), null, t);
+});
+
+test('the check removes a wrong quotation, a verse that does not exist, and an unsupported opening', async () => {
+  const good = { p: 'God is light.[[1-john-1:5|God is light]]' };
+  const bad = await verify([good, { p: '[[revelation-21:25|the gates are locked at night]].' }, { quote: 'revelation-23:1' }, { h: 'Empty heading' }, { li: ['[[jude-1:99]]', '[[john-11:35|Jesus wept]]'] }], bible);
+  assert.equal(bad.removed, 3);
+  assert.deepEqual(bad.parts.map((x) => x.kind), ['text', 'heading', 'list']);
+  assert.deepEqual(bad.passages.map((x) => x.ref), ['1-john-1:5', 'john-11:35']);
+  assert.equal((await verify([{ p: '[[john-3:16|God so loved the city]]' }, good], bible)).found, false);
+  assert.equal((await verify([{ quote: 'nowhere-1:1' }], bible)).found, false);
+});
+
+test('every passage with a place names a real verse', async () => {
+  for (const ref of Object.keys(VERSE_PLACES)) assert.ok(!(await bible.passage(ref)).missing, ref);
+});
+
+test('margin notes are not shown as Scripture, and no ordinary verse is changed', () => {
+  let trimmed = 0;
+  for (const f of readdirSync(join(ROOT, 'data/scrolls'))) for (const l of json(`data/scrolls/${f}`).kjv.split('\n')) {
+    const cut = verseOnly(l);
+    if (cut !== l) { trimmed += 1; assert.match(l.slice(cut.length), /: (Heb\.|or,) /); assert.match(cut, /[a-z.?!;:,]$/i, l); }
+    assert.doesNotMatch(cut, /: ?Heb\.|: or, |…/, `${f} ${l}`);
+  }
+  assert.ok(trimmed >= 15 && trimmed <= 25, `${trimmed}`);
+});
+
+test('chats are saved, searched, archived, restored and deleted', () => {
+  const box = new Map();
+  const store = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) };
+  let clock = 1000;
+  const chats = createChats({ store, now: () => clock++ });
+  const a = chats.add('The twelve gates');
+  chats.write(a, { you: 'What about the gates?' });
+  chats.write(a, { parts: [{ p: 'They are [[revelation-21:21|of one pearl]].' }] });
+  const b = chats.add('Hope');
+  assert.deepEqual(chats.find().map((c) => c.id), [b, a]);
+  assert.deepEqual(chats.find({ words: 'ONE PEARL' }).map((c) => c.id), [a]);
+  assert.equal(chats.find({ words: 'zebra' }).length, 0);
+  chats.archive(a);
+  assert.deepEqual(chats.find().map((c) => c.id), [b]);
+  assert.deepEqual(chats.find({ archived: true }).map((c) => c.id), [a]);
+  assert.equal(createChats({ store }).get(a).lines.length, 2, 'still there after a reload');
+  chats.archive(a, false);
+  chats.remove(b);
+  assert.deepEqual(chats.find().map((c) => c.id), [a]);
+  assert.equal(plainText({ parts: [{ p: '**One** [[a-1:2|two]][[a-1:3]] _three_' }] }), 'One two three');
+  box.set('nj.ariel.chats.v1', '{broken');
+  assert.equal(createChats({ store }).find().length, 0);
+});
+
+test('a full browser drops the oldest archived chat before anything else', () => {
+  let saved = null;
+  let room = 350;
+  const store = { getItem: () => saved, setItem: (_k, v) => { if (v.length > room) throw new Error('full'); saved = v; } };
+  let clock = 1;
+  const chats = createChats({ store, now: () => clock++ });
+  const old = chats.add('Old and archived'); chats.archive(old);
+  const mid = chats.add('Older'); const fresh = chats.add('Newest');
+  chats.write(fresh, { you: 'x'.repeat(170) });
+  assert.equal(chats.get(old), null);
+  assert.ok(chats.get(mid) && chats.get(fresh) && chats.saves());
+  room = 10;
+  chats.write(fresh, { you: 'y' });
+  assert.equal(chats.saves(), false);
+});
+
+test('days are named the way people name them', () => {
+  const today = new Date(2027, 0, 1, 9);
+  assert.equal(dayOf(new Date(2027, 0, 1, 1).getTime(), today), 'Today');
+  assert.equal(dayOf(new Date(2026, 11, 31, 23).getTime(), today), 'Yesterday');
+  assert.equal(dayOf(new Date(2026, 11, 28).getTime(), today), 'December 28, 2026');
+});
+
+test('small talk is never refused, and an unknown name is answered honestly', async () => {
+  for (const line of ['hi', 'hello ariel', 'how are you doing today?', 'how are you', 'good morning', 'thank you', 'nice to meet you', 'what is your name', 'how was your day', 'tell me a joke', 'good night']) {
+    const { tutor } = setup();
+    const said = words(await tutor.hear(line));
+    assert.doesNotMatch(said, /beyond (my|what)|capacity|can(’|')t help|not able to|I don’t find that/i, `${line} -> ${said}`);
+  }
+  const { tutor } = setup();
+  assert.match(words(await tutor.hear('who was Captain Ahab Starbuck?')), /I don’t find that in the Bible|closest passage/);
+});
+
+test('she says plainly that her voice is not connected', async () => {
+  const { tutor } = setup();
+  assert.match(words(await tutor.hear('voice on')), /isn’t connected yet/);
 });

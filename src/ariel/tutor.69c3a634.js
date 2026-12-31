@@ -6,7 +6,7 @@
  *   { parts: [{ say } | { passage }], choices: [text], actions: [{ id, label, primary }], open, tone }
  */
 import { LESSONS, STONES, STONE_LOOKS, GATES, PLACES, TOPICS, PEOPLE, CAREFUL } from './lessons.a155ee77.js';
-import { normalize } from './bible.20579854.js';
+import { normalize } from './bible.2b28ab8a.js';
 import { createChat, createDecline } from './chat.1ac5f479.js';
 
 const LEVELS = ['new to this', 'know some of it', 'know it well'];
@@ -491,10 +491,10 @@ export function createTutor({ bible, city, learner, journal, control }) {
     // Things that steer Ariel herself.
     if (/^(please )?(stop|quiet|hush|be quiet|shh+|pause|enough|stop talking)$/.test(t)) { control.quiet(); return null; }
     if (/^(please )?(hide|go away|close|dismiss|leave me)( now| ariel| please| yourself)*$/.test(t)) { control.hide(); return null; }
-    if (/^(please )?(mute|be silent|no voice|voice off|stop speaking)( yourself| please)?$/.test(t)) { control.mute(true); return respond([say('I’ll keep to writing. Turn my voice back on whenever you like.')], { open: true }); }
-    if (/^(unmute|voice on|speak|speak to me)$/.test(t)) { control.mute(false); return respond([say('Here I am. Can you hear me?')], { open: true }); }
-    if (/\b(slower|slow down|too fast)\b/.test(t)) { control.pace(-1); return respond([say('Of course. I’ll take my time. Is this better?')], { open: true }); }
-    if (/\b(faster|speed up|too slow)\b/.test(t)) { control.pace(1); return respond([say('All right, a little quicker. How is this?')], { open: true }); }
+    if (/^(please )?(mute|be silent|no voice|voice off|stop speaking)( yourself| please)?$/.test(t)) { control.mute(true); return respond([say(control.canSpeak?.() ? 'I’ll keep to writing. Turn my voice back on whenever you like.' : 'I’m only writing for now, so there’s nothing to turn off. My voice isn’t connected yet.')], { open: true }); }
+    if (/^(unmute|voice on|speak|speak to me)$/.test(t)) { control.mute(false); return respond([say(control.canSpeak?.() ? 'Here I am. Can you hear me?' : 'I’d like to, but my voice isn’t connected yet. For now I’ll write to you.')], { open: true }); }
+    if (control.canSpeak?.() && /\b(slower|slow down|too fast)\b/.test(t)) { control.pace(-1); return respond([say('Of course. I’ll take my time. Is this better?')], { open: true }); }
+    if (control.canSpeak?.() && /\b(faster|speed up|too slow)\b/.test(t)) { control.pace(1); return respond([say('All right, a little quicker. How is this?')], { open: true }); }
     if (/^(please )?(repeat|say that again|again|say it again|repeat that|what did you say|pardon|come again|one more time)( please)?$/.test(t)) return lastTurn ? { ...lastTurn, repeat: true } : greet();
     if (/\b(simpler|too hard|easier|don't understand|do not understand|confus)/.test(t)) {
       learner.setLevel(level() - 1);
@@ -617,7 +617,9 @@ export function createTutor({ bible, city, learner, journal, control }) {
       return respond([say('I don’t have a lesson on that, so I won’t guess. But I looked, and this is the closest passage I found.'), { passage: p }, say('Is that near what you meant?')], { actions: [{ id: `open:${p.chapterId}`, label: `Open ${p.chapterLabel}` }, act.look], open: true });
     }
     if (!isQuestion && t.split(' ').length > 3 && !/^(can|could|would|will) you\b|^(write|make|give|calculate|book|order|play|translate)\b/.test(t)) return respond([say(pickLine(['Tell me more. What stayed with you from it?', 'I’m listening. What made you think of that?', 'I’d like to hear more. If you had to put it in one word, what would it be?']))], { actions: [act.look], open: true });
-    return respond(decline(t).map(say), { actions: [{ id: 'psalm', label: 'Read me a psalm' }, act.story, act.look], open: true });
+    const lines = decline(t);
+    if (/^(who (is|was|were|are)|what (is|was|does|did) (the )?(bible|scripture|book|verse|prophet))\b/.test(t)) lines[0] = 'I don’t find that in the Bible, and I won’t invent an answer for you.';
+    return respond(lines.map(say), { actions: [{ id: 'psalm', label: 'Read me a psalm' }, act.story, act.look], open: true });
   }
 
   // ---------------------------------------------------------------- taps
@@ -689,6 +691,8 @@ export function createTutor({ bible, city, learner, journal, control }) {
   }
 
   return {
+    /** A new conversation. Her lessons and what she knows of the learner stay. */
+    reset() { run = null; quiz = null; pending = null; lastTurn = null; offered = null; },
     greet,
     hear: converse,
     pick,

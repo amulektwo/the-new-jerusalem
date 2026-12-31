@@ -20,6 +20,6 @@ const whenIdle = () => new Promise((r) => { if (window.requestIdleCallback) requ
 
 whenInside()
   .then(whenIdle)
-  .then(() => import('./panel.5a202ea0.js'))
+  .then(() => import('./panel.aef7015f.js'))
   .then((m) => m.installAriel())
   .catch((err) => console.warn('Ariel could not join this visit:', err));
