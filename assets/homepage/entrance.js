@@ -7,13 +7,13 @@
   if (!root || !root.classList.contains('entrance')) return;
 
   var SLIDES = [
-    { title: 'The Pearl Gate', eyebrow: 'Revelation 21:21', verse: '“Each gate was made of a single pearl.”', x: 62, y: 46 },
-    { title: 'Sea of Glass', eyebrow: 'Revelation 4:6', verse: '“Before the throne there was a sea of glass, like crystal.”', x: 50, y: 58 },
-    { title: 'Tree of Life', eyebrow: 'Revelation 22:2', verse: '“The leaves of the tree were for the healing of the nations.”', x: 56, y: 40 },
-    { title: 'River of Life', eyebrow: 'Revelation 22:1', verse: '“A pure river of water of life, clear as crystal.”', x: 46, y: 62 },
-    { title: 'The Throne Court', eyebrow: 'Revelation 22:3', verse: '“The throne of God and of the Lamb shall be in it.”', x: 52, y: 44 },
+    { title: 'The Pearl Gate', eyebrow: 'Revelation 21:21', verse: '“every several gate was of one pearl”', x: 62, y: 46 },
+    { title: 'Sea of Glass', eyebrow: 'Revelation 4:6', verse: '“And before the throne there was a sea of glass like unto crystal”', x: 50, y: 58 },
+    { title: 'Tree of Life', eyebrow: 'Revelation 22:2', verse: '“the leaves of the tree were for the healing of the nations.”', x: 56, y: 40 },
+    { title: 'River of Life', eyebrow: 'Revelation 22:1', verse: '“a pure river of water of life, clear as crystal”', x: 46, y: 62 },
+    { title: 'The Throne Court', eyebrow: 'Revelation 22:3', verse: '“the throne of God and of the Lamb shall be in it”', x: 52, y: 44 },
     { title: 'Reuben Library', eyebrow: 'Genesis 1 · Revelation 21:12', verse: '“In the beginning God created the heaven and the earth.”', x: 40, y: 50 },
-    { title: 'City Overlook', eyebrow: 'Revelation 21:24', verse: '“The nations shall walk in the light of it.”', x: 58, y: 52 }
+    { title: 'City Overlook', eyebrow: 'Revelation 21:24', verse: '“And the nations of them which are saved shall walk in the light of it”', x: 58, y: 52 }
   ];
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var slidesEl = root.querySelector('.ent-slides');
