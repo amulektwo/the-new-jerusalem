@@ -149,10 +149,13 @@ export const TEMPLE_VOYAGES = [SOUTH, NORTH, SAPPHIRE, grandTour(), ...TWELVE.ma
 const CSS = `
 .tv-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .tv-head { grid-column: 1 / -1; margin: 4px 0 -2px; font-family: var(--font-display, Cinzel, serif); font-size: .84rem; font-weight: 600; letter-spacing: .06em; color: #6e4e08; }
+[data-theme="dark"] .tv-head { color: #f0dca4; }
 .tv-card.tour-card { padding: 0; gap: 0; overflow: hidden; min-width: 0; }
 .tv-card.tv-wide { grid-column: 1 / -1; }
-.tv-pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #ece4d2; }
+.tv-pic { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #ece4d2; }
+.tv-pic i { display: block; width: 100%; aspect-ratio: 16 / 10; background-image: var(--tv-sheet, none); background-size: 400% 400%; }
 .tv-wide .tv-pic { aspect-ratio: 2 / 1; }
+.tv-wide .tv-pic i { margin-top: -6.25%; }
 .tv-txt { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px 11px; }
 .tv-txt strong { line-height: 1.22; overflow-wrap: anywhere; }
 .tv-txt .tour-desc { line-height: 1.32; }
@@ -183,7 +186,9 @@ const CSS = `
 
 // where a visitor is set down if a voyage ends over water: always at the front of the building just seen, which is still loaded
 const DOORSTEP = { south: [0, 0, 34], north: [0, 0, 40], temple: [0, 0, 58], temple_sapphire_hall: [0, 0, 46], temple_grand_gates: [0, 0, 78] };
-const PICTURES = 'assets/voyages/', WAIT_MS = 120000;
+// one picture sheet for day and one for night, four across, in the order of the voyages
+export const PICTURE_SHEETS = { day: 'assets/temple-voyages-day.fcfb9230.webp', night: 'assets/temple-voyages-night.d02f9a99.webp' };
+const WAIT_MS = 120000;
 
 export function installTempleVoyages({ tourSystem, controls, camera, quality, onToast }) {
   if (window.__TEMPLE_VOYAGES) return window.__TEMPLE_VOYAGES;
@@ -193,20 +198,19 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
   const veil = document.createElement('div'); veil.id = 'templeVeil'; veil.setAttribute('role', 'status'); const veilName = document.createElement('span'), veilNote = document.createElement('small'); veil.append(veilName, veilNote); document.body.appendChild(veil);
 
   // ---- menu: picture cards, first in the voyages list
-  const dark = () => document.documentElement.dataset.theme === 'dark', cards = [], group = document.createElement('div'); group.className = 'tv-group';
+  const cards = [], group = document.createElement('div'); group.className = 'tv-group';
   const head = (text) => { const h = document.createElement('h3'); h.className = 'tv-head'; h.textContent = text; group.appendChild(h); return h; };
-  const picture = (img, id) => { const src = `${PICTURES}${id}-${dark() ? 'night' : 'day'}.webp`; if (img.getAttribute('src') !== src) img.setAttribute('src', src); };
   const heads = [head('Temple Voyages, inside and out')];
   TEMPLE_VOYAGES.forEach((v, i) => {
     if (i === 4) heads.push(head('The Twelve Temples'));
     const b = document.createElement('button'); b.type = 'button'; b.className = `tour-card tour-card-featured tv-card${i === 0 || i === 3 ? ' tv-wide' : ''}`; b.dataset.tourId = v.id; b.dataset.category = v.category;
-    const img = document.createElement('img'); img.className = 'tv-pic'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 480; img.height = 300;
-    const txt = document.createElement('span'); txt.className = 'tv-txt'; const name = document.createElement('strong'), desc = document.createElement('span'); name.textContent = v.card; desc.className = 'tour-desc'; desc.textContent = v.desc; txt.append(name, desc); b.append(img, txt);
-    b.addEventListener('click', () => { panel?.classList.add('hidden'); tourSystem.startTour(v.id); }); group.appendChild(b); cards.push([b, img, v]);
+    const pic = document.createElement('span'), art = document.createElement('i'); pic.className = 'tv-pic'; pic.setAttribute('aria-hidden', 'true'); art.style.backgroundPosition = `${(i % 4) * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%`; pic.append(art);
+    const txt = document.createElement('span'); txt.className = 'tv-txt'; const name = document.createElement('strong'), desc = document.createElement('span'); name.textContent = v.card; desc.className = 'tour-desc'; desc.textContent = v.desc; txt.append(name, desc); b.append(pic, txt);
+    b.addEventListener('click', () => { panel?.classList.add('hidden'); tourSystem.startTour(v.id); }); group.appendChild(b); cards.push(b);
   });
   document.getElementById('tourList')?.prepend(group);
   // pictures follow day and night, and are fetched only once the menu has been opened
-  const dress = () => { if (panel && !panel.classList.contains('hidden')) for (const [, img, v] of cards) picture(img, v.id); };
+  const dress = () => { if (panel && !panel.classList.contains('hidden')) group.style.setProperty('--tv-sheet', `url("${new URL(PICTURE_SHEETS[document.documentElement.dataset.theme === 'dark' ? 'night' : 'day'], document.baseURI).href}")`); };
   const watchPanel = new MutationObserver(dress); if (panel) watchPanel.observe(panel, { attributes: true, attributeFilter: ['class'] }); watchPanel.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); dress();
   const catBar = document.getElementById('tourCatBar');
   if (catBar) {
