@@ -1,7 +1,7 @@
 # Sapphire Court of Watchers: building plan
 
 Quarter 2, beside the Gate of Levi. Revelation 21:19, "the second, sapphire".
-Status: **concept 2, the Hall of the Sapphire Pavement, chosen by Jason. Step 1 (exterior and walkable nave) is built on the branch and waits for approval.**
+Status: **concept 2, the Hall of the Sapphire Pavement, chosen by Jason. Step 1 (exterior and walkable nave) is approved. Step 2 (furnishing) is built on the branch and waits for approval.**
 
 ![Exterior](built-exterior.jpg)
 ![Inside](built-inside.jpg)
@@ -18,7 +18,30 @@ Status: **concept 2, the Hall of the Sapphire Pavement, chosen by Jason. Step 1 
 | Gate walk, 3 cold passes | no freeze | worst main-thread time 582 ms (9,870 ms before the freeze fix), lights steady at 11 |
 | Real iPad, Safari | walks without a reload | **not tested** |
 
-Step 2, not started: furnishing, Psalm lettering, a focus for the rear dome, and Scripture to open.
+The table above is step 1.
+
+### Step 2: furnishing
+
+![Before and after](furnished-before-after.jpg)
+![Day](furnished-day.jpg)
+![Night](furnished-night.jpg)
+
+- A great open Bible on a round dais under the rear dome, light rising in the window behind it; two seven-lamp stands (Revelation 4:5) and two harps (Psalm 150:3). No figures.
+- 28 benches with violet cushions, choir stalls in two tiers, four hanging crowns of light.
+- Lettering: Psalm 150:1 and 150:6 along the nave, Isaiah 6:3 round the dome. The build cuts every line from the city's own KJV files and stops if one does not match.
+- Seven readings: Exodus 24 at the great Bible; Psalms 24, 95, 96, 100, 148 and 150 on ledges under the windows.
+
+| Gate | Limit | Result, iPad tier |
+|---|---|---|
+| Draws | 92 or fewer | 90 highest of 8 views; inside the hall 55 to 80; furnishing adds none |
+| Triangles | - | 147k for the whole hall, still one mesh |
+| New lights | none | none |
+| Page errors | 0 | 0 (Google Fonts is blocked on the test machine) |
+| Purity | PASS | PASS |
+| Readings | open the right chapter | 7 of 7, by walk-up prompt, tap and E; none opens through a wall. Chapters stream from the live site by design; the test answered that address with this branch's own files |
+| Walking | clear aisles | center aisle, both side walks, side doors and all six ledges reached; benches, Bible and stalls are solid |
+| Gate walk timing | no freeze | not timed again since furnishing; the visible light count is unchanged by design |
+| Real iPad, Safari | walks without a reload | **not tested** |
 
 ## The land
 
