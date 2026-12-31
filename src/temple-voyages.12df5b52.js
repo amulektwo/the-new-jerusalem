@@ -255,7 +255,7 @@ export function installTempleVoyages({ scene, tourSystem, controls, camera, qual
   tourSystem.stopTour = function templeStop(...args) { const mine = session; const r = innerStop.apply(this, args); if (mine && !tourSystem.isActive()) { leave(); } return r; };
   tourSystem.update = function templeUpdate(dt) {
     if (session?.waiting) {
-      const now = performance.now(); if (!tourSystem.isActive()) { leave(); return innerUpdate.call(this, dt); }
+      const now = performance.now(); if (tourSystem.getActiveTour()?.id !== session.v.id) { leave(); return innerUpdate.call(this, dt); }      // left, or another voyage was chosen from its own card
       if (ready(session.v)) { if (++session.calm > 10) { session.waiting = false; st.lastWaitMs = Math.round(now - session.since); veil.classList.remove('on'); } } else session.calm = 0;
       if (session.waiting && now - session.since > WAIT_MS) { st.timedOut++; const home = session.home; if (home) controls.state.savedWalkPose = home; innerStop.call(this, true); if (home) { controls.landSafely?.(); camera.position.copy(home.pos); controls.landSafely?.(); } leave(); onToast?.('This temple could not open just now. Please try again.'); return undefined; }
       if (session?.waiting) return innerUpdate.call(this, 0);
