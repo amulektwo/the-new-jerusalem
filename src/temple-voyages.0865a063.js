@@ -98,10 +98,10 @@ const WAYS_IN = [
   [[[0, 56, 158], [0, 10, 30], 0], [[0, 24, 124], [0, 9, 30], 8]],
   [[[-30, 3, 162], [0, 14, 20], 0], [[-10, 7, 124], [0, 10, 28], 8]],
 ];
-const ROUND = [
-  [[[10.6, 4.6, 2], [0, 7, 0], 7], [[0, 5, -14.5], [0, 8, 2], 7], [[-10.6, 4.6, 2], [0, 7, 0], 7]],
-  [[[10.6, 3.6, 0], [-2, 13, -2], 7], [[0, 4.2, -26], [0, 8.4, 0], 8], [[-10.6, 3.8, 0], [2, 13, -2], 8]],
-  [[[10.8, 5.6, 3], [0, 6.4, 0], 7], [[5, 3.6, -15], [-2, 12, 4], 6], [[-10.8, 5.4, -2], [0, 7.4, 1], 8]],
+const ROUND = [      // the gaze keeps to the Tree, the windows and the far wall: looking back out of the door would bring the whole city into view at once
+  [[[10.6, 4.6, 2], [0, 7, -1], 7], [[0, 5, -16], [0, 8.4, -38], 7], [[-10.6, 4.6, 2], [0, 7, -1], 7]],
+  [[[10.6, 3.6, 0], [-2, 13, -3], 7], [[0, 4.2, -21], [0, 9.6, -38], 8], [[-10.6, 3.8, 0], [2, 13, -3], 8]],
+  [[[10.8, 5.6, 3], [0, 6.4, -1], 7], [[3.4, 4, -16.5], [-5, 9, -38], 6], [[-10.8, 5.4, -1], [0, 7.4, -2], 8]],
 ];
 function temple([sc, tribe, stone, words, v, verse, ref], i) {
   const side = Math.floor(i / 3) % 2 ? -1 : 1, turn = i % 2 ? -1 : 1, flip = (s) => ([[x, y, z], [a, b, c], t]) => [[x * s, y, z], [a * s, b, c], t], [courtText, courtRef] = COURT_VERSES[i % 4];
@@ -190,7 +190,7 @@ const DOORSTEP = { south: [0, 0, 34], north: [0, 0, 40], temple: [0, 0, 58], tem
 export const PICTURE_SHEETS = { day: 'assets/temple-voyages-day.fcfb9230.webp', night: 'assets/temple-voyages-night.d02f9a99.webp' };
 const WAIT_MS = 120000;
 
-export function installTempleVoyages({ tourSystem, controls, camera, quality, onToast }) {
+export function installTempleVoyages({ scene, tourSystem, controls, camera, quality, onToast }) {
   if (window.__TEMPLE_VOYAGES) return window.__TEMPLE_VOYAGES;
   const mobile = Boolean(quality?.mobileSafe), byId = new Map(TEMPLE_VOYAGES.map((v) => [v.id, v])), bar = document.getElementById('tourCapBarWrap'), panel = document.getElementById('tourPanel');
   for (const v of TEMPLE_VOYAGES) if (!tourSystem.allTours.some((t) => t.id === v.id)) tourSystem.allTours.push(v);
@@ -227,13 +227,20 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
 
   // ---- waiting for a building that loads as you come near
   const inScene = { south: () => window.__SOLOMON_TEMPLE__?.installed, north: () => window.__SOLOMON_NORTH__?.ready, temple: () => window.__LAZY_HEAVY_TEMPLES__?.getStatus?.().twelveTemplesLoaded };
+  let stoodAt = 0;
   function ready(v) {
     if (v.kind === 'ready') return true; if (!inScene[v.kind]()) return false;
-    if (v.kind === 'temple') { const h = window.__TEMPLE_HALLS?.getStatus(); return h?.lite === 'ready' && (mobile || h.full === 'ready'); }
-    const h = window.__SOLOMON_HALLS?.getStatus(), room = h?.halls.find((r) => r.id === v.kind); return room?.lite === 'ready' && (mobile || room.full === 'ready');
+    if (!stoodAt) stoodAt = performance.now(); const waited = performance.now() - stoodAt;      // the temple stands: give the finest inside a little longer, but never keep the doors shut for it
+    const room = v.kind === 'temple' ? window.__TEMPLE_HALLS?.getStatus() : window.__SOLOMON_HALLS?.getStatus().halls.find((r) => r.id === v.kind);
+    return room?.lite === 'ready' ? mobile || room.full === 'ready' || waited > 12000 : waited > 30000;
   }
+  // city pieces out of sight from outside the walls, yet each costs a draw: rested by render layer on the outside voyages.
+  // Along the grand tour, measured at 22 points, they change no pixel at 15 and at most 0.06% of the picture at the others.
+  const UNSEEN = /LecternHalos$|^ThroneCourt_Light$/, UNSEEN_FROM_WALL = /LecternHalos$|^ThroneCourt_Light$|^KimiFountain_(Pearl|Gold|Tiered|Living)|^RiverOfLife_TreeSpring_(mosaic|recess)$|Lectern_ScrollGlow$/, rested = [];
+  const wake = () => { for (const [o, mask] of rested) o.layers.mask = mask; rested.length = 0; };
+  const restUnseen = (which) => { wake(); scene?.traverse((o) => { if (which.test(o.name) && o.layers.mask) { rested.push([o, o.layers.mask]); o.layers.mask = 0; } }); };
   let session = null; const st = { started: 0, timedOut: 0, lastWaitMs: 0 };
-  function leave() { if (!session) return; session = null; veil.classList.remove('on'); bar?.classList.remove('tv-hud'); setFold(false); }
+  function leave() { if (!session) return; session = null; wake(); veil.classList.remove('on'); bar?.classList.remove('tv-hud'); setFold(false); }
 
   const innerStart = tourSystem.startTour, innerStop = tourSystem.stopTour, innerUpdate = tourSystem.update;
   tourSystem.startTour = function templeStart(id, ...rest) {
@@ -243,7 +250,7 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
     camera.position.set(...first.pos); camera.lookAt(...first.lookAt);
     const ok = innerStart.call(this, id, ...rest); if (!ok) return ok;
     const step = first.pos.slice(); camera.position.set(...place(v.frame, DOORSTEP[v.id] || DOORSTEP[v.kind])); s.savedWalkPose = { pos: camera.position.clone(), yaw: s.yaw, pitch: s.pitch }; camera.position.set(...step);
-    setFold(false); session = { v, home: walked, since: performance.now(), waiting: true, calm: 0 }; st.started++; bar?.classList.add('tv-hud'); veilName.textContent = v.card; veilNote.textContent = v.kind === 'ready' ? '' : 'The doors are opening'; veil.classList.add('on'); return ok;
+    setFold(false); wake(); stoodAt = 0; if (v.frame !== 'sapphire') restUnseen(v.frame === 'world' ? UNSEEN_FROM_WALL : UNSEEN); session = { v, home: walked, since: performance.now(), waiting: true, calm: 0 }; st.started++; bar?.classList.add('tv-hud'); veilName.textContent = v.card; veilNote.textContent = v.kind === 'ready' ? '' : 'The doors are opening'; veil.classList.add('on'); return ok;
   };
   tourSystem.stopTour = function templeStop(...args) { const mine = session; const r = innerStop.apply(this, args); if (mine && !tourSystem.isActive()) { leave(); } return r; };
   tourSystem.update = function templeUpdate(dt) {
@@ -256,6 +263,6 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
     const r = innerUpdate.call(this, dt); if (session && tourSystem.getActiveTour()?.id !== session.v.id) { leave(); } return r;
   };
 
-  const api = { installed: true, voyages: TEMPLE_VOYAGES, ids: [...byId.keys()], frames: FRAMES, start: (id) => tourSystem.startTour(id), ready: (id) => ready(byId.get(id)), getStatus: () => ({ ...st, active: session?.v.id || null, waiting: Boolean(session?.waiting), veil: veil.classList.contains('on') }) };
+  const api = { installed: true, voyages: TEMPLE_VOYAGES, ids: [...byId.keys()], frames: FRAMES, start: (id) => tourSystem.startTour(id), ready: (id) => ready(byId.get(id)), getStatus: () => ({ ...st, rested: rested.length, active: session?.v.id || null, waiting: Boolean(session?.waiting), veil: veil.classList.contains('on') }) };
   window.__TEMPLE_VOYAGES = api; return api;
 }

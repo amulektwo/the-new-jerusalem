@@ -38,7 +38,7 @@ import { installStage18HarborsStars } from './stage18-harbors-stars.c6294115.js'
 import { installStage20SisterCities } from './stage20-sister-cities.dff92e5d.js';
 import { installVoyageNarration } from './voyage-narration.086760ac.js';
 import { installNeonVoyages } from './neon-voyages.d1afd690.js';
-import { installTempleVoyages } from './temple-voyages.21b852e3.js';
+import { installTempleVoyages } from './temple-voyages.0865a063.js';
 import { installChalcedonyPalaceStory } from './palace-story-card.33e62b98.js';
 import { installLazySisterInteriors, installLazyHeavyTemples, installLazyCityExteriors } from './neon-lazy-temples.66947b11.js';
 import { installKimiFountainProof } from './kimi-fountain-proof.10e42cf7.js';
@@ -683,7 +683,7 @@ async function boot() {
   installVoyageNarration({ tourSystem, controls });
   installNeonVoyages({ tourSystem, controls, stage9Theme });
   stage18HarborsStars.syncVoyageElevations?.(tourSystem);
-  installTempleVoyages({ tourSystem, controls, camera, quality, onToast: showToast });
+  installTempleVoyages({ scene, tourSystem, controls, camera, quality, onToast: showToast });
   palaceStory = installChalcedonyPalaceStory({ scene, camera, canvas, controls, quality, reducedMotion });
   sapphireCourt = installSapphireCourt({ scene, camera, quality, openReading: (d) => stageToursSanctuary?.openDoor?.(d), reducedMotion });
 
