@@ -22,7 +22,7 @@ const place = (f, [x, y, z]) => { const [X, Y, Z, yaw, s] = FRAMES[f], c = Math.
 function voyage({ id, frame, kind, title, card, desc, category, route, captions }) {
   let sum = 0; const at = route.map((r, i) => (sum += i ? r[2] : 0));
   return {
-    id, title, category, kind, card, desc, durationSec: Math.round(sum),
+    id, title, category, kind, frame, card, desc, durationSec: Math.round(sum),
     keyframes: route.map(([p, l], i) => ({ t: at[i] / sum, pos: place(frame, p), lookAt: place(frame, l) })),
     captions: captions.map(([stop, name, text, ref]) => ({ t: at[stop] / sum, name, text: `“${text}” (${ref})`, quote: text, ref })),
   };
@@ -164,7 +164,8 @@ const CSS = `
 .tour-hud.tv-small { width: auto !important; padding: 6px 8px !important; }
 .tour-hud.tv-small .tour-cap-title, .tour-hud.tv-small .tour-cap-text, .tour-hud.tv-small .tour-progress, .tour-hud.tv-small #tourPrev, .tour-hud.tv-small #tourNext, .tour-hud.tv-small #tourPause { display: none !important; }
 .tour-hud.tv-small .tour-cap-row { margin: 0; }
-#templeVeil { position: fixed; inset: 0; z-index: 3; pointer-events: none; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; background: radial-gradient(circle at 50% 42%, #fffdf7, #f3ead6 58%, #dcc996); color: #6e4e08; font: 600 clamp(1.05rem, 2.6vw, 1.5rem)/1.4 var(--font-display, Cinzel, serif); letter-spacing: .05em; }
+#templeVeil { position: fixed; inset: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: .5em; align-items: center; justify-content: center; padding: 24px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; background: radial-gradient(circle at 50% 42%, #fffdf7, #f3ead6 58%, #dcc996); color: #6e4e08; font: 600 clamp(1.05rem, 2.6vw, 1.5rem)/1.4 var(--font-display, Cinzel, serif); letter-spacing: .05em; }
+#templeVeil small { font: 400 .72em/1.4 var(--font-serif, 'EB Garamond', serif); letter-spacing: .02em; }
 #templeVeil.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
 [data-theme="dark"] #templeVeil { background: radial-gradient(circle at 50% 42%, #3a3357, #1b1836 60%, #0f0d22); color: #f0dca4; }
 @media (max-width: 640px) {
@@ -180,14 +181,16 @@ const CSS = `
 @media (max-height: 520px) and (min-width: 641px) { .tour-hud.tv-hud { bottom: 8px !important; padding: 8px 12px !important; width: min(560px, 70vw); } .tour-hud.tv-hud .tour-cap-text { font-size: .86rem; margin: 2px 0 6px; } }
 `;
 
-const PICTURES = 'assets/voyages/', WAIT_MS = 90000;
+// where a visitor is set down if a voyage ends over water: always at the front of the building just seen, which is still loaded
+const DOORSTEP = { south: [0, 0, 34], north: [0, 0, 40], temple: [0, 0, 58], temple_sapphire_hall: [0, 0, 46], temple_grand_gates: [0, 0, 78] };
+const PICTURES = 'assets/voyages/', WAIT_MS = 120000;
 
 export function installTempleVoyages({ tourSystem, controls, camera, quality, onToast }) {
   if (window.__TEMPLE_VOYAGES) return window.__TEMPLE_VOYAGES;
   const mobile = Boolean(quality?.mobileSafe), byId = new Map(TEMPLE_VOYAGES.map((v) => [v.id, v])), bar = document.getElementById('tourCapBarWrap'), panel = document.getElementById('tourPanel');
   for (const v of TEMPLE_VOYAGES) if (!tourSystem.allTours.some((t) => t.id === v.id)) tourSystem.allTours.push(v);
   const style = document.createElement('style'); style.id = 'templeVoyagesStyle'; style.textContent = CSS; document.head.appendChild(style);
-  const veil = document.createElement('div'); veil.id = 'templeVeil'; veil.setAttribute('role', 'status'); document.body.appendChild(veil);
+  const veil = document.createElement('div'); veil.id = 'templeVeil'; veil.setAttribute('role', 'status'); const veilName = document.createElement('span'), veilNote = document.createElement('small'); veil.append(veilName, veilNote); document.body.appendChild(veil);
 
   // ---- menu: picture cards, first in the voyages list
   const dark = () => document.documentElement.dataset.theme === 'dark', cards = [], group = document.createElement('div'); group.className = 'tv-group';
@@ -225,7 +228,7 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
     if (v.kind === 'temple') { const h = window.__TEMPLE_HALLS?.getStatus(); return h?.lite === 'ready' && (mobile || h.full === 'ready'); }
     const h = window.__SOLOMON_HALLS?.getStatus(), room = h?.halls.find((r) => r.id === v.kind); return room?.lite === 'ready' && (mobile || room.full === 'ready');
   }
-  let session = null; const st = { started: 0, finished: 0, exited: 0, timedOut: 0, lastWaitMs: 0 };
+  let session = null; const st = { started: 0, timedOut: 0, lastWaitMs: 0 };
   function leave() { if (!session) return; session = null; veil.classList.remove('on'); bar?.classList.remove('tv-hud'); setFold(false); }
 
   const innerStart = tourSystem.startTour, innerStop = tourSystem.stopTour, innerUpdate = tourSystem.update;
@@ -234,18 +237,19 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
     // a clean cut to the first view, remembering where the visitor stood
     const s = controls.state, walked = s.flightMode === 'none' && !s.freeFly ? { pos: camera.position.clone(), yaw: s.yaw, pitch: s.pitch } : null, first = v.keyframes[0];
     camera.position.set(...first.pos); camera.lookAt(...first.lookAt);
-    const ok = innerStart.call(this, id, ...rest); if (!ok) return ok; if (walked) s.savedWalkPose = walked;
-    setFold(false); session = { v, since: performance.now(), waiting: true, calm: 0 }; st.started++; bar?.classList.add('tv-hud'); veil.textContent = v.card; veil.classList.add('on'); return ok;
+    const ok = innerStart.call(this, id, ...rest); if (!ok) return ok;
+    const step = first.pos.slice(); camera.position.set(...place(v.frame, DOORSTEP[v.id] || DOORSTEP[v.kind])); s.savedWalkPose = { pos: camera.position.clone(), yaw: s.yaw, pitch: s.pitch }; camera.position.set(...step);
+    setFold(false); session = { v, home: walked, since: performance.now(), waiting: true, calm: 0 }; st.started++; bar?.classList.add('tv-hud'); veilName.textContent = v.card; veilNote.textContent = v.kind === 'ready' ? '' : 'The doors are opening'; veil.classList.add('on'); return ok;
   };
-  tourSystem.stopTour = function templeStop(...args) { const mine = session; const r = innerStop.apply(this, args); if (mine && !tourSystem.isActive()) { st.exited++; leave(); } return r; };
+  tourSystem.stopTour = function templeStop(...args) { const mine = session; const r = innerStop.apply(this, args); if (mine && !tourSystem.isActive()) { leave(); } return r; };
   tourSystem.update = function templeUpdate(dt) {
     if (session?.waiting) {
       const now = performance.now(); if (!tourSystem.isActive()) { leave(); return innerUpdate.call(this, dt); }
       if (ready(session.v)) { if (++session.calm > 10) { session.waiting = false; st.lastWaitMs = Math.round(now - session.since); veil.classList.remove('on'); } } else session.calm = 0;
-      if (session.waiting && now - session.since > WAIT_MS) { st.timedOut++; innerStop.call(this, true); if (controls.state.savedWalkPose) { camera.position.copy(controls.state.savedWalkPose.pos); } leave(); onToast?.('This temple could not open just now. Please try again.'); return undefined; }
+      if (session.waiting && now - session.since > WAIT_MS) { st.timedOut++; const home = session.home; if (home) controls.state.savedWalkPose = home; innerStop.call(this, true); if (home) { controls.landSafely?.(); camera.position.copy(home.pos); controls.landSafely?.(); } leave(); onToast?.('This temple could not open just now. Please try again.'); return undefined; }
       if (session?.waiting) return innerUpdate.call(this, 0);
     }
-    const r = innerUpdate.call(this, dt); if (session && tourSystem.getActiveTour()?.id !== session.v.id) { if (!tourSystem.isActive()) st.finished++; leave(); } return r;
+    const r = innerUpdate.call(this, dt); if (session && tourSystem.getActiveTour()?.id !== session.v.id) { leave(); } return r;
   };
 
   const api = { installed: true, voyages: TEMPLE_VOYAGES, ids: [...byId.keys()], frames: FRAMES, start: (id) => tourSystem.startTour(id), ready: (id) => ready(byId.get(id)), getStatus: () => ({ ...st, active: session?.v.id || null, waiting: Boolean(session?.waiting), veil: veil.classList.contains('on') }) };

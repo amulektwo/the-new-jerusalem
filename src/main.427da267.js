@@ -38,7 +38,7 @@ import { installStage18HarborsStars } from './stage18-harbors-stars.c6294115.js'
 import { installStage20SisterCities } from './stage20-sister-cities.dff92e5d.js';
 import { installVoyageNarration } from './voyage-narration.086760ac.js';
 import { installNeonVoyages } from './neon-voyages.d1afd690.js';
-import { installTempleVoyages } from './temple-voyages.74c12fab.js';
+import { installTempleVoyages } from './temple-voyages.9915c430.js';
 import { installChalcedonyPalaceStory } from './palace-story-card.33e62b98.js';
 import { installLazySisterInteriors, installLazyHeavyTemples, installLazyCityExteriors } from './neon-lazy-temples.66947b11.js';
 import { installKimiFountainProof } from './kimi-fountain-proof.10e42cf7.js';
