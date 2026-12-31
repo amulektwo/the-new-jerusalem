@@ -17,7 +17,7 @@ Sixteen guided voyages, inside and out, in the city's own Voyages menu.
 - Routes are written in each building's own frame, so a route moves with its building.
 - Buildings that load on approach are waited for behind a pearl veil. If one cannot open within two minutes, the visitor is returned to where they stood.
 - A voyage that ends over water sets the visitor down at the front of the building just seen.
-- Menu pictures are in `assets/voyages/`, day and night. They follow the city's day and night setting.
+- Menu pictures are in `assets/voyages/`, day and night. They follow the city's day and night setting. Seven temples are dim outside at night, so their night pictures show the hall.
 
 ## Check it
 

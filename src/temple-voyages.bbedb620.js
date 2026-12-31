@@ -144,14 +144,14 @@ function grandTour() {
   });
 }
 
-export const TEMPLE_VOYAGES = [SOUTH, NORTH, grandTour(), SAPPHIRE, ...TWELVE.map(temple)];
+export const TEMPLE_VOYAGES = [SOUTH, NORTH, SAPPHIRE, grandTour(), ...TWELVE.map(temple)];
 
 const CSS = `
 .tv-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .tv-head { grid-column: 1 / -1; margin: 4px 0 -2px; font-family: var(--font-display, Cinzel, serif); font-size: .84rem; font-weight: 600; letter-spacing: .06em; color: #6e4e08; }
 .tv-card.tour-card { padding: 0; gap: 0; overflow: hidden; min-width: 0; }
 .tv-card.tv-wide { grid-column: 1 / -1; }
-.tv-pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #ece4d2; }
+.tv-pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #ece4d2; }
 .tv-wide .tv-pic { aspect-ratio: 2 / 1; }
 .tv-txt { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px 11px; }
 .tv-txt strong { line-height: 1.22; overflow-wrap: anywhere; }
@@ -199,7 +199,7 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
   const heads = [head('Temple Voyages, inside and out')];
   TEMPLE_VOYAGES.forEach((v, i) => {
     if (i === 4) heads.push(head('The Twelve Temples'));
-    const b = document.createElement('button'); b.type = 'button'; b.className = `tour-card tour-card-featured tv-card${i === 0 || i === 2 ? ' tv-wide' : ''}`; b.dataset.tourId = v.id; b.dataset.category = v.category;
+    const b = document.createElement('button'); b.type = 'button'; b.className = `tour-card tour-card-featured tv-card${i === 0 || i === 3 ? ' tv-wide' : ''}`; b.dataset.tourId = v.id; b.dataset.category = v.category;
     const img = document.createElement('img'); img.className = 'tv-pic'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 480; img.height = 300;
     const txt = document.createElement('span'); txt.className = 'tv-txt'; const name = document.createElement('strong'), desc = document.createElement('span'); name.textContent = v.card; desc.className = 'tour-desc'; desc.textContent = v.desc; txt.append(name, desc); b.append(img, txt);
     b.addEventListener('click', () => { panel?.classList.add('hidden'); tourSystem.startTour(v.id); }); group.appendChild(b); cards.push([b, img, v]);
@@ -212,8 +212,8 @@ export function installTempleVoyages({ tourSystem, controls, camera, quality, on
   if (catBar) {
     const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'tour-cat-chip'; chip.dataset.cat = 'Temple Voyages'; chip.textContent = 'Temple Voyages'; chip.setAttribute('aria-pressed', 'false');
     chip.addEventListener('click', () => tourSystem.applyCategoryFilter('Temple Voyages')); catBar.children[0]?.after(chip);
-    catBar.addEventListener('click', () => setTimeout(() => { const cat = catBar.querySelector('.tour-cat-chip.active')?.dataset.cat || 'All'; group.style.display = cat === 'All' || cat === 'Temple Voyages' ? '' : 'none'; }, 0));
-    const all = catBar.querySelector('[data-cat="All"]'); if (all) all.textContent = `All (${document.querySelectorAll('#tourList .tour-card').length})`;
+    catBar.addEventListener('click', () => setTimeout(() => { const cat = catBar.querySelector('.tour-cat-chip.active')?.dataset.cat || 'All'; group.style.display = cat === 'All' || cat === 'Temple Voyages' ? '' : 'none'; const list = document.getElementById('tourList'); for (const b of document.querySelectorAll('#tourPanel .w3-city-btn')) { const box = b.parentElement === list ? b : b.parentElement; box.style.display = cat === 'Temple Voyages' ? 'none' : ''; } }, 0));
+    const all = catBar.querySelector('[data-cat="All"]'); if (all) all.textContent = `All (${document.querySelectorAll('#tourList .tour-card[data-tour-id]').length})`;
   }
 
   // ---- the caption card can be folded away on every voyage
