@@ -91,7 +91,7 @@ export async function installAriel() {
       </div>
       <div class="ariel-chats" role="region" aria-label="Chats" hidden>
         <div class="ariel-chats-top"><button type="button" class="ariel-new" data-do="new">${ICONS.plus}<span>New chat</span></button>${iconButton('closeChats', 'Close chats', 'back')}</div>
-        <label class="ariel-find">${ICONS.search}<input type="search" class="ariel-find-input" placeholder="Search chats" aria-label="Search chats" autocomplete="off" /></label>
+        <label class="ariel-find">${ICONS.search}<input role="searchbox" enterkeyhint="search" class="ariel-find-input" placeholder="Search chats" aria-label="Search chats" autocomplete="off" /></label>
         <div class="ariel-chat-list"></div>
         <nav class="ariel-nav" aria-label="More from Ariel">${nav}</nav>
       </div>
