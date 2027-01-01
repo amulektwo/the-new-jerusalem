@@ -2,12 +2,12 @@
 Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 
 ## Waiting on Jason
-- Emerald Gardens: KEEP or FIX (packet 05).
 - An install tap for anything Neon puts on staging.
 - River entry, river rotunda, bell tower, East and West House of Prayer names, old #26, old #27.
 
 ## Design work left
-- Hall of the Beatitudes (packet 06): near finished. See its CHECKPOINT.md for the six steps.
+- Hall of the Beatitudes: all five models pass; final pictures remain. Owned by the other design seat now. See its RESULT.md.
+- Emerald Gardens: ruled KEEP. Full-size pictures still to make.
 - Landmark L23 (packet 07): partial, outside only. See its CHECKPOINT.md for the seven steps.
 - Not started, 17 skyline sites: L15, L16, L17, L18, L19, L20, L21, L22, L24, L25, L26, L27, L28, L29, L30, L31, L32. Free of old structures: L17, L20, L24, L25, L27, L28.
 - Not started, held for Jason's river rulings: river sites L01 to L10.

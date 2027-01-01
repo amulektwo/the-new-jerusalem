@@ -33,8 +33,8 @@ def window(o,up,glass,gt_,border,gold,marble,z=-.28,w=.045,trim=True):   # one s
     G=unary_union([LineString(p).buffer(w/2,cap_style=2,join_style=2) for p in L]+[b.exterior.buffer(w/2,join_style=2)])&g.buffer(.02,join_style=2);prism(G.simplify(.005),z-.02,z+.065,gold,.5)
     if trim:
         r=lambda o0,o1:hole(o,up,o1)-hole(o,up,o0 or -.02);prism(r(0,.05),-.06,.10,gold,.5);prism(r(.05,.19),-.06,.16,marble,.45);hi() and prism(r(.19,.24),-.06,.11,gold,.5)
-def lily(x,y,h,z,white,gold,leaf):                  # a carved lily: stem, leaves and three white petals with a gold heart
-    bar([(x,y),(x,y+h*.66)],h*.022,-.02+z,z+.03,gold)
-    for s in(-1,1): [petal(x,y+h*(.05+.17*j),pi/2-s*(.55+.18*j),h*.34,h*.085,z+.02,.03,leaf,.5) for j in range(q(3,2))]
-    for a,l in((-.95,.30),(.95,.30),(-.48,.34),(.48,.34),(0,.36)): petal(x,y+h*.62,pi/2-a,h*l,h*.115,z+.035+.006*(abs(a)<.6)+.006*(a==0),.05,white,.8)
-    stud(x,y+h*.645,h*.045,z+.11,gold)
+def lily(x,y,h,z,white,gold,leaf,half=None):        # a carved lily: stem, leaves and three white petals with a gold heart; half = room to each side, so it stays on its panel
+    k=min(1.,half/(h*.27)) if half else 1.;n=q(3,2)+(1 if k<.8 else 0);bar([(x,y),(x,y+h*.66)],h*.022,-.02+z,z+.03,gold)
+    for s in(-1,1): [petal(x,y+h*(.05+.50/n*j),pi/2-s*(.55+.36*j/max(1,n-1)),h*.34*k,h*.085*k,z+.02,.03,leaf,.5) for j in range(n)]
+    for a,l in((-.95,.30),(.95,.30),(-.48,.34),(.48,.34),(0,.36)): petal(x,y+h*.62,pi/2-a,h*l*k,h*.115*k,z+.035+.006*(abs(a)<.6)+.006*(a==0),.05,white,.8)
+    stud(x,y+h*.645,h*.045*max(k,.7),z+.11,gold)

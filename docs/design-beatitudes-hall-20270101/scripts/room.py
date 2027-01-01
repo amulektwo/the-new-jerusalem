@@ -47,7 +47,7 @@ def wall(k):
             block(-b-.01,b+.01,2.00,2.20,-.02,.40,WD,.55,'z-');block(-b-.03,b+.03,2.19,2.26,-.02,.44,GO,.5,'z-');block(-b-.02,b+.02,2.02,2.06,-.02,.42,GO,.5,'z-')
             for s in(-1,1): vase(s*1.06)
             for s in(-1,1):                          # lilies carved in walnut beside the window
-                x=s*1.50;prism(rect(x-.26,x+.26,2.42,4.55),-.02,.025,WD,.5);bar([(x-.26,2.42),(x+.26,2.42),(x+.26,4.55),(x-.26,4.55)],.045,-.02,.06,GO,.5,True);lily(x,2.52,1.75,.025,PLS,GO,GO)
+                x=s*1.50;prism(rect(x-.33,x+.33,2.42,4.55),-.02,.025,WD,.5);bar([(x-.33,2.42),(x+.33,2.42),(x+.33,4.55),(x-.33,4.55)],.045,-.02,.06,GO,.5,True);lily(x,2.54,2.0,.025,PLS,GO,GO,.30)
         # the blessing of this wall
         v=CUT[k];B=rect(-1.97,1.97,5.03,6.0);prism(B,-.02,.05,WD,.45);bar([(-1.97,5.03),(1.97,5.03),(1.97,6.0),(-1.97,6.0)],.06,-.02,.10,GO,.5,True)
         for i,l in enumerate(v): WIDE.append((l,round(letters(l,0,5.805-.29*i,.25,.035,.085,GO),2)))
@@ -59,7 +59,7 @@ def door():
     flat(d.buffer(.03,join_style=2)&rect(-2,2,sp-.02,9),-.26,AM,.5);bars([[(0,sp),(3*cos(t),sp+3*sin(t))] for t in np.linspace(0,pi,q(13,9))[1:-1]]+[[(a*cos(t),sp+a*sin(t)) for t in np.linspace(0,pi,q(17,9))] for a in(.5,.95)],.05,-.28,-.17,GO,clip=d.buffer(.01));block(-hw-.01,hw+.01,sp-.07,sp+.07,-.34,-.02,GO);block(-.06,.06,.0,sp-.06,-.40,-.23,WD,.3,'z-')
     for s in(-1,1):
         x0,x1=sorted((s*.012,s*(hw+.02)));block(x0,x1,-.02,sp-.05,-.34,-.20,WD,.5,'z-')
-        with fr((s*.655,0,-.20)): bar([(-.48,.16),(.48,.16),(.48,2.62),(-.48,2.62)],.05,-.02,.035,GO,.5,True);lily(0,.35,2.1,0,PLS,GO,GO);ball(-s*.55,1.10,.05,.05,GO)
+        with fr((s*.655,0,-.20)): bar([(-.48,.16),(.48,.16),(.48,2.62),(-.48,2.62)],.05,-.02,.035,GO,.5,True);lily(0,.35,2.2,0,PLS,GO,GO,.43);ball(-s*.55,1.10,.05,.05,GO)
 def pillars():                                     # a honey column in every corner carries the ribs of the ceiling
     for k in range(8):
         a=k*pi/4+pi/8;r=RI/cos(pi/8)-.22
