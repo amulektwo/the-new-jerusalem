@@ -152,9 +152,9 @@ if Q < 2:
         if len(prof) == 4: m_ = (len(P) if closed else len(P) - 1) * 4; K.FC[f0:] = [f for i, f in enumerate(K.FC[f0:]) if not (i < m_ and i % 4 == 3) and (i < m_ or Q)] if len(K.FC) - f0 in (m_, m_ + 2) else K.FC[f0:]      # the side against the wall is never seen
     def box(cx, cy, cz, sx, sy, sz, mid, tone=None, seg=.4, skip='', rot=0., tilt=0.): _box(cx, cy, cz, sx, sy, sz, mid, tone, 1.1 if Q else 1.6, skip, rot, tilt)
     def line(a, b, seg=.35): a, b = np.array(a, float), np.array(b, float); n = max(1, math.ceil(np.linalg.norm(b - a) / (1.0 if Q else 1.6))); return [a + (b - a) * i / n for i in range(n + 1)]
-    def rosette(c, N, r, tone=None, lobes=6):              # a raised eight- or six-sided flower
-        c = np.asarray(c, float); N = np.asarray(N, float); N = N / np.linalg.norm(N); A = np.cross(N, [0, 1, 0] if abs(N[1]) < .9 else [1, 0, 0]); A /= np.linalg.norm(A); B = np.cross(N, A); n = 12 if Q and r > .08 else 6
-        K.part([c + N * r * .34] + [c + (A * cos(2 * pi * i / n) + B * sin(2 * pi * i / n)) * r * (1 if i % 2 else (.72 if n > 6 else 1)) + N * r * .05 for i in range(n)], [(0, i + 1, (i + 1) % n + 1) for i in range(n)], GOLD, tone, away=c - N * r * 9)
+    def rosette(c, N, r, tone=None, lobes=8):              # a raised flower of eight round petals; a plain six-sided stud where it is tiny or on the phone
+        c = np.asarray(c, float); N = np.asarray(N, float); N = N / np.linalg.norm(N); A = np.cross(N, [0, 1, 0] if abs(N[1]) < .9 else [1, 0, 0]); A /= np.linalg.norm(A); B = np.cross(N, A); n = 24 if Q and r > .19 else 16 if Q and r > .08 else 6; k_ = {24: (.74, 1, 1), 16: (.80, 1), 6: (1,)}[n]; ph = pi / n if n == 24 else 0
+        K.part([c + N * r * .34] + [c + (A * cos(2 * pi * i / n + ph) + B * sin(2 * pi * i / n + ph)) * r * k_[i % len(k_)] + N * r * .05 for i in range(n)], [(0, i + 1, (i + 1) % n + 1) for i in range(n)], GOLD, tone, away=c - N * r * 9)
     def _blade(base, tip, side, N, mid): K.part([base, base + (tip - base) * .5 + side + N * .5, tip, base + (tip - base) * .5 - side + N * .5], [(0, 1, 2), (0, 2, 3)], mid, .5, away=base - N * 50)
     def palm(cx, y, z, h, s=1, up=1, n=9, mid=GOLD, tilt=0.):
         n = min(n, 7 if Q else 5)

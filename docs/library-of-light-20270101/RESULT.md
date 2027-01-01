@@ -1,4 +1,15 @@
-# RESULT: NJ-L11-LIBRARY-OF-LIGHT-20270101: NEEDS-APPROVAL
+# RESULT: NJ-L11-LIBRARY-OF-LIGHT-20270101: KEEP, with the tablet flowers fixed
+
+**Ruling: KEEP**, by Jason, Seat 0, 2027-01-01. For the look only. Not a yes to install, or to remove old structure #0.
+
+## Flower fix, NJ-LIBRARY-FLOWERS-20270101, on Jason's word
+- Fault: on the two tablet models the small gold flowers came out as six-pointed stars. They now have eight round petals.
+- Changed: the flower in `scripts/plan.py`, two tablet models, three tablet pictures, the tablet half of the board. Nothing else.
+- Not changed: the desktop flowers already had eight points; the phone has plain studs. Both phone models rebuild byte for byte as kept. The desktop and far files are untouched.
+- Before the fix the scripts rebuilt both kept tablet models byte for byte, so the flowers are the only difference.
+- Gates: outside tablet 117,991 of 120,000 PASS; room tablet 153,767 of 155,000 PASS. Faces lying on each other 0, floating 0, inside the footprint. Words exact. Red at most 0.017%.
+- `scripts/flowers.py` now tests for this: 9 star sizes in the old script, 0 in the new one.
+- Seen, not changed: the tip on top of the tablet dome is 0.8 m shorter than it was drawn, 32.35 m against 33.15 m. It was the same in the kept model.
 
 Design checkpoint. Branch and pictures only. Nothing installed.
 
@@ -32,9 +43,8 @@ Room gate: blue and violet 10% or less, warm 25% or more: PASS. No red stone or 
 Bake, loader and city code, browser, draws in the city, errors, frame rate, walking, before-and-after in the city, staging, blind inspection.
 
 ## Needs Jason
-1. Library of Light look: KEEP or FIX.
-2. Old structure #0 stands on this spot, about 70 m tall: remove, yes or no. Nothing was touched.
-3. Still open from before: river look, rotunda look, bell tower look, the House of Prayer names, #27, #26.
+1. Old structure #0 stands on this spot, about 70 m tall: remove, yes or no. Nothing was touched.
+2. Still open from before: river look, rotunda look, bell tower look, the House of Prayer names, #27, #26.
 
 ## HYGIENE
 No figures, animals or faces. Nothing installed, merged, live, spent or deleted. main unchanged at 61993bb. No GPU. Lettering font is Cinzel, open license, included.

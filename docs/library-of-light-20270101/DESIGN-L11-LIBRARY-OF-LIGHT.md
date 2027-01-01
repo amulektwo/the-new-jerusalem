@@ -44,10 +44,10 @@ Eight columns and a carved gable, wings with rails and lamps, four small lantern
 | Version | Triangles | Limit | File |
 |---|---|---|---|
 | Outside, desktop | 338,506 | 350,000 | 3.9 MB |
-| Outside, tablet | 117,094 | 120,000 | 1.3 MB |
+| Outside, tablet | 117,991 | 120,000 | 1.3 MB |
 | Outside, phone | 64,390 | 65,000 | 0.8 MB |
 | Room, desktop | 458,683 | 460,000 | 4.5 MB |
-| Room, tablet | 153,976 | 155,000 | 1.7 MB |
+| Room, tablet | 153,767 | 155,000 | 1.7 MB |
 | Room, phone | 88,234 | 90,000 | 1.1 MB |
 | Far, built by hand | 2,581 | 2,600 | 0.02 MB |
 
