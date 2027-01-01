@@ -1,0 +1,779 @@
+{
+ "job": "NJ-ROTUNDA-FAULTS-BELL-TOWER-20270101",
+ "status": "proposal only, design; no other sites file is changed",
+ "site": "L10",
+ "house": "bldg_ring_194_102",
+ "lane": "7 m wide, 11 m out from the house front",
+ "need_gap_m": 0.3,
+ "old": {
+  "x": -118.6,
+  "z": -368.4,
+  "W": 14,
+  "D": 18,
+  "ry": 1.57
+ },
+ "new": {
+  "x": -118.6,
+  "z": -368.15,
+  "W": 13.5,
+  "D": 18.0,
+  "ry": 1.57
+ },
+ "change": "trim the edge at local +x by 2.00 m; the opposite edge stays where it was",
+ "ground_lost_m2": 9.0,
+ "lane_gap_old_m": -0.125,
+ "lane_gap_new_m": 0.375,
+ "overlaps_all_32_after": {
+  "houses": 0,
+  "house door lanes": 2,
+  "river wings": 0,
+  "golden trees": 0,
+  "other sites": 0
+ },
+ "also_found_not_applied": [
+  {
+   "site": "L26",
+   "house": "bldg_ring_194_106",
+   "intrusion_m": 0.02,
+   "suggested": {
+    "x": 156.113,
+    "z": -315.048,
+    "W": 14.0,
+    "D": 13.65,
+    "ry": 2.618
+   },
+   "change": "trim the front edge by 0.35 m",
+   "gap_after_m": 0.33,
+   "applied": false
+  },
+  {
+   "site": "L32",
+   "house": "bldg_ring_236_127",
+   "intrusion_m": 0.05,
+   "suggested": {
+    "x": 204.845,
+    "z": -308.031,
+    "W": 13.65,
+    "D": 18.0,
+    "ry": 1.833
+   },
+   "change": "trim the edge at local +x by 0.35 m",
+   "gap_after_m": 0.302,
+   "applied": false
+  }
+ ],
+ "overlaps_all_32_if_all_three_taken": {
+  "houses": 0,
+  "house door lanes": 0,
+  "river wings": 0,
+  "golden trees": 0,
+  "other sites": 0
+ },
+ "sites": [
+  {
+   "x": 53.9,
+   "z": -236.5,
+   "W": 10,
+   "D": 12,
+   "ry": -1.57,
+   "group": "river",
+   "pair": "P1",
+   "id": "L01",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ew_ave_35"
+   ],
+   "on_street_level_m2": 120,
+   "road_ahead_m": 9.0
+  },
+  {
+   "x": -53.9,
+   "z": -236.5,
+   "W": 10,
+   "D": 12,
+   "ry": 1.57,
+   "group": "river",
+   "pair": "P1",
+   "id": "L02",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ew_ave_33"
+   ],
+   "on_street_level_m2": 120,
+   "road_ahead_m": 9.0
+  },
+  {
+   "x": 76.2,
+   "z": -238.8,
+   "W": 18,
+   "D": 20,
+   "ry": -1.57,
+   "group": "river",
+   "pair": "P2",
+   "id": "L03",
+   "old_structures": [
+    {
+     "index": 27,
+     "x": 72.0,
+     "z": -248.0,
+     "top": 33.1
+    }
+   ],
+   "houses_near": [],
+   "on_street_level_m2": 360,
+   "road_ahead_m": 27.0
+  },
+  {
+   "x": -76.2,
+   "z": -238.8,
+   "W": 18,
+   "D": 20,
+   "ry": 1.57,
+   "group": "river",
+   "pair": "P2",
+   "id": "L04",
+   "old_structures": [
+    {
+     "index": 26,
+     "x": -72.0,
+     "z": -248.0,
+     "top": 33.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ew_ave_33"
+   ],
+   "on_street_level_m2": 358,
+   "road_ahead_m": 27.0
+  },
+  {
+   "x": 110.0,
+   "z": -240.0,
+   "W": 14,
+   "D": 20,
+   "ry": -1.571,
+   "group": "river",
+   "pair": "P3",
+   "id": "L05",
+   "old_structures": [
+    {
+     "index": 23,
+     "x": 121.9,
+     "z": -249.8,
+     "top": 67.9
+    }
+   ],
+   "houses_near": [],
+   "on_street_level_m2": 280,
+   "road_ahead_m": 99
+  },
+  {
+   "x": -110.0,
+   "z": -240.0,
+   "W": 14,
+   "D": 20,
+   "ry": 1.571,
+   "group": "river",
+   "pair": "P3",
+   "id": "L06",
+   "old_structures": [
+    {
+     "index": 18,
+     "x": -138.2,
+     "z": -267.1,
+     "top": 64.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ew_ave_28",
+    "bldg_ew_ave_29",
+    "bldg_ew_ave_30",
+    "bldg_ew_ave_31"
+   ],
+   "on_street_level_m2": 280,
+   "road_ahead_m": 99
+  },
+  {
+   "x": 96.6,
+   "z": -378.4,
+   "W": 12,
+   "D": 16,
+   "ry": -1.57,
+   "group": "river",
+   "pair": "P4",
+   "id": "L07",
+   "old_structures": [
+    {
+     "index": 1,
+     "x": 113.5,
+     "z": -379.1,
+     "top": 49.7
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_85",
+    "bldg_ring_194_104"
+   ],
+   "on_street_level_m2": 191,
+   "road_ahead_m": 99
+  },
+  {
+   "x": -96.6,
+   "z": -378.4,
+   "W": 12,
+   "D": 16,
+   "ry": 1.57,
+   "group": "river",
+   "pair": "P4",
+   "id": "L08",
+   "old_structures": [
+    {
+     "index": 5,
+     "x": -113.2,
+     "z": -373.3,
+     "top": 50.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_82"
+   ],
+   "on_street_level_m2": 191,
+   "road_ahead_m": 99
+  },
+  {
+   "x": 118.6,
+   "z": -368.4,
+   "W": 14,
+   "D": 18,
+   "ry": -1.57,
+   "group": "river",
+   "pair": "P5",
+   "id": "L09",
+   "old_structures": [
+    {
+     "index": 1,
+     "x": 113.5,
+     "z": -379.1,
+     "top": 49.7
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_85",
+    "bldg_ring_194_105",
+    "bldg_ring_152_86"
+   ],
+   "on_street_level_m2": 252,
+   "road_ahead_m": 31.5
+  },
+  {
+   "x": -118.6,
+   "z": -368.15,
+   "W": 13.5,
+   "D": 18.0,
+   "ry": 1.57,
+   "group": "river",
+   "pair": "P5",
+   "id": "L10",
+   "old_structures": [
+    {
+     "index": 5,
+     "x": -113.2,
+     "z": -373.3,
+     "top": 50.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_82",
+    "bldg_ring_194_102"
+   ],
+   "on_street_level_m2": 251,
+   "road_ahead_m": 31.5
+  },
+  {
+   "x": 175.6,
+   "z": -423.1,
+   "W": 34,
+   "D": 24,
+   "ry": -0.102,
+   "group": "quarter: Library of Light",
+   "pair": null,
+   "id": "L11",
+   "old_structures": [
+    {
+     "index": 0,
+     "x": 173.4,
+     "z": -420.5,
+     "top": 68.3
+    }
+   ],
+   "houses_near": [],
+   "on_street_level_m2": 815,
+   "road_ahead_m": 2.0
+  },
+  {
+   "x": -135.5,
+   "z": -234.2,
+   "W": 22,
+   "D": 22,
+   "ry": 0.0,
+   "group": "quarter: Emerald Gardens",
+   "pair": null,
+   "id": "L12",
+   "old_structures": [
+    {
+     "index": 18,
+     "x": -138.2,
+     "z": -267.1,
+     "top": 64.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ew_ave_27",
+    "bldg_ew_ave_29"
+   ],
+   "on_street_level_m2": 484,
+   "road_ahead_m": 3.0
+  },
+  {
+   "x": -212.7,
+   "z": -354.6,
+   "W": 20,
+   "D": 14,
+   "ry": 2.88,
+   "group": "quarter: Beryl Terrace",
+   "pair": null,
+   "id": "L13",
+   "old_structures": [
+    {
+     "index": 4,
+     "x": -203.2,
+     "z": -366.0,
+     "top": 48.4
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_236_120"
+   ],
+   "on_street_level_m2": 279,
+   "road_ahead_m": 2.0
+  },
+  {
+   "x": -50.0,
+   "z": -304.0,
+   "W": 14,
+   "D": 14,
+   "ry": 1.047,
+   "group": "quarter: Beatitudes",
+   "pair": null,
+   "id": "L14",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ring_74_51"
+   ],
+   "on_street_level_m2": 196,
+   "road_ahead_m": 3.5
+  },
+  {
+   "x": 262.2,
+   "z": -189.8,
+   "W": 36,
+   "D": 28,
+   "ry": 0.0,
+   "group": "skyline Q1",
+   "pair": null,
+   "id": "L15",
+   "old_structures": [
+    {
+     "index": 31,
+     "x": 237.6,
+     "z": -203.2,
+     "top": 24.6
+    },
+    {
+     "index": 35,
+     "x": 272.0,
+     "z": -206.0,
+     "top": 65.5
+    }
+   ],
+   "houses_near": [
+    "bldg_ew_ave_49",
+    "bldg_ring_236_129"
+   ],
+   "on_street_level_m2": 1008,
+   "road_ahead_m": 3.0
+  },
+  {
+   "x": -182.8,
+   "z": -128.2,
+   "W": 30,
+   "D": 20,
+   "ry": 1.571,
+   "group": "skyline Q2",
+   "pair": null,
+   "id": "L16",
+   "old_structures": [
+    {
+     "index": 40,
+     "x": -184.6,
+     "z": -150.1,
+     "top": 46.2
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_194_96",
+    "bldg_ring_236_137"
+   ],
+   "on_street_level_m2": 600,
+   "road_ahead_m": 3.5
+  },
+  {
+   "x": -152.8,
+   "z": -448.8,
+   "W": 18,
+   "D": 20,
+   "ry": -1.309,
+   "group": "skyline Q3",
+   "pair": null,
+   "id": "L17",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ring_236_121",
+    "bldg_ring_236_122"
+   ],
+   "on_street_level_m2": 358,
+   "road_ahead_m": 2.0
+  },
+  {
+   "x": 240.2,
+   "z": -330.2,
+   "W": 24,
+   "D": 18,
+   "ry": 1.833,
+   "group": "skyline Q4",
+   "pair": null,
+   "id": "L18",
+   "old_structures": [
+    {
+     "index": 12,
+     "x": 231.2,
+     "z": -320.2,
+     "top": 26.4
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_236_127",
+    "bldg_ring_236_128"
+   ],
+   "on_street_level_m2": 432,
+   "road_ahead_m": 2.5
+  },
+  {
+   "x": 185.8,
+   "z": -127.2,
+   "W": 36,
+   "D": 28,
+   "ry": 1.571,
+   "group": "skyline Q1",
+   "pair": null,
+   "id": "L19",
+   "old_structures": [
+    {
+     "index": 39,
+     "x": 186.7,
+     "z": -149.4,
+     "top": 46.3
+    },
+    {
+     "index": 47,
+     "x": 170.7,
+     "z": -112.1,
+     "top": 23.3
+    },
+    {
+     "index": 47,
+     "x": 170.7,
+     "z": -112.1,
+     "top": 23.3
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_194_111",
+    "bldg_ring_194_110",
+    "bldg_ring_236_131"
+   ],
+   "on_street_level_m2": 1007,
+   "road_ahead_m": 1.0
+  },
+  {
+   "x": -69.8,
+   "z": -23.8,
+   "W": 20,
+   "D": 18,
+   "ry": 2.88,
+   "group": "skyline Q2",
+   "pair": null,
+   "id": "L20",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ring_236_135"
+   ],
+   "on_street_level_m2": 359,
+   "road_ahead_m": 3.0
+  },
+  {
+   "x": -160.8,
+   "z": -299.8,
+   "W": 16,
+   "D": 12,
+   "ry": -1.833,
+   "group": "skyline Q3",
+   "pair": null,
+   "id": "L21",
+   "old_structures": [
+    {
+     "index": 13,
+     "x": -154.0,
+     "z": -308.0,
+     "top": 43.0
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_79",
+    "bldg_ring_194_99",
+    "bldg_ring_194_100"
+   ],
+   "on_street_level_m2": 192,
+   "road_ahead_m": 8.0
+  },
+  {
+   "x": 274.2,
+   "z": -270.8,
+   "W": 20,
+   "D": 14,
+   "ry": 0.0,
+   "group": "skyline Q4",
+   "pair": null,
+   "id": "L22",
+   "old_structures": [
+    {
+     "index": 22,
+     "x": 276.0,
+     "z": -254.0,
+     "top": 46.0
+    }
+   ],
+   "houses_near": [
+    "bldg_ew_ave_48"
+   ],
+   "on_street_level_m2": 274,
+   "road_ahead_m": 3.5
+  },
+  {
+   "x": 139.8,
+   "z": -22.8,
+   "W": 28,
+   "D": 22,
+   "ry": 0.524,
+   "group": "skyline Q1",
+   "pair": null,
+   "id": "L23",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ring_236_132"
+   ],
+   "on_street_level_m2": 615,
+   "road_ahead_m": 3.5
+  },
+  {
+   "x": -239.8,
+   "z": -231.2,
+   "W": 22,
+   "D": 16,
+   "ry": 0.0,
+   "group": "skyline Q2",
+   "pair": null,
+   "id": "L24",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ew_ave_19",
+    "bldg_ew_ave_21"
+   ],
+   "on_street_level_m2": 352,
+   "road_ahead_m": 3.0
+  },
+  {
+   "x": -245.8,
+   "z": -305.8,
+   "W": 18,
+   "D": 14,
+   "ry": -1.833,
+   "group": "skyline Q3",
+   "pair": null,
+   "id": "L25",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ring_236_118",
+    "bldg_ring_236_119"
+   ],
+   "on_street_level_m2": 252,
+   "road_ahead_m": 2.0
+  },
+  {
+   "x": 156.2,
+   "z": -315.2,
+   "W": 14,
+   "D": 14,
+   "ry": 2.618,
+   "group": "skyline Q4",
+   "pair": null,
+   "id": "L26",
+   "old_structures": [
+    {
+     "index": 14,
+     "x": 155.8,
+     "z": -307.3,
+     "top": 43.2
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_88",
+    "bldg_ring_194_106",
+    "bldg_ring_194_107"
+   ],
+   "on_street_level_m2": 195,
+   "road_ahead_m": 5.5
+  },
+  {
+   "x": 184.2,
+   "z": -231.8,
+   "W": 22,
+   "D": 16,
+   "ry": 0.0,
+   "group": "skyline Q1",
+   "pair": null,
+   "id": "L27",
+   "old_structures": [],
+   "houses_near": [
+    "bldg_ew_ave_45",
+    "bldg_ew_ave_43"
+   ],
+   "on_street_level_m2": 352,
+   "road_ahead_m": 3.5
+  },
+  {
+   "x": -140.2,
+   "z": -57.2,
+   "W": 20,
+   "D": 14,
+   "ry": 2.88,
+   "group": "skyline Q2",
+   "pair": null,
+   "id": "L28",
+   "old_structures": [],
+   "houses_near": [],
+   "on_street_level_m2": 279,
+   "road_ahead_m": 16.0
+  },
+  {
+   "x": 57.2,
+   "z": -124.8,
+   "W": 20,
+   "D": 14,
+   "ry": 0.524,
+   "group": "skyline Q1",
+   "pair": null,
+   "id": "L29",
+   "old_structures": [
+    {
+     "index": 45,
+     "x": 71.7,
+     "z": -125.2,
+     "top": 31.1
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_112_71",
+    "bldg_ring_152_95",
+    "bldg_ring_112_70",
+    "bldg_ring_152_94"
+   ],
+   "on_street_level_m2": 278,
+   "road_ahead_m": 9.5
+  },
+  {
+   "x": -239.8,
+   "z": -150.2,
+   "W": 18,
+   "D": 18,
+   "ry": -2.88,
+   "group": "skyline Q2",
+   "pair": null,
+   "id": "L30",
+   "old_structures": [
+    {
+     "index": 41,
+     "x": -234.1,
+     "z": -134.9,
+     "top": 37.0
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_236_138"
+   ],
+   "on_street_level_m2": 324,
+   "road_ahead_m": 3.0
+  },
+  {
+   "x": -150.8,
+   "z": -327.2,
+   "W": 20,
+   "D": 18,
+   "ry": -1.833,
+   "group": "skyline Q3",
+   "pair": null,
+   "id": "L31",
+   "old_structures": [
+    {
+     "index": 13,
+     "x": -154.0,
+     "z": -308.0,
+     "top": 43.0
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_152_80",
+    "bldg_ring_194_100",
+    "bldg_ring_152_79"
+   ],
+   "on_street_level_m2": 359,
+   "road_ahead_m": 2.0
+  },
+  {
+   "x": 204.8,
+   "z": -308.2,
+   "W": 14,
+   "D": 18,
+   "ry": 1.833,
+   "group": "skyline Q4",
+   "pair": null,
+   "id": "L32",
+   "old_structures": [
+    {
+     "index": 10,
+     "x": 208.6,
+     "z": -306.3,
+     "top": 26.3
+    }
+   ],
+   "houses_near": [
+    "bldg_ring_236_127",
+    "bldg_ring_236_128",
+    "bldg_ring_194_108",
+    "bldg_ring_194_107"
+   ],
+   "on_street_level_m2": 251,
+   "road_ahead_m": 1.5
+  }
+ ]
+}

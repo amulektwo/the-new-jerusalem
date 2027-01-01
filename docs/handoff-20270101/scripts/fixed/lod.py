@@ -1,0 +1,53 @@
+"""Light versions from the clean masters. Glass stays whole; so do the parts named per version. The rest is simplified
+to fit the limit, then covered layers are cut again. usage: lod.py <name>"""
+import sys, re, os, numpy as np
+sys.dont_write_bytecode=True
+D='./qa/fixed'; sys.path.insert(0,D); sys.path.insert(0,D+'/..'); os.chdir(D)
+import rlib as R, bpy, npzlib, clip
+SMALL=r'(^|<)chain:|(^|<)lantern:|chandelier'
+TAB=r'(^|<)window:|(^|<)harp:|furniture:(13[0-9]|14[0-9])|oct_:|flat_leaf|chandelier|top_of_step'
+JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL),'arcade_room_tablet':('arcade_room_lite',R.INT,90000,100000,TAB),
+      'arcade_house_near':('arcade_house_ext',R.EXT,120000,120000,r'(^|<)lantern:|(bx|hmold):\d+<base:'),'arcade_house_near_lite':('arcade_house_ext',R.EXT,45000,45000,r'(^|<)lantern:|(bx|hmold):\d+<base:'),
+      'sapphire_room_desktop':('sapphire_room',R.INT,460000,500000,r'(^|<)harp:|flat_leaf|chandelier'),'sapphire_room_tablet':('sapphire_room_lite',R.INT,155000,160000,TAB),
+      'sapphire_ext_desktop':('sapphire_ext',R.EXT,350000,350000,r'(^|<)chain:|(^|<)lantern:|tower:.*lathe|top_of_step'),'sapphire_ext_tablet':('sapphire_ext',R.EXT,120000,120000,r'(^|<)chain:|(^|<)lantern:|top_of_step')}
+dst=sys.argv[1]; src,mats,target,limit,pat=JOBS[dst]
+V0,faces,M0=npzlib.load(src+'.npz'); g=np.load(src+'.tags.npz'); names=[str(x) for x in g['names']]; lab=g['lab']; T0=np.load(src+'.npz')['T']
+GL={k for k,q in enumerate(mats) if q in('glass','amber','violet','sapphire','sapstone','roof')}
+rx=re.compile(pat)
+keepf=[]; rest=[]
+for f in faces: (keepf if int(M0[f[0]]) in GL or rx.search(names[lab[f[0]]]) else rest).append(tuple(int(i) for i in f))
+ktri=sum(len(f)-2 for f in keepf)
+def decimate(n):
+    R.reset()
+    o=R.add(V0.tolist(),rest,M0,T0,'x',mats=mats); bpy.context.view_layer.objects.active=o; o.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=.004); bpy.ops.object.mode_set(mode='OBJECT')
+    t=sum(len(p.vertices)-2 for p in o.data.polygons); m=o.modifiers.new('d','DECIMATE'); m.ratio=n/t; m.use_collapse_triangulate=True; bpy.ops.object.modifier_apply(modifier='d'); me=o.data
+    V=[(v.co.x,v.co.z,-v.co.y) for v in me.vertices]; nm=[x.name.split('.')[0] for x in me.materials]; ids=[mats.index(q) for q in nm]
+    tone=[a.value for a in me.attributes['tone'].data]; V2,F2,M2,T2=[],[],[],[]; key={}
+    for p in me.polygons:
+        f=[]
+        for v in p.vertices:
+            k=(v,p.material_index)
+            if k not in key: key[k]=len(V2); V2.append(V[v]); M2.append(ids[p.material_index]); T2.append(tone[v])
+            f.append(key[k])
+        F2.append(tuple(f))
+    mp={}
+    for f in keepf:
+        gg=[]
+        for i in f:
+            if i not in mp: mp[i]=len(V2); V2.append(tuple(float(q) for q in V0[i])); M2.append(int(M0[i])); T2.append(float(T0[i]))
+            gg.append(mp[i])
+        F2.append(tuple(gg))
+    R.save(dst+'.npz',V2,F2,M2,T2)
+    if os.path.exists(dst+'.tags.npz'): os.replace(dst+'.tags.npz',dst+'.tags.old.npz')
+    return sum(len(f)-2 for f in F2)
+budget=min(target,limit)-ktri
+print(f'{dst}: limit {limit}, kept whole {ktri} triangles, {budget} left for the rest')
+assert budget>0
+n=int(budget*.93)
+for attempt in range(3):
+    before=decimate(n); after=clip.run(dst+'.npz',quiet=True,passes=2)
+    print(f'   simplified to {before}, after cutting covered layers {after}')
+    if after<=limit: break
+    n=int(n-(after-limit)*1.15-500)
+print(f'{dst}: {after} triangles, limit {limit}', 'PASS' if after<=limit else 'FAIL')
