@@ -15,7 +15,7 @@ Resumed on Jason's word on 2027-01-01 for the missing pictures only. No model wa
 - Words exact against `data/sources/kjv.json`: Psalm 46:4 opening words, twice in the hall; "the eighth, beryl", Revelation 21:20, over the door.
 - Plot to the nearest house 3.9 m, to the nearest landmark place 39.7 m, to the river 178 m.
 - Sixteen pictures and one board, each made from the model for that device: desktop 11, tablet 2, phone 2, far 1. Board: `pictures/BOARD-devices.jpg`. All looked at full size.
-- Red at most 0.014% in any picture measured. Blue and violet in the full room views: desktop 7.4 to 9.4%, tablet 6.7%, phone 12.4%. The close-up of the lapis word panel is 59.2%.
+- Red at most 0.018% in any picture measured. Blue and violet in the full room views: desktop 7.4 to 9.4%, tablet 6.7%, phone 12.4%. The close-up of the lapis word panel is 59.2%.
 
 ## Not finished
 - The three faults above.
