@@ -5,7 +5,7 @@ import interior_ornament as IO
 Y = np.array([0, 1., 0]); RC = 6.35; GY = 5.05; GE = 6.45; EY = 10.60; RW = 7.00            # ring of columns, gallery floor, gallery edge, underside of the entablature, drum wall
 AX = lambda k: D(90 * k)
 def books(x0, x1, y, h, zb, g, dep=.24):                    # one shelf of books: every book its own height, thickness and colour; some carry gold bands, some lean
-    x = x0 + .01; WD = (.030, .036, .042, .05, .062) if Q else (.085, .10, .12, .15); FS = ((0, 1, 2, 3), (3, 2, 6, 7), (4, 0, 3, 7), (1, 5, 6, 2))[:4 if Q > 1 else 2 if Q else 1]
+    x = x0 + .01; WD = (.030, .036, .042, .05, .062) if Q > 1 else (.042, .05, .058, .07) if Q else (.085, .10, .12, .15); FS = ((0, 1, 2, 3), (3, 2, 6, 7), (4, 0, 3, 7), (1, 5, 6, 2))[:4 if Q > 1 else 1]
     while x < x1 - .03:
         if g.random() < .045: x += g.uniform(.04, .12); continue
         w = min(g.choice(WD), x1 - x - .004); q = h * g.uniform(.70, .93); d = dep * g.uniform(.80, 1.0); t = (g.randrange(12) + .5) / 16
@@ -125,7 +125,7 @@ def dome():                                                 # coffers in six rin
             a = 2 * pi * i / n; m = (t0 + t1) / 2; r = R0 * cos(m); wa = pi / n - .17 / r; dt = (t1 - t0) / 2 - .11 / H * 1.15
             if wa * r < .07: continue
             q = [P(m + y * dt, a + x * wa, .13) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; N = np.array([0, y0, ZC]) - P(m, a); N = N / np.linalg.norm(N); mid = (LAPIS, JADE)[(i + j) % 2]
-            K.part(q, [(0, 1, 2, 3)], mid, .1 + .8 * ((i * 7 + j * 3) % 10) / 10, toward=(0, 12, ZC)); Q and mitred(q, N, .05, .07); k_ = min(wa * r, dt * H); rosette(P(m, a, .12), N, k_ * .62, .5)
+            K.part(q, [(0, 1, 2, 3)], mid, .1 + .8 * ((i * 7 + j * 3) % 10) / 10, toward=(0, 12, ZC)); Q > 1 and mitred(q, N, .05, .07); k_ = min(wa * r, dt * H); rosette(P(m, a, .12), N, k_ * .62, .5)
     q = P(1.30, 0); r, y = q[2] - ZC, q[1]; K.lathe(0, 0, ZC, [(r + .25, y - .12), (r - .05, y - .12), (r - .18, y), (r - .18, y + .9), (r + .25, y + .9), (r + .25, y - .12)], 72, GOLD, .5)
     for i in range(36): a = D(10 * i); p0 = P(1.285 - (.13 if i % 2 else .05), a, -.02); rosette(P(1.245, a, -.04), (0, -1, 0), .07)
     grid(lambda u, v: tuple(polar((r - .17) * v, u * 2 * pi, y + .80)), 48, 2, SKYG, .5, toward=(nan, -99, nan), closeu=True)
