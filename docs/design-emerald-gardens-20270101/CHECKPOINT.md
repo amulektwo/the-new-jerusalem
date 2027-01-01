@@ -1,4 +1,4 @@
-# CHECKPOINT: NJ-EMERALD-GARDENS-20270101. Work in progress, not a result
+# CHECKPOINT: NJ-EMERALD-GARDENS-20270101. Superseded by RESULT.md
 Site settled: center x -142, z -235, front toward -z, radius about 10 m, entrance reach about 11.6 m. The L12 square was cut by an old structure on desktop; this spot is clear to about 11.9 m on tablet and desktop. Nothing is removed.
 Concept: twelve-sided garden in planted terraces under a glass bud held by twelve emerald leaves. Inside: a great tree in a ring of water, twelve fruit trees. Revelation 22:2, last clause, three times round.
 | Model | Triangles | Limit | Same-plane in view | Floating | Seen from behind |

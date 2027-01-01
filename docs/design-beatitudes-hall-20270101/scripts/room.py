@@ -76,7 +76,7 @@ def vase(x):                                        # white flowers on the bookc
         lathe([(0,0),(.07,0),(.075,.02),(.035,.05),(.085,.13),(.075,.20),(.05,.235),(.065,.26),(0,.262)],q(14,7),GO);g=random.Random(int(x*100)+500)
         for i in range(q(9,5)):
             a=TAU*i/q(9,5);e=g.uniform(.35,1.05);d=np.array([cos(a)*cos(e),sin(e),.6*sin(a)*cos(e)]);p=np.array([0,.25,0]);t=p+d*g.uniform(.16,.26);sweep([p,t],[(0,.3,1)]*2,.012,.012,LE);n=np.array([d[0],d[1]*.3,abs(d[2])+.5]);n/=np.linalg.norm(n);u=np.cross((0,1,0),n)
-            with fr(t,u,np.cross(n,u)): [petal(0,0,TAU*j/5,.058,.05,.01,.012,BL,.8) for j in range(5)];stud(0,0,.014,.03,GO)
+            with fr(t,u,np.cross(n,u)): [leaf2(0,0,TAU*j/5,.058,.05,.012,BL,.8) for j in range(5)];ball(0,0,.008,.014,GO,.5,5,3)
             w=np.cross(d,(0,0,1));Q=[p,p+d*.10+w*.035,p+d*.21,p+d*.10-w*.035];add(Q,[(0,1,2,3)],LE,.5);add([c-np.array([0,0,.0008]) for c in Q],[(0,3,2,1)],LE,.5)
 def ceiling():
     def low(a,b,L):

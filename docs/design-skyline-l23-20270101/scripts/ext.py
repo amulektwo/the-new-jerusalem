@@ -38,7 +38,7 @@ def hall():
         with at(AI,k) as W:
             for o in w: window(o,0,AM,GL,GO,MA);palm(o[0],o[3]+o[1]+.30,.40,.02,7)
             if k in(1,3):
-                gems(-W,W,q(26,15),k*3);wave(W,6.35,q(13,9));[shaft(x,1.25,5.95,.24) for x in(-7.45,-4.42,-1.47,1.47,4.42,7.45)]
+                gems(-W,W,q(22,13),k*3);wave(W,6.35,q(11,9));[shaft(x,1.25,5.95,.24) for x in(-7.45,-4.42,-1.47,1.47,4.42,7.45)]
             else:
                 for s in(-1,1):
                     x0,x1=sorted((s*4.75,s*W)) if k==2 else sorted((s*8.0,s*W));gems(x0,x1,q(8,4) if k==2 else 2,k+s)
@@ -65,10 +65,10 @@ def nave():
         with at(NA,k) as W:
             for o in w: window(o,0,AM,GL,GO,MA,w=.05);palm(o[0],o[3]+o[1]+.28,.34,.02,7)
             if k%2:
-                wave(W,14.72,q(17,11),.0);[shaft(sg*x,A2H+.05,14.25,.17) for x in(-3.67,-1.22,1.22,3.67,6.12)];gems(*sorted((sg*7.9,sg*W)),q(5,3),k);[shaft(sg*x,1.25,14.25,.24) for x in(7.95,10.4)]
+                wave(W,14.72,q(15,11),.0);[shaft(sg*x,A2H+.05,14.25,.17) for x in(-3.67,-1.22,1.22,3.67,6.12)];gems(*sorted((sg*7.9,sg*W)),q(5,3),k);[shaft(sg*x,1.25,14.25,.24) for x in(7.95,10.4)]
             elif k==2: gems(-W,W,q(15,9),5);wave(W,14.72,q(9,7),.0);[shaft(x,1.25,14.25,.26) for x in(-4.1,-1.62,1.62,4.1)]
             else: wave(W,14.72,q(9,7),.0);front(rs)
-    band(NA,0,.16,.30,GR);band(NA,.13,.20,.23,GO);band(NA,1.0,1.09,.16,GO);band(NA,1.08,1.26,.25,MA,.4);band(NA,14.24,14.34,.38,GO);band(NA,15.02,15.10,.15,GO);cornice(NA,NH,(0,1,2,3));cap(NA,NH-.02,GR,-.01);parapet(NA,NH,(0,1,2,3))
+    band(NA,0,.16,.30,GR);band(NA,.13,.20,.23,GO);band(NA,1.02,1.11,.16,GO);band(NA,1.10,1.285,.25,MA,.4,-.045);band(NA,14.24,14.34,.38,GO);band(NA,15.02,15.10,.15,GO);cornice(NA,NH,(0,1,2,3));cap(NA,NH-.02,GR,-.01);parapet(NA,NH,(0,1,2,3))
     for k in range(4):
         W=(3.1,9.4)[k%2];xs=[x for x in N2_SIDE if abs(x-(0 if k%2==0 else 0))>3.9] if k%2 else [-1.7,0,1.7]
         wall(N2,k,NH-.1,N2H,[hole((x,.44,16.45,17.35)) for x in xs])
@@ -101,7 +101,7 @@ def front(rs):
         w=(s_*3.15,.62,1.7,3.9);prism(hole(w,0,.10)-hole(w,0,-.02),-.05,.12,GO);flat(hole(w),.03,AM,.5);bars([[(w[0],1.6),(w[0],5)]]+[[(w[0]-1,y_),(w[0]+1,y_)] for y_ in(2.4,3.15,3.9)],.05,-.01,.09,GO,clip=hole(w))
 def porch():
     for y0,y1,o in((-.01,.20,1.02),(.02,.385,.70),(.04,.57,.38)):
-        Q=box4(5.25+o*.5,8.3,12.1+o);band(Q,y0,y1,0,MA,.5,-.45);cap(Q,y1,MA,-.44 if o>.5 else -.44,.45);band(Q,y1-.07,y1-.03,.02,GO)
+        Q=box4(5.25+o*.5,8.3,12.1+o);band(Q,y0,y1,0,MA,.5,-.45);cap(Q,y1,MA,-.45,.45);band(Q,y1-.07,y1-.03,.02,GO)
     for x in(-4.72,-3.1,-1.72,1.72,3.1,4.72): column(x,11.62,.56,PH0+.02,.27,MA,q(16,8),.5,.72)
     loop(PO,[(-.72,PH0),(.06,PH0),(.06,PH0+.30),(-.72,PH0+.30)],MA,.6);band(PO,PH0+.29,PH0+.37,.11,GO);band(PO,PH0+.36,PH-.2,.02,MA,.7);cornice(PO,PH,(0,1,3),.8);cap(PO,PH-.02,GR,-.01);P=[(-5.2,PH0+.05),(5.2,PH0+.05)]
     add([(-4.7,PH0+.08,8.6),(4.7,PH0+.08,8.6),(4.7,PH0+.08,11.5),(-4.7,PH0+.08,11.5)],[(0,1,2,3)],MA,.5)
@@ -121,7 +121,7 @@ def tower(s):
         wall(P,k,0,TH,[hole((0,.24,y,y+.95)) for y in ws]+[hole(BE)])
         with at(P,k) as W: [lite(0,.24,y,y+.95) for y in ws];lite(*BE);[strip_(x,16.5,16.95) for x in(0,)];[bar([(-W+.2,a_),(W-.2,a_),(W-.2,b_),(-W+.2,b_)],.05,-.02,.045,GO,.5,True) for a_,b_ in((1.6,8.9),(9.5,15.3)) if k in(0,1,2,6,7)];palm(0,20.32,.26,.0,5)
     for i,(x,z) in enumerate(P): lathe([(.1,1.2),(.13,1.25),(.13,20.5),(.08,20.55)],q(8,5),PE if 0 else MA,.6,(x,0,z));[lathe([(.10,y-.05),(.20,y-.04),(.20,y+.05),(.10,y+.06)],q(8,5),GO,.5,(x,0,z)) for y in(9.2,) if hi()]
-    for y0,y1,z,m in((0,.17,.34,GR),(.12,.21,.27,GO),(1.01,1.10,.20,GO),(1.09,1.27,.28,MA),(15.8,15.9,.20,GO),(15.89,16.15,.30,MA),(16.14,16.23,.36,GO),(17.1,17.2,.22,GO),(20.5,20.6,.20,GO)): band(P,y0,y1,z,m)
+    for y0,y1,z,m in((0,.185,.34,GR),(.12,.21,.27,GO),(1.035,1.125,.20,GO),(1.115,1.30,.28,MA),(15.8,15.9,.20,GO),(15.89,16.15,.30,MA),(16.14,16.23,.36,GO),(17.1,17.2,.22,GO),(20.5,20.6,.20,GO)): band(P,y0,y1,z,m)
     cornice(P,TH,(),.95);cap(P,TH-.02,GR,-.01);parapet(P,TH,range(8),.8)
     # slender pearl-ribbed spire, eight sides, gold leaf
     n=q(9,5);r=lambda u:(TR-.25)*(1-u)**1.35+.07;y=lambda u:TH+.0+6.2*u
@@ -135,7 +135,7 @@ def crown():
         o=(0,.62,18.1,20.3);wall(DR,k,DH0,DH,[hole(o)])
         with at(DR,k) as W: window(o,0,AM,GL,GO,MA);wave(W-.2,21.72,3,.0,.08);palm(0,21.18,.28,.0,5)
     for x,z in DR: lathe([(.1,16.2),(.17,16.25),(.17,21.3),(.1,21.35)],q(10,6),MA,.6,(x,0,z));[lathe([(.10,y-.06),(.26,y-.05),(.26,y+.05),(.10,y+.06)],q(10,6),GO,.5,(x,0,z)) for y in(17.5,20.9)]
-    for y0,y1,z,m in((15.6,16.2,.22,MA),(16.19,16.28,.28,GO),(17.45,17.56,.14,GO),(21.34,21.43,.20,GO),(22.0,22.07,.12,GO)): band(DR,y0,y1,z,m)
+    for y0,y1,z,m in((15.57,16.2,.22,MA),(16.19,16.28,.28,GO),(17.45,17.56,.14,GO),(21.34,21.43,.20,GO),(22.0,22.07,.12,GO)): band(DR,y0,y1,z,m)
     cornice(DR,DH,range(8));cap(DR,DH-.02,GR,-.01);parapet(DR,DH,range(8),.9)
     for k in range(8):
         with at(CO,k) as W:
@@ -143,7 +143,7 @@ def crown():
     for x,z in CO: lathe([(.1,DH-.03),(.1,CH+.1)],q(7,5),GO,.5,(x,0,z))
     Q=octo(0,LZ,2.95)
     for x,z in Q: column(x*.99,LZ+(z-LZ)*.99,DH-.03,CH+.02,.21,PE,q(12,7),.45,.60)
-    loop(Q,[(-1.15,CH),(.20,CH),(.20,CH+.34),(-1.15,CH+.34)],MA,.6);band(Q,CH+.33,CH+.42,.27,GO);band(Q,CH+.41,CH+.80,.12,MA,.7,-.3);band(Q,CH+.79,CH+.92,.30,GO,.5,-.3)
+    loop(Q,[(-1.15,CH),(.20,CH),(.20,CH+.34),(-1.15,CH+.34)],MA,.6);band(Q,CH+.33,CH+.42,.27,GO);band(Q,CH+.41,CH+.80,.12,MA,.7,-.3);band(Q,CH+.79,CH+.92,.30,GO,.5,-.27)
     # the crown: gold points with pearls, and eight arches meeting at one great pearl
     a,b=offs(Q,-.2),offs(Q,-2.5);y=CH+.60;add([(p[0],y,p[1]) for p in a]+[(p[0],y+1.5,p[1]) for p in b],[(j,(j+1)%8,(j+1)%8+8,j+8) for j in range(8)]+[tuple(range(8,16))],AM,.5)
     for k in range(8):
@@ -153,7 +153,7 @@ def crown():
             jewel(0,CH+.605,.46,.26,4.5/16,.20)
         t=(k-.5)*pi/4;d=np.array([sin(t),0,cos(t)]);U=np.linspace(0,1,q(11,6));R=[(3.13*cos(u*pi/2)**.75*(1+.10*sin(pi*u))+.05,CH+.85+4.1*sin(u*pi/2)**1.15) for u in U];sweep([np.array([0,0,LZ])+d*r_+np.array([0,y_,0]) for r_,y_ in R],[d*cos(u*pi/2)+np.array([0,sin(u*pi/2)+.05,0]) for u in U],.24,.20,GO)
         for i in((3,5,7) if hi() else (2,)): r_,y_=R[i];u=U[i];p=np.array([0,0,LZ])+d*(r_+.17*cos(u*pi/2))+np.array([0,y_+.17*sin(u*pi/2),0]);ball(*p,.12,PE)
-    lathe([(0,CH+4.6),(.35,CH+4.75),(.5,CH+5.0),(.30,CH+5.15),(.24,CH+5.3)],q(14,8),GO,.5,(0,0,LZ));ball(0,CH+5.72,LZ,.52,PE,.5,q(18,10),q(9,5));finial(0,CH+6.22,LZ,1.3)
+    lathe([(0,CH+4.6),(.35,CH+4.75),(.5,CH+5.0),(.30,CH+5.15),(.24,CH+5.3)],q(14,8),GO,.5,(0,0,LZ));ball(0,CH+5.72,LZ,.52,PE,.5,q(16,9),q(8,5));finial(0,CH+6.22,LZ,1.3)
 def build(level):
     clear(level);hall();nave();porch();[tower(s) for s in(-1,1)];crown();return V,F,M,T
 if __name__=='__main__':

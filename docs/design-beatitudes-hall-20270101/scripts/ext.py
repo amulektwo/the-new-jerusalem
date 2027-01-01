@@ -39,7 +39,7 @@ def face(k):
         # the great round window, eight petals of one gem
         zc=-.26;C=Point_(0,RS[1],RS[2]);flat(C.buffer(.03),zc,GEM,tone(k+4));L=[]
         for i in range(8): a=i*pi/4+pi/8;L.append([(0,RS[1]),(RS[2]*cos(a),RS[1]+RS[2]*sin(a))]);c=(RS[2]*.66*cos(i*pi/4),RS[1]+RS[2]*.66*sin(i*pi/4));hi() and L.append([(c[0]+.23*cos(u),c[1]+.23*sin(u)) for u in np.linspace(0,TAU,13)])
-        L.append([(.36*cos(u),RS[1]+.36*sin(u)) for u in np.linspace(0,TAU,q(17,9))]);bars(L,.05,zc-.02,zc+.08,GO,clip=C.buffer(.01));prism(Point_(0,RS[1],.17,q(12,8)),zc-.02,zc+.095,GO);place_(zc+.09,lambda:rose(0,RS[1],.25,.02,.06,8,GO,PE))
+        L.append([(.36*cos(u),RS[1]+.36*sin(u)) for u in np.linspace(0,TAU,q(17,9))]);bars(L,.05,zc-.02,zc+.08,GO,clip=C.buffer(.01));prism(Point_(0,RS[1],.275,q(16,8)),zc-.02,zc+.095,GO);place_(zc+.09,lambda:rose(0,RS[1],.25,.02,.06,8,GO,PE))
         rg=lambda a,b:Point_(0,RS[1],RS[2]+b)-Point_(0,RS[1],RS[2]+a);prism(rg(-.02,.05),-.06,.10,GO);prism(rg(.05,.22),-.06,.15,MA,.45);prism(rg(.22,.27),-.06,.11,GO)
         for i in range(q(16,8)): a=TAU*(i+.5)/q(16,8);stud(1.115*cos(a),RS[1]+1.115*sin(a),.05,.22,PE)
         flat(T.buffer(.03,join_style=2),-.25,GEM,tone(k+2));prism(T.buffer(.05,join_style=2)-T.buffer(-.02,join_style=2),-.06,.09,GO);prism(T.buffer(.14,join_style=2)-T.buffer(.05,join_style=2),-.06,.12,MA,.45);bar([(0,10.0),(0,10.95)],.035,-.28,-.19,GO)
@@ -66,7 +66,7 @@ def roof():
     for s in(-1,1):
         g=f(s);surf(g,nt,nu,TI,.35,see=(s*30,25,-2))
         for j in range(1,nt):                      # pleats like the edges of pages
-            a,b=np.array(g(j/nt,.02)),np.array(g(j/nt,1.-.004*(j+1)));c=np.array(g(j/nt+.02,.5))-np.array(g(j/nt-.02,.5));nn=np.cross(b-a,c);nn/=np.linalg.norm(nn);nn*=np.sign(nn[1]*1e3+nn[0]*s*1e3);sweep([a,(a+b)/2,b],[nn]*3,.05,.05,GO if j%3==0 else TI,.6)
+            a,b=np.array(g(j/nt,.02)),np.array(g(j/nt,1.+.004*(j+1)));c=np.array(g(j/nt+.02,.5))-np.array(g(j/nt-.02,.5));nn=np.cross(b-a,c);nn/=np.linalg.norm(nn);nn*=np.sign(nn[1]*1e3+nn[0]*s*1e3);sweep([a,(a+b)/2,b],[nn]*3,.05,.05,GO if j%3==0 else TI,.6)
     a,b=np.array(f(1)(1,.03)),np.array(f(1)(1,1));sweep([a,b],[(0,1,0)]*2,.20,.16,GO)
     n=q(7,4)
     for i in range(n): p=a+(b-a)*(i+.7)/n;ball(p[0],p[1]+.13,p[2],.085,PE,.5,q(8,5),q(4,3))
@@ -98,7 +98,7 @@ def portal():
         with fr((s*.655,FL,-.24)): bar([(-.48,.16),(.48,.16),(.48,2.60),(-.48,2.60)],.05,-.02,.035,GO,.5,True);lily(0,.35,2.1,.0,PE,GO,GF);ball(-s*.55,1.10,.05,.05,GO)
         column(s*1.98,.40,FL,sp+.02,.125,MA,q(14,8),.42,.36,GO);block(s*1.98-.255,s*1.98+.255,sp+.015,sp+.17,-.05,.66,MA,.5,'z-')
     R=lambda a,b,e=0.:shp([(-b,sp+.16-e)]+[(-b*cos(t),sp+.17+b*sin(t)*1.02) for t in np.linspace(0,pi,q(25,13))]+[(b,sp+.16-e)])-shp([(-a,sp+.1)]+[(-a*cos(t),sp+.17+a*sin(t)*1.02) for t in np.linspace(0,pi,q(25,13))]+[(a,sp+.1)])
-    prism(R(1.78,2.16),-.06,.60,MA,.5);prism(R(1.735,1.83,.008),.3,.64,GO,.5,back=True);prism(R(2.10,2.205,.014),-.04,.66,GF,.5,back=True)
+    prism(R(1.78,2.16),-.06,.60,MA,.5);prism(R(1.735,1.83,.008),.3,.64,GO,.5,back=True);prism(R(2.10,2.205,.014),-.04,.672,GF,.5,back=True)
     for i in range(q(9,7)): t=pi*(i+.5)/q(9,7);rose(-1.97*cos(t),sp+.17+1.97*1.02*sin(t),.125,.61,.05,6,GO,PE)
     block(-2.3,2.3,-.01,FL,-.05,.70,MA,.4,'z-,y-');block(-2.33,2.33,FL-.08,FL-.035,-.05,.72,GO,.5,'z-');block(-2.45,2.45,-.01,.21,-.05,.78,MA,.5,'z-,y-')
 def build(level):
