@@ -1,5 +1,5 @@
 # RESULT: NJ-L13-BERYL-TERRACE-FINISH-20270101
-Status: NEEDS-APPROVAL (the look). Design only, branch only. Nothing installed.
+Status: KEEP. Jason, Seat 0, approved the look at the Option A spot, commit 8c9f47b. Design only, branch only. Nothing installed.
 
 The Beryl Terrace of Harpers is a music hall set between two giant harps. The roof follows their curve. Inside: golden harps on a stage, curved walnut benches, a round window, and Psalm 98:5 along both walls. It stands on the Option A spot, by Jason's ruling. Old structure #4 stays.
 
@@ -51,5 +51,5 @@ No install, staging, live, main, merge, spend, deletion, removal or GPU. Old #4 
 ## Files
 Earlier, replaced work: RESULT-BLOCKED-FIRST-PLOT.md, SITE-PLAN.png, draft-pictures/, draft-scripts/, measure/. Hashes: SHA256SUMS.
 
-## Decision needed
-Jason: KEEP or FIX?
+## Ruling
+Jason: KEEP, on the look only. Blind inspection, bake and loader, staging install, and the real-device walk each still need their own word from Jason.
