@@ -38,7 +38,7 @@ No live, main, merge, install, spend, delete or bake. No secrets or addresses in
 
 ## SHA-256
 ```
-aab2930ba31ed38f643f7c147a1cf03afa872fc708181e14bcfa300deb395d9b  ./NJ-SPIRE-HOUSE-DESIGN.html
+428aea00268eb4e4841d07e22b69a1fbafdbe2e1cff914dee378f0861452b808  ./NJ-SPIRE-HOUSE-DESIGN.html
 8b74b5271cd35fbbbfebeb4a41db208587a1c30dd7d0b091d4d9da13c43dbde2  ./models/spire_ext_desktop.npz
 9b46a0e3b2f1d8bc3ec9a7eeb4a8b7f532459872e92054ae6d07a84eb05b8bbe  ./models/spire_ext_far.npz
 8aa4c8384c73f856d357731fdd46e52bfc38d85898f4453dc4c3fc1db5761239  ./models/spire_ext_tablet.npz
