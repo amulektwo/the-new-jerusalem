@@ -15,7 +15,7 @@ def wall(k):                                        # cloister wall, looking at 
         if front:
             flat(rect(-h,h,-.02,CE+.02)-shp(arch(1.35,-.2,DOOR[3])),0,MA,.5);r=arch(1.35,-.02,DOOR[3]);n=len(r);add([(*p,z) for z in(-.36,0) for p in r],[(i,i+1,i+1+n,i+n) for i in range(n-1)],MA,.5);door()
             for s in(-1,1):                          # the wainscot dies into the door surround
-                for y0,y1,z,m in((-.01,1.52,.07,WD),(1.51,1.60,.13,GO),(-.005,.14,.11,GR)): x0=1.70;a,b_=h+.02*T15,h-z*T15;P=[(s*x0,y0,-.02),(s*a,y0,-.02),(s*a,y1,-.02),(s*x0,y1,-.02),(s*x0,y0,z),(s*b_,y0,z),(s*b_,y1,z),(s*x0,y1,z)];f=[(4,5,6,7),(7,6,2,3),(5,4,0,1),(4,7,3,0)];add(P,f if s>0 else [g_[::-1] for g_ in f],m,.45)
+                for y0,y1,z,m in((-.01,1.52,.07,WD),(1.51,1.60,.118,GO),(-.005,.14,.11,GR)): x0=1.70;a,b_=h+.02*T15,h-z*T15;P=[(s*x0,y0,-.02),(s*a,y0,-.02),(s*a,y1,-.02),(s*x0,y1,-.02),(s*x0,y0,z),(s*b_,y0,z),(s*b_,y1,z),(s*x0,y1,z)];f=[(4,5,6,7),(7,6,2,3),(5,4,0,1),(4,7,3,0)];add(P,f if s>0 else [g_[::-1] for g_ in f],m,.45)
         else:
             skin(rect(-h,h,-.02,CE+.02)-hole(WL),-.36,0,MA,.5);window(WL,0,AM,JA,GO,PLS,-.24);palm(0,WL[3]+WL[1]+.30,.34,.03,9)
             for s in(-1,1): x=s*1.55;prism(rect(x-.20,x+.20,1.85,4.55),-.02,.02,JA,.5);bar([(x-.20,1.85),(x+.20,1.85),(x+.20,4.55),(x-.20,4.55)],.045,-.02,.05,GO,.5,True);place_(0,0,.02,lambda:stem(x,1.98,4.45,.17))
@@ -118,8 +118,8 @@ def great_tree():
             b=T_(g.uniform(.55,.95));r=.085;lathe([(0,-r*1.9),(r*.85,-r*1.35),(r,-r*.8),(r*.5,-r*.1),(0,0)],q(9,6),GO if j%2 else AM,.5,b,g.uniform(0,6))
             if j%2==0: b=T_(g.uniform(.3,.6));lathe([(0,-.03),(.055,.0),(.05,.035),(0,.06)],5,BL,.8,b,g.uniform(0,6))
 def fruits(k):                                      # twelve manner of fruits, one tree before each pier of the wall
-    a=(k+.5)*pi/6;R=RI/C15-.62;x,z=R*sin(a),R*cos(a);lathe([(0,-.005),(.33,-.005),(.35,.05),(.25,.11),(.29,.42),(.38,.52),(.38,.60),(.32,.60),(.30,.53),(0,.53)],q(18,9),MA,.5,(x,0,z));lathe([(.33,.545),(.40,.565),(.33,.59)],q(18,9),GO,.5,(x,0,z));lathe([(.25,.20),(.305,.25),(.25,.30)],q(18,9),JA,.5,(x,0,z))
-    FR=[(AM,.5),(GO,.5),(VE,.7),(BL,.8),(GEM,1.5/16),(GEM,6.5/16),(OAK,.6),(GEM,9.5/16),(AM,.5),(GEM,4.5/16),(VE,.7),(GEM,12.5/16)][k];ftree(x,z,.50,2.55,.60,61+k,WD,LE,*FR,nb=q(12,7),nl=q(22,8),fr_=[.07,.055,.05,.06,.06,.065,.045,.06,.085,.055,.06,.06][k],trunk=.04,nf=q(3,1))
+    a=(k+.5)*pi/6;R=RI/C15-.57;x,z=R*sin(a),R*cos(a);lathe([(0,-.005),(.33,-.005),(.35,.05),(.25,.11),(.29,.42),(.38,.52),(.38,.60),(.32,.60),(.30,.53),(0,.53)],q(18,9),MA,.5,(x,0,z));lathe([(.33,.545),(.40,.565),(.33,.59)],q(18,9),GO,.5,(x,0,z));lathe([(.25,.20),(.305,.25),(.25,.30)],q(18,9),JA,.5,(x,0,z))
+    FR=[(AM,.5),(GO,.5),(VE,.7),(BL,.8),(GEM,1.5/16),(GEM,6.5/16),(OAK,.6),(GEM,9.5/16),(AM,.5),(GEM,4.5/16),(VE,.7),(GEM,12.5/16)][k];ftree(x,z,.50,2.55,.47,161 if k==0 else 61+k,WD,LE,*FR,nb=q(12,7),nl=q(22,8),fr_=[.07,.055,.05,.06,.06,.065,.045,.06,.085,.055,.06,.06][k],trunk=.04,nf=q(3,1))
     P=[(x+.34*cos(t)*.72,.535,z+.34*sin(t)*.72) for t in np.linspace(0,TAU*.97,q(9,6))];leafy(P,(0,1,0),LE,LE,BL,k+500,q(.05,.12),.15,.5,.02)
 def garden():                                       # white flowers at the foot of the great tree, and streams into the ring
     for j,r in enumerate((1.30,.98) if hi() else (1.15,)): leafy([(r*sin(t),.50+.03*sin(t*9),r*cos(t)) for t in np.linspace(0,TAU*.985,q(33,17))],(0,1,0),LE,LE,BL,70+j,q(.045,.10),.24,.42,.03)
