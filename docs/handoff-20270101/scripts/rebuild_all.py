@@ -74,10 +74,12 @@ def build_family(fam, py, out_root):
     if fam == 'arcade':
         run_step([py, os.path.join(F, 'arcade_house_build.py')], env, 'arcade_house_build.py')
         run_step([py, os.path.join(F, 'clip.py'), os.path.join(out_root, 'arcade', 'arcade_house_ext.npz')], env, 'clip arcade_house_ext')
+        run_step([py, os.path.join(F, 'arcade_polish.py'), os.path.join(out_root, 'arcade', 'arcade_house_ext.npz')], env, 'polish arcade_house_ext')
         run_step([py, os.path.join(F, 'arcade_house_far_build.py')], env, 'arcade_house_far_build.py')
         run_step([py, os.path.join(F, 'clip.py'), os.path.join(out_root, 'arcade', 'arcade_house_far.npz')], env, 'clip arcade_house_far')
         run_step([py, os.path.join(F, 'arcade_room_build.py')], env, 'arcade_room_build.py')
         run_step([py, os.path.join(F, 'clip.py'), os.path.join(out_root, 'arcade', 'arcade_room.npz')], env, 'clip arcade_room')
+        run_step([py, os.path.join(F, 'arcade_polish.py'), os.path.join(out_root, 'arcade', 'arcade_room.npz')], env, 'polish arcade_room')
         env_lite = env.copy()
         env_lite['LITE'] = '1'
         run_step([py, os.path.join(F, 'arcade_room_build.py')], env_lite, 'LITE=1 arcade_room_build.py')

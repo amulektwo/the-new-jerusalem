@@ -6,10 +6,14 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _SCRIPTS = os.path.dirname(_HERE)
 sys.path[:0] = [_HERE, os.path.join(_SCRIPTS, 'check'), _SCRIPTS]
 import rlib as R, bpy, npzlib, clip, paths
+if sys.argv[1].startswith('arcade'): import arcade_polish
 SMALL=r'(^|<)chain:|(^|<)lantern:|chandelier'
 TAB=r'(^|<)window:|(^|<)harp:|furniture:(13[0-9]|14[0-9])|oct_:|flat_leaf|chandelier|top_of_step'
-JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL),'arcade_room_tablet':('arcade_room_lite',R.INT,90000,100000,TAB),
-      'arcade_house_near':('arcade_house_ext',R.EXT,120000,120000,r'(^|<)lantern:|(bx|hmold):\d+<base:'),'arcade_house_near_lite':('arcade_house_ext',R.EXT,45000,45000,r'(^|<)lantern:|(bx|hmold):\d+<base:'),
+ARC_NEAR=r'(^|<)lantern:|(bx|hmold):\d+<base:|<lambda>:\d+<_arch_window:|sweep:\d+<_lit:|hmold:\d+<(_arch_window|front_wall):|(^|<)finial:'
+ARC_LITE=r'(^|<)lantern:|(bx|hmold):\d+<base:|hmold:\d+<(_arch_window|front_wall):|(^|<)finial:'
+ARC_RTAB=TAB+r'|(^|<)_(window|drum|lectern|book):'
+JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL+r'|(^|<)_?window:'),'arcade_room_tablet':('arcade_room_lite',R.INT,96000,100000,ARC_RTAB),
+      'arcade_house_near':('arcade_house_ext',R.EXT,120000,120000,ARC_NEAR),'arcade_house_near_lite':('arcade_house_ext',R.EXT,45000,45000,ARC_LITE),
       'sapphire_room_desktop':('sapphire_room',R.INT,460000,500000,r'(^|<)harp:|flat_leaf|chandelier'),'sapphire_room_tablet':('sapphire_room_lite',R.INT,155000,160000,TAB),
       'sapphire_ext_desktop':('sapphire_ext',R.EXT,350000,350000,r'(^|<)chain:|(^|<)lantern:|tower:.*lathe|top_of_step'),'sapphire_ext_tablet':('sapphire_ext',R.EXT,120000,120000,r'(^|<)chain:|(^|<)lantern:|top_of_step')}
 dst=sys.argv[1]; src,mats,target,limit,pat=JOBS[dst]
@@ -52,6 +56,7 @@ assert budget>0
 n=int(budget*.93)
 for attempt in range(3):
     before=decimate(n); after=clip.run(dst_npz,quiet=True,passes=2)
+    if dst.startswith('arcade'): after=arcade_polish.polish(dst_npz,prune_crumbs=True,quiet=True)
     print(f'   simplified to {before}, after cutting covered layers {after}')
     if after<=limit: break
     n=int(n-(after-limit)*1.15-500)
