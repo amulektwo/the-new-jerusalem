@@ -1,4 +1,6 @@
-# RESULT: NJ-L13-BERYL-TERRACE-20270101: NEEDS-APPROVAL
+# RESULT: NJ-L13-BERYL-TERRACE-20270101: DONE, KEEP
+
+**Ruling: KEEP**, by Jason, Seat 0, 2027-01-01. KEEP is for the look only. It is not a yes to install, and old structure #4 stays.
 
 Design checkpoint. Branch and pictures only. Nothing installed.
 Start with `pictures/BOARD-devices.jpg`, then `DESIGN-L13-BERYL-TERRACE.md`.
@@ -44,8 +46,8 @@ Six models, 16 pictures and one board: desktop 11, tablet 2, phone 2, far 1. Eac
 Bake, loader and city code, browser, draws in the city, frame rate, staging, blind inspection.
 Real-device walk: NOT RUN
 
-## Needs Jason
-1. Beryl Terrace look: KEEP or FIX.
+## Open
+A place for Beryl Terrace to stand, since old structure #4 stays on this plot.
 
 ## HYGIENE
 No figures, animals or faces. Nothing installed, merged, live, spent, deleted from the city or removed. No GPU. main unchanged at 61993bb. Courtyard and fronts held at c2d0a39. Lettering font is Cinzel, open license, included.
