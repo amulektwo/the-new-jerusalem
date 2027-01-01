@@ -452,3 +452,27 @@ test('she says plainly that her voice is not connected', async () => {
   const { tutor } = setup();
   assert.match(words(await tutor.hear('voice on')), /isn’t connected yet/);
 });
+
+test('Route A Tier A1 clip manifest and 130 Muse Aria MP3 files match exact hashes with zero browser speechSynthesis', async () => {
+  const { createHash } = await import('node:crypto');
+  const { existsSync } = await import('node:fs');
+  const { findAriaClip, ARIA_CLIP_COUNT, ARIA_GREETING_TEXT, ARIA_SAMPLE_TEXT } = await load('clips');
+  const manifest = json('assets/audio/ariel-aria/manifest.json');
+  assert.equal(manifest.count, 130);
+  assert.equal(ARIA_CLIP_COUNT, 130);
+  assert.equal(manifest.voice, 'avocado_v2:MAI_01');
+  for (const line of manifest.lines) {
+    const hit = findAriaClip(line.text);
+    assert.ok(hit && hit.id === line.id, `missing clip match for ${line.id}`);
+    const mp3Path = join(ROOT, line.clip);
+    assert.ok(existsSync(mp3Path), `missing file ${line.clip}`);
+    const buf = readFileSync(mp3Path);
+    assert.equal(buf.length, line.bytes_48k, `size mismatch ${line.id}`);
+    assert.equal(createHash('sha256').update(buf).digest('hex'), line.sha256_mp3_48k, `sha256 mismatch ${line.id}`);
+  }
+  assert.equal(findAriaClip(ARIA_GREETING_TEXT)?.id, 'a1-greet-01');
+  assert.equal(findAriaClip(ARIA_SAMPLE_TEXT)?.id, 'a1-sample-01');
+  assert.equal(findAriaClip('This is an unmatched dynamic reply with a name, Jason.'), null);
+  const voiceSrc = readFileSync(find('voice'), 'utf8');
+  assert.doesNotMatch(voiceSrc, /window\.speechSynthesis|SpeechSynthesisUtterance/);
+});

@@ -1,0 +1,1741 @@
+{
+  "base": "bd5aa59bf214d8e010fa613300d9e3d49753fe55",
+  "voice": "avocado_v2:MAI_01",
+  "count": 130,
+  "total_chars": 10994,
+  "lines": [
+    {
+      "id": "a1-greet-01",
+      "text": "Peace to you. I\u2019m Ariel, and I teach in this city. My name is an old name for Jerusalem itself.",
+      "chars": 95,
+      "source": "src/ariel/tutor.d8c7f217.js:137",
+      "category": "greeting",
+      "clip": "assets/audio/ariel-aria/a1-greet-01.mp3",
+      "sha256_text": "93467206e8f987a6f548c114187a502ff94b927ac211d1e2e8346bd3bb9e49fd",
+      "bytes_48k": 41871,
+      "sha256_mp3_48k": "b6a6d8a4774947e0b4d2733894dfdce3199c070f1a0105a35a9a90a273f58f96",
+      "duration_s": 6.74
+    },
+    {
+      "id": "a1-greet-02",
+      "text": "I can walk with you, one place at a time, and we\u2019ll read what John saw. How well do you know the Bible?",
+      "chars": 103,
+      "source": "src/ariel/tutor.d8c7f217.js:138",
+      "category": "greeting",
+      "clip": "assets/audio/ariel-aria/a1-greet-02.mp3",
+      "sha256_text": "761f6b54d96a174b9e7d14727715b1592c9e85e3a0da9d75dc9b573be46f7edd",
+      "bytes_48k": 36687,
+      "sha256_mp3_48k": "306fbb2855ae5ce0c69328aaf17f32e45a5240027bc8d8c96cfebba31010b9cb",
+      "duration_s": 5.86
+    },
+    {
+      "id": "a1-sample-01",
+      "text": "Peace to you. This is how I sound.",
+      "chars": 34,
+      "source": "src/ariel/panel.5a202ea0.js:675",
+      "category": "sample",
+      "clip": "assets/audio/ariel-aria/a1-sample-01.mp3",
+      "sha256_text": "3189e59279890ffbc5928f474f29241bf09cbfa5382b580c7d346c4b9709192e",
+      "bytes_48k": 16239,
+      "sha256_mp3_48k": "7980265b1b08ac99103a6cb20d138c3b44116709c64f5750e23619e2591f186b",
+      "duration_s": 2.46
+    },
+    {
+      "id": "a1-gate-01-reuben",
+      "text": "Reuben was Jacob\u2019s firstborn. He was the brother who tried to get Joseph out of the pit.",
+      "chars": 88,
+      "source": "src/ariel/lessons.a155ee77.js:476 (GATES[0].note, ref genesis-49:3)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-01-reuben.mp3",
+      "sha256_text": "fbb3c506c3f04512b72464298e10ee7bf70edecfacaa80f20e6572b588f2b351",
+      "bytes_48k": 30639,
+      "sha256_mp3_48k": "423f4bcdf1653ac95eb7069c3f239c251d6883b1ecb635504bbbec0b5148fc6e",
+      "duration_s": 4.86
+    },
+    {
+      "id": "a1-gate-02-simeon",
+      "text": "Simeon\u2019s name sounds like the Hebrew word for hearing. His mother Leah named him because the Lord had heard her.",
+      "chars": 112,
+      "source": "src/ariel/lessons.a155ee77.js:477 (GATES[1].note, ref genesis-29:33)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-02-simeon.mp3",
+      "sha256_text": "a3fe9b92c430912d6ae04258e4c8730ab6c86ac3b5daaa74c2e8c24ad2abb45d",
+      "bytes_48k": 43311,
+      "sha256_mp3_48k": "2dfa5d9e547c5577ebad5d980058ab41429b25b65b3dc7f0a4f994f933d2499f",
+      "duration_s": 6.98
+    },
+    {
+      "id": "a1-gate-03-levi",
+      "text": "Levi\u2019s family became the priests and singers of Israel. Moses and Aaron came from this tribe.",
+      "chars": 93,
+      "source": "src/ariel/lessons.a155ee77.js:478 (GATES[2].note, ref deuteronomy-33:10)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-03-levi.mp3",
+      "sha256_text": "40120f30267a9ef4503c09f92fefa245707dc887de2ae81ba90ecc225db5799b",
+      "bytes_48k": 35679,
+      "sha256_mp3_48k": "15487bf68916d8d29096a8888bbb49708601e484c9e9b7c5157bea999b68dd11",
+      "duration_s": 5.7
+    },
+    {
+      "id": "a1-gate-04-judah",
+      "text": "Judah is the tribe of King David, and later of Jesus. John calls him the Lion of the tribe of Juda.",
+      "chars": 99,
+      "source": "src/ariel/lessons.a155ee77.js:479 (GATES[3].note, ref genesis-49:10)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-04-judah.mp3",
+      "sha256_text": "64325708a396b4456fc54aca1eab2e2c1ce4f5411a96ffdf83a909db62934656",
+      "bytes_48k": 43167,
+      "sha256_mp3_48k": "204f92cab018357ae3497b9c69a407254e343e0a55f7a040425d7787015ec825",
+      "duration_s": 6.94
+    },
+    {
+      "id": "a1-gate-05-dan",
+      "text": "Dan means judge. Samson came from this tribe.",
+      "chars": 45,
+      "source": "src/ariel/lessons.a155ee77.js:480 (GATES[4].note, ref genesis-49:16)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-05-dan.mp3",
+      "sha256_text": "e6959384e104064275c2ae906959ccba09106b89bc4b97d9cf4b39178d953940",
+      "bytes_48k": 20559,
+      "sha256_mp3_48k": "e5ca8e359b67fd25e29a791779daa0848ee5e2deb46f0bf4a84f4290be51e809",
+      "duration_s": 3.18
+    },
+    {
+      "id": "a1-gate-06-naphtali",
+      "text": "Naphtali\u2019s land was up in Galilee, where Isaiah said a great light would be seen. It is where Jesus began to teach.",
+      "chars": 115,
+      "source": "src/ariel/lessons.a155ee77.js:481 (GATES[5].note, ref isaiah-9:1-2)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-06-naphtali.mp3",
+      "sha256_text": "3b11430e80190e7e458dd3d40bf7ef3fb8d0f5dd2f27902ac7e3e92ca1eb3075",
+      "bytes_48k": 46191,
+      "sha256_mp3_48k": "9642b21c417b6193bb5d65cf9c11e342fab24fc4bf0c428290cf0bd42ee680b6",
+      "duration_s": 7.46
+    },
+    {
+      "id": "a1-gate-07-gad",
+      "text": "Gad\u2019s people lived out on the edge, across the Jordan, and were known for holding the line.",
+      "chars": 91,
+      "source": "src/ariel/lessons.a155ee77.js:482 (GATES[6].note, ref genesis-49:19)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-07-gad.mp3",
+      "sha256_text": "485867bbd9285595da7207fc97a6426637a4af51e458e46531dd3673cb23a2b8",
+      "bytes_48k": 35391,
+      "sha256_mp3_48k": "294b08218d6c60e570ed5587ff68f0949f98a08fc473cbe84f72508b2ec8074a",
+      "duration_s": 5.66
+    },
+    {
+      "id": "a1-gate-08-asher",
+      "text": "Asher means happy. Anna, who welcomed the baby Jesus in the temple, came from this tribe.",
+      "chars": 89,
+      "source": "src/ariel/lessons.a155ee77.js:483 (GATES[7].note, ref luke-2:36-38)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-08-asher.mp3",
+      "sha256_text": "f25352789f971d10c437b72c474e650e6f21e95eb6dccac41d2ca86af94896b2",
+      "bytes_48k": 35391,
+      "sha256_mp3_48k": "8e3735270cad5752dbf604256d21fa8b11db42fe1f1df6d5919247a2f0e76a23",
+      "duration_s": 5.66
+    },
+    {
+      "id": "a1-gate-09-issachar",
+      "text": "The people of Issachar were remembered for understanding the times and knowing what to do.",
+      "chars": 90,
+      "source": "src/ariel/lessons.a155ee77.js:484 (GATES[8].note, ref 1-chronicles-12:32)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-09-issachar.mp3",
+      "sha256_text": "be8f85893a46125881f34b85af9e9b4b2cf6613b73419aa015159da3e9ccc52b",
+      "bytes_48k": 36399,
+      "sha256_mp3_48k": "67bdf1e032017c1a13e1e2a13aed57dda373a47dd4c330ece27505fafc0ef198",
+      "duration_s": 5.82
+    },
+    {
+      "id": "a1-gate-10-zebulun",
+      "text": "Zebulun was promised a harbor by the sea. Nazareth stood in his land.",
+      "chars": 69,
+      "source": "src/ariel/lessons.a155ee77.js:485 (GATES[9].note, ref genesis-49:13)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-10-zebulun.mp3",
+      "sha256_text": "d8ff9d0caa87c6d0487ac87303b94138f32b3ecf9a3acc8c3c739628519d5e56",
+      "bytes_48k": 29487,
+      "sha256_mp3_48k": "4d074560707a546df727ce59464b750702647066a0577449a3938c8b8d0cef09",
+      "duration_s": 4.66
+    },
+    {
+      "id": "a1-gate-11-joseph",
+      "text": "Joseph was sold by his brothers and ended up saving them. He named what happened better than anyone.",
+      "chars": 100,
+      "source": "src/ariel/lessons.a155ee77.js:486 (GATES[10].note, ref genesis-50:20)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-11-joseph.mp3",
+      "sha256_text": "f60cc5a40785e07b7cc998cef5b74326df7f144b85c2abda91686f904bc41924",
+      "bytes_48k": 37407,
+      "sha256_mp3_48k": "9b3b4592cf5aeaf80535f2f3c95511699b8fee3496e8325235526a7ea03c420d",
+      "duration_s": 5.98
+    },
+    {
+      "id": "a1-gate-12-benjamin",
+      "text": "Benjamin was the youngest, and the one everyone protected. The apostle Paul was from this tribe.",
+      "chars": 96,
+      "source": "src/ariel/lessons.a155ee77.js:487 (GATES[11].note, ref deuteronomy-33:12)",
+      "category": "gate-intro",
+      "clip": "assets/audio/ariel-aria/a1-gate-12-benjamin.mp3",
+      "sha256_text": "a339e68ae46863813c1f54031e6f55b76fb95a4ee68b3139251714a5078b0479",
+      "bytes_48k": 37551,
+      "sha256_mp3_48k": "bb748d285c422bc67e3b6b5eb5772e36cc91d4ae6c60410194e4f9984384ba48",
+      "duration_s": 6.02
+    },
+    {
+      "id": "a1-stone-01",
+      "text": "Today\u2019s jasper is cloudy, in reds, greens and browns, but John calls his \u201cclear as crystal.\u201d",
+      "chars": 92,
+      "source": "src/ariel/lessons.a155ee77.js:546 (STONE_LOOKS[0])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-01.mp3",
+      "sha256_text": "0e889e7b1113dcddfb3e6716640dac69a8dbcd6eaffb37fc8c00e291d56b4c00",
+      "bytes_48k": 41007,
+      "sha256_mp3_48k": "a3dfe513659a06d320aa1744190d93969663a5fec5c1f7ebcac700550cc92d8f",
+      "duration_s": 6.58
+    },
+    {
+      "id": "a1-stone-02",
+      "text": "It is a deep blue. The ancient stone by that name may have been lapis lazuli, blue flecked with gold.",
+      "chars": 101,
+      "source": "src/ariel/lessons.a155ee77.js:547 (STONE_LOOKS[1])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-02.mp3",
+      "sha256_text": "52307a9c1d2894f44bca343ec0bf6a98e77daf345237cdddbec15f639bc480f1",
+      "bytes_48k": 44031,
+      "sha256_mp3_48k": "2ccda83e95390e5056558a680970c010a1979c0a949b43775614ef6625607d0c",
+      "duration_s": 7.1
+    },
+    {
+      "id": "a1-stone-03",
+      "text": "It is a milky, softly glowing quartz, often a pale blue.",
+      "chars": 56,
+      "source": "src/ariel/lessons.a155ee77.js:548 (STONE_LOOKS[2])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-03.mp3",
+      "sha256_text": "77031874b8a48291fb39d4f3ddddbafcae8b3bf0578e93840c9820c26864c76a",
+      "bytes_48k": 28767,
+      "sha256_mp3_48k": "8bd1c0748a2d1fa5d4d48448b440ff04c391fd6a7e9da6af3e560b13c0481316",
+      "duration_s": 4.54
+    },
+    {
+      "id": "a1-stone-04",
+      "text": "It is green, the same green John saw in the rainbow around the throne.",
+      "chars": 70,
+      "source": "src/ariel/lessons.a155ee77.js:549 (STONE_LOOKS[3])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-04.mp3",
+      "sha256_text": "1c7b58079ac4a7425953f9ae5a2138d4cd380a996d73b2e62120deeb4a7ea999",
+      "bytes_48k": 28479,
+      "sha256_mp3_48k": "14c4bd37c482b315f57e2610d4d7806dd1e37e9e94df72b7ae10c85b39962f29",
+      "duration_s": 4.5
+    },
+    {
+      "id": "a1-stone-05",
+      "text": "It is banded, layers of brown and white laid one over another.",
+      "chars": 62,
+      "source": "src/ariel/lessons.a155ee77.js:550 (STONE_LOOKS[4])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-05.mp3",
+      "sha256_text": "1dc36c5715e4368d7208edb6e2f3a70e7e5b7ef8bb72e9156ea6813ca214a5a1",
+      "bytes_48k": 27759,
+      "sha256_mp3_48k": "9f504991b571de48a198cface5490808e6029a03f306e8d6ab37c53f6e0ac9ef",
+      "duration_s": 4.38
+    },
+    {
+      "id": "a1-stone-06",
+      "text": "It is a warm, glowing stone, somewhere between orange and red.",
+      "chars": 62,
+      "source": "src/ariel/lessons.a155ee77.js:551 (STONE_LOOKS[5])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-06.mp3",
+      "sha256_text": "1733eb8f83c557219343243efff6d7eef8afdbe58eef64742211aeb2db3ca306",
+      "bytes_48k": 28911,
+      "sha256_mp3_48k": "c332baa0071a434067a8592e3c13ce53e89acdb27f3bf5682ed70e59b752efea",
+      "duration_s": 4.58
+    },
+    {
+      "id": "a1-stone-07",
+      "text": "The name means golden stone. It is a yellow green, like sunlight through a leaf.",
+      "chars": 80,
+      "source": "src/ariel/lessons.a155ee77.js:552 (STONE_LOOKS[6])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-07.mp3",
+      "sha256_text": "63cb3684636fd01ff1aa6905c5ac3a2d02ab350db8fc61fc11660a2b5f452396",
+      "bytes_48k": 32367,
+      "sha256_mp3_48k": "b2cffae4f958c99d438e44930451dd11d9b8351c3d8131648a3b5c93b466591f",
+      "duration_s": 5.14
+    },
+    {
+      "id": "a1-stone-08",
+      "text": "It is the blue green of clear, shallow sea.",
+      "chars": 43,
+      "source": "src/ariel/lessons.a155ee77.js:553 (STONE_LOOKS[7])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-08.mp3",
+      "sha256_text": "6e231f29a20c6282d535b00d032febc6641bf6d365c8b2f5fca0414471c8e04e",
+      "bytes_48k": 20271,
+      "sha256_mp3_48k": "e38196c86bea42b8a2ed272bdf9dde37c37bd456ffda9ed217294ff1eceefe94",
+      "duration_s": 3.14
+    },
+    {
+      "id": "a1-stone-09",
+      "text": "It is golden, or in some ancient accounts a greenish gold.",
+      "chars": 58,
+      "source": "src/ariel/lessons.a155ee77.js:554 (STONE_LOOKS[8])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-09.mp3",
+      "sha256_text": "fff8718b7a6010bbd0e1f91aa36a6e737773ae4531fadd766fff79ca56366194",
+      "bytes_48k": 28767,
+      "sha256_mp3_48k": "e64506aa622c86d55fda390d3f8b0b840ec7b6596ff99083400e074796766ec0",
+      "duration_s": 4.54
+    },
+    {
+      "id": "a1-stone-10",
+      "text": "It is a fresh apple green.",
+      "chars": 26,
+      "source": "src/ariel/lessons.a155ee77.js:555 (STONE_LOOKS[9])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-10.mp3",
+      "sha256_text": "4d0a8068b7e95790f4d0dc331653643792bfd404eaa3692d269d2c33d540ac65",
+      "bytes_48k": 14799,
+      "sha256_mp3_48k": "e6705ce15f68e63f04873ac3b40ad671938ec25ca636718681e8fe6455d3419a",
+      "duration_s": 2.22
+    },
+    {
+      "id": "a1-stone-11",
+      "text": "It is a glowing orange, though ancient writers sometimes meant a blue stone.",
+      "chars": 76,
+      "source": "src/ariel/lessons.a155ee77.js:556 (STONE_LOOKS[10])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-11.mp3",
+      "sha256_text": "540029d356979faa99017c51a27b954a78dfade0879cb5b3f92cbeca3d9edf16",
+      "bytes_48k": 29631,
+      "sha256_mp3_48k": "60ab8f273c0dc0a08fe82cd9e8578919b8f29de36845bd55713ecd1bce83e739",
+      "duration_s": 4.7
+    },
+    {
+      "id": "a1-stone-12",
+      "text": "It is violet, the last color in the row.",
+      "chars": 40,
+      "source": "src/ariel/lessons.a155ee77.js:557 (STONE_LOOKS[11])",
+      "category": "stone-look",
+      "clip": "assets/audio/ariel-aria/a1-stone-12.mp3",
+      "sha256_text": "a195a5a529a290d14107ac6ad8aebce4ba65f0a53de1df0daaa48770252d8763",
+      "bytes_48k": 17679,
+      "sha256_mp3_48k": "8a06a770b99f5dd154d4f068116b5bf37b922b49ab37efc51a9d1782d1acfcbe",
+      "duration_s": 2.7
+    },
+    {
+      "id": "a1-place-reuben_lib-note",
+      "text": "This is the Reuben Library. Genesis and Exodus are kept here, ninety chapters, from the first light to the tent in the wilderness.",
+      "chars": 130,
+      "source": "src/ariel/lessons.a155ee77.js:492 (PLACES.reuben_lib.note, ref genesis-1:1)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-reuben_lib-note.mp3",
+      "sha256_text": "1b880cc70fc8ffd139a3ba4c524bfd0976313b18da68a85b7953ac8689c8e30e",
+      "bytes_48k": 51231,
+      "sha256_mp3_48k": "aee665d649bd62d34b31a579e06344a569a188d95cf773351b4f98db55c003fc",
+      "duration_s": 8.3
+    },
+    {
+      "id": "a1-place-reuben_lib-q",
+      "text": "Would you like to hear how it begins?",
+      "chars": 37,
+      "source": "src/ariel/lessons.a155ee77.js:492 (PLACES.reuben_lib.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-reuben_lib-q.mp3",
+      "sha256_text": "f2b2e42e0d81d1c6ef4ddd12176e542eec418978ac87efb91dfc0c0896cdb9f3",
+      "bytes_48k": 15807,
+      "sha256_mp3_48k": "1991e20038e59b45115ae47ba5ddb863956741be562cfa81c39a2263ce61188f",
+      "duration_s": 2.38
+    },
+    {
+      "id": "a1-place-court_1-note",
+      "text": "This is the Sapphire Court of Watchers. A watchman stays awake so that other people can sleep.",
+      "chars": 94,
+      "source": "src/ariel/lessons.a155ee77.js:493 (PLACES.court_1.note, ref isaiah-62:6)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_1-note.mp3",
+      "sha256_text": "752d6e4b609f8c8213bc1acabd8abb7481148c7caa3a3930804d2baf7e20cedd",
+      "bytes_48k": 36399,
+      "sha256_mp3_48k": "d85dcf9483874e0143bcb93a56f72dfb3501513307070bbe759de0e7d2e0c6e5",
+      "duration_s": 5.82
+    },
+    {
+      "id": "a1-place-court_1-q",
+      "text": "Who has kept watch for you?",
+      "chars": 27,
+      "source": "src/ariel/lessons.a155ee77.js:493 (PLACES.court_1.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_1-q.mp3",
+      "sha256_text": "8e2149a48537c6cf8653054bafe2d263c0b55e92d90f8d107f8365e005001544",
+      "bytes_48k": 14079,
+      "sha256_mp3_48k": "108acfe18c88e58538e2b483492e35dfdf4f49f386dab3ff0c2048ba2fda0ec8",
+      "duration_s": 2.1
+    },
+    {
+      "id": "a1-place-court_2-note",
+      "text": "These are the Emerald Gardens of Healing. John says the leaves of the tree were for healing, and he says whose: the nations.",
+      "chars": 124,
+      "source": "src/ariel/lessons.a155ee77.js:494 (PLACES.court_2.note, ref revelation-22:2)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_2-note.mp3",
+      "sha256_text": "c29b85f363903f6c495bd3a059e07da5f2b63a1cde48e895fd5db038c7efec54",
+      "bytes_48k": 48207,
+      "sha256_mp3_48k": "4eea38b5207e539bd21739cf7507bc70570a745239dbed414c6730a93ff0db3d",
+      "duration_s": 7.78
+    },
+    {
+      "id": "a1-place-court_2-q",
+      "text": "What would you want healed first?",
+      "chars": 33,
+      "source": "src/ariel/lessons.a155ee77.js:494 (PLACES.court_2.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_2-q.mp3",
+      "sha256_text": "2c83af76fdccb16077f10d60fdeeb2eaaa7d69edaaa826c0df86cb9cae7c91c6",
+      "bytes_48k": 16527,
+      "sha256_mp3_48k": "01be1b5159f00382357a52affdf7d4ccd1eb46fedf22d7f14a4327f298f04ab3",
+      "duration_s": 2.5
+    },
+    {
+      "id": "a1-place-court_3-note",
+      "text": "This is the Beryl Terrace of Harpers. John sees people on the sea of glass, holding harps, who have come through something terrible.",
+      "chars": 132,
+      "source": "src/ariel/lessons.a155ee77.js:495 (PLACES.court_3.note, ref revelation-15:2)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_3-note.mp3",
+      "sha256_text": "bd99f4327acf20b8386a83c594510297bb2ff5c3c0e6d84fd20521b57f301b20",
+      "bytes_48k": 46911,
+      "sha256_mp3_48k": "b9217e6e41612b724b62a6b8341bf0882af905f484ea1b29844cae4eebfc944e",
+      "duration_s": 7.58
+    },
+    {
+      "id": "a1-place-court_3-q",
+      "text": "What do you sing when something hard is finally finished?",
+      "chars": 57,
+      "source": "src/ariel/lessons.a155ee77.js:495 (PLACES.court_3.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_3-q.mp3",
+      "sha256_text": "dddd0df9130a95b09a7ec915c74c810e29acfdebab29f615bcded03beb657a61",
+      "bytes_48k": 26031,
+      "sha256_mp3_48k": "48fde505f4a5237d60936a377cb59a818d61a3c2fc486982069b9b8fdbf27cf1",
+      "duration_s": 4.1
+    },
+    {
+      "id": "a1-place-court_4-note",
+      "text": "This is the Topaz Library of Light. The psalm does not promise a floodlight. It promises a lamp for your feet.",
+      "chars": 110,
+      "source": "src/ariel/lessons.a155ee77.js:496 (PLACES.court_4.note, ref psalms-119:105)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_4-note.mp3",
+      "sha256_text": "d32ff06627f4fd8b8ca07a58dfdcf70645b17773b01b7fe7edccbdce26612d1a",
+      "bytes_48k": 45759,
+      "sha256_mp3_48k": "94b08ca60782c1fd48e41cc74c1c92b2368ed95e3946e68a8bc7826fe85672fb",
+      "duration_s": 7.38
+    },
+    {
+      "id": "a1-place-court_4-q",
+      "text": "What is the next step you can actually see?",
+      "chars": 43,
+      "source": "src/ariel/lessons.a155ee77.js:496 (PLACES.court_4.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_4-q.mp3",
+      "sha256_text": "d3a4e40eff3bfd92d271b384ba87befac15be66d6d35648a5cee54e3d0b7c95d",
+      "bytes_48k": 19407,
+      "sha256_mp3_48k": "f2d32e5da6ee0cac45b2b8f9f9bb2ed61928b0e9a8ac3efbc7d81bbae5dff668",
+      "duration_s": 2.98
+    },
+    {
+      "id": "a1-place-court_5-note",
+      "text": "This is the Hall of the Beatitudes. Jesus begins his longest sermon by blessing the people nobody envies.",
+      "chars": 105,
+      "source": "src/ariel/lessons.a155ee77.js:497 (PLACES.court_5.note, ref matthew-5:3-5)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_5-note.mp3",
+      "sha256_text": "1078218c0c9b54744eeebd574f5bc7218ea52f1c7112447090aa2773c53818f1",
+      "bytes_48k": 42591,
+      "sha256_mp3_48k": "b225fc8c8e678a78da7f781c5d30ced939e38265d2e70e6729d998b9bd2fff1b",
+      "duration_s": 6.86
+    },
+    {
+      "id": "a1-place-court_5-q",
+      "text": "Which of these surprises you most?",
+      "chars": 34,
+      "source": "src/ariel/lessons.a155ee77.js:497 (PLACES.court_5.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-court_5-q.mp3",
+      "sha256_text": "5ee5e3910d264ace68f62f481bad242378c672fb1e26eb0b14d53fcddd1a188c",
+      "bytes_48k": 16671,
+      "sha256_mp3_48k": "4c55c12a558958f6db86a8a502ac6ab9bea06a750869355ea859ec5a4a39d3c0",
+      "duration_s": 2.54
+    },
+    {
+      "id": "a1-place-holy_city-note",
+      "text": "We are at the edge of the city, looking in. John says he saw it coming down. We do not climb to it. It comes to us.",
+      "chars": 115,
+      "source": "src/ariel/lessons.a155ee77.js:498 (PLACES.holy_city.note, ref revelation-21:2)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-holy_city-note.mp3",
+      "sha256_text": "6ecafae4ef536182df51d7c04cbcfba0f6a01789f4950a59c92835d12c5e6a4f",
+      "bytes_48k": 48927,
+      "sha256_mp3_48k": "dc358ef47f0595bcc5d8e6c1f682d9b36527765cb7dde55b5d6bd052db1792f7",
+      "duration_s": 7.9
+    },
+    {
+      "id": "a1-place-holy_city-q",
+      "text": "What do you notice first from out here?",
+      "chars": 39,
+      "source": "src/ariel/lessons.a155ee77.js:498 (PLACES.holy_city.q)",
+      "category": "place",
+      "clip": "assets/audio/ariel-aria/a1-place-holy_city-q.mp3",
+      "sha256_text": "e7e2f5ad898e965f09ee165eb35d5c32b08c6661f0b7f331a6e453ee038f00b1",
+      "bytes_48k": 17967,
+      "sha256_mp3_48k": "f2c7239ea953741eee00a4c809f864b47c157205bebf5d34bdb49b9fbb2891fe",
+      "duration_s": 2.74
+    },
+    {
+      "id": "a1-careful-0",
+      "text": "I\u2019m so sorry. That is not your fault, and nothing in Scripture asks you to stay where you are being hurt. Please talk to someone who can help you today. In the United States the National Domestic Violence Hotline is 1-800-799-7233. If you are in danger now, call your emergency number.",
+      "chars": 285,
+      "source": "src/ariel/lessons.a155ee77.js:622 (CAREFUL, ref psalms-9:9)",
+      "category": "careful",
+      "clip": "assets/audio/ariel-aria/a1-careful-0.mp3",
+      "sha256_text": "2284ce259c33741c798196265dc0c472a55314e530cd2f970e896d3f7ad6aa72",
+      "bytes_48k": 115887,
+      "sha256_mp3_48k": "ac86cf481605e42e0cee4013a10f34c19340cdd663132c4ba991b9c43eab3559",
+      "duration_s": 19.06
+    },
+    {
+      "id": "a1-careful-1",
+      "text": "That is a heavy thing to be carrying, and I\u2019m not the one who should tell you what to do. You deserve a real person for this: a counselor, or a pastor you trust. And if you are not safe, that comes first.",
+      "chars": 204,
+      "source": "src/ariel/lessons.a155ee77.js:623 (CAREFUL, ref psalms-55:22)",
+      "category": "careful",
+      "clip": "assets/audio/ariel-aria/a1-careful-1.mp3",
+      "sha256_text": "8db13d76f58df32737c3afd41e7516bb47462aafb50265325aa75f88138d0d18",
+      "bytes_48k": 83199,
+      "sha256_mp3_48k": "085aaaaed45919a74cb38d2287af5379f7e5fca0fb2b183fe82e9fa80b20f1a7",
+      "duration_s": 13.62
+    },
+    {
+      "id": "a1-careful-2",
+      "text": "People who love the Bible disagree about this, sometimes painfully, and I\u2019m not the right one to settle it. I\u2019d rather you talk it over with someone who knows you. I can tell you what comes before every argument.",
+      "chars": 212,
+      "source": "src/ariel/lessons.a155ee77.js:624 (CAREFUL, ref 1-john-4:7-8)",
+      "category": "careful",
+      "clip": "assets/audio/ariel-aria/a1-careful-2.mp3",
+      "sha256_text": "80ffc9f40405a321aef4b99c448f6e1ffadbd376d6e308af8254c5ec184872d6",
+      "bytes_48k": 81327,
+      "sha256_mp3_48k": "c98bd5e8cb94f5fe67e7ff33e2704535295dcef898d3682c7eebaa68fc012b22",
+      "duration_s": 13.3
+    },
+    {
+      "id": "a1-careful-3",
+      "text": "That one needs a professional, not me. Please ask someone who can look at your situation. I can keep you company while you work up to it.",
+      "chars": 137,
+      "source": "src/ariel/lessons.a155ee77.js:625 (CAREFUL, ref proverbs-15:22)",
+      "category": "careful",
+      "clip": "assets/audio/ariel-aria/a1-careful-3.mp3",
+      "sha256_text": "24d51bb3b5bad29a5e4a1626f5787573296ac2a7755134342ca167c7bf6802b4",
+      "bytes_48k": 48639,
+      "sha256_mp3_48k": "4a1344e65223b87e25cdad9aedbf52de6b7e1492cb474e2be86b7f0ea0dfe86c",
+      "duration_s": 7.86
+    },
+    {
+      "id": "a1-chat-chat-1",
+      "text": "?s| is| are) (it|everything|life|your (day|night|morning|afternoon|evening|week)|things)( going| been)?|how (was|has) your (day|night|morning|week|evening)( been)?|how have you been|how (you|ya) (doing|feeling|been)|how do you (do|feel)$|what",
+      "chars": 242,
+      "source": "src/ariel/chat.1ac5f479.js:13",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-chat-1.mp3",
+      "sha256_text": "2eb19b7bc1204acfdd1cd0f1f7475509b4678df7db8cc6fb2b55d66dcfeb2c41",
+      "bytes_48k": 90831,
+      "sha256_mp3_48k": "6967a49c19b34e4c54087cdce0d27954c402dcc40d0a0f18d9b9ec9310788adf",
+      "duration_s": 14.9
+    },
+    {
+      "id": "a1-chat-how-1",
+      "text": "I\u2019m well, thank you for asking. I get to spend my days in the most beautiful city I know. How are you today?",
+      "chars": 108,
+      "source": "src/ariel/chat.1ac5f479.js:17",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-1.mp3",
+      "sha256_text": "c1d1c67b40d0f1463fa73d40a58775905c4fa0b95f833d4d92c490d01399c518",
+      "bytes_48k": 36687,
+      "sha256_mp3_48k": "5d6b05d3330ae98ec824aa8853e9616c1ee5794355609052b8f0c4b6e81f385e",
+      "duration_s": 5.86
+    },
+    {
+      "id": "a1-chat-how-2",
+      "text": "Very well, and better for the company. How about you? How has your day been?",
+      "chars": 76,
+      "source": "src/ariel/chat.1ac5f479.js:18",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-2.mp3",
+      "sha256_text": "725228dba0ccad2b0c63dbdd22ce10f69a2d74d9364167cc24c72966595b646b",
+      "bytes_48k": 26751,
+      "sha256_mp3_48k": "9c9ab47111130c2973e6c597617f8b488573d3031e8de1034787d7516efcba5c",
+      "duration_s": 4.22
+    },
+    {
+      "id": "a1-chat-how-3",
+      "text": "I\u2019m good, thank you. It\u2019s hard to have a bad day this close to the river. And you, how are you really?",
+      "chars": 102,
+      "source": "src/ariel/chat.1ac5f479.js:19",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-3.mp3",
+      "sha256_text": "3a3d6558651ba6c33166e18e80ad3bc6ba013f3db269fa84a0933d88d8d91ba1",
+      "bytes_48k": 38271,
+      "sha256_mp3_48k": "6804bb19ed67f7e9afc1dccc48cae0817d189e1a7ee109c492860568a5a4123a",
+      "duration_s": 6.14
+    },
+    {
+      "id": "a1-chat-there-1",
+      "text": "I\u2019m here, and I\u2019m listening. What\u2019s on your mind?",
+      "chars": 49,
+      "source": "src/ariel/chat.1ac5f479.js:22",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-there-1.mp3",
+      "sha256_text": "3831e13c54df259ab4fcb56bb8aac9b157ca24d60eff44c0b7374434b1ec3bca",
+      "bytes_48k": 17967,
+      "sha256_mp3_48k": "65738b8b78442c2bc2dddbe2b6b05c78dd84f878aa5a6ece591000085415bab3",
+      "duration_s": 2.74
+    },
+    {
+      "id": "a1-chat-there-2",
+      "text": "Yes, right here with you. Go ahead.",
+      "chars": 35,
+      "source": "src/ariel/chat.1ac5f479.js:22",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-there-2.mp3",
+      "sha256_text": "f72d883d09cca49c687e1789bb847e3114db66c048e6e406e40683c56f4371df",
+      "bytes_48k": 17391,
+      "sha256_mp3_48k": "a62e5d9a34a900d668c5ddb6da569290ac8d1ea17bb8cc0e70e67d3973d67e80",
+      "duration_s": 2.66
+    },
+    {
+      "id": "a1-chat-meet-1",
+      "text": "And you. What should I call you?",
+      "chars": 32,
+      "source": "src/ariel/chat.1ac5f479.js:30",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-meet-1.mp3",
+      "sha256_text": "e737bcbd42e58799010010c9f549ea4268f85fb0d3472dccd1ed31f2f7e00944",
+      "bytes_48k": 15087,
+      "sha256_mp3_48k": "5a95840e25ec71e0b53e08b10fbdb1a9d9e56fa0cf6dc03b017b7321b4f8eb3d",
+      "duration_s": 2.26
+    },
+    {
+      "id": "a1-chat-thanks-1",
+      "text": "I\u2019m glad. I enjoyed that too.",
+      "chars": 29,
+      "source": "src/ariel/chat.1ac5f479.js:36",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-thanks-1.mp3",
+      "sha256_text": "47c70ae4c08f4154800a3c86ab4feb2176149b3012e56dba25c37a632188f6d6",
+      "bytes_48k": 14511,
+      "sha256_mp3_48k": "60f0f794cfc0dc9c5da4c69225a3d2b0993d254083d0c86a6288aa877e8614ce",
+      "duration_s": 2.18
+    },
+    {
+      "id": "a1-chat-sorry-1",
+      "text": "?m |i am )?(so |very )?(sorry|my bad|my apologies|excuse me|pardon me|apologies)( about that| for that)?$/, say: [",
+      "chars": 114,
+      "source": "src/ariel/chat.1ac5f479.js:38",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-sorry-1.mp3",
+      "sha256_text": "b39b3aac973f627bd72ef2e8ce4d2562f6f281e8ad4f004c040ca67ab39296a5",
+      "bytes_48k": 59439,
+      "sha256_mp3_48k": "8bb740765b00e3141de0be4d66d264be6074e3c4835a4dcc33eb2907dea66fb4",
+      "duration_s": 9.66
+    },
+    {
+      "id": "a1-chat-welcome-1",
+      "text": "?re| are) welcome|no problem|no worries|anytime|any time|don",
+      "chars": 60,
+      "source": "src/ariel/chat.1ac5f479.js:39",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-welcome-1.mp3",
+      "sha256_text": "f2455cc8193791d45a8025cd1d13409dbbce213d0a215adcd63c9d9e6431e464",
+      "bytes_48k": 39711,
+      "sha256_mp3_48k": "499dad50c9db0617c16223cd110302be9ce76dc2e930e58cb5c28594ea76d290",
+      "duration_s": 6.38
+    },
+    {
+      "id": "a1-chat-welcome-2",
+      "text": "You\u2019re kind. Shall we carry on?",
+      "chars": 31,
+      "source": "src/ariel/chat.1ac5f479.js:39",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-welcome-2.mp3",
+      "sha256_text": "c5dca5d9fb03c35d4f4adbe68e4614984e14f277cea029ce653c2b76a099bc8f",
+      "bytes_48k": 17967,
+      "sha256_mp3_48k": "c8938138d1f8f77f797fcdb0be262921f778d8830265277911d3fb18ebb9cd7d",
+      "duration_s": 2.74
+    },
+    {
+      "id": "a1-chat-laugh-1",
+      "text": "?s| was| is) (so )?(funny|hilarious)|good one|funny)$/, say: [",
+      "chars": 62,
+      "source": "src/ariel/chat.1ac5f479.js:40",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-laugh-1.mp3",
+      "sha256_text": "9d6a4aced7d2fe34502f76082e4be7443f7a6c8a16a256163bbe928793f0b7d7",
+      "bytes_48k": 32799,
+      "sha256_mp3_48k": "f5796bfbaf5b586aff24bbccb1105e7bec777cee63e821cbed896c45e5871fb4",
+      "duration_s": 5.22
+    },
+    {
+      "id": "a1-chat-love-1",
+      "text": "Thank you. That\u2019s a lovely thing to say to someone.",
+      "chars": 51,
+      "source": "src/ariel/chat.1ac5f479.js:42",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-love-1.mp3",
+      "sha256_text": "c7cb6c572aa85ac1508a37beed560fb81e7d727adca9f4c29372544d9c57c97e",
+      "bytes_48k": 19839,
+      "sha256_mp3_48k": "2d98ad97e8ef6c4101ba5fb41a8086d19126a1f3d6778379210d7e74a2c8dd18",
+      "duration_s": 3.06
+    },
+    {
+      "id": "a1-chat-unkind-1",
+      "text": "?re| are) (so |very |really )?(dumb|stupid|useless|annoying|boring|bad|terrible|wrong|broken|awful)|i hate you|you suck|shut up)\\b/, say: [",
+      "chars": 139,
+      "source": "src/ariel/chat.1ac5f479.js:44",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-unkind-1.mp3",
+      "sha256_text": "be55842dc6797c4f39cd7fc2bff9d4b549eae98e58fa21c8d4df2f6feb744ab5",
+      "bytes_48k": 51951,
+      "sha256_mp3_48k": "566f95ed8bd389f031bde4b145e090b41d00877b22bb8d701d8419d3ffb5d0dc",
+      "duration_s": 8.42
+    },
+    {
+      "id": "a1-chat-joke-1",
+      "text": "All right. Why didn\u2019t Noah do much fishing on the ark? He only had two worms.",
+      "chars": 77,
+      "source": "src/ariel/chat.1ac5f479.js:46",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-joke-1.mp3",
+      "sha256_text": "228f2304ad3ebb1e88ea82fd5b6b0048c6bf3e85e8260248b20278e50f0d2d2c",
+      "bytes_48k": 35967,
+      "sha256_mp3_48k": "7ec09ca4ac0d3241e86a6455a7a4b8c67b6a0d61453fd855b2a0d5c479770825",
+      "duration_s": 5.74
+    },
+    {
+      "id": "a1-chat-joke-2",
+      "text": "Here\u2019s one. Who was the best at business in the Bible? Pharaoh\u2019s daughter. She went down to the bank and drew out a little prophet.",
+      "chars": 131,
+      "source": "src/ariel/chat.1ac5f479.js:47",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-joke-2.mp3",
+      "sha256_text": "c537b5842428837d81276f06c20798754b0a039e8e5a642aff0663e18cbf68b1",
+      "bytes_48k": 49071,
+      "sha256_mp3_48k": "434cf24939259d8729d4222a5bc735ed39a7d2c78902a533486a81040ecba38e",
+      "duration_s": 7.94
+    },
+    {
+      "id": "a1-chat-joke-3",
+      "text": "What kind of lights did Noah put on the ark? Floodlights. I\u2019m sorry. I\u2019ll go back to teaching.",
+      "chars": 94,
+      "source": "src/ariel/chat.1ac5f479.js:48",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-joke-3.mp3",
+      "sha256_text": "8f35894f72a1e8e797e7ec75ab478ce654314c2ebfffd4e63d895f28b9273926",
+      "bytes_48k": 36399,
+      "sha256_mp3_48k": "9cf0ec9a20ef51928032fafe122deec92d856fd8fe3f47bb41c85e929b42df11",
+      "duration_s": 5.82
+    },
+    {
+      "id": "a1-chat-sing-1",
+      "text": "You wouldn\u2019t thank me for it. But the Psalms were written to be sung, and I read them well. Would you like one?",
+      "chars": 111,
+      "source": "src/ariel/chat.1ac5f479.js:50",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-sing-1.mp3",
+      "sha256_text": "86e41ee782b3dba8bd395a220f5bfc489fbf517d66ba56382dfb0e1c064898da",
+      "bytes_48k": 39999,
+      "sha256_mp3_48k": "afcc995b31cf08433bb11c66c74476b60e68eb00ada29acdd1007f394bae4333",
+      "duration_s": 6.42
+    },
+    {
+      "id": "a1-chat-doing-1",
+      "text": "Walking the city, mostly, and looking for someone to show it to. I\u2019d like it to be you. Where shall we go?",
+      "chars": 106,
+      "source": "src/ariel/chat.1ac5f479.js:51",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-doing-1.mp3",
+      "sha256_text": "8126d6af2f1d4e7b62cbeaa7882886a3bba143e002c6fede1f18244e5500d567",
+      "bytes_48k": 40431,
+      "sha256_mp3_48k": "ae059cc19a0fa7f06ecf475d948f6feebae0cf607414b6aa48ee5612532d9475",
+      "duration_s": 6.5
+    },
+    {
+      "id": "a1-chat-learned-1",
+      "text": "From the book, mostly, and from people who love it. I\u2019m still careful with it. Check me against the text whenever you like.",
+      "chars": 123,
+      "source": "src/ariel/chat.1ac5f479.js:52",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-learned-1.mp3",
+      "sha256_text": "8098b6dd975143b5a960bb4bca0d1636ae54a92c06d319043aebe1738e8e67bf",
+      "bytes_48k": 42879,
+      "sha256_mp3_48k": "3137f3724be0ce729c410e70855243c4275b18ff505b8a749e50261cda417e73",
+      "duration_s": 6.9
+    },
+    {
+      "id": "a1-chat-pearl-1",
+      "text": "?s| are| is) (your ring|the stones around you|those stones)\\b/, say: [",
+      "chars": 70,
+      "source": "src/ariel/chat.1ac5f479.js:53",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-pearl-1.mp3",
+      "sha256_text": "d8536ad8cba04afa832c17f93922e4a7a2a4eaaf1ca79129e5f4a543e06d8ff2",
+      "bytes_48k": 34671,
+      "sha256_mp3_48k": "a0f6d92d03b82c720d242e8bd073a53129dd29e6e0fc987a365df0ab57db4d22",
+      "duration_s": 5.54
+    },
+    {
+      "id": "a1-chat-age-1",
+      "text": "My name is very old. Isaiah wrote it down some twenty-seven hundred years ago. I\u2019m rather newer than that.",
+      "chars": 106,
+      "source": "src/ariel/chat.1ac5f479.js:55",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-age-1.mp3",
+      "sha256_text": "b5d3518b1fa9ea81d714cd629a5816de324fd411e4311d1494df067fe154d521",
+      "bytes_48k": 41151,
+      "sha256_mp3_48k": "683f8cf12ccf021bd0828d88354df3721fcb827fe180607c0b67790bfe1b4d35",
+      "duration_s": 6.62
+    },
+    {
+      "id": "a1-chat-maker-1",
+      "text": "?s| is) your (maker|creator))\\b/, say: [",
+      "chars": 40,
+      "source": "src/ariel/chat.1ac5f479.js:56",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-maker-1.mp3",
+      "sha256_text": "0d7840e47112090bc9f32271cb32401cc583dcedd87f6ce2b1e5cd5ab52e6d7f",
+      "bytes_48k": 19839,
+      "sha256_mp3_48k": "d2e652a42779a509e70bf19de33f87dab8aaa0756e60733923e78d3cc028c8be",
+      "duration_s": 3.06
+    },
+    {
+      "id": "a1-chat-ai-1",
+      "text": "I\u2019m not a person, and not an angel either. I\u2019m a guide who belongs to this city. My lessons were written ahead of time, and the Scripture I read you comes straight from the text, so hold what I say up against it.",
+      "chars": 212,
+      "source": "src/ariel/chat.1ac5f479.js:57",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-ai-1.mp3",
+      "sha256_text": "83a9cb6d1c77ec65a44aaba2613d15315e488aea71175b5ad1028e78c0a2b9da",
+      "bytes_48k": 77439,
+      "sha256_mp3_48k": "652a27483fc14d2fed321e050bea600acf79f99889ade2b47357611243650cde",
+      "duration_s": 12.66
+    },
+    {
+      "id": "a1-chat-feel-1",
+      "text": "I\u2019m not made quite the way you are, so I don\u2019t get tired or lonely. But if I could choose where to spend my time, it would be here, showing someone the river. How are you feeling?",
+      "chars": 179,
+      "source": "src/ariel/chat.1ac5f479.js:58",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-feel-1.mp3",
+      "sha256_text": "baa51b3d2f9657bc7dc34a0aa052adb2e1e2ed78d9b682b7e51ec0356db66c26",
+      "bytes_48k": 67647,
+      "sha256_mp3_48k": "26c10a27826e9055bc99c3cd529019233251b8d1f6fd2516834c92810f40b9ed",
+      "duration_s": 11.02
+    },
+    {
+      "id": "a1-chat-faith-1",
+      "text": "I\u2019m a guide, so I can\u2019t believe the way you can. But everything I teach comes out of that book, and I\u2019d only point you toward the one it\u2019s about. What about you?",
+      "chars": 161,
+      "source": "src/ariel/chat.1ac5f479.js:59",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-faith-1.mp3",
+      "sha256_text": "87f8cad98d90da58301249c9c1b41ca775579770a00c9e9a51acd66f7d137974",
+      "bytes_48k": 57999,
+      "sha256_mp3_48k": "47d02971c1a8c992e1ba0255808be79131e1639af48c740f1500ec1772fdf230",
+      "duration_s": 9.42
+    },
+    {
+      "id": "a1-chat-favorite-1",
+      "text": "It\u2019s the very last invitation: let him that is athirst come. Nobody is told to earn it first. Do you have a favorite?",
+      "chars": 117,
+      "source": "src/ariel/chat.1ac5f479.js:61",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-favorite-1.mp3",
+      "sha256_text": "fdd83e31dd87a16decdb1b15fca5ccd0bebea03409299176be0dfe615edc568a",
+      "bytes_48k": 45039,
+      "sha256_mp3_48k": "de0cb861bb65753831d26d7896bbcb171b86b5a9200af37d45f77a7bc16b3c09",
+      "duration_s": 7.26
+    },
+    {
+      "id": "a1-chat-favorite2-1",
+      "text": "?s| is| are) your (favou?rite|best)|do you have a favou?rite|which .* do you like (best|most))\\b/, say: [",
+      "chars": 105,
+      "source": "src/ariel/chat.1ac5f479.js:62",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-favorite2-1.mp3",
+      "sha256_text": "57c9d4dace04e56bc413464df7b4bb3c5bc58fa85132c8138b54759ddffacc5e",
+      "bytes_48k": 49359,
+      "sha256_mp3_48k": "99492c3e829a65c8e7df1ddc046ffa5f65750392ad76f05fc80145555c2d1e55",
+      "duration_s": 7.98
+    },
+    {
+      "id": "a1-chat-about-1",
+      "text": "I\u2019m Ariel. I\u2019m named for Jerusalem, and I live in this one. I like good questions, long walks to the Tree of Life, and people who read slowly. What about you?",
+      "chars": 158,
+      "source": "src/ariel/chat.1ac5f479.js:64",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-about-1.mp3",
+      "sha256_text": "0cd2906ef20551d67e0c2541d626a1f31dc311633ba04077ccfd737e3dc317e2",
+      "bytes_48k": 63039,
+      "sha256_mp3_48k": "b11f9f11833d58070bbc3bea96607dc662dbe497a425a941db4f3d60b8a4c3dc",
+      "duration_s": 10.26
+    },
+    {
+      "id": "a1-chat-help-1",
+      "text": "Of course. Tell me what you\u2019re after. It can be a question, a verse, a place, or just something on your mind.",
+      "chars": 109,
+      "source": "src/ariel/chat.1ac5f479.js:72",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-help-1.mp3",
+      "sha256_text": "90977701d84cfdedc6afd389b83492e14be8b179c146d8ec2dee64f0debde71e",
+      "bytes_48k": 41871,
+      "sha256_mp3_48k": "0c25b9a3e2b775efc9233a7704bf84a15fbc9da7548d0e48247b8c460c459ffb",
+      "duration_s": 6.74
+    },
+    {
+      "id": "a1-chat-chat-2",
+      "text": "?s|i (just )?want(ed)? to|i",
+      "chars": 27,
+      "source": "src/ariel/chat.1ac5f479.js:73",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-chat-2.mp3",
+      "sha256_text": "c045a655c54b6ed9335d3fb2bf89cab4952e9e93f363bb66d14331ebfbf96881",
+      "bytes_48k": 23439,
+      "sha256_mp3_48k": "53f5a67ae7e5a7e9777734bdf00ddbd9302b2b0f6ebd6560520553ba4ae9d0fd",
+      "duration_s": 3.66
+    },
+    {
+      "id": "a1-chat-chat-3",
+      "text": "I\u2019d like that. We don\u2019t have to be learning anything. What\u2019s been on your mind lately?",
+      "chars": 86,
+      "source": "src/ariel/chat.1ac5f479.js:73",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-chat-3.mp3",
+      "sha256_text": "d3c6a23a5107b263f9dd424da243a0d09b8b9414d1e01df78b95c0337a10f283",
+      "bytes_48k": 27039,
+      "sha256_mp3_48k": "053c1230d7fd8bb00bb1531db560cc61e17698281d5492beae5c353a60e17cd3",
+      "duration_s": 4.26
+    },
+    {
+      "id": "a1-chat-new-1",
+      "text": "?s new|anything new|what",
+      "chars": 24,
+      "source": "src/ariel/chat.1ac5f479.js:74",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-new-1.mp3",
+      "sha256_text": "a5d7b939b8e4236ffd6c054ea5270ade469cc407986d2320df81e6edfecf3284",
+      "bytes_48k": 18399,
+      "sha256_mp3_48k": "6decd9def99b162fc6d86ccc5891e893242f55ee1cc57b56ca06dc488c52b73e",
+      "duration_s": 2.82
+    },
+    {
+      "id": "a1-chat-new-2",
+      "text": "?s going on|what now|so what now|what should we do( now)?|what shall we do)( (with you|today|here))?$/, say: [",
+      "chars": 110,
+      "source": "src/ariel/chat.1ac5f479.js:74",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-new-2.mp3",
+      "sha256_text": "3319d5857a74bd5edbd941ae6c35709d67a11be596010d83d32bf7dd2debdc03",
+      "bytes_48k": 49791,
+      "sha256_mp3_48k": "c3993acbe58373bb76249be41753b61c9a32ee4cb4a05bb309d5feb8eb1f792b",
+      "duration_s": 8.06
+    },
+    {
+      "id": "a1-chat-likes-1",
+      "text": "I like the moment when someone reads a line they\u2019ve heard a hundred times and stops. That, and the light on the river. What do you love?",
+      "chars": 136,
+      "source": "src/ariel/chat.1ac5f479.js:75",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-likes-1.mp3",
+      "sha256_text": "714ec3afca1f467c996341f683091ffc59ea4bbcbb87b0277c942fa605cc56cc",
+      "bytes_48k": 50511,
+      "sha256_mp3_48k": "b33cc75769ce2eac4a6a85f57ef37022c364f74bb10cebf944212b847a9a7d1a",
+      "duration_s": 8.18
+    },
+    {
+      "id": "a1-chat-clever-1",
+      "text": "I know this city well, and I know my way around the book. Past that, I\u2019m better at asking good questions than at having all the answers. Try me.",
+      "chars": 144,
+      "source": "src/ariel/chat.1ac5f479.js:76",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-clever-1.mp3",
+      "sha256_text": "e7405008b9092517eac4d4d7f34dae6745ea774fc4bf9909fba3efbbd5a92f20",
+      "bytes_48k": 55119,
+      "sha256_mp3_48k": "6925771edfd466d4bb252eb2ff47e0d9615ccd6fcf546c9e5ce1560420090ae6",
+      "duration_s": 8.94
+    },
+    {
+      "id": "a1-chat-okay-1",
+      "text": "I think so too. Shall we keep going, or is there something you\u2019d like to ask?",
+      "chars": 77,
+      "source": "src/ariel/chat.1ac5f479.js:77",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-okay-1.mp3",
+      "sha256_text": "c606376cb4c96701f451bb08545d645b2c5e0999e6a0eb9154e474c669f4045a",
+      "bytes_48k": 28479,
+      "sha256_mp3_48k": "bf94f1dc0cedc9832655e76bfb95fbb764184c2548d9a7160e02c82ca1ccea23",
+      "duration_s": 4.5
+    },
+    {
+      "id": "a1-chat-how-4",
+      "text": "I like that you\u2019d ask me. I haven\u2019t made up my mind about it, honestly. What do you think?",
+      "chars": 90,
+      "source": "src/ariel/chat.1ac5f479.js:146",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-4.mp3",
+      "sha256_text": "7457cb7b0335869e4a949fc37516d9c93a4f84b917428bf7a4357bd0643d0814",
+      "bytes_48k": 28191,
+      "sha256_mp3_48k": "e25754ce0bdf66d7d6fd8b642ab0ac41926f5d0da14152c3b334f3ab594d98c4",
+      "duration_s": 4.46
+    },
+    {
+      "id": "a1-chat-how-5",
+      "text": "I\u2019d want to hear your answer before I gave mine. What\u2019s yours?",
+      "chars": 62,
+      "source": "src/ariel/chat.1ac5f479.js:146",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-5.mp3",
+      "sha256_text": "b7606f9244392f12f1cbb74329f80c976da31128e8e36e7d6416cf6816f22c98",
+      "bytes_48k": 24447,
+      "sha256_mp3_48k": "4a996ce6a3d73360baec9a711069e7432b6ec0d616102ed8d8848c50ccac0ac7",
+      "duration_s": 3.82
+    },
+    {
+      "id": "a1-chat-how-6",
+      "text": "There\u2019s less to tell about me than you might hope. This city is most of my life, and I\u2019m happy with that. What made you wonder?",
+      "chars": 127,
+      "source": "src/ariel/chat.1ac5f479.js:148",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-6.mp3",
+      "sha256_text": "2a5f37dcaa4edf84ad316d03f9e383547a806869c4fb0f629e772713c6d858fe",
+      "bytes_48k": 44031,
+      "sha256_mp3_48k": "4e36bdac106236f33dfe304690621e15d89126dce18fce1604f7e78559f457f1",
+      "duration_s": 7.1
+    },
+    {
+      "id": "a1-chat-how-7",
+      "text": "You\u2019re kind to be curious about me. I\u2019m a simple sort of guide. I\u2019d much rather hear about you.",
+      "chars": 95,
+      "source": "src/ariel/chat.1ac5f479.js:149",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-7.mp3",
+      "sha256_text": "ff6427015936272809876ec4fa1c77217ab0c0c3d0f4c24f42023eeb717cf992",
+      "bytes_48k": 35391,
+      "sha256_mp3_48k": "ec4c4f270d40c2ab684bf57fe8217e6992bd5b919077a55535a33aa0a1b3b91b",
+      "duration_s": 5.66
+    },
+    {
+      "id": "a1-chat-how-8",
+      "text": "I\u2019m with you. Where would you like to go from here?",
+      "chars": 51,
+      "source": "src/ariel/chat.1ac5f479.js:151",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-8.mp3",
+      "sha256_text": "375002c776ee42803ee5401e6c80337fbb47dd8579a18142769e55cfdeb3a041",
+      "bytes_48k": 20127,
+      "sha256_mp3_48k": "cbeeb1b368bee910084f027964e55ad501c9711f50b50524dbc599a36dc3168c",
+      "duration_s": 3.1
+    },
+    {
+      "id": "a1-chat-how-9",
+      "text": "All right. Shall we look at something together, or just talk?",
+      "chars": 61,
+      "source": "src/ariel/chat.1ac5f479.js:151",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-9.mp3",
+      "sha256_text": "3d6c8e91da220d3338c3943c170710f0844d92a511e11f8d9f5264872bea518c",
+      "bytes_48k": 26319,
+      "sha256_mp3_48k": "1e874d2b4859b8f1ab71b942e6812f9b3d7563f7cd88d6dac84accc81330602e",
+      "duration_s": 4.14
+    },
+    {
+      "id": "a1-chat-how-10",
+      "text": "That\u2019s all right. We can take it slowly. What would you like to do?",
+      "chars": 67,
+      "source": "src/ariel/chat.1ac5f479.js:151",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-10.mp3",
+      "sha256_text": "33d6d1b67dc3952fb0e2709bbe75afb709a230c8921a979957da1d92c081372e",
+      "bytes_48k": 26319,
+      "sha256_mp3_48k": "a179fe42a278f51e2081f761380dfb8a072efbe3cb0b8ffb5d38fc69bd7ddc2f",
+      "duration_s": 4.14
+    },
+    {
+      "id": "a1-chat-how-11",
+      "text": "I can\u2019t see the sky where you are, so I\u2019d only be guessing.",
+      "chars": 59,
+      "source": "src/ariel/chat.1ac5f479.js:155",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-11.mp3",
+      "sha256_text": "eaaa5d7f83da61fef2d0368c1d46527ac745b9d80b53eeb58ab0afec3f41b759",
+      "bytes_48k": 25311,
+      "sha256_mp3_48k": "f65ac213d3e6de581edb335e28c69fb866ce393c135ea1048156a772ee9068d9",
+      "duration_s": 3.98
+    },
+    {
+      "id": "a1-chat-how-12",
+      "text": "News from outside doesn\u2019t reach me in here, so I\u2019m the wrong one to ask.",
+      "chars": 72,
+      "source": "src/ariel/chat.1ac5f479.js:156",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-12.mp3",
+      "sha256_text": "268e9e511930686c4776f19f984f8750e4e6a053c30a88f788a09fd94b57ad31",
+      "bytes_48k": 28479,
+      "sha256_mp3_48k": "6e1b982011749cf66408a53827e155179ab9e88d634120aa45660534f3e5f2eb",
+      "duration_s": 4.5
+    },
+    {
+      "id": "a1-chat-how-13",
+      "text": "I don\u2019t follow the games from in here, I\u2019m afraid.",
+      "chars": 50,
+      "source": "src/ariel/chat.1ac5f479.js:157",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-13.mp3",
+      "sha256_text": "74416ea0cc148c82a6910d8f81d4ae514c699f0d267ecffa72b1a8aeaa682719",
+      "bytes_48k": 18831,
+      "sha256_mp3_48k": "631cff935674f50460bfceae1176c55e037f4d0893fef3817370de580d17f590",
+      "duration_s": 2.9
+    },
+    {
+      "id": "a1-chat-how-14",
+      "text": "That one deserves someone who knows money and knows your situation. I\u2019m not that person.",
+      "chars": 88,
+      "source": "src/ariel/chat.1ac5f479.js:158",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-14.mp3",
+      "sha256_text": "05d3e6e7c55b68b281984a8effdf3824afc7a86b8e7875656da8e2df4cbc2f0e",
+      "bytes_48k": 34239,
+      "sha256_mp3_48k": "e9631e2c65bd2c10761b7516593aada3726e377bf1a746b4cd420f52517714d3",
+      "duration_s": 5.46
+    },
+    {
+      "id": "a1-chat-how-15",
+      "text": "That\u2019s not my gift. You\u2019d be better served by someone else.",
+      "chars": 59,
+      "source": "src/ariel/chat.1ac5f479.js:159",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-15.mp3",
+      "sha256_text": "e82a79f7bdd984c10e8e9634a513d18386a5e77f23f92c99911d57f85aef7ed2",
+      "bytes_48k": 21999,
+      "sha256_mp3_48k": "fd1cd953617ec50287173e35258205597ce51ad579eb5034f718e3b97660ffd7",
+      "duration_s": 3.42
+    },
+    {
+      "id": "a1-chat-how-16",
+      "text": "That\u2019s a little outside my walls.",
+      "chars": 33,
+      "source": "src/ariel/chat.1ac5f479.js:160",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-16.mp3",
+      "sha256_text": "07aa03582bb12ff9c88f46113518cc25285b4f898018ef6c1055a00a5ba05848",
+      "bytes_48k": 16527,
+      "sha256_mp3_48k": "b0c81d002d5f4d1fac7b6d0f9653ee99c0ed8f4df515e2eb4efedc206e71a502",
+      "duration_s": 2.5
+    },
+    {
+      "id": "a1-chat-how-17",
+      "text": "What I can do is take you to the Tree of Life, read you a psalm, or tell you a story about where we\u2019re standing. Which would you like?",
+      "chars": 134,
+      "source": "src/ariel/chat.1ac5f479.js:163",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-17.mp3",
+      "sha256_text": "949ff4f420221de867160d317d5fe0b0fad8137eb322afc9557f0987d8538a3b",
+      "bytes_48k": 49647,
+      "sha256_mp3_48k": "7fbe8e66a2ed3b801c48e2e2f9a36cb92e2b04c260fae2fe70cdb997b9bd1cb5",
+      "duration_s": 8.02
+    },
+    {
+      "id": "a1-chat-how-18",
+      "text": "Here is what I\u2019m good for: this city, the Bible, and good company. Would you like a story, a verse, or a walk?",
+      "chars": 110,
+      "source": "src/ariel/chat.1ac5f479.js:164",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-18.mp3",
+      "sha256_text": "ef53018a3cfaef1e350b5c242526b93dfe8119f1ddab979bdc771924ca283f95",
+      "bytes_48k": 49071,
+      "sha256_mp3_48k": "9a7eb3d8d282a3cbe26f12501a3ddae7c17e2729a82751f515a4cb8ae9fa1be5",
+      "duration_s": 7.94
+    },
+    {
+      "id": "a1-chat-how-19",
+      "text": "But give me a word you\u2019re carrying today, like hope, or home, or rest, and I\u2019ll find you something worth reading.",
+      "chars": 113,
+      "source": "src/ariel/chat.1ac5f479.js:165",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-19.mp3",
+      "sha256_text": "dba1e96547a8a0efb4ae3c17e8c5f3c812787be4d6f1183239f0c712a766acf9",
+      "bytes_48k": 47487,
+      "sha256_mp3_48k": "f190e23f2af8ea672a4632292756122b7c143cf6065c621f11a5427138843f6f",
+      "duration_s": 7.66
+    },
+    {
+      "id": "a1-chat-how-20",
+      "text": "I\u2019m not the right one for that, and I\u2019d rather tell you so than guess.",
+      "chars": 70,
+      "source": "src/ariel/chat.1ac5f479.js:167",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-20.mp3",
+      "sha256_text": "b5ba64f7f3ae9ff6a4a7878ddad2b50f4df29593d665d9c87c4f4d5567b0e712",
+      "bytes_48k": 27471,
+      "sha256_mp3_48k": "aa406087919c3dca62a3d3c1a9d0011da4930e3120da0b0fb67b68ce6569ab48",
+      "duration_s": 4.34
+    },
+    {
+      "id": "a1-chat-how-21",
+      "text": "I don\u2019t know that one, and I won\u2019t invent an answer for you.",
+      "chars": 60,
+      "source": "src/ariel/chat.1ac5f479.js:167",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-21.mp3",
+      "sha256_text": "d2e96c6244a23971ca4cb1ab157efadecb7954ae9bb50b70d8a5ec8105f60840",
+      "bytes_48k": 20991,
+      "sha256_mp3_48k": "e0fcffc24c24f1150d3af699c3e40eafc72b15d42f1d3d68502e40ef7440d8d1",
+      "duration_s": 3.26
+    },
+    {
+      "id": "a1-chat-how-22",
+      "text": "You\u2019ve gone past the edge of my map there.",
+      "chars": 42,
+      "source": "src/ariel/chat.1ac5f479.js:167",
+      "category": "chat-static",
+      "clip": "assets/audio/ariel-aria/a1-chat-how-22.mp3",
+      "sha256_text": "b2981152cd80c9289307cc4bf1fbd5eeaa1834d57a575c18737642190968e029",
+      "bytes_48k": 18831,
+      "sha256_mp3_48k": "a152df3f14aaf3192c6344a1232f06f7f27f535eba72ae7243be508c479bb035",
+      "duration_s": 2.9
+    },
+    {
+      "id": "a1-tutor-01",
+      "text": "Come with me.",
+      "chars": 13,
+      "source": "src/ariel/tutor.d8c7f217.js:189",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-01.mp3",
+      "sha256_text": "970527ee677bef72ec8e324e109db6a6e396743ac8f749b4080e4adcdb354f64",
+      "bytes_48k": 9471,
+      "sha256_mp3_48k": "df8904d9f7940464675195e751d2612c531decfdb3e6667173a5c06d73ab9a29",
+      "duration_s": 1.34
+    },
+    {
+      "id": "a1-tutor-02",
+      "text": "Good to come back to that one. Here is its line again.",
+      "chars": 54,
+      "source": "src/ariel/tutor.d8c7f217.js:248",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-02.mp3",
+      "sha256_text": "c0f3c83895efd95d90753e60fe88df88f5c8c7b61d1372a12d89081eb19c96ca",
+      "bytes_48k": 20271,
+      "sha256_mp3_48k": "8a2d9bb3180be08b180b45406dcf1d791a195088f3ea94065774301ff014fe54",
+      "duration_s": 3.14
+    },
+    {
+      "id": "a1-tutor-03",
+      "text": "You\u2019re ready for a little more, so I\u2019ll go deeper from here.",
+      "chars": 60,
+      "source": "src/ariel/tutor.d8c7f217.js:261",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-03.mp3",
+      "sha256_text": "90852bed8440c7b302b7176b2c1c142ae134fe2cbdc13102cb65d192517b23da",
+      "bytes_48k": 24447,
+      "sha256_mp3_48k": "a87ba3f8bb37d9499438d95e1128bb03416cdf77d6b991ceb78bbac98a4bebd8",
+      "duration_s": 3.82
+    },
+    {
+      "id": "a1-tutor-04",
+      "text": "And tell me, how well do you know the Bible?",
+      "chars": 44,
+      "source": "src/ariel/tutor.d8c7f217.js:294",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-04.mp3",
+      "sha256_text": "c9229b2b01b607a3a07e6c156b1ab88b7f6ff143105e50aa7f9689a2ea239dc4",
+      "bytes_48k": 20559,
+      "sha256_mp3_48k": "acd60e1b2f7b1c5641a794ac8ceacae61325ddad3fe3039ee56aa24cf7ff4471",
+      "duration_s": 3.18
+    },
+    {
+      "id": "a1-tutor-05",
+      "text": "Shall I keep what you told me in your journal?",
+      "chars": 46,
+      "source": "src/ariel/tutor.d8c7f217.js:295",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-05.mp3",
+      "sha256_text": "48e4a68cae3e9dfba3fbc69fef5cd02082650b364758bb7713a1656b3897aa11",
+      "bytes_48k": 16959,
+      "sha256_mp3_48k": "6a651f3896c3d2732aa3e23604eeb43ece9024c77f4610aab87971bceb4d451f",
+      "duration_s": 2.58
+    },
+    {
+      "id": "a1-tutor-06",
+      "text": "Let\u2019s learn something first, and then I\u2019ll have something to ask you.",
+      "chars": 69,
+      "source": "src/ariel/tutor.d8c7f217.js:304",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-06.mp3",
+      "sha256_text": "6b043afd078655c1ba5b0eda406e16c7e9bd9089e4ac2167f0870fffd9a59277",
+      "bytes_48k": 23727,
+      "sha256_mp3_48k": "21e1d768ca945e96ce18cf8c2a26a642b1f5a6d2fd4ad9974132064d58aa8bf7",
+      "duration_s": 3.7
+    },
+    {
+      "id": "a1-tutor-07",
+      "text": "Those are the ones I\u2019d start with. You could sit with one of them for a while. Or ask me about something nearby.",
+      "chars": 112,
+      "source": "src/ariel/tutor.d8c7f217.js:443",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-07.mp3",
+      "sha256_text": "ccc7d2ec37298e1f1df9506961e02e00618cfb69b42cbb32d1414d8fdbb36984",
+      "bytes_48k": 37551,
+      "sha256_mp3_48k": "b72ef689ce896f3f56c7e2866540e2ffb2dfba246cae7944683e24ac95c11af4",
+      "duration_s": 6.02
+    },
+    {
+      "id": "a1-tutor-08",
+      "text": "I\u2019m Ariel. Isaiah uses my name for Jerusalem, the city where David dwelt. I\u2019m here to walk with you, read with you, and ask you good questions.",
+      "chars": 143,
+      "source": "src/ariel/tutor.d8c7f217.js:449",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-08.mp3",
+      "sha256_text": "d6d6ac2f86bae6cc8c777df0dc0577996753e0505903013d2f38e1432fbfda52",
+      "bytes_48k": 60879,
+      "sha256_mp3_48k": "3977b1ed2bebf7ee8eeaeaf0aa38890438daebc61a3fed2bb380477e46af0717",
+      "duration_s": 9.9
+    },
+    {
+      "id": "a1-tutor-09",
+      "text": "What brought you here today?",
+      "chars": 28,
+      "source": "src/ariel/tutor.d8c7f217.js:449",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-09.mp3",
+      "sha256_text": "cb377ff757718dd3ed97a769dc1a469b1873dd69f9f7c91f73dd9b27c020df13",
+      "bytes_48k": 13647,
+      "sha256_mp3_48k": "644812c8fcbb045b2424e99dee2b5d28fce668aee9a5dcf83e923f579298d112",
+      "duration_s": 2.02
+    },
+    {
+      "id": "a1-tutor-10",
+      "text": "I\u2019m really glad you told me. This matters more than any lesson, and you deserve a real person right now. I\u2019m not one.",
+      "chars": 117,
+      "source": "src/ariel/tutor.d8c7f217.js:486",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-10.mp3",
+      "sha256_text": "0e822afe0c797c490fa17bc5c984fb0dc59c385a02da92c54dcc9c8ebc78a173",
+      "bytes_48k": 50079,
+      "sha256_mp3_48k": "a454ac57b067204ee9ee2a57e3eeede23f79c360d49ed3c6723700c2f8943132",
+      "duration_s": 8.1
+    },
+    {
+      "id": "a1-tutor-11",
+      "text": "If you might act on this, please call your local emergency number. In the United States or Canada you can call or text 988 at any hour. Anywhere else, findahelpline.com lists free lines by country. If someone you trust is near, go to them now.",
+      "chars": 243,
+      "source": "src/ariel/tutor.d8c7f217.js:487",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-11.mp3",
+      "sha256_text": "b7e76a8a38bb7857542195e82c4ea44b7c431d7cdcc97cad75c399f81826bd53",
+      "bytes_48k": 103647,
+      "sha256_mp3_48k": "f497006c58abaedee6368355f58bfea9f568a6d337eb83caaa87abe5485ba254",
+      "duration_s": 17.02
+    },
+    {
+      "id": "a1-tutor-12",
+      "text": "I\u2019ll keep to writing. Turn my voice back on whenever you like.",
+      "chars": 62,
+      "source": "src/ariel/tutor.d8c7f217.js:494",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-12.mp3",
+      "sha256_text": "e1d7ec44912dc91a362fa7b2b9480dfa93bd6b31e2e1ec9290ca0b3941880511",
+      "bytes_48k": 20271,
+      "sha256_mp3_48k": "e365db044e51322eeb673ed243acd62da34aafe1e425906553f364126c51a50f",
+      "duration_s": 3.14
+    },
+    {
+      "id": "a1-tutor-13",
+      "text": "Here I am. Can you hear me?",
+      "chars": 27,
+      "source": "src/ariel/tutor.d8c7f217.js:495",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-13.mp3",
+      "sha256_text": "6bb19a55a237fe20f32188e41973814cad8a7d06d10425a693b2b805b6cfcd0d",
+      "bytes_48k": 12207,
+      "sha256_mp3_48k": "bb8d35a4cca8dba643a7bc7bb3daa9ba6dff2c8ebfcf8d51dfb10ce299e0a568",
+      "duration_s": 1.78
+    },
+    {
+      "id": "a1-tutor-14",
+      "text": "Of course. I\u2019ll take my time. Is this better?",
+      "chars": 45,
+      "source": "src/ariel/tutor.d8c7f217.js:496",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-14.mp3",
+      "sha256_text": "a2feb40b6a213ed340220343e57452d639484990e20a1bf75d17751b380d2332",
+      "bytes_48k": 17679,
+      "sha256_mp3_48k": "fd061054585a9ae935b0e57287a528a88e27b98112b356a6c3108bd89c00881e",
+      "duration_s": 2.7
+    },
+    {
+      "id": "a1-tutor-15",
+      "text": "All right, a little quicker. How is this?",
+      "chars": 41,
+      "source": "src/ariel/tutor.d8c7f217.js:497",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-15.mp3",
+      "sha256_text": "1a00d202aa79faa1963a131b2153bd25afcaaa101bf0b3610264f2f7d4f3793e",
+      "bytes_48k": 16959,
+      "sha256_mp3_48k": "9e7dc9f22dc540543a1168886cb41450ce91297db13285cfbcf1ea17b5511ba3",
+      "duration_s": 2.58
+    },
+    {
+      "id": "a1-tutor-16",
+      "text": "Let\u2019s take it more simply, from the top.",
+      "chars": 40,
+      "source": "src/ariel/tutor.d8c7f217.js:501",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-16.mp3",
+      "sha256_text": "9e3f7f7704a56f4727b03aee01c4c663f3053d269d8cb384017e856eeb427a5a",
+      "bytes_48k": 17967,
+      "sha256_mp3_48k": "11543320bcb270ab5c1cc6e2e04ce8d322d0230a37a0c699e8c4c7275d5ac033",
+      "duration_s": 2.74
+    },
+    {
+      "id": "a1-tutor-17",
+      "text": "I\u2019ll keep things simpler. Which part lost you?",
+      "chars": 46,
+      "source": "src/ariel/tutor.d8c7f217.js:502",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-17.mp3",
+      "sha256_text": "8bdf0af2653bd3ff322a5258d5f3e29ce918b55a09be6cda4f33ddcd72794f9b",
+      "bytes_48k": 18831,
+      "sha256_mp3_48k": "8862c59aea1df6e1337671298a79a853458223f882394f23f2792f5a95f69e44",
+      "duration_s": 2.9
+    },
+    {
+      "id": "a1-tutor-18",
+      "text": "Good. I\u2019ll bring in more of the connections from here on.",
+      "chars": 57,
+      "source": "src/ariel/tutor.d8c7f217.js:504",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-18.mp3",
+      "sha256_text": "2f97eb74952a89be89fa587b5cc28aac85ba90baa234a27bda5e33a129897510",
+      "bytes_48k": 21279,
+      "sha256_mp3_48k": "d67ee66089846468f17558a1c971f9df194b60b40fd6433ad8a4c4f3d88632a1",
+      "duration_s": 3.3
+    },
+    {
+      "id": "a1-tutor-19",
+      "text": "Up we go. From here you can see the whole city, foursquare, the way John was shown it.",
+      "chars": 86,
+      "source": "src/ariel/tutor.d8c7f217.js:567",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-19.mp3",
+      "sha256_text": "5e95689e7980405f7c6c82cc5de92c3c23c33932bbf111d375d974e3c8e22015",
+      "bytes_48k": 34959,
+      "sha256_mp3_48k": "c87061bfab707ef3ac2ff8eeeab4a8480155b414b0e1f8a9575aba30941fae52",
+      "duration_s": 5.58
+    },
+    {
+      "id": "a1-tutor-20",
+      "text": "Nobody can show you exactly. John kept reaching for \u201clike\u201d: like glass, like crystal, like jasper. This city is an artist\u2019s attempt to take his words seriously. Where it goes past what he wrote, I\u2019ll try to tell you.",
+      "chars": 216,
+      "source": "src/ariel/tutor.d8c7f217.js:585",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-20.mp3",
+      "sha256_text": "f5c30261bdfeccad792a7883b5ec7d69a5f3acdcc5f5a5c941ecff0c8760e2cb",
+      "bytes_48k": 88527,
+      "sha256_mp3_48k": "75cc37d16126c36fbbd967d302b64aed4f0b36ab5c06e99f151030f89ef4fe29",
+      "duration_s": 14.5
+    },
+    {
+      "id": "a1-tutor-21",
+      "text": "I don\u2019t have a lesson on that, so I won\u2019t guess. But I looked, and this is the closest passage I found.",
+      "chars": 103,
+      "source": "src/ariel/tutor.d8c7f217.js:617",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-21.mp3",
+      "sha256_text": "5f5a0ff4325f6c65af19c413dcc369e3a04bc585f117a14ec24a5a0ec5e98de8",
+      "bytes_48k": 42447,
+      "sha256_mp3_48k": "77107c299752e037b3376e59b8c16cc12be508c047da0d873c4e3f131e300a28",
+      "duration_s": 6.82
+    },
+    {
+      "id": "a1-tutor-22",
+      "text": "Is that near what you meant?",
+      "chars": 28,
+      "source": "src/ariel/tutor.d8c7f217.js:617",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-22.mp3",
+      "sha256_text": "79dfefb1a46b13c0a5fa75d74190704b700f03a10af5399d2a60bee3e05294f8",
+      "bytes_48k": 13647,
+      "sha256_mp3_48k": "b081281d0022071ed5cb65372edfd22a67d168264afcee7c0f912bfc9273e5b0",
+      "duration_s": 2.02
+    },
+    {
+      "id": "a1-tutor-23",
+      "text": "Take all the time you want. I\u2019ll be right here.",
+      "chars": 47,
+      "source": "src/ariel/tutor.d8c7f217.js:637",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-23.mp3",
+      "sha256_text": "1a9e6dd2ae7b2c07259a93cc2afacee2992e683660ca1771bcb83d4b3e79c4a8",
+      "bytes_48k": 17391,
+      "sha256_mp3_48k": "6cb067e7b0bf65758f7ba2bab1685562ad42c71f4a244fc4df2db0f036504113",
+      "duration_s": 2.66
+    },
+    {
+      "id": "a1-tutor-24",
+      "text": "And down again.",
+      "chars": 15,
+      "source": "src/ariel/tutor.d8c7f217.js:653",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-24.mp3",
+      "sha256_text": "08a7868a5181ea5521c9d11e484c24965a88fca4b407983e236f10ede2c0047e",
+      "bytes_48k": 9471,
+      "sha256_mp3_48k": "002592678bd427903d402bad5e8fd7526d4950c21b7ed1764e2ef6c0a7982d66",
+      "duration_s": 1.34
+    },
+    {
+      "id": "a1-tutor-25",
+      "text": "Here is one I come back to.",
+      "chars": 27,
+      "source": "src/ariel/tutor.d8c7f217.js:656",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-25.mp3",
+      "sha256_text": "9a7a9794564d0d8de29ed81e8fdc91a92a124070e0398bd6ba65cca87e0cb0e3",
+      "bytes_48k": 15519,
+      "sha256_mp3_48k": "53b0aa64edc8520cf64608a74d1826697eee4a211f429a52ea904e7003c2e1a6",
+      "duration_s": 2.34
+    },
+    {
+      "id": "a1-tutor-26",
+      "text": "I\u2019m still here. Please let a real person be here too.",
+      "chars": 53,
+      "source": "src/ariel/tutor.d8c7f217.js:657",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-26.mp3",
+      "sha256_text": "c5e8437426b23cc075145b96fa0f467750ca93c1bd5ffc7b3384fca04c50e2d4",
+      "bytes_48k": 23727,
+      "sha256_mp3_48k": "e1631a10b79d4ef37a56d7e77eb835fbc47b24adae077e5c6cd7005401e4abd6",
+      "duration_s": 3.7
+    },
+    {
+      "id": "a1-tutor-27",
+      "text": "It\u2019s in your journal, under that chapter.",
+      "chars": 41,
+      "source": "src/ariel/tutor.d8c7f217.js:662",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-27.mp3",
+      "sha256_text": "9e33c248e154aea40c1df6fb88d96ae005138b61cf6850d722d03a41835b3b39",
+      "bytes_48k": 16239,
+      "sha256_mp3_48k": "60eceb82be1d167484651d9f0cf05da670bce4f0dcfe9c9a9b7fdf3a6370cc34",
+      "duration_s": 2.46
+    },
+    {
+      "id": "a1-tutor-28",
+      "text": "Of course.",
+      "chars": 10,
+      "source": "src/ariel/tutor.d8c7f217.js:664",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-28.mp3",
+      "sha256_text": "404cba15a4acdcfea85caa97d009b1042d20f0967c26f9a1abf59aecbeddf9bd",
+      "bytes_48k": 7599,
+      "sha256_mp3_48k": "326299529827e457f18579604f68c1338e0e98a14d6596e2e810c39d3f6ad4ef",
+      "duration_s": 1.02
+    },
+    {
+      "id": "a1-tutor-29",
+      "text": "That\u2019s fine. Some answers are better kept.",
+      "chars": 42,
+      "source": "src/ariel/tutor.d8c7f217.js:674",
+      "category": "tutor-static",
+      "clip": "assets/audio/ariel-aria/a1-tutor-29.mp3",
+      "sha256_text": "477993c0056864fb74cd69e57b399620aef70af116b48e29b6efcf2f4adb3fa7",
+      "bytes_48k": 19551,
+      "sha256_mp3_48k": "119920b70c5a59a398756becac673b0c67e5e1d470a78094a5954f59133e934f",
+      "duration_s": 3.02
+    }
+  ],
+  "dynamic_excluded": [
+    {
+      "source": "src/ariel/chat.1ac5f479.js:11",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:25",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:26",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:27",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:30",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:33",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:36",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:42",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:60",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:63",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:65",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:66",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:68",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:70",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:71",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/chat.1ac5f479.js:87",
+      "kind": "templated chat (name/time/date/count)"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:144",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:148",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:163",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:187",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:270",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:286",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:291",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:292",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:293",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:317",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:332",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:338",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:343",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:348",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:351",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:354",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:367",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:394",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:425",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:506",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:516",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:564",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:595",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:599",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:648",
+      "kind": "templated tutor say"
+    },
+    {
+      "source": "src/ariel/tutor.d8c7f217.js:649",
+      "kind": "templated tutor say"
+    }
+  ],
+  "rendered": 130,
+  "total_bytes_48k": 4477998,
+  "total_duration_s": 714.6
+}
