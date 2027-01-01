@@ -1,0 +1,40 @@
+{
+ "desktop": {
+  "plot_covered_pct": 52.2,
+  "road_strip_covered_pct": 99.9,
+  "option_A_covered_pct": 0.0,
+  "option_A_plus_1m_covered_pct": 0.02,
+  "option_B_covered_pct": 0.0,
+  "option_B_plus_half_m_pct": 0.0
+ },
+ "tablet": {
+  "plot_covered_pct": 0.0,
+  "road_strip_covered_pct": 0.0,
+  "option_A_covered_pct": 0.0,
+  "option_A_plus_1m_covered_pct": 0.02,
+  "option_B_covered_pct": 0.0,
+  "option_B_plus_half_m_pct": 0.0
+ },
+ "option_A": {
+  "size_m": [
+   20,
+   14
+  ],
+  "world_center": [
+   -227.8,
+   -350.6
+  ],
+  "moved_m": 15.6,
+  "turned_deg": 10
+ },
+ "option_B": {
+  "size_m": [
+   8,
+   6
+  ],
+  "world_center": [
+   -219.3,
+   -352.3
+  ]
+ }
+}
