@@ -6,7 +6,7 @@
  *   { parts: [{ say } | { passage }], choices: [text], actions: [{ id, label, primary }], open, tone }
  */
 import { LESSONS, STONES, STONE_LOOKS, GATES, PLACES, TOPICS, PEOPLE, CAREFUL } from './lessons.a155ee77.js';
-import { normalize } from './bible.2b28ab8a.js';
+import { normalize } from './bible.b16ebd80.js';
 import { createChat, createDecline } from './chat.1ac5f479.js';
 
 const LEVELS = ['new to this', 'know some of it', 'know it well'];

@@ -7,9 +7,9 @@
  * one sheet from the bottom edge. Everything here is page markup. Nothing is added to the scene.
  */
 import { LESSONS, STONES, GATES, PLACES } from './lessons.a155ee77.js';
-import { createBible } from './bible.2b28ab8a.js';
+import { createBible } from './bible.b16ebd80.js';
 import { createCity } from './city.5d92c05c.js';
-import { createLearner, createTutor } from './tutor.69c3a634.js';
+import { createLearner, createTutor } from './tutor.deac64ee.js';
 import { createVoice } from './voice.6f773379.js';
 import { createPearl } from './pearl.5b25c74a.js';
 import { SAMPLES, VERSE_PLACES, buildSample, findSample } from './samples.29b2240e.js';
@@ -50,9 +50,10 @@ function readStore() { try { return JSON.parse(localStorage.getItem(KEY)) || {};
 
 export async function installAriel() {
   if (window.__ARIEL) return window.__ARIEL;
-  const [booksDoc, fruits] = await Promise.all([
+  const [booksDoc, fruits, manifest] = await Promise.all([
     loadJson('content-pack/corpus/books.json'),
     loadJson('content-pack/anchors/fruit-bindings.json').catch(() => ({ bindings: [] })),
+    loadJson('content-pack/manifest.json').catch(() => ({})),
   ]);
 
   const saved = readStore();
@@ -69,7 +70,17 @@ export async function installAriel() {
   const city = createCity();
   const learner = createLearner({ load: () => learnerData, save: (d) => { learnerData = d; persist(); } });
   // In this city Ariel reads the King James Bible, whichever translation the reader is set to.
-  const bible = createBible({ booksDoc, fruitBindings: fruits.bindings, loadJson, getTranslation: () => 'kjv' });
+  // On external-corpus twins (e.g. staging-nj2 without local data/scrolls/), stream chapters via content-pack/manifest.json just like reader.js.
+  const host = typeof location !== 'undefined' ? location.hostname : '';
+  const useExternalCorpus = manifest.corpusReferenceMode === 'external-nj-corpus' && host && host !== '127.0.0.1' && host !== 'localhost' && host !== 'newjerusalem.thesphereoflight.org';
+  const bible = createBible({
+    booksDoc,
+    fruitBindings: fruits.bindings,
+    loadJson,
+    getTranslation: () => 'kjv',
+    chapterUrlTemplate: useExternalCorpus && manifest.corpusChapterUrlTemplate ? manifest.corpusChapterUrlTemplate : 'data/scrolls/{chapterId}.json',
+    searchIndexUrl: useExternalCorpus && manifest.corpusSearchIndexUrl ? manifest.corpusSearchIndexUrl : 'data/search-index.json',
+  });
   const chats = createChats();
 
   // ------------------------------------------------------------------ markup

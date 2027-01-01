@@ -49,7 +49,7 @@ export function normalize(text) {
  */
 export const verseOnly = (t) => t.replace(/(?:\s*…|[,.] ?(?:and the|and|therefore, etc hath…|Praise)| is)?: (?:Heb\.|or,) .*$/, '');
 
-export function createBible({ booksDoc, fruitBindings = [], loadJson, getTranslation }) {
+export function createBible({ booksDoc, fruitBindings = [], loadJson, getTranslation, chapterUrlTemplate = 'data/scrolls/{chapterId}.json', searchIndexUrl = 'data/search-index.json' }) {
   const books = booksDoc.books;
   const bySlug = new Map(books.map((b) => [b.slug, b]));
   const cache = new Map();
@@ -103,7 +103,7 @@ export function createBible({ booksDoc, fruitBindings = [], loadJson, getTransla
 
   async function chapterDoc(chapterId) {
     if (!cache.has(chapterId)) {
-      const p = loadJson(`data/scrolls/${encodeURIComponent(chapterId)}.json`);
+      const p = loadJson(chapterUrlTemplate.replace('{chapterId}', encodeURIComponent(chapterId)));
       cache.set(chapterId, p);
       p.catch(() => cache.delete(chapterId));
       if (cache.size > 40) cache.delete(cache.keys().next().value);
@@ -137,7 +137,7 @@ export function createBible({ booksDoc, fruitBindings = [], loadJson, getTransla
   const stem = (w) => w.replace(/(ing|ed|es|s)$/, '');
 
   async function search(query, limit = 3) {
-    indexPromise ||= loadJson('data/search-index.json').then((rows) => {
+    indexPromise ||= loadJson(searchIndexUrl).then((rows) => {
       const docs = [
         ...fruitBindings.map((f) => ({ id: f.chapterId, verse: f.verseRange, text: `${f.title} ${f.title} ${f.themeTag}`, title: f.title, w: 1.6 })),
         ...rows.map((r) => ({ id: r.id, text: r.x, title: null, w: 1 })),

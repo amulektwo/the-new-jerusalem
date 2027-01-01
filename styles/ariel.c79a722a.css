@@ -475,12 +475,15 @@ body:not(.city-started) .ariel { visibility: hidden; }
   }
 }
 @media (max-width: 680px) {
-  .hud-top-right .ariel-seat {
+  .hud-top-right .ariel-seat,
+  body.s17-stage17-ui #hud.hud .hud-top-right .ariel-seat {
     top: -42px !important;
     right: 0 !important;
     width: 38px !important;
     height: 38px !important;
     min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
   }
   .ariel-seat-pearl {
     width: 20px !important;
