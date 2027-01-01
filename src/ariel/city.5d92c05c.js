@@ -39,6 +39,11 @@ export function createCity() {
       { key: 'causeway', kind: 'pose', id: [[0, 2.2, 78], [0, 9, 0]], name: 'the causeway', pos: null, words: ['sea of glass', 'the sea', 'causeway', 'entrance', 'beginning', 'back to the start', 'main gate'] },
       { key: 'avenue', kind: 'pose', id: [[0, 2.2, -62], [0, 14, -220]], name: 'the golden avenue', pos: null, words: ['street of gold', 'golden street', 'gold street', 'avenue', 'golden avenue'] },
     ];
+    if (window.__SAPPHIRE_HALL?.toWorld) {
+      const [ex, ez] = window.__SAPPHIRE_HALL.toWorld(5, 58);
+      const [cx, cz] = window.__SAPPHIRE_HALL.toWorld(0, 27);
+      fixed.push({ key: 'court_1', kind: 'pose', id: [[ex, 2.4, ez], [cx, 13, cz]], name: 'the Hall of the Sapphire Pavement', pos: null, words: ['sapphire hall', 'sapphire pavement', 'sapphire court'] });
+    }
     const list = [...fixed, ...gates, ...doors, ...cities];
     if (gates.length && cities.length && doors.length) marks = list;
     return list;

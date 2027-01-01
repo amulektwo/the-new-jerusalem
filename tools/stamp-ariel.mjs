@@ -14,13 +14,24 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src/ariel');
 // Leaves first: a file's hash covers the hashed names it imports.
-const ORDER = ['lessons', 'bible', 'city', 'voice', 'pearl', 'chat', 'tutor', 'panel', 'ariel'];
+const ORDER = ['lessons', 'bible', 'city', 'voice', 'pearl', 'chat', 'samples', 'verify', 'chats', 'tutor', 'panel', 'ariel'];
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 const named = (n, ext) => new RegExp(`(^|/)${n}(\\.[0-9a-f]{8})?\\.${ext}$`);
 const names = {};
 
+/**
+ * Older copies stay on the branch so a rollback only needs index.html. The copy in use is the
+ * one the page reaches: index.html names ariel.js and the stylesheet, and ariel.js names panel.js.
+ */
+function inUse(n, ext, matches) {
+  const from = ext === 'css' || n === 'ariel' ? join(ROOT, 'index.html') : join(SRC, inUse('ariel', 'js', readdirSync(SRC)));
+  const hit = readFileSync(from, 'utf8').match(new RegExp(`${n}\\.[0-9a-f]{8}\\.${ext}`))?.[0];
+  return matches.includes(hit) ? hit : null;
+}
+
 function stamp(dir, n, ext, text) {
-  const matches = readdirSync(dir).filter((f) => named(n, ext).test(f));
+  let matches = readdirSync(dir).filter((f) => named(n, ext).test(f));
+  if (matches.length > 1) matches = matches.includes(`${n}.${ext}`) ? [`${n}.${ext}`] : [inUse(n, ext, matches)].filter(Boolean);
   if (matches.length !== 1) throw new Error(`Expected one ${n}.${ext} in ${dir}, found: ${matches.join(', ') || 'none'}`);
   const body = text ? text(readFileSync(join(dir, matches[0]), 'utf8')) : readFileSync(join(dir, matches[0]), 'utf8');
   const to = `${n}.${hash(body)}.${ext}`;

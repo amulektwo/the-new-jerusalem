@@ -43,6 +43,12 @@ export function normalize(text) {
   return String(text || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, ' ').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * A few KJV verses in the city's files carry a translators' margin note run onto the end,
+ * such as "The LORD is there. …: Heb. Jehovah-shammah". The note is not the verse.
+ */
+export const verseOnly = (t) => t.replace(/(?:\s*…|[,.] ?(?:and the|and|therefore, etc hath…|Praise)| is)?: (?:Heb\.|or,) .*$/, '');
+
 export function createBible({ booksDoc, fruitBindings = [], loadJson, getTranslation }) {
   const books = booksDoc.books;
   const bySlug = new Map(books.map((b) => [b.slug, b]));
@@ -112,7 +118,7 @@ export function createBible({ booksDoc, fruitBindings = [], loadJson, getTransla
     const doc = await chapterDoc(chapterId);
     let trans = getTranslation();
     if (!TRANSLATIONS.includes(trans) || !doc[trans]) trans = 'kjv';
-    const all = doc[trans].split('\n').map((l) => { const m = l.match(/^(\d+)\s+(.*)$/); return m && { v: Number(m[1]), t: m[2] }; }).filter(Boolean);
+    const all = doc[trans].split('\n').map((l) => { const m = l.match(/^(\d+)\s+(.*)$/); return m && { v: Number(m[1]), t: trans === 'kjv' ? verseOnly(m[2]) : m[2] }; }).filter(Boolean);
     let verses = r.v1 ? all.filter((x) => x.v >= r.v1 && x.v <= r.v2) : all;
     const clipped = verses.length > maxVerses;
     verses = verses.slice(0, maxVerses).map((x) => ({ ...x }));
