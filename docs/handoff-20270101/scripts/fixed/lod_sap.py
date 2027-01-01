@@ -16,7 +16,7 @@ import npzlib, clip, paths, mine
 ALIAS = {'x1': 'sapphire_ext_desktop', 'x2': 'sapphire_ext_tablet', 'r1': 'sapphire_room_desktop', 'r2': 'sapphire_room_tablet'}
 EXT_KEEP = r'(^|<)chain:|(^|<)lantern:|top_of_step|(bx|hmold):\d+<sap_base:|(^|<)urn:|(^|<)finial:|(^|<)sap_balus:|tower:.*lathe'
 EXT_TAB_KEEP = r'(^|<)chain:|(^|<)lantern:|top_of_step|(bx|hmold):\d+<sap_base:|(^|<)urn:|(^|<)finial:|tower:.*lathe'
-ROOM_KEEP = r'(^|<)sap_window:|(^|<)half_fan:|(^|<)harp:|(^|<)bible_stand:|(^|<)lamp_stand:|flat_leaf|chandelier|(^|<)sap_hang:'
+ROOM_KEEP = r'(^|<)sap_window:|(^|<)half_fan:|sweep:\d+<front:|(^|<)pavement:|(^|<)harp:|(^|<)bible_stand:|(^|<)lamp_stand:|flat_leaf|chandelier|(^|<)sap_hang:'
 
 JOBS = {
     'sapphire_ext_desktop': ('sapphire_ext', 'EXT', 350000, 350000, EXT_KEEP),
