@@ -1,0 +1,16 @@
+arcade_vault_desktop LQ=1 DET=.7 bodies.py vault
+arcade_peristyle_desktop LQ=1 DET=.7 bodies.py peristyle
+arcade_pavilion_desktop LQ=1 DET=.7 bodies.py pavilion
+courtyard_body_desktop LQ=1 DET=.7 bodies.py courtyard
+arcade_vault_tablet LQ=0 DET=0 bodies.py vault
+arcade_peristyle_tablet LQ=0 DET=0 bodies.py peristyle
+arcade_pavilion_tablet LQ=0 DET=0 bodies.py pavilion
+courtyard_body_tablet LQ=0 DET=0 bodies.py courtyard
+front_temple_desktop LQ=1 DET=.7 fronts.py temple
+front_vault_desktop LQ=1 DET=.7 fronts.py vault
+front_peristyle_desktop LQ=1 DET=.7 fronts.py peristyle
+front_pavilion_desktop LQ=1 DET=.7 fronts.py pavilion
+front_temple_tablet LQ=0 DET=0 fronts.py temple
+front_vault_tablet LQ=0 DET=0 fronts.py vault
+front_peristyle_tablet LQ=0 DET=0 fronts.py peristyle
+front_pavilion_tablet LQ=0 DET=0 fronts.py pavilion

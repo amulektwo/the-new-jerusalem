@@ -1,0 +1,1922 @@
+[
+{
+"id": "proof_arcade_hall",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": -32.5,
+"z": -86.5,
+"ry": 1.5708,
+"scale": [
+1,
+1.069,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_3",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 32.5,
+"z": -86.5,
+"ry": -1.5708,
+"scale": [
+1,
+1.07,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_4",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": -32.5,
+"z": -104,
+"ry": 1.5708,
+"scale": [
+1,
+1.031,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_5",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": 32.5,
+"z": -104,
+"ry": -1.5708,
+"scale": [
+1,
+1.064,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_6",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -32.5,
+"z": -191.5,
+"ry": 1.5708,
+"scale": [
+1,
+1.055,
+1
+],
+"clear": false
+},
+{
+"id": "bldg_ns_ave_7",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 32.5,
+"z": -191.5,
+"ry": -1.5708,
+"scale": [
+1,
+1.025,
+1
+],
+"clear": false
+},
+{
+"id": "bldg_ns_ave_10",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": -32.5,
+"z": -261.5,
+"ry": 1.5708,
+"scale": [
+1,
+0.981,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_11",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": 32.5,
+"z": -261.5,
+"ry": -1.5708,
+"scale": [
+1,
+1.114,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_18",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": -255,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.078,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_19",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": -255,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.064,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_20",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -220,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.028,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_21",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": -220,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.019,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_24",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -167.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.002,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_25",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": -167.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.025,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_26",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": -150,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.055,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_27",
+"family": "Arcade",
+"front": "pavilion",
+"today": "temple",
+"x": -150,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.986,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_28",
+"family": "Arcade",
+"front": "pavilion",
+"today": "temple",
+"x": -115,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.045,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_29",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": -115,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.108,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_30",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -97.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.106,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_31",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -97.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.123,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_34",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 60,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.053,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_35",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 60,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.06,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_36",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": 95,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.126,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_37",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": 95,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.954,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_38",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 130,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+0.985,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_39",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": 130,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.996,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_42",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 165,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.062,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_43",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": 165,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.067,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_44",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": 200,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.052,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_45",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 200,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.996,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_48",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": 252.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.089,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_49",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 252.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.011,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_55",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": -65.48,
+"z": -149.13,
+"ry": 2.5172,
+"scale": [
+1.111,
+0.947,
+1.111
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_59",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": -96.52,
+"z": -296.81,
+"ry": 1.0388,
+"scale": [
+1.101,
+1.233,
+1.101
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_67",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 103.5,
+"z": -282.79,
+"ry": -1.1788,
+"scale": [
+1.04,
+1.026,
+1.04
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_71",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 52.16,
+"z": -140.88,
+"ry": -2.6572,
+"scale": [
+1.005,
+0.987,
+1.005
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_74",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -96.85,
+"z": -122.85,
+"ry": 2.4508,
+"scale": [
+1.134,
+1.098,
+1.134
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_78",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -144.81,
+"z": -193.81,
+"ry": 1.8796,
+"scale": [
+0.94,
+0.944,
+0.94
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_82",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -102.18,
+"z": -352.53,
+"ry": 0.7372,
+"scale": [
+0.928,
+1.204,
+0.928
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_87",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": 125.93,
+"z": -325.12,
+"ry": -0.9764,
+"scale": [
+1.103,
+1.16,
+1.103
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_91",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": 129.74,
+"z": -160.81,
+"ry": -2.1188,
+"scale": [
+1.129,
+1.049,
+1.129
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_95",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": 66.33,
+"z": -103.24,
+"ry": -2.69,
+"scale": [
+0.915,
+1.092,
+0.915
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_96",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": -157.94,
+"z": -127.34,
+"ry": 2.1904,
+"scale": [
+1.02,
+0.937,
+1.02
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_99",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -184.68,
+"z": -299.41,
+"ry": 1.2595,
+"scale": [
+1.078,
+1.094,
+1.078
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_104",
+"family": "Arcade",
+"front": "vault",
+"today": "vault",
+"x": 109.88,
+"z": -399.88,
+"ry": -0.6021,
+"scale": [
+0.966,
+0.92,
+0.966
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_106",
+"family": "Arcade",
+"front": "pavilion",
+"today": "pavilion",
+"x": 169.95,
+"z": -333.56,
+"ry": -1.0676,
+"scale": [
+1.017,
+1.084,
+1.017
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_110",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 176.53,
+"z": -159.55,
+"ry": -1.9984,
+"scale": [
+1.123,
+1.223,
+1.123
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_112",
+"family": "Arcade",
+"front": "peristyle",
+"today": "peristyle",
+"x": 121.65,
+"z": -88.88,
+"ry": -2.4638,
+"scale": [
+1.147,
+1.017,
+1.147
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_117",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -127.7,
+"z": -93.96,
+"ry": 2.4231,
+"scale": [
+0.892,
+1.12,
+0.892
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_120",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -215.75,
+"z": -335.65,
+"ry": 1.1535,
+"scale": [
+0.935,
+1.073,
+0.935
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_127",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 220.19,
+"z": -324.93,
+"ry": -1.2027,
+"scale": [
+1.028,
+1.158,
+1.028
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_131",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 215.75,
+"z": -144.35,
+"ry": -1.9881,
+"scale": [
+0.902,
+1.235,
+0.902
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_134",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": 84.93,
+"z": -19.81,
+"ry": -2.7735,
+"scale": [
+0.956,
+1.24,
+0.956
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_135",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -95.65,
+"z": -24.25,
+"ry": 2.7243,
+"scale": [
+1.045,
+1.195,
+1.045
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_138",
+"family": "Arcade",
+"front": "temple",
+"today": "temple",
+"x": -220.19,
+"z": -155.07,
+"ry": 1.9389,
+"scale": [
+1.123,
+1.216,
+1.123
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_0",
+"family": "Dome",
+"front": "own",
+"today": "temple",
+"x": -32.5,
+"z": -69,
+"ry": 1.5708,
+"scale": [
+1,
+0.985,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_1",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": 32.5,
+"z": -69,
+"ry": -1.5708,
+"scale": [
+1,
+0.974,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_8",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": -32.5,
+"z": -209,
+"ry": 1.5708,
+"scale": [
+1,
+1.085,
+1
+],
+"clear": true
+},
+{
+"id": "proof_dome_pavilion",
+"family": "Dome",
+"front": "own",
+"today": "pavilion",
+"x": 32.5,
+"z": -209,
+"ry": -1.5708,
+"scale": [
+1,
+1.046,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_12",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": -32.5,
+"z": -279,
+"ry": 1.5708,
+"scale": [
+1,
+1.073,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ns_ave_13",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 32.5,
+"z": -279,
+"ry": -1.5708,
+"scale": [
+1,
+1.045,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ring_74_52",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": 54.06,
+"z": -290.53,
+"ry": -0.8192,
+"scale": [
+0.901,
+0.976,
+0.901
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_56",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": -81.06,
+"z": -162.71,
+"ry": 2.3324,
+"scale": [
+1.093,
+1.162,
+1.093
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_60",
+"family": "Dome",
+"front": "own",
+"today": "temple",
+"x": -84.44,
+"z": -313.58,
+"ry": 0.854,
+"scale": [
+1.068,
+1.119,
+1.068
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_68",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 96.52,
+"z": -183.19,
+"ry": -2.1028,
+"scale": [
+1.071,
+1.141,
+1.071
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_75",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": -112.53,
+"z": -137.82,
+"ry": 2.308,
+"scale": [
+1.07,
+1.143,
+1.07
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_79",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": -139.69,
+"z": -299.92,
+"ry": 1.1656,
+"scale": [
+1.115,
+0.986,
+1.115
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_88",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 136.76,
+"z": -306.33,
+"ry": -1.1192,
+"scale": [
+1.07,
+1.056,
+1.07
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_92",
+"family": "Dome",
+"front": "own",
+"today": "temple",
+"x": 117.15,
+"z": -143.15,
+"ry": -2.2616,
+"scale": [
+1.043,
+1.114,
+1.043
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_97",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": -179.66,
+"z": -166.8,
+"ry": 1.9577,
+"scale": [
+0.98,
+1.227,
+0.98
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_105",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 143.79,
+"z": -370.23,
+"ry": -0.8348,
+"scale": [
+0.951,
+1.101,
+0.951
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_108",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 186.94,
+"z": -291.84,
+"ry": -1.3003,
+"scale": [
+1.114,
+1.115,
+1.114
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_111",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 153.22,
+"z": -121.01,
+"ry": -2.2311,
+"scale": [
+1.147,
+0.967,
+1.147
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_113",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": 83.52,
+"z": -64.9,
+"ry": -2.6965,
+"scale": [
+1.144,
+1.22,
+1.144
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_116",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": -90.58,
+"z": -68.44,
+"ry": 2.6558,
+"scale": [
+1.139,
+1.123,
+1.139
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_118",
+"family": "Dome",
+"front": "own",
+"today": "temple",
+"x": -230.26,
+"z": -291.72,
+"ry": 1.3499,
+"scale": [
+0.905,
+1.119,
+0.905
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_122",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": -126.25,
+"z": -439.39,
+"ry": 0.5645,
+"scale": [
+0.984,
+1.238,
+0.984
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_125",
+"family": "Dome",
+"front": "own",
+"today": "vault",
+"x": 135.9,
+"z": -432.94,
+"ry": -0.6136,
+"scale": [
+1.105,
+1.013,
+1.105
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_129",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 230.26,
+"z": -188.28,
+"ry": -1.7917,
+"scale": [
+0.889,
+1.125,
+0.889
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_132",
+"family": "Dome",
+"front": "own",
+"today": "peristyle",
+"x": 126.25,
+"z": -40.61,
+"ry": -2.5771,
+"scale": [
+0.926,
+1.072,
+0.926
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_22",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -202.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+1.042,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_23",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -202.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.958,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_32",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": -62.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+0.991,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_33",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": -62.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.063,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_40",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 147.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+0.958,
+1
+],
+"clear": true
+},
+{
+"id": "proof_spire_hall",
+"family": "Spire",
+"front": "own",
+"today": "pavilion",
+"x": 147.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+1.033,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_46",
+"family": "Spire",
+"front": "own",
+"today": "temple",
+"x": 217.5,
+"z": -266.5,
+"ry": 0,
+"scale": [
+1,
+0.992,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ew_ave_47",
+"family": "Spire",
+"front": "own",
+"today": "temple",
+"x": 217.5,
+"z": -213.5,
+"ry": 3.1416,
+"scale": [
+1,
+0.99,
+1
+],
+"clear": true
+},
+{
+"id": "bldg_ring_74_51",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -57.71,
+"z": -286.32,
+"ry": 0.8944,
+"scale": [
+1.055,
+1.188,
+1.055
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_54",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -47.66,
+"z": -138.65,
+"ry": 2.702,
+"scale": [
+1.116,
+0.917,
+1.116
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_58",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -103.5,
+"z": -197.21,
+"ry": 1.9628,
+"scale": [
+1.121,
+1.144,
+1.121
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_66",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 93.88,
+"z": -301.08,
+"ry": -0.994,
+"scale": [
+1.091,
+1.125,
+1.091
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_70",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 69.48,
+"z": -152.16,
+"ry": -2.4724,
+"scale": [
+0.968,
+0.911,
+0.968
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_73",
+"family": "Spire",
+"front": "own",
+"today": "temple",
+"x": -79.19,
+"z": -110.26,
+"ry": 2.5936,
+"scale": [
+1.089,
+1.119,
+1.089
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_77",
+"family": "Spire",
+"front": "own",
+"today": "temple",
+"x": -136.76,
+"z": -173.67,
+"ry": 2.0224,
+"scale": [
+1.143,
+1.126,
+1.143
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_81",
+"family": "Spire",
+"front": "own",
+"today": "temple",
+"x": -117.15,
+"z": -336.85,
+"ry": 0.88,
+"scale": [
+0.913,
+0.997,
+0.913
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_86",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": 112.53,
+"z": -342.18,
+"ry": -0.8336,
+"scale": [
+1.001,
+1.008,
+1.001
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_90",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": 139.69,
+"z": -180.08,
+"ry": -1.976,
+"scale": [
+0.913,
+1.214,
+0.913
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_94",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 85.12,
+"z": -114.07,
+"ry": -2.5472,
+"scale": [
+1.13,
+0.993,
+1.13
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_98",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -186.94,
+"z": -188.16,
+"ry": 1.8413,
+"scale": [
+0.897,
+0.989,
+0.897
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_101",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -153.22,
+"z": -358.99,
+"ry": 0.9105,
+"scale": [
+0.919,
+1.104,
+0.919
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_109",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 184.68,
+"z": -180.59,
+"ry": -1.882,
+"scale": [
+0.938,
+1.057,
+0.938
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_114",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 62.63,
+"z": -56.39,
+"ry": -2.8129,
+"scale": [
+0.888,
+1.213,
+0.888
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_119",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": -224.09,
+"z": -314.04,
+"ry": 1.2517,
+"scale": [
+1.052,
+0.927,
+1.052
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_126",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": 210.81,
+"z": -346.1,
+"ry": -1.1045,
+"scale": [
+1.09,
+0.961,
+1.09
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_130",
+"family": "Spire",
+"front": "own",
+"today": "vault",
+"x": 224.09,
+"z": -165.96,
+"ry": -1.8899,
+"scale": [
+1.122,
+1.17,
+1.122
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_133",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": 106.1,
+"z": -29.19,
+"ry": -2.6753,
+"scale": [
+1.076,
+0.996,
+1.076
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_137",
+"family": "Spire",
+"front": "own",
+"today": "peristyle",
+"x": -210.81,
+"z": -133.9,
+"ry": 2.0371,
+"scale": [
+1.09,
+1.194,
+1.09
+],
+"clear": true
+},
+{
+"id": "bldg_ring_74_50",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": -54.06,
+"z": -189.47,
+"ry": 2.3224,
+"scale": [
+1.1,
+0.961,
+1.1
+],
+"clear": true
+},
+{
+"id": "bldg_ring_74_53",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": 57.71,
+"z": -193.68,
+"ry": -2.2472,
+"scale": [
+0.934,
+0.905,
+0.934
+],
+"clear": true
+},
+{
+"id": "proof_courtyard_palace",
+"family": "Courtyard",
+"front": "pavilion",
+"today": "pavilion",
+"x": -93.88,
+"z": -178.92,
+"ry": 2.1476,
+"scale": [
+1.121,
+1.011,
+1.121
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_61",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": -69.48,
+"z": -327.84,
+"ry": 0.6692,
+"scale": [
+0.974,
+1.132,
+0.974
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_65",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": 81.06,
+"z": -317.29,
+"ry": -0.8092,
+"scale": [
+0.888,
+1.084,
+0.888
+],
+"clear": true
+},
+{
+"id": "bldg_ring_112_69",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": 84.44,
+"z": -166.42,
+"ry": -2.2876,
+"scale": [
+1.12,
+0.998,
+1.12
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_72",
+"family": "Courtyard",
+"front": "temple",
+"today": "temple",
+"x": -59.92,
+"z": -100.31,
+"ry": 2.7364,
+"scale": [
+1.015,
+1.222,
+1.015
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_76",
+"family": "Courtyard",
+"front": "temple",
+"today": "temple",
+"x": -125.93,
+"z": -154.88,
+"ry": 2.1652,
+"scale": [
+1.001,
+1.028,
+1.001
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_80",
+"family": "Courtyard",
+"front": "temple",
+"today": "temple",
+"x": -129.74,
+"z": -319.19,
+"ry": 1.0228,
+"scale": [
+0.888,
+0.972,
+0.888
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_85",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": 96.85,
+"z": -357.15,
+"ry": -0.6908,
+"scale": [
+0.972,
+1.046,
+0.972
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_89",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": 144.81,
+"z": -286.19,
+"ry": -1.262,
+"scale": [
+1.085,
+1.132,
+1.085
+],
+"clear": true
+},
+{
+"id": "bldg_ring_152_93",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": 102.18,
+"z": -127.47,
+"ry": -2.4044,
+"scale": [
+0.921,
+1.08,
+0.921
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_100",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": -176.53,
+"z": -320.45,
+"ry": 1.1432,
+"scale": [
+1.072,
+1.176,
+1.072
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_102",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": -121.65,
+"z": -391.12,
+"ry": 0.6778,
+"scale": [
+0.933,
+1.146,
+0.933
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_107",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": 179.66,
+"z": -313.2,
+"ry": -1.1839,
+"scale": [
+1.015,
+1.177,
+1.015
+],
+"clear": true
+},
+{
+"id": "bldg_ring_194_115",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": -70.05,
+"z": -59.09,
+"ry": 2.7722,
+"scale": [
+1.025,
+1.113,
+1.025
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_121",
+"family": "Courtyard",
+"front": "vault",
+"today": "vault",
+"x": -145.19,
+"z": -426.06,
+"ry": 0.6626,
+"scale": [
+1.136,
+0.972,
+1.136
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_128",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": 227.45,
+"z": -302.94,
+"ry": -1.3009,
+"scale": [
+0.987,
+1.151,
+0.987
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_136",
+"family": "Courtyard",
+"front": "peristyle",
+"today": "peristyle",
+"x": -116.33,
+"z": -34.66,
+"ry": 2.6261,
+"scale": [
+0.976,
+0.939,
+0.976
+],
+"clear": true
+},
+{
+"id": "bldg_ring_236_139",
+"family": "Courtyard",
+"front": "temple",
+"today": "temple",
+"x": -227.45,
+"z": -177.06,
+"ry": 1.8407,
+"scale": [
+1.155,
+1.032,
+1.155
+],
+"clear": true
+}
+]
