@@ -1,11 +1,7 @@
-# Beryl Terrace (L13): pictures finished. Three faults need Jason's word
+# Beryl Terrace (L13): faults fixed in the models, pictures being made again
 
-Resumed on Jason's word on 2027-01-01 for the missing pictures only. No model was changed. Nothing here is installed.
-
-## Faults seen in the pictures, not fixed (each needs a model change)
-1. **Six-pointed stars.** The small gold flowers come out as six-pointed stars on the desktop outside, the desktop room and the tablet room: front doors, green panels, jewel bands, windows. They can be read as a symbol that does not belong here. Cause: the simplified flower in `scripts/plan.py`. Tablet and phone outside and the phone room show plain six-sided studs instead. The Library of Light tablet models used the same simplified flower; those have not been looked at again for this.
-2. **Phone room columns are two stones.** The top half of each shaft is white marble, the lower half honey stone. The numbers passed it; the picture does not. The phone room fails on looks.
-3. **Phone room color.** Blue and violet is 12.4% in the phone room picture. The limit is 10%. FAIL.
+Checkpoint. The three faults (six-pointed flowers, two-stone columns in the phone room, too much blue in the phone room) are fixed in `models/` and `scripts/`. The pictures in `pictures/` are still the ones from before the fix. Next: render `scripts/shots.txt` without the far line, look at each at full size, rebuild the board, write RESULT.
+Jason, 2027-01-01: old structure #4 stays.
 
 ## Done
 - Six models in `models/`. Triangles, limit, result:

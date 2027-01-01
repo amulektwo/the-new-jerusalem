@@ -5,7 +5,7 @@ npzlib.INT[:] = MATS; npzlib.EXT[:] = MATS; clip.RANK.update(ivory=3, emerald=6,
 LIMIT = dict(terrace_ext_desktop=120000, terrace_ext_tablet=45000, terrace_room_desktop=300000, terrace_room_tablet=100000, terrace_room_phone=60000)
 name = sys.argv[1]; limit = LIMIT[name]; src = HERE + name + '.npz'; t0 = time.time()
 V, F, M, T = R.load(src); g = np.load(src[:-4] + '.tags.npz'); nm = [str(x) for x in g['names']]; lab = g['lab']; GL = {MA[k] for k in ('glass', 'amber', 'sapphire', 'sky', 'books', 'paper', 'seaglass', 'fall', 'lapis', 'beryl')}
-rx = re.compile(r'(^|<)chain:|(^|<)openbook:|(^|<)text:|(^|<)books:|(^|<)petal:|lathe.*<cap[012]:|(^|<)cap[012]:|<glaze:')
+rx = re.compile(r'(^|<)chain:|(^|<)openbook:|(^|<)text:|(^|<)books:|(^|<)petal:|lathe.*<cap[012]:|(^|<)cap[012]:|<glaze:|(^|<)finial:|<finial:|<crown:.*finial|lathe.*<lily:')
 keep, rest = [], []
 for f in F: (keep if int(M[f[0]]) in GL or rx.search(nm[lab[f[0]]]) else rest).append(f)
 kt = R.tris(keep); raw = R.tris(F)
