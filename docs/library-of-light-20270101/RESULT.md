@@ -14,7 +14,7 @@ Design checkpoint. Branch and pictures only. Nothing installed.
 ## Color, by measure of the pictures
 | Pictures | Gold, wood, warm | Green | Blue and violet | Pearl and pale | Red, most in any one |
 |---|---|---|---|---|---|
-| Inside, all | 72 to 87% | 0.8 to 12% | 1.7 to 4.9% | 0.4 to 14% | 0.024% |
+| Inside, all | 72 to 87% | 0.8 to 8.9% | 1.7 to 4.9% | 0.4 to 14% | 0.024% |
 | Outside by day, desktop and tablet | 35 to 80% | 0.8 to 2.8% | 1.1 to 4.1% | 14 to 62% | 0.029% |
 
 Room gate: blue and violet 10% or less, warm 25% or more: PASS. No red stone or paint was used. The trace counted as red is deep gold and amber in shadow.
