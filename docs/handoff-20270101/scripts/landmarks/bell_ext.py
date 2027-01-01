@@ -1,4 +1,5 @@
 # The Bell Tower, outside. Design model only.  python bell_ext.py  ->  bell_ext.npz
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bell_plan import *
 import random
 import exterior_kit as K

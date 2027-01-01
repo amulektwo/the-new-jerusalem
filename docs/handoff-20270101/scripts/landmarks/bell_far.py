@@ -1,4 +1,5 @@
 # The Bell Tower seen from across the city: same outline, built by hand, solid on every side.
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bell_plan import *
 import arcade_house_far_build as Q
 import rlib as R

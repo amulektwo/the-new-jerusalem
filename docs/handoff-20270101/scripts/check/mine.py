@@ -11,7 +11,7 @@ FLOATING: pieces = vertex-welded connected parts; two parts touch when the exact
 anything with no chain of touches down to the ground (the lowest level of the model) is floating."""
 import sys, os, json, math, time
 sys.dont_write_bytecode = True
-sys.path.append('/usr/local/lib/python3.13/site-packages')      # scipy for labelling; numpy and bpy stay the venv's own
+if os.path.isdir('/usr/local/lib/python3.13/site-packages'): sys.path.append('/usr/local/lib/python3.13/site-packages')
 import numpy as np
 from scipy import ndimage
 from scipy.sparse import coo_matrix
@@ -22,7 +22,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 
 INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone']
-EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof']
+EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','shade','shaft']
 # standing places for rooms (model x, y, z): the eye positions of the design pictures, used only as seeds for the air fill
 SEEDS = {'arcade_room': [(.30,1.62,5.3),(1.5,1.3,2.9),(-2.3,1.66,3.1),(1.9,1.62,2.6)],
          'sapphire_room': [(.9,2.05,24.6),(2.1,1.75,-8.6),(-1.5,2.3,-13.2),(8.2,1.72,21.5),(1.0,1.7,6),(8.8,1.75,9.6)]}

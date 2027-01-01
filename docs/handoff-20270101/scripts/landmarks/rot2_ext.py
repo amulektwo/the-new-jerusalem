@@ -1,4 +1,5 @@
 # The Rotunda, outside. Design model only. python rot_ext.py  ->  rot_ext.npz
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rot2_plan import *
 import exterior_kit as K
 from exterior_parts import *

@@ -2,9 +2,10 @@
 # tablet light versions and hand-built far versions. Nothing is installed.
 # usage: python river2_build.py        writes r2_*.npz beside this file and prints real triangle counts
 # Local axes: y up (water -2.2). Wing parts: u runs outward from the river along +x, v across along z; all are symmetric in v.
-import sys, math, random
-S = './'
-sys.path.insert(0, S + 'river2'); sys.path.insert(0, S + 'arcade'); sys.dont_write_bytecode = True
+import sys, os, math, random
+_RIVER = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_RIVER)
+sys.path[:0] = [_RIVER, os.path.join(_SCRIPTS, 'fixed'), _SCRIPTS]; sys.dont_write_bytecode = True
+import paths; S = paths.HANDOFF_DIR + os.sep
 import numpy as np
 from math import pi, sin, cos, sqrt
 import river_bridge_build as B
@@ -283,6 +284,6 @@ MODS = dict(bridge=(lambda: B.build_bridge(False), lambda: B.build_bridge(True),
 if __name__ == '__main__':
     for name, fns in MODS.items():
         for lvl, fn in zip(('full', 'light', 'far'), fns):
-            v, f, m, t = fn(); R.save(S + 'river2/r2_%s_%s.npz' % (name, lvl), v, f, m, t)
+            v, f, m, t = fn(); R.save(paths.out_path('r2_%s_%s.npz' % (name, lvl), 'river'), v, f, m, t)
             a = np.array(v)
             print('%-7s %-6s tris %6d mats %s bbox %s %s' % (name, lvl, R.tris(f), sorted(set((R.EXT + ['shade (marble)', 'shaft (marble)'])[i] for i in m)), a.min(0).round(2).tolist(), a.max(0).round(2).tolist()))

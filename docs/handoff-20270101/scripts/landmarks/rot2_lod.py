@@ -1,10 +1,14 @@
 # Lighter versions. Glass, crystal, flames and the lettering are kept whole; everything else is simplified.
 # usage: python lod.py <src.npz> <EXT|INT> <dst.npz> <triangles>
-import sys; sys.dont_write_bytecode = True
-HERE = './landmarks2/'; sys.path.insert(0, HERE + '../arcade')
-import rlib as R, bpy, numpy as np
+import sys, os; sys.dont_write_bytecode = True
+_LAND = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_LAND)
+sys.path[:0] = [os.path.join(_SCRIPTS, 'fixed'), _SCRIPTS]
+import rlib as R, bpy, numpy as np, paths
 src, kind, dst, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]); mats = getattr(R, kind); R.reset()
-V0, FC0, M0, T0 = R.load(HERE + src); KEEPM = {k for k, q in enumerate(mats) if q in (('glass', 'amber', 'sapphire', 'crystal', 'flame') + (('bloom',) if kind == 'EXT' else ()))}
+_sub = 'bell-tower' if 'bell' in os.path.basename(src) else 'rotunda'
+_src_path = src if os.path.exists(src) else paths.find_input(os.path.basename(src), _sub)
+_dst_path = dst if (os.path.isabs(dst) or os.sep in dst) else paths.out_path(dst, _sub)
+V0, FC0, M0, T0 = R.load(_src_path); KEEPM = {k for k, q in enumerate(mats) if q in (('glass', 'amber', 'sapphire', 'crystal', 'flame') + (('bloom',) if kind == 'EXT' else ()))}
 isk = lambda f: int(M0[f[0]]) in KEEPM or abs(T0[f[0]] - .503) < 2e-4 or (n < 100000 and abs(T0[f[0]] - .507) < 2e-4)   # on the tablet the band behind the words stays whole, or it cuts through them
 floor_ = lambda f: kind == 'EXT' and n < 100000 and max(V0[i][1] for i in f) <= .485          # and the outside steps, or their edges slide over one another
 isk0 = isk; isk = lambda f: isk0(f) or floor_(f) or abs(T0[f[0]] - .511) < 2e-4          # the dome flowers are never simplified
@@ -29,4 +33,4 @@ for f in keep:
         if i not in kp: kp[i] = len(V2); V2.append(tuple(V0[i])); M2.append(int(M0[i])); T2.append(float(T0[i]))
         g.append(kp[i])
     F2.append(tuple(g))
-R.save(HERE + dst, V2, F2, M2, T2); print(dst, 'tris', R.tris(F2), 'of which kept whole', R.tris(keep))
+R.save(_dst_path, V2, F2, M2, T2); print(dst, 'tris', R.tris(F2), 'of which kept whole', R.tris(keep))

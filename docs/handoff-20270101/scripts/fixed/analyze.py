@@ -1,7 +1,13 @@
 """Which build lines make the visible same-plane overlaps? usage: analyze.py name [top]"""
-import sys, numpy as np, collections
-sys.path.insert(0,'./qa'); import npzlib, coplanar
-n=sys.argv[1]; V,faces,M=npzlib.load(n+'.npz'); T,fm,fid=npzlib.triangles(V,faces,M); g=np.load(n+'.tags.npz')
+import sys, os, numpy as np, collections
+_HERE = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_HERE)
+sys.path[:0] = [os.path.join(_SCRIPTS, 'check'), _SCRIPTS]
+import npzlib, coplanar, paths
+arg=sys.argv[1]; n=arg[:-4] if arg.endswith('.npz') else arg
+sub='arcade' if 'arcade' in os.path.basename(n) else ('sapphire' if 'sapphire' in os.path.basename(n) else '')
+npz=n+'.npz' if os.path.exists(n+'.npz') else paths.find_input(os.path.basename(n)+'.npz', sub)
+tags_npz=npz[:-4]+'.tags.npz'
+V,faces,M=npzlib.load(npz); T,fm,fid=npzlib.triangles(V,faces,M); g=np.load(tags_npz)
 assert len(g['pid'])==len(V), (len(g['pid']),len(V))
 res=[r for r in coplanar.find(V,T) if r[4]]
 vis=coplanar.visibility(V,T,[(r[1],r[5]) for r in res])

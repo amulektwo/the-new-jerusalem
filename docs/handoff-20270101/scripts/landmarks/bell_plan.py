@@ -1,10 +1,13 @@
 # The Bell Tower: one plan read by the outside and the room, so wall, door and windows cannot drift apart.
 # Frame: x across, y up, z outward to the front (the river). Footprint 10 x 12 m, centre of the footprint at the origin.
-import sys, math
+import sys, os, math
 import numpy as np
 from math import pi, sin, cos, sqrt
 sys.dont_write_bytecode = True
-S = './'; HERE = S + 'landmarks2/'; sys.path[:0] = [HERE, S + 'arcade']
+_LAND = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_LAND)
+sys.path[:0] = [_LAND, os.path.join(_SCRIPTS, 'fixed'), _SCRIPTS]
+import paths
+S = paths.HANDOFF_DIR + os.sep; HERE = paths.out_dir('bell-tower') + os.sep
 from rot2_plan import mitred, sweep_open
 nan = np.nan; FL = .48; HO, HM, HI = 3.5, 3.1, 2.7              # floor; ground stage: outer face, middle, inner face of the wall (0.80 thick)
 DOOR = dict(kind='arch', c=0.0, hw=1.35, sill=FL, spring=3.20)

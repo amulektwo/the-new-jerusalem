@@ -1,5 +1,5 @@
 # The Arcade House: design model of the room. x across, y up from the finished floor, +z toward the street door.
-import sys; sys.path.insert(0, './qa/fixed')
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]
 import interior_kit as K
 from interior_kit import *
 from interior_ornament import *
@@ -178,5 +178,5 @@ def build():
     lectern(0, -1.55); [table(s * 4.45, .1, 2.5, 1.05, pi / 2) for s in (-1, 1)]; [olive(s * 2.05, -3.45, 5 + s) for s in (-1, 1)]; fl = [bloomed(s * x, z, int(9 + x * 3 + s)) for s in (-1, 1) for x, z in ((5.9, 3.35), (2.15, 3.35))]
     return list(K.V), list(K.FC), list(K.MID), list(K.TONE), list(LAMPS)
 if __name__ == '__main__':
-    import rlib as R_, time; t = time.time(); V, FC, MID, TONE, L = build(); print('TRIS', R_.tris(FC), 'T', round(time.time() - t, 1), 'lamps', L[:2]); R_.save(('arcade_room_lite.npz' if __import__('os').environ.get('LITE') else 'arcade_room.npz'), V, FC, MID, TONE)
-    import tags; np.savez_compressed(('arcade_room_lite.tags.npz' if __import__('os').environ.get('LITE') else 'arcade_room.tags.npz'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))
+    import rlib as R_, time, paths; t = time.time(); V, FC, MID, TONE, L = build(); print('TRIS', R_.tris(FC), 'T', round(time.time() - t, 1), 'lamps', L[:2]); _stem = 'arcade_room_lite' if os.environ.get('LITE') else 'arcade_room'; R_.save(paths.out_path(_stem + '.npz', 'arcade'), V, FC, MID, TONE)
+    import tags; np.savez_compressed(paths.out_path(_stem + '.tags.npz', 'arcade'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))

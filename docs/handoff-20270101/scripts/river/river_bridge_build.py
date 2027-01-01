@@ -1,9 +1,10 @@
 # River bridge, colonnade wing and golden tree. Design models only.
 # usage: python river_bridge_build.py   -> writes river_bridge.npz, river_colonnade.npz, river_tree.npz and *_light.npz
 # Local axes: x across the river, y up (water -2.2), z along the river. Ornament: palm, rosette, geometry only.
-import sys, math, random
-S = './'
-sys.path.insert(0, S + 'arcade'); sys.dont_write_bytecode = True
+import sys, os, math, random
+_RIVER = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_RIVER)
+sys.path[:0] = [_RIVER, os.path.join(_SCRIPTS, 'fixed'), _SCRIPTS]; sys.dont_write_bytecode = True
+import paths; S = paths.HANDOFF_DIR + os.sep
 import numpy as np
 from math import pi, sin, cos, sqrt
 import exterior_kit as K

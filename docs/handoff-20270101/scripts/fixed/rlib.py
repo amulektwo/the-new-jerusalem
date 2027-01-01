@@ -1,7 +1,9 @@
 # Shared render studio for the building campaign pictures. Design pictures only, not city code.
 # usage: import rlib as R; R.reset(); R.add(V,FC,MID,TONE,'name',mats=R.EXT); R.dusk(); R.ground(); R.shoot('out.png',(x,y,z),(x,y,z),fov=50,res=(1280,720),spp=64)
 # Model coordinates are Y up (x across, y up, z outward), as in the building kits. Everything is turned to Blender's Z up here.
-import bpy, math, numpy as np, os
+import math, numpy as np, os
+try: import bpy
+except ImportError: bpy = None
 T = lambda p: (p[0], -p[2], p[1])
 STONES = [(.10,.42,.20),(.015,.075,.62),(.34,.56,.86),(.0,.36,.12),(.86,.56,.16),(.05,.34,.16),(.62,.60,.07),(.06,.50,.52),(.92,.52,.04),(.26,.60,.14),(.10,.10,.70),(.32,.06,.62)]
 def reset():

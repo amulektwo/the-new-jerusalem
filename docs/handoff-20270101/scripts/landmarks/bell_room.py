@@ -1,5 +1,6 @@
 # The Bell Tower, the ground-floor room: the ringers' room, with the foot of the stair. Design model only.  python bell_room.py  ->  bell_room.npz
 # The same plan as the outside (bell_plan.py): wall 0.80 m thick, the same door, rose window and four lancets.
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bell_plan import *
 import bpy, json, re, random
 import interior_kit as K
@@ -19,7 +20,7 @@ PARTS = ['Blessed is the people', 'that know the joyful sound:', 'they shall wal
 frame = M2.frame_m
 def hv(u): q = min(1.0, abs(u) / HI); return RISE * (.8 * sqrt(max(0, 1 - q * q)) + .2 * (1 - q))
 def kjv():
-    b = json.load(open(S + 'kjv/kjv.json', encoding='utf-8-sig'))[18]; v = b['chapters'][88][14]
+    b = json.load(open(paths.KJV_JSON, encoding='utf-8-sig'))[18]; v = b['chapters'][88][14]
     return re.sub(r'\s+([,;:.])', r'\1', v).strip()
 def wallin(name, fn):                                          # flat frame on an inner wall: x along it, z into the room
     yaw = YAW[name]; A.at(fn, (HI * sin(yaw), 0, HI * cos(yaw)), 1, yaw + pi)
@@ -72,7 +73,7 @@ def door_leaves(opened=False):
         for s in (-1, 1): box(s * (hw - .07), (FL + sp) / 2, z - lw / 2 - .02, .08, sp - FL - .02, lw, WOOD, .5, seg=.6)
 def dado_band_text():
     words = ' '.join(PARTS); assert words == kjv(), 'verse differs from the King James file: %r / %r' % (words, kjv())
-    FONT = bpy.data.fonts.load('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'); meshes = []
+    FONT = bpy.data.fonts.load(paths.serif_bold_font()); meshes = []
     for t in PARTS:
         cu = bpy.data.curves.new('v', 'FONT'); cu.body = t.upper(); cu.font = FONT; cu.size = .40; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.resolution_u = 2
         o = bpy.data.objects.new('v', cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))

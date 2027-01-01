@@ -1,6 +1,6 @@
 # Hall of the Sapphire Pavement: design model of the inside. Hall's own frame: x across, z toward the front doors, y up from the floor.
 # Same plan as the hall that stands today: inner walls x +-12, front z 25.8, apse centre z -19 with radius 12, walls 11 high, same doors, windows, benches and dais.
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]
 import arcade_room_build as A
 from arcade_room_build import *
 from math import tan, cos, sin, pi, sqrt
@@ -168,5 +168,5 @@ def bl(x, z, s): at(lambda: A.bloomed(0, 0, s), (x, 0, z), 1.15)
 def build():
     [l.clear() for l in (K.V, K.FC, K.MID, K.TONE)]; A.LAMPS.clear(); pavement(); dais(); [nave_side(e) for e in (-1, 1)]; vault(); apse(); front(); furniture(); return list(K.V), list(K.FC), list(K.MID), list(K.TONE)
 if __name__ == '__main__':
-    import rlib as R_, time; t = time.time(); V, FC, MID, TONE = build(); print('TRIS', R_.tris(FC), 'T', round(time.time() - t, 1), 'lamps', A.LAMPS); R_.save(('sapphire_room_lite.npz' if __import__('os').environ.get('LITE') else 'sapphire_room.npz'), V, FC, MID, TONE)
-    import tags; np.savez_compressed(('sapphire_room_lite.tags.npz' if __import__('os').environ.get('LITE') else 'sapphire_room.tags.npz'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))
+    import rlib as R_, time, paths; t = time.time(); V, FC, MID, TONE = build(); print('TRIS', R_.tris(FC), 'T', round(time.time() - t, 1), 'lamps', A.LAMPS); _stem = 'sapphire_room_lite' if os.environ.get('LITE') else 'sapphire_room'; R_.save(paths.out_path(_stem + '.npz', 'sapphire'), V, FC, MID, TONE)
+    import tags; np.savez_compressed(paths.out_path(_stem + '.tags.npz', 'sapphire'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))

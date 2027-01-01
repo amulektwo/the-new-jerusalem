@@ -1,5 +1,5 @@
 # the hall from across the city: same outline and colors, built light by hand
-import sys;sys.path.insert(0,'.');import numpy as np,rlib as R
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]; import numpy as np, rlib as R, paths
 from math import *
 import arcade_house_far_build as Q
 for l in(Q.V,Q.F,Q.M,Q.T):l.clear()
@@ -39,4 +39,4 @@ for s in(-1,1):
         a=k*pi/4;c=[(2.4,25.6),(2.3,28.3),(1.7,30.8),(.8,34.4),(.1,37)]
         for(r0,y0),(r1,y1) in zip(c,c[1:]):face([(x+r0*sin(a-.06),y0,z+r0*cos(a-.06)),(x+r0*sin(a+.06),y0,z+r0*cos(a+.06)),(x+r1*sin(a+.08),y1,z+r1*cos(a+.08)),(x+r1*sin(a-.08),y1,z+r1*cos(a-.08))],1,.5)
     turn(x,z,[(.06,36.6),(.35,37.4),(0,39.6)],6,1)
-print('tris',R.tris(Q.F),'materials',len({Q.M[f[0]] for f in Q.F}));R.save('sapphire_far.npz',Q.V,Q.F,Q.M,Q.T)
+print('tris',R.tris(Q.F),'materials',len({Q.M[f[0]] for f in Q.F}));R.save(paths.out_path('sapphire_far.npz', 'sapphire'),Q.V,Q.F,Q.M,Q.T)

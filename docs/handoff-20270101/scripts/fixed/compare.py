@@ -1,9 +1,17 @@
 """Before (kept picture) and after (same camera), side by side, with a map of what changed."""
-import cv2, numpy as np, os
-S='.'; A=S+'/qa/renders/after/'; O=S+'/qa/fixed/pictures/'
+import cv2, numpy as np, os, sys
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(_HERE))
+import paths
+S = os.environ.get('NJ_PACKETS_DIR', paths.HANDOFF_DIR)
+A = os.environ.get('NJ_AFTER_DIR', paths.out_dir('renders/after')) + os.sep
+O = os.environ.get('NJ_COMPARE_OUT', paths.out_dir('pictures')) + os.sep
+os.makedirs(O, exist_ok=True)
 for n in ['ext_front','ext_air','ext_porch','room_in','room_up','sapx_front','sapx_porch','sapx_air','sap_word','sap_nave']:
     if not os.path.exists(A+n+'.png'): print(n,'NOT RENDERED'); continue
-    b=cv2.imread((S+('/packet5' if n.startswith('sap') else '/packet4'))+'/pictures/'+n+'.png'); a=cv2.imread(A+n+'.png')
+    p4 = os.environ.get('NJ_PACKET4_DIR', os.path.join(S, '04-ARCADE-HOUSE'))
+    p5 = os.environ.get('NJ_PACKET5_DIR', os.path.join(S, '05-SAPPHIRE-HALL'))
+    b=cv2.imread(os.path.join(p5 if n.startswith('sap') else p4, 'pictures', n+'.png')); a=cv2.imread(A+n+'.png')
     if b.shape!=a.shape: b=cv2.resize(b,(a.shape[1],a.shape[0]),interpolation=cv2.INTER_AREA)
     d=cv2.GaussianBlur(cv2.absdiff(a,b).max(2).astype(np.float32),(0,0),1.5)
     m=(d>28).astype(np.uint8); k,_,st,cen=cv2.connectedComponentsWithStats(m)

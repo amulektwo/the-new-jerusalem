@@ -1,5 +1,6 @@
 # The Rotunda, the first room: a round house of prayer. Design model only.  python rot_room.py  ->  rot_room.npz
 # Same plan as the outside (rot_plan.py): wall 0.70 m thick, the same door, seven low windows and sixteen high ones.
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rot2_plan import *
 import bpy, json
 import interior_kit as K
@@ -13,7 +14,7 @@ WOOD, BOOKS, AMBER, FLOOR, CRYSTAL, LEAF, BLOOM, JADE, VIOLET, GEM, PAPER, SAPPH
 WALL_TOP, DH = TOP, 4.60                                     # dome springs at TOP and rises DH
 # Words: Revelation 22:1, King James Version, letter for letter as the city already carries it (neon-voyages source).
 VERSE = 'AND HE SHEWED ME A PURE RIVER OF WATER OF LIFE, CLEAR AS CRYSTAL, PROCEEDING OUT OF THE THRONE OF GOD AND OF THE LAMB.'
-VSRC = S + 't5base/src/'
+VSRC = paths.SRC_DIR + os.sep
 def frame_m(q, N, w=.09, h=.07, mid=GOLD): mitred(K, q, N, w, h, mid)
 def post_m(x, y, z, w=.62, h=1.22, fin=.62):                # the flower post; its marble starts 3 cm above the grey foot
     box(x, y + h / 2 + .015, z, w, h - .03, w, MARBLE, .4, seg=1); box(x, y + h + .05, z, w * 1.22, .10, w * 1.22, MARBLE, .4, seg=1); box(x, y + h - .10, z, w * 1.08, .05, w * 1.08, GOLD, seg=1); box(x, y + .08, z, w * 1.14, .16, w * 1.14, GREY, .4, seg=1); fin and finial(x, y + h + .10, z, fin)
@@ -123,7 +124,7 @@ def columns_and_lamps():
             palmette((0, 3.10, .22), (0, 0, 1), (1, 0, 0), -.30, 7); rosette((0, 3.26, .22), (0, 0, 1), .10)
         wallin(sconce, a, RI - .40)
 def text_ring():
-    FONT = bpy.data.fonts.load('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf')
+    FONT = bpy.data.fonts.load(paths.serif_bold_font())
     cu = bpy.data.curves.new('v', 'FONT'); cu.body = VERSE; cu.font = FONT; cu.size = .46; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.resolution_u = 2
     o = bpy.data.objects.new('v', cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     R = RI - .415; xs = [v.co.x for v in me.vertices]; wide = max(xs) - min(xs); s = min(1.25, (2 * pi * R - 1.1) / wide); mid = (max(xs) + min(xs)) / 2

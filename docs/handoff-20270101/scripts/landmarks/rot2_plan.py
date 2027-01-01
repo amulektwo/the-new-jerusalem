@@ -1,10 +1,13 @@
 # The Rotunda: one plan read by the outside, the room and the far model, so that wall, door and windows cannot drift apart.
 # Frame: x across, y up, z outward to the front (the river). Footprint 18 x 20 m, centre of footprint at the origin.
-import sys, math
+import sys, os, math
 import numpy as np
 from math import pi, sin, cos, sqrt
 sys.dont_write_bytecode = True
-S = './'; HERE = S + 'landmarks2/'; sys.path.insert(0, S + 'arcade'); sys.path.insert(0, HERE)
+_LAND = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_LAND)
+sys.path[:0] = [_LAND, os.path.join(_SCRIPTS, 'fixed'), _SCRIPTS]
+import paths
+S = paths.HANDOFF_DIR + os.sep; HERE = paths.out_dir('rotunda') + os.sep
 FL = .48; ZC = -1.0; RO, RM, RI = 6.0, 5.65, 5.30; TOP = 13.0            # floor, centre of the round hall, wall faces (0.70 thick), inner spring of the dome
 D = math.radians
 DOOR = (0.0, 1.45, FL, 4.10)                                              # (angle, half width at mid wall, sill, spring of the arch)

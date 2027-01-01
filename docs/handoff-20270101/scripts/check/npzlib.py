@@ -1,7 +1,7 @@
 """Reader for the design .npz models: V (n,3) vertices, F flat [count, i0, i1, ...], M material id per VERTEX, T tone per vertex."""
 import numpy as np
 INT=['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone']
-EXT=['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof']
+EXT=['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','shade','shaft']
 def load(path):
     d=np.load(path); V=d['V'].astype(np.float64); F=d['F']; M=d['M'].astype(int)
     faces=[]; i=0; L=F.tolist(); n=len(L)

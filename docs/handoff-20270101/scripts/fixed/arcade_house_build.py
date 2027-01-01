@@ -1,6 +1,6 @@
 # The Arcade House: design model of the exterior. Building coordinates: x across the front, y up, z outward (the street).
 # Footprint 16.0 x 10.5 m, the same as today's arcade hall plan, so every one of its 55 sites fits. Porch 2.9 m deep.
-import sys; sys.path.insert(0, './qa/fixed')
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]
 import exterior_kit as K
 from exterior_parts import *
 GOLDLEAF, TILE, WOOD, JADE = 12, 13, 14, 15
@@ -111,5 +111,5 @@ def build(planted=True):
         for sz in (-1, 1): x, z = sx * (HX + .06), sz * (HZ + .06); bx(x - .22, x + .22, 0, 2.0, z - .22, z + .22, MARBLE, .5); [bx(x - .25, x + .25, y, y + .09, z - .25, z + .25, GOLD, .5) for y in (.10, 1.93)]; bx(x - .14, x + .14, 2.0, 8.7, z - .14, z + .14, MARBLE, .6)
     return list(K.V), list(K.FC), list(K.MID), list(K.TONE)
 if __name__ == '__main__':
-    import rlib as R, time; t = time.time(); V, FC, MID, TONE = build(); print('TRIS', R.tris(FC), 'top', max(v[1] for v in V), 'box', [round(min(v[i] for v in V), 2) for i in (0, 2)], [round(max(v[i] for v in V), 2) for i in (0, 2)], 'T', round(time.time() - t, 1)); R.save('arcade_house_ext.npz', V, FC, MID, TONE)
-    import tags; np.savez_compressed('arcade_house_ext.tags.npz', pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))
+    import rlib as R, time, paths; t = time.time(); V, FC, MID, TONE = build(); print('TRIS', R.tris(FC), 'top', max(v[1] for v in V), 'box', [round(min(v[i] for v in V), 2) for i in (0, 2)], [round(max(v[i] for v in V), 2) for i in (0, 2)], 'T', round(time.time() - t, 1)); R.save(paths.out_path('arcade_house_ext.npz', 'arcade'), V, FC, MID, TONE)
+    import tags; np.savez_compressed(paths.out_path('arcade_house_ext.tags.npz', 'arcade'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))

@@ -2,8 +2,10 @@
 to fit the limit, then covered layers are cut again. usage: lod.py <name>"""
 import sys, re, os, numpy as np
 sys.dont_write_bytecode=True
-D='./qa/fixed'; sys.path.insert(0,D); sys.path.insert(0,D+'/..'); os.chdir(D)
-import rlib as R, bpy, npzlib, clip
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_SCRIPTS = os.path.dirname(_HERE)
+sys.path[:0] = [_HERE, os.path.join(_SCRIPTS, 'check'), _SCRIPTS]
+import rlib as R, bpy, npzlib, clip, paths
 SMALL=r'(^|<)chain:|(^|<)lantern:|chandelier'
 TAB=r'(^|<)window:|(^|<)harp:|furniture:(13[0-9]|14[0-9])|oct_:|flat_leaf|chandelier|top_of_step'
 JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL),'arcade_room_tablet':('arcade_room_lite',R.INT,90000,100000,TAB),
@@ -11,7 +13,10 @@ JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL),'arcade_ro
       'sapphire_room_desktop':('sapphire_room',R.INT,460000,500000,r'(^|<)harp:|flat_leaf|chandelier'),'sapphire_room_tablet':('sapphire_room_lite',R.INT,155000,160000,TAB),
       'sapphire_ext_desktop':('sapphire_ext',R.EXT,350000,350000,r'(^|<)chain:|(^|<)lantern:|tower:.*lathe|top_of_step'),'sapphire_ext_tablet':('sapphire_ext',R.EXT,120000,120000,r'(^|<)chain:|(^|<)lantern:|top_of_step')}
 dst=sys.argv[1]; src,mats,target,limit,pat=JOBS[dst]
-V0,faces,M0=npzlib.load(src+'.npz'); g=np.load(src+'.tags.npz'); names=[str(x) for x in g['names']]; lab=g['lab']; T0=np.load(src+'.npz')['T']
+sub='arcade' if dst.startswith('arcade') else 'sapphire'
+src_npz=paths.find_input(src+'.npz', sub); src_tags=paths.find_input(src+'.tags.npz', sub)
+dst_npz=paths.out_path(dst+'.npz', sub); dst_tags=paths.out_path(dst+'.tags.npz', sub)
+V0,faces,M0=npzlib.load(src_npz); g=np.load(src_tags); names=[str(x) for x in g['names']]; lab=g['lab']; T0=np.load(src_npz)['T']
 GL={k for k,q in enumerate(mats) if q in('glass','amber','violet','sapphire','sapstone','roof')}
 rx=re.compile(pat)
 keepf=[]; rest=[]
@@ -38,15 +43,15 @@ def decimate(n):
             if i not in mp: mp[i]=len(V2); V2.append(tuple(float(q) for q in V0[i])); M2.append(int(M0[i])); T2.append(float(T0[i]))
             gg.append(mp[i])
         F2.append(tuple(gg))
-    R.save(dst+'.npz',V2,F2,M2,T2)
-    if os.path.exists(dst+'.tags.npz'): os.replace(dst+'.tags.npz',dst+'.tags.old.npz')
+    R.save(dst_npz,V2,F2,M2,T2)
+    if os.path.exists(dst_tags): os.replace(dst_tags,paths.out_path(dst+'.tags.old.npz', sub))
     return sum(len(f)-2 for f in F2)
 budget=min(target,limit)-ktri
 print(f'{dst}: limit {limit}, kept whole {ktri} triangles, {budget} left for the rest')
 assert budget>0
 n=int(budget*.93)
 for attempt in range(3):
-    before=decimate(n); after=clip.run(dst+'.npz',quiet=True,passes=2)
+    before=decimate(n); after=clip.run(dst_npz,quiet=True,passes=2)
     print(f'   simplified to {before}, after cutting covered layers {after}')
     if after<=limit: break
     n=int(n-(after-limit)*1.15-500)

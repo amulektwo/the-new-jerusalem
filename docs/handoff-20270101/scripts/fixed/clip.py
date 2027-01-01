@@ -1,9 +1,11 @@
 """Remove covered layers: where two same-facing triangles share a plane (within 1 mm), cut the covered part out of the
 lower one. The picture does not change (the upper one already covers that spot) and nothing moves.
 Lower = plain stone under trim; between equals, the larger solid goes under."""
-import sys, numpy as np
-sys.path.insert(0,'./qa'); import npzlib, coplanar
-RANK={'plaster':0,'floor':1,'plaza':1,'tile':1,'grey':2,'marble':3,'rock':3,'shaft':4,'paper':4,'cloth':4,'velvet':5,'wood':6,'oak':6,'books':6,'jade':7,'lapis':7,'leaf':7,'bloom':7,'sapstone':7,'roof':7,
+import sys, os, numpy as np
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(os.path.dirname(_HERE), 'check'), _HERE]
+import npzlib, coplanar
+RANK={'plaster':0,'floor':1,'plaza':1,'tile':1,'grey':2,'marble':3,'rock':3,'shade':3,'shaft':4,'paper':4,'cloth':4,'velvet':5,'wood':6,'oak':6,'books':6,'jade':7,'lapis':7,'leaf':7,'bloom':7,'sapstone':7,'roof':7,
       'gold':8,'goldleaf':8,'amber':9,'glass':9,'sapphire':9,'water':9,'gem':10,'pearl':10,'crystal':10,'lamp':11,'flame':11}
 def ccw(q):
     a=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]); return q if a>0 else [q[0],q[2],q[1]]
@@ -98,7 +100,7 @@ def run(path,out=None,passes=3,quiet=False):
         T,fm,fid=npzlib.triangles(V,faces,M)
         res=[r for r in coplanar.find(V,T) if r[4]]
         if not res: break
-        rank=[RANK.get(names[m],3) for m in fm]
+        rank=[RANK.get(names[m],3) if m<len(names) else 3 for m in fm]
         low={}
         for r in res:
             x,y=r[2],r[3]; lo=x if (rank[x],x)<(rank[y],y) else y; low[lo]=r[5]

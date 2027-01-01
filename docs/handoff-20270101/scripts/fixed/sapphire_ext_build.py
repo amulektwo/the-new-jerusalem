@@ -1,6 +1,6 @@
 # Hall of the Sapphire Pavement: design model of the outside. Hall's own frame: x across, z toward the steps, y up from the plaza.
 # Same outline as the hall that stands today: body 26 x 46 plus the round end, sapphire roof on gold ribs, piers, two crystal towers, three doors.
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]
 import exterior_kit as K
 from exterior_parts import *
 from arcade_house_build import lit, door, coffers, balus, urn, WOOD
@@ -104,5 +104,5 @@ def build():
         place(tower, (s * 15.7, 0, 24.6))
     apse(); place(front, (0, 0, ZF + .03)); roof(); planting(); return list(K.V), list(K.FC), list(K.MID), list(K.TONE)
 if __name__ == '__main__':
-    import rlib as R, time; t = time.time(); V, FC, MID, TONE = build(); a = np.array(V); print('TRIS', R.tris(FC), a.min(0).round(1), a.max(0).round(1), 'T', round(time.time() - t, 1)); R.save('sapphire_ext.npz', V, FC, MID, TONE)
-    import tags; np.savez_compressed('sapphire_ext.tags.npz', pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))
+    import rlib as R, time, paths; t = time.time(); V, FC, MID, TONE = build(); a = np.array(V); print('TRIS', R.tris(FC), a.min(0).round(1), a.max(0).round(1), 'T', round(time.time() - t, 1)); R.save(paths.out_path('sapphire_ext.npz', 'sapphire'), V, FC, MID, TONE)
+    import tags; np.savez_compressed(paths.out_path('sapphire_ext.tags.npz', 'sapphire'), pid=np.array(tags.PID[:len(V)]), lab=np.array(tags.LAB[:len(V)]), names=np.array(tags.NAMES))

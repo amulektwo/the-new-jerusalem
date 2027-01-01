@@ -1,5 +1,5 @@
 # The Arcade House seen from across the city or from the air: same outline, built light. Solid on every side.
-import sys; sys.path.insert(0, '.'); import numpy as np, rlib as R
+import sys, os; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_HERE, os.path.dirname(_HERE)]; import numpy as np, rlib as R, paths
 from math import *
 V, F, M, T = [], [], [], []
 def face(ps, m, t=.4): b = len(V); V.extend([tuple(map(float, p)) for p in ps]); M.extend([m] * len(ps)); T.extend([t] * len(ps)); F.append(tuple(range(b, b + len(ps))))
@@ -35,4 +35,4 @@ for sx in (-1, 1):
 for x, w, h in ((0, 1.3, 2.62), (-4.55, 1.0, 2.37), (4.55, 1.0, 2.37)): win((x, -5.25), (0, -1), w, h, 2.75)
 win((0, 5.27), (0, 1), 1.45, 3.1, .42, 1)
 if __name__ == '__main__':
-    F = [f for f in F if len(f) > 2]; V_ = np.array(V); print('tris', R.tris(F), 'box', V_.min(0).round(2), V_.max(0).round(2)); R.save('arcade_house_far.npz', V, F, M, T)
+    F = [f for f in F if len(f) > 2]; V_ = np.array(V); print('tris', R.tris(F), 'box', V_.min(0).round(2), V_.max(0).round(2)); R.save(paths.out_path('arcade_house_far.npz', 'arcade'), V, F, M, T)

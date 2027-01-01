@@ -1,7 +1,10 @@
 # Where every instance stands, and the numbers that keep it off houses, sites and standing structures.
-import json, math
+import json, math, os, sys
 import numpy as np
-S = './'
+_RIVER = os.path.dirname(os.path.abspath(__file__)); _SCRIPTS = os.path.dirname(_RIVER)
+sys.path[:0] = [_RIVER, _SCRIPTS]
+import paths
+S = paths.HANDOFF_DIR + os.sep
 pi = math.pi
 XING = (-231.1, -175.5, -52.5)
 ZOFF, GX, GW, P, HALF = 8.8, 20.3, 2.9, 2.1, 2.75
@@ -27,7 +30,9 @@ def all_wings():
     return out
 
 # ---- what stands there
-H = json.load(open(S + 'q/f_houses.json')); SITES = json.load(open(S + 'landmarks/sites.json'))
+_HOUSES_PATH = os.environ.get('NJ_HOUSES_JSON', os.path.join(paths.HANDOFF_DIR, 'q', 'f_houses.json'))
+H = json.load(open(_HOUSES_PATH)) if os.path.exists(_HOUSES_PATH) else []
+SITES = json.load(open(os.path.join(paths.SHEETS_DIR, 'sites.json')))
 DIM = [(16, 10.5), (15, 15), (13.5, 13.5), (18, 14)]
 def house_box(h):
     W, D = DIM[h['arch']]; W *= h['sc'][0]; D *= h['sc'][2]
@@ -41,11 +46,16 @@ def site_box(s):
     W, D = s['W'], s['D']; c, sn = abs(math.cos(s['ry'])), abs(math.sin(s['ry'])); w, d = W * c + D * sn, W * sn + D * c
     return [s['x'] - w / 2, s['x'] + w / 2, s['z'] - d / 2, s['z'] + d / 2]
 X0, Z0 = -300, -480
-MAPS = [np.load(S + 'river2/M_%s.npy' % p) for p in ('tab', 'desk')]
-# things higher than 30 m near the banks are flying things (cross shaped, and in different places in the two maps): not obstacles
-FIXED = np.where((MAPS[0] > 30) | (MAPS[1] > 30), np.minimum(np.nan_to_num(MAPS[0], nan=-9), np.nan_to_num(MAPS[1], nan=-9)), np.fmax(MAPS[0], MAPS[1]))
-FIXED = np.nan_to_num(FIXED, nan=-9)
+_MAPS_DIR = os.environ.get('NJ_MAPS_DIR', os.path.join(paths.HANDOFF_DIR, 'river2'))
+if all(os.path.exists(os.path.join(_MAPS_DIR, 'M_%s.npy' % p)) for p in ('tab', 'desk')):
+    MAPS = [np.load(os.path.join(_MAPS_DIR, 'M_%s.npy' % p)) for p in ('tab', 'desk')]
+    # things higher than 30 m near the banks are flying things (cross shaped, and in different places in the two maps): not obstacles
+    FIXED = np.where((MAPS[0] > 30) | (MAPS[1] > 30), np.minimum(np.nan_to_num(MAPS[0], nan=-9), np.nan_to_num(MAPS[1], nan=-9)), np.fmax(MAPS[0], MAPS[1]))
+    FIXED = np.nan_to_num(FIXED, nan=-9)
+else:
+    MAPS, FIXED = None, None
 def cells(box, thr):
+    if FIXED is None: raise FileNotFoundError('M_tab.npy / M_desk.npy not present; set NJ_MAPS_DIR')
     x0, x1, z0, z1 = box
     c0, c1 = int(math.floor((x0 - X0) * 4)), int(math.ceil((x1 - X0) * 4)); r0, r1 = int(math.floor((z0 - Z0) * 4)), int(math.ceil((z1 - Z0) * 4))
     r, c = np.where(FIXED[r0:r1, c0:c1] > thr)
@@ -61,7 +71,7 @@ def gap(a, b):
 def load_boxes():
     B = {}
     for n in ('gate', 'bay', 'steps', 'rail', 'tree'):
-        V = np.load(S + 'river2/r2_%s_full.npz' % n)['V']; B[n] = V
+        V = np.load(paths.find_input('r2_%s_full.npz' % n, 'river'))['V']; B[n] = V
     return B
 MB = load_boxes()
 def inst_box(m, at, yaw, k):

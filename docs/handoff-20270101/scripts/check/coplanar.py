@@ -4,8 +4,8 @@ usage:  S/bl/v/bin/python coplanar.py --selftest
 'same facing' overlaps fight for the same pixel (black in renders, flicker in the city). 'opposite facing' ones are
 touching faces (back to back) and are listed separately. A place counts as VISIBLE when a ray leaving it toward the side
 it faces can travel 30 cm without hitting anything (otherwise it is buried inside other geometry)."""
-import sys, json, numpy as np
-sys.path.insert(0,'./qa')
+import sys, os, json, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import npzlib
 TOL=0.001          # plane distance
 DEPTH=0.001        # triangles must overlap by more than this in the plane (shared edges do not count)

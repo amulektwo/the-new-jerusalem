@@ -1,7 +1,9 @@
 """Find floating pieces: clusters of geometry with a gap to everything that reaches the ground.
 Surfaces are sampled every ~3.5 cm into 6 cm cells; cells touching (26 neighbours) are one cluster.
 So gaps under about 6 to 12 cm are NOT seen.  usage: python3 floating.py --selftest | model.npz [...]"""
-import sys, numpy as np, npzlib
+import sys, os, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import npzlib
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 CELL=0.06; STEP=0.035; NEAR=0.25
