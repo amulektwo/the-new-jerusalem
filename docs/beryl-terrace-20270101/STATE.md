@@ -1,6 +1,11 @@
-# Beryl Terrace (L13): saved as it stands. Not finished, not ready for a ruling
+# Beryl Terrace (L13): pictures finished. Three faults need Jason's word
 
-Stopped on Jason's word on 2027-01-01: finish clean, no new design. Nothing here is installed.
+Resumed on Jason's word on 2027-01-01 for the missing pictures only. No model was changed. Nothing here is installed.
+
+## Faults seen in the pictures, not fixed (each needs a model change)
+1. **Six-pointed stars.** The small gold flowers come out as six-pointed stars on the desktop outside, the desktop room and the tablet room: front doors, green panels, jewel bands, windows. They can be read as a symbol that does not belong here. Cause: the simplified flower in `scripts/plan.py`. Tablet and phone outside and the phone room show plain six-sided studs instead. The Library of Light tablet models used the same simplified flower; those have not been looked at again for this.
+2. **Phone room columns are two stones.** The top half of each shaft is white marble, the lower half honey stone. The numbers passed it; the picture does not. The phone room fails on looks.
+3. **Phone room color.** Blue and violet is 12.4% in the phone room picture. The limit is 10%. FAIL.
 
 ## Done
 - Six models in `models/`. Triangles, limit, result:
@@ -9,12 +14,13 @@ Stopped on Jason's word on 2027-01-01: finish clean, no new design. Nothing here
 - Walk, measured on the outside and hall models: street to hall, both stairs and both terraces connect for a body 0.90 m wide. The lower terrace is exactly 0.90 m at its tightest. Map: `pictures/plan-where-you-can-walk.png`.
 - Words exact against `data/sources/kjv.json`: Psalm 46:4 opening words, twice in the hall; "the eighth, beryl", Revelation 21:20, over the door.
 - Plot to the nearest house 3.9 m, to the nearest landmark place 39.7 m, to the river 178 m.
-- Seven desktop pictures on the final models. Red at most 0.014%. Inside, blue and violet 6.6% and 8.5% in the two room views; the close-up of the lapis word panel is 58.5%.
+- Sixteen pictures and one board, each made from the model for that device: desktop 11, tablet 2, phone 2, far 1. Board: `pictures/BOARD-devices.jpg`. All looked at full size.
+- Red at most 0.014% in any picture measured. Blue and violet in the full room views: desktop 7.4 to 9.4%, tablet 6.7%, phone 12.4%. The close-up of the lapis word panel is 59.2%.
 
 ## Not finished
-- Pictures: night, water, crown spring, second room view, far, every tablet and phone picture, the board of all three devices.
+- The three faults above.
 - Design sheet, yes-or-no card for old structure #4, file hashes.
-- Seven pictures seen together on one sheet, not yet each at full size.
+- Small things: in `desktop-8-words.jpg` the line "Psalm 46:4" is cut at the bottom edge; it reads whole in `desktop-11-room-side.jpg`. The far model shows plain stair walls and open stair ends when seen closer than it is meant for.
 
 ## NOT RUN
 Bake, loader and city code, browser, draws in the city (21 materials outside, 24 in the room before any bake), staging, blind inspection, real-device walk.
