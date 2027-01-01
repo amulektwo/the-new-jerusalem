@@ -1,0 +1,5 @@
+terrace_ext_desktop LQ=1 DET=.72 ext.py
+terrace_ext_tablet LQ=0 DET=0 ext.py
+terrace_room_desktop LQ=1 DET=1.0 hall.py
+terrace_room_tablet LQ=1 DET=.55 hall.py
+terrace_room_phone LQ=0 DET=0 hall.py

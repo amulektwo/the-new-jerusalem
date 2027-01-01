@@ -1,0 +1,16 @@
+desktop out front p/desktop-1-front.png 1280 800 16 1 golden
+desktop out street p/desktop-2-street.png 1280 800 16 1 golden
+desktop out rear p/desktop-3-rear.png 1280 800 14 1 golden
+desktop out air p/desktop-4-air.png 1280 800 14 1 day
+desktop out night p/desktop-5-night.png 1280 800 20 1 night
+desktop hall enter p/desktop-6-room.png 1280 800 22 1 golden
+desktop hall up p/desktop-7-room-up.png 1280 800 20 1 golden
+desktop hall verse p/desktop-8-words.png 1280 800 20 1 golden
+desktop out water p/desktop-9-water.png 1280 800 16 1 golden
+desktop out spring p/desktop-10-crown-spring.png 1280 800 14 1 golden
+desktop hall pool p/desktop-11-room-side.png 1280 800 20 1 golden
+tablet out front p/tablet-1-outside.png 1180 820 14 1 golden
+tablet hall enter p/tablet-2-room.png 1180 820 20 1 golden
+phone out phone p/phone-1-outside.png 780 1400 14 1 golden
+phone hall phone p/phone-2-room.png 780 1400 20 1 golden
+far out far p/far-across-the-city.png 1000 640 12 1 day
