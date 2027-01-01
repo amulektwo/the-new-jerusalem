@@ -1,5 +1,5 @@
 # CHECKPOINT 2: NJ-L13-BERYL-TERRACE
-Status: design and tests finished, report not written. Design only, branch only. RESULT.md in this folder is still the older BLOCKED result for the first plot.
+Status: CLOSED. Replaced by RESULT.md. Design only, branch only.
 
 ## Passed, on the final models in models/
 - Same-plane, floating and hidden-wall gates: 0 in view, 0 sealed walls, 0 blocked openings, walking routes clear. All five models.
@@ -9,5 +9,3 @@ Status: design and tests finished, report not written. Design only, branch only.
 - Color, eight inside pictures: violet and blue 0%, gold, wood and warm 66 to 83%, red 0%.
 - 19 pictures in pictures/, all viewed.
 
-## Left
-Design page, final RESULT.md, SHA256SUMS, RESULT-PING. Nothing to design or test.
