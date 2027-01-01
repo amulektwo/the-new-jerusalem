@@ -1,0 +1,77 @@
+{
+ "world_center": [
+  -227.8,
+  -350.6
+ ],
+ "turn": -2.007,
+ "desktop": {
+  "model_size": [
+   [
+    -7.0,
+    0.0,
+    -10.0
+   ],
+   [
+    7.0,
+    21.38,
+    9.94
+   ]
+  ],
+  "inside_14x20": true,
+  "touches_buildings": 0,
+  "touches_raised_paving": 0,
+  "tightest_gap_m": 1.2,
+  "gap_at": [
+   [
+    4.8,
+    17.1,
+    -15.9
+   ],
+   [
+    3.6,
+    17.2,
+    -16.1
+   ]
+  ],
+  "ground_low": 0.252,
+  "ground_high": 0.252,
+  "ground_missing": 0,
+  "lane_blocked_at": [],
+  "first_raised_kerb_m_from_centre": null
+ },
+ "tablet": {
+  "model_size": [
+   [
+    -6.99,
+    0.0,
+    -9.98
+   ],
+   [
+    6.99,
+    21.38,
+    9.94
+   ]
+  ],
+  "inside_14x20": true,
+  "touches_buildings": 0,
+  "touches_raised_paving": 0,
+  "tightest_gap_m": 1.29,
+  "gap_at": [
+   [
+    4.8,
+    17.8,
+    -15.5
+   ],
+   [
+    3.5,
+    17.5,
+    -15.8
+   ]
+  ],
+  "ground_low": 0.251,
+  "ground_high": 0.251,
+  "ground_missing": 0,
+  "lane_blocked_at": [],
+  "first_raised_kerb_m_from_centre": 19.45
+ }
+}

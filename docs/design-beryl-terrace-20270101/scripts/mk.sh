@@ -1,0 +1,3 @@
+# build models and drop faces wholly buried in other work: mk.sh ext|room ...
+P=../v/bin/python
+for m in "$@"; do for k in 2 1; do n=$([ $k = 2 ] && echo desktop || echo tablet); ($P beryl_$m.py $k 2>&1 | grep -E "npz|Error|line"; CORES=1 $P hidden.py cull beryl_${m}_$n.npz) & done; done; wait
