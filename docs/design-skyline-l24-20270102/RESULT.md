@@ -29,7 +29,7 @@ The House of the Sunrise (working name, Jason names it). A wide pearl hall with 
 Psalm 113:3, exact KJV, letter for letter against data/sources/kjv.json. A planted one-letter error is caught. Every letter corner was found in both room models.
 
 ## Color, inside pictures
-Eight of nine measured so far, the ninth below. Violet and blue 0 to 0.1%. Gold, wood and warm tones 38 to 84%; warm-lit marble counts as warm. Red 0%.
+Nine pictures measured. Violet and blue 0 to 0.1%. Gold, wood and warm tones 38 to 84%; warm-lit marble counts as warm. Red 0%.
 
 ## Coverage
 Five models through every gate. Site fit on desktop and tablet. 23 pictures, all viewed.
@@ -37,6 +37,7 @@ Five models through every gate. Site fit on desktop and tablet. 23 pictures, all
 ## Limitations
 - The site is tight. On desktop, old buildings start about 6 m in front of the steps and hide the lower half from that side. The full view is from the old garden behind and from the air. The sites list calls L24 free of old structures; the running city shows otherwise.
 - Designed, tested and viewed by the same seat. No blind inspection.
+- Eight of the nine room pictures were made just before an 8 mm crack between the door leaves was closed. The door is not in those eight.
 - In the four site pictures the city is shown in plain shapes, not its real materials.
 - From some angles the backs of small gold leaves and flower leaves show, about 1 sight line in 900 or fewer. In the far model it is about 1 in 8,000, on edges.
 - One small piece in the desktop outside model is not attached. It is hidden where no visitor can see it.
@@ -47,6 +48,9 @@ Five models through every gate. Site fit on desktop and tablet. 23 pictures, all
 - Bake, loader, draw count, errors and speed in the city: not installed.
 - Blind inspection: another seat's job.
 - Real-device walk: NOT RUN until Jason walks.
+
+## Files
+Design page: NJ-L24-HOUSE-OF-THE-SUNRISE.html. Hashes: SHA256SUMS.
 
 ## HYGIENE
 No install, staging, live, main, merge, spend, deletion, removal or GPU. L17, L20 and every other seat's work untouched. Old structures stay. No people, statues, figures, faces, animals or angels. No red material.
