@@ -8,7 +8,7 @@ PASS in the last column means: every file matches, all models are within limits 
 | 1 | Dome House | gallant-maxwell-hlbzk6, design-dome-house-20270101 | 26 of 26 | yes | not measured | FAIL: four of five models fail their own tests |
 | 2 | Spire House | same, design-spire-house-20270101 | 33 of 33 | yes | clear, fixed 2027-01-02 | PASS, waiting. Look over its sites first |
 | 3 | Courtyard House | same, design-courtyard-house-20270101 | 33 of 33 | yes | clear, fixed 2027-01-02 | PASS, waiting. Look over its sites first |
-| 4 | Three Arcade fronts | same, design-three-fronts-20270101 | 57 of 57 | yes | clear on all three, fixed 2027-01-02 | FAIL: the house body still has its older wrong-way fault. The Neon branch has a repaired body |
+| 4 | Three Arcade fronts | same, design-three-fronts-20270101 | 58 of 58 | yes | clear on all three, fixed 2027-01-02 | FAIL: the house body still has its older wrong-way fault. The Neon branch has a repaired body |
 | 5 | Library of Light (L11) | library-flowers-20270101, library-of-light-20270101 | no sums file | yes | clear | FAIL: all five models it was checked on are over the standard limits; old #0 stands on its spot |
 | 6 | Emerald Gardens | gallant-maxwell-hlbzk6, design-emerald-gardens-20270101 | 47 of 47 | yes | clear, fixed 2027-01-02 | PASS, waiting |
 | 7 | Beryl Terrace (L13) | beautiful-galileo-1adcph, design-beryl-terrace-20270101 | 77 of 77 | on two different designs | clear | CANONICAL by Jason: this one, the Harp Hall, Psalm 98:5. Waiting; its install packet lists two open items |

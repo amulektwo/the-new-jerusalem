@@ -1,0 +1,178 @@
+{
+ "read": "2027-01-02 UTC",
+ "main": "61993bb10748163aaf3b8863982f6ed2e258161e",
+ "rule": "No label allows an install. Each install needs its own word from Jason, Seat 0.",
+ "families": [
+  {
+   "family": "Banqueting House (L23)",
+   "label": "KEEP, LOCKED",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-skyline-l23-20270101",
+   "commit": "aa6275fc3b4cc449158759a359f4fd5be618c276",
+   "tree": "f47fbb2f4f98e268213ed3a587aaa99162fd0278",
+   "note": "First in line. Retested. x 139.8, z -22.8, faces east"
+  },
+  {
+   "family": "Spire House",
+   "label": "KEEP, WAITING",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-spire-house-20270101",
+   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
+   "tree": "1a0c78b699959f9514b8ce5fa484daadf55562b5",
+   "note": "28 houses. Far door fixed. 8 desktop sites need a look"
+  },
+  {
+   "family": "Courtyard House",
+   "label": "KEEP, WAITING",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-courtyard-house-20270101",
+   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
+   "tree": "123f4d71eb2922919cef297444c961844a4e1f44",
+   "note": "20 houses. Far door fixed. 4 desktop sites need a look; Scripture readings of today's room need a place"
+  },
+  {
+   "family": "Emerald Gardens",
+   "label": "KEEP, WAITING",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-emerald-gardens-20270101",
+   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
+   "tree": "eb788cca96a8cfbdda4459a60990f6482a7d78bd",
+   "note": "Far door fixed. x -142, z -235, faces -z"
+  },
+  {
+   "family": "Hall of Music (L25)",
+   "label": "KEEP, WAITING",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-skyline-l25-20270102",
+   "commit": "fac33f4664c995b8a1221679b93aec3c4f4be2bc",
+   "tree": "58727fa8267878acf83ff0e0b823e9b4ed054c96",
+   "note": "x -245.8, z -305.3, turn -1.658"
+  },
+  {
+   "family": "House of Wisdom (L28)",
+   "label": "KEEP, WAITING",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-skyline-l28-20270102",
+   "commit": "916ed871bf96fddb13facb7234b98d00b0aa6be3",
+   "tree": "d5ddeceba2dbf27ca69dd2bf2af47f000a5205f1",
+   "note": "x -128.0, z -58.0, turn 3.1416. Recorded view tradeoff at the Sapphire Pavement doors"
+  },
+  {
+   "family": "Beryl Terrace, Harp Hall (L13)",
+   "label": "KEEP, CANONICAL, WAITING",
+   "branch": "claude/beautiful-galileo-1adcph",
+   "folder": "docs/design-beryl-terrace-20270101",
+   "commit": "649b4c8f09c174dd75f51bb8818f0e71974acb7e",
+   "tree": "29beff1024bcabe4ec8c9aa6b36ae8c52c68f465",
+   "note": "Psalm 98:5. x -227.8, z -350.6, turn -2.007. Its own install packet lists open items"
+  },
+  {
+   "family": "Tower of the Stars of Light (L20)",
+   "label": "KEEP, WAITING",
+   "branch": "claude/skyline-l20-20270102",
+   "folder": "docs/design-skyline-l20-20270102",
+   "commit": "27ad94cbd430f4a79a23fdbb9bfdaa4f779f1976",
+   "tree": "b759dac0fc844c057ac56968186758f754b0cc84",
+   "note": "Other seat. Not retested here. x -69.8, z -23.8, turn 2.88"
+  },
+  {
+   "family": "House of the Sunrise (L24)",
+   "label": "KEEP, WAITING",
+   "branch": "claude/beautiful-galileo-1adcph",
+   "folder": "docs/design-skyline-l24-20270102",
+   "commit": "649b4c8f09c174dd75f51bb8818f0e71974acb7e",
+   "tree": "5651f4fb2e3926118dd869499240428425b87424",
+   "note": "Other seat. Not retested here. Its own install packet lists open items. x -239.8, z -228.85, turn 0"
+  },
+  {
+   "family": "Three Arcade fronts",
+   "label": "KEEP, BLOCKED",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-three-fronts-20270101",
+   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
+   "tree": "3fccf32fb19b146de775bd2e1a9e3f870d49b07f",
+   "note": "Far doors fixed. House body has an older wrong-way fault; a repaired body is on feat/nj-arcade-wrongway-20270101, whose far version still has the door band"
+  },
+  {
+   "family": "Dome House",
+   "label": "KEEP, BLOCKED",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-dome-house-20270101",
+   "commit": "b8f21baddc103976755fed53c41fad01e2f56013",
+   "tree": "e8ac44d73c54a8776ef7aa8050a6b393cd6a3bbd",
+   "note": "Four of five models fail their own tests"
+  },
+  {
+   "family": "Library of Light (L11)",
+   "label": "KEEP, BLOCKED",
+   "branch": "claude/library-flowers-20270101",
+   "folder": "docs/library-of-light-20270101",
+   "commit": "1f4dec179ff9c686e3b06159a85226d7bed87c22",
+   "tree": "62cc045138a66a89dd00e043dcd032834e322ad9",
+   "note": "Over the standard triangle limits. Old #0 stands on the spot; its removal is held"
+  },
+  {
+   "family": "House of the Lamp (L17)",
+   "label": "KEEP, BLOCKED",
+   "branch": "claude/skyline-l17-20270102",
+   "folder": "docs/design-skyline-l17-20270102",
+   "commit": "bf0aa790eff08e353ee4510e6f663dd3d3382a76",
+   "tree": "5d2d05bdded0f456ec5326da2cb679c5ea53cb46",
+   "note": "Other seat. Band across the far front door"
+  },
+  {
+   "family": "Hall of the Beatitudes (L14)",
+   "label": "KEEP, BLOCKED",
+   "branch": "claude/beatitudes-finish-20270102",
+   "folder": "docs/design-beatitudes-hall-20270101",
+   "commit": "139a7035162c52bb5eab8aaff1cbbc5c15e87eb0",
+   "tree": "5a1c9c70d3b03b10c9dc99300a3fea3f1599082c",
+   "note": "Other seat. Gold rail across the far front door; two tablet faults in its own result"
+  },
+  {
+   "family": "L18, no name yet",
+   "label": "NEEDS-APPROVAL",
+   "branch": "claude/gallant-maxwell-hlbzk6",
+   "folder": "docs/design-skyline-l18-20270102",
+   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
+   "tree": "d2b1b5d23151f3ae5c6538c354d39dfae0d58465",
+   "note": "All five models pass. x 240.5, z -334.75, turn 1.833"
+  },
+  {
+   "family": "House of the Bow (L15)",
+   "label": "NEEDS-APPROVAL",
+   "branch": "claude/skyline-l15-20270102",
+   "folder": "docs/design-skyline-l15-20270102",
+   "commit": "773fe1d7bb0a3a307a2f58adca02636b605d0e5b",
+   "tree": "f6379873f2f03087bacc103dc4423350c333d451",
+   "note": "Other seat. Second version after a FIX. Its result says it is on the staging copy: KEEP or ROLL BACK"
+  },
+  {
+   "family": "House of the Tabernacle (L16), working name",
+   "label": "NEEDS-APPROVAL",
+   "branch": "claude/beautiful-galileo-1adcph",
+   "folder": "docs/design-skyline-l16-20270102",
+   "commit": "00607fa1f867b8fda40b5abf2b78e4decaba1777",
+   "tree": "a7591ca15ef06f89b2d1bf84ceceeaae313b8441",
+   "note": "Other seat. Taste law fix finished"
+  },
+  {
+   "family": "Pavilion of Peace (L27)",
+   "label": "NEEDS-APPROVAL",
+   "branch": "claude/skyline-l27-20270102",
+   "folder": "docs/design-skyline-l27-20270102",
+   "commit": "5b958426b1e85cdb2a18530bf8a418c7dd3ad883",
+   "tree": "f29d9d1ee5887aa301eb7ca225bf61f8d073a73a",
+   "note": "Other seat. Second version after a FIX. First version: do not install"
+  },
+  {
+   "family": "Beryl Terrace, Lily design",
+   "label": "PRESERVED, NEVER INSTALL",
+   "branch": "claude/beryl-terrace-20270101",
+   "folder": "docs/beryl-terrace-20270101",
+   "commit": "a42e56eb63ced8779330282294c9b1a10420656c",
+   "tree": "abb1487c326a5bdabee16fdafa174c9e2d852752",
+   "note": "Alternate of L13. Do not delete"
+  }
+ ]
+}

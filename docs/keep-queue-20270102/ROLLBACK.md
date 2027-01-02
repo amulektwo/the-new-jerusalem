@@ -9,7 +9,10 @@ The site cannot load these model files today. The house first needs light baking
 3. Upload new files first and index.html last. Delete nothing.
 4. To undo: put the saved index.html back first, then the other saved files. Read back twice.
 
-## Staging as read on 2027-01-02, 03:46 UTC
+## Staging changed at 04:20 UTC on 2027-01-02
+index.html is now 333e504c182d4daa1c884c9f0e2e2d18492e571529fc2550794691a7aac5aaf7. The L15 seat reports that it installed the House of the Bow there. Use this value, or the newest one read, as the base. Going back to the table below would take L15 out.
+
+## Staging as first read on 2027-01-02, 03:46 UTC
 | File | SHA-256 |
 |---|---|
 | index.html | 089a4a814dae1d2b9f23bfe78bdf3b08de51a4233be7fdc87ff849d7b7a72d1a |

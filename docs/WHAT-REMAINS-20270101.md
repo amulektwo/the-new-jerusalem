@@ -19,8 +19,8 @@ Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 - The House of Wisdom (site L28): design KEEP by Jason, all five models pass, not installed. See its RESULT.md.
 - The Hall of Music (site L25): design KEEP by Jason, not installed. See its RESULT.md.
 - Claimed by other seats, by their own branches, not checked here: L20, L24 (and L17 above). Do not start them here.
-- Not started, 11 skyline sites: L15, L16, L18, L19, L21, L22, L26, L29, L30, L31, L32. Measured 2027-01-02 on tablet and desktop, flat street level, old structures loaded:
-  - Clear only if moved and made smaller: L15, L16, L18, L31. L22 clears if moved about 9 m, 0.5 m to spare.
+- Not started here, 8 skyline sites: L19, L21, L22, L26, L29, L30, L31, L32. Measured 2027-01-02 on tablet and desktop, flat street level, old structures loaded:
+  - Clear only if moved and made smaller: L31. L22 clears if moved about 9 m, 0.5 m to spare.
   - No clear spot within 7 m: L19, L21, L26, L29, L30, L32. Old structures stand there on desktop; these wait for Jason.
 - Not started, held for Jason's river rulings: river sites L01 to L10.
 
