@@ -1,4 +1,4 @@
-# Design sheet: Tower of the Stars of Light (L20, working name)
+# Design sheet: Tower of the Stars of Light (L20)
 
 **Idea.** A tall round tower with a sun and its stars on top: a great lamp inside four crossing rings of gold, each set with shining eight-pointed stars. It reads from the air, from across the city and at night.
 

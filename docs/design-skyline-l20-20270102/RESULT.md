@@ -1,4 +1,6 @@
-# RESULT: NJ-SKYLINE-L20-DESIGN-20270102: NEEDS-APPROVAL
+# RESULT: NJ-SKYLINE-L20-DESIGN-20270102: DONE, KEEP
+
+**Ruling: KEEP**, by Jason, Seat 0, 2027-01-02. **Name: Tower of the Stars of Light.** KEEP is for the look and the name only, not a yes to install.
 
 Tower of the Stars of Light, landmark L20. Design only, branch only. Nothing installed.
 Branch `claude/skyline-l20-20270102`, cut from 139a703. Start with `pictures/BOARD-devices.jpg`.
@@ -43,7 +45,3 @@ Real-device walk: NOT RUN
 
 ## HYGIENE
 No install, staging, live, main, merge, spend, delete, GPU, post or removal. No statues, figures, faces or animals. No other building or branch was touched.
-
-## Seat 0 must decide
-1. The look: KEEP or FIX.
-2. The name. "Tower of the Stars of Light" is a working name. Others: "Hall of the Sun and Moon", "Tower of Praise".
