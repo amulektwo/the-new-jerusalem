@@ -15,7 +15,7 @@ def podium():
 def lower(k):                                         # the wall behind the arcade
     h=HO
     if k==0: portal()
-    elif k in LOW: window(LW,FL,AM,.5,GEM,tone((7,5,0,8)[LOW.index(k)]),GO,MA)
+    elif k in LOW: window(LW,FL,AM,.5,GEM,tone((7,5,0,8)[LOW.index(k)]),GO,MA);A=rect(-.80,.80,.80,1.42);flat(A,.015,JA if k%2 else RS,.5);bar(list(A.exterior.coords)[:-1],.05,-.02,.07,GO,.5,True);star(0,1.11,.22,.015,.07,GO);[star(e*.50,1.11,.11,.015,.04,PE) for e in(-1,1)]
     else:
         A=shp(arch(.74,1.55,3.95));prism(A.buffer(.08,join_style=2)-A.buffer(-.01,join_style=2),-.03,.09,GO);flat(A.buffer(.01,join_style=2),.02,RS if k%2 else JA,.5);spray(0,1.75,2.55,.02,GO,PE)
     if k: mband(h,FL,FL+.20,.14,GR,.5,skip='b');mband(h,FL+.19,FL+.26,.10,GO)
@@ -36,7 +36,6 @@ def arcade(k):
     h=RA*T12;hb=(RA-.5)*T12;sp=5.30
     with side(RA,k):
         A=shp(arch(1.40,4,sp));P=rect(-hb,hb,5.18,7.0)-A;prism(P,-.5,0,MA,.5,back=True);r=lambda a,b:(shp(arch(1.40,5.19,sp,off=b))-shp(arch(1.40,5,sp,off=a)))&rect(-9,9,5.19,9);prism(r(-.02,.06),-.53,.06,GO,.5,back=True);prism(r(.06,.16),-.05,.04,MA,.4)
-        for s in(-1,1): T_=Polygon([(s*1.80*hb/1.72,6.86),(s*.98,6.86),(s*1.62,6.20),(s*1.66,5.9),(s*1.80*hb/1.72,5.9)])&rect(-hb+.02,hb-.02,5,6.86)-shp(arch(1.40,5,sp,off=.20));flat(T_.buffer(-.03,join_style=2),.012,JA if k%2 else RS,.5);star(s*1.50,6.56,.17,.012,.06,GO)
         mprof(h,[(-.05,6.96),(.10,6.96),(.16,7.10),(.38,7.24),(.42,7.34),(-.05,7.34)],MA,.4);mband(h,6.92,6.98,.14,GO)
         mband(h,7.33,FL+YB-.04,.50,RS,.5,-.05);mband(h,FL+YB-.12,FL+YB,.58,GO,.5,.471)
         # the rail of the walk
@@ -107,10 +106,10 @@ def crown():                                          # rings of gold round a gr
     ring(RR,(1,0,0),(0,.0,1),0);ring(RR+.02,(0,0,1),(1,0,0),1);t=radians(24);ring(RR+.04,(1,0,0),(0,cos(t),sin(t)),2);ring(RR+.06,(0,0,1),(sin(-t),cos(t),0),3)
     finial(0,YC+RR+.14,0,.95)
 def topiary(x,z,y0,seed):                             # a golden tree clipped round, with white star flowers
-    g=random.Random(seed);R_=.74;c=np.array([x,y0+2.35,z]);lathe([(.085,y0),(.055,y0+.5),(.05,c[1]-R_+.12),(0,c[1]-R_+.13)],q(8,5),WD,.5,(x,0,z));ball(*c,R_,GF,.4,q(16,9),q(10,6));n=q(150,64)
+    g=random.Random(seed);R_=.74;c=np.array([x,y0+2.35,z]);lathe([(.085,y0),(.055,y0+.5),(.05,c[1]-R_+.12),(0,c[1]-R_+.13)],q(8,5),WD,.5,(x,0,z));ball(*c,R_,GF,.4,q(16,11),q(10,7));n=q(150,84)
     for i in range(n):
-        y=1-2*(i+.5)/n;a=i*2.39996+x;r=sqrt(1-y*y);d=np.array([r*cos(a),y,r*sin(a)]);t=np.cross(d,[g.gauss(0,1),g.gauss(.6,.6),g.gauss(0,1)]);t/=np.linalg.norm(t);w=t*.80+d*.60;u=np.cross(w,d);u/=np.linalg.norm(u)
-        with fr(c+d*(R_-q(.04,.15)),u,w): leaf2(0,0,pi/2,g.uniform(.26,.38)*(1 if hi() else 1.5),.15 if hi() else .24,.02,GF,g.uniform(.2,.9))
+        y=1-2*(i+.5)/n;a=i*2.39996+x;r=sqrt(1-y*y);d=np.array([r*cos(a),y,r*sin(a)]);t=np.cross(d,[g.gauss(0,1),g.gauss(.6,.6),g.gauss(0,1)]);t/=np.linalg.norm(t);w=t*q(.80,.97)+d*q(.60,.24);u=np.cross(w,d);u/=np.linalg.norm(u)
+        with fr(c+d*(R_-q(.04,.055)),u,w): leaf2(0,0,pi/2,g.uniform(.26,.38)*(1 if hi() else 1.5),.15 if hi() else .26,q(.02,.035),GF,g.uniform(.2,.9))
     for i in range(q(20,9)):
         y=1-2*(i+.5)/q(20,9);a=i*2.39996*1.7+z;r=sqrt(1-y*y);d=np.array([r*cos(a),y,r*sin(a)]);u=np.cross((0,1,.01),d);u/=np.linalg.norm(u)
         with fr(c+d*(R_-.02),u,np.cross(d,u)): star(0,0,.13,.10,.05,BL,.8,both=True);block(-.02,.02,-.02,.02,q(-.02,-.14),.11,LE,.5,'z-,z+')
