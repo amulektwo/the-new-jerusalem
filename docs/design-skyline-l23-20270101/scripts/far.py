@@ -18,12 +18,12 @@ def cone(c,rs,m,seg=8):                            # eight-sided, flats to the f
     lathe(rs,seg,m,.5,(c[0],0,c[1]),pi/8)
 def build(level=1):
     clear(1)
-    walls(AI,0,AH,lambda k:A_SIDE if k%2 else A_BACK if k==2 else ());belt(AI,5.95,6.7,.24,GO);belt(AI,AH-.3,AH+.55,.34,MA);cap(AI,AH,GR)
+    walls(AI,0,AH,lambda k:A_SIDE if k%2 else A_BACK if k==2 else ());belt(AI,5.95,6.7,.24,GO);belt(AI,AH-.3,AH+.55,.34,MA);cap(offs(AI,-.1),AH+0.55,GR)
     for x in(-7.45,-4.42,-1.47,1.47,4.42,7.45):
         for k in(1,3):
             with at(AI,k): prism(rect(x-.22,x+.22,1.2,5.97),0,.3,MA)
-    walls(A2,AH,A2H,lambda k:A2_SIDE if k%2 else ());belt(A2,A2H-.2,A2H+.5,.26,GO);cap(A2,A2H,GR)
-    walls(NA,0,NH,lambda k:[(x if k==1 else -x,*r) for x,*r in N_SIDE]+[((1 if k==1 else -1)*N_LOW[0],*N_LOW[1:])] if k%2 else N_BACK if k==2 else [(0,1.5,.5,4.1)]);belt(NA,14.24,14.9,.3,GO);belt(NA,NH-.3,NH+.55,.38,MA);cap(NA,NH,GR)
+    walls(A2,AH,A2H,lambda k:A2_SIDE if k%2 else ());belt(A2,A2H-.2,A2H+.5,.26,GO);cap(offs(A2,-.1),A2H+0.5,GR)
+    walls(NA,0,NH,lambda k:[(x if k==1 else -x,*r) for x,*r in N_SIDE]+[((1 if k==1 else -1)*N_LOW[0],*N_LOW[1:])] if k%2 else N_BACK if k==2 else [(0,1.5,.5,4.1)]);belt(NA,14.24,14.9,.3,GO);belt(NA,NH-.3,NH+.55,.38,MA);cap(offs(NA,-.1),NH+0.55,GR)
     with at(NA,0):
         x,y,r=ROSE;c=lambda R:Polygon([(R*sin(t),y+R*cos(t)) for t in np.linspace(0,TAU,13)[:-1]]);prism(c(r+.4)-c(r),-.02,.2,GO);prism(c(r+.02),-.02,.06,AM);prism(c(.6),.0,.12,GL)
     walls(N2,NH,N2H,lambda k:[(x,w_,16.45,17.2) for x,w_ in (((-6.65,2.1),(6.65,2.1)) if k%2 else ((0,2.3),))]);belt(N2,N2H-.3,N2H+.12,.3,GO);y0,y1=N2H+.10,20.9;a,z0,z1,h=3.1,-11.3,7.5,2.3;E=[(0,y1,z1-h),(0,y1,z0+h)];C=[(-a,y0,z1),(a,y0,z1),(a,y0,z0),(-a,y0,z0)]
@@ -35,18 +35,18 @@ def build(level=1):
     # porch
     for y,o in((.2,1.0),(.56,.4)): Q=box4(5.25+o*.5,8.3,12.1+o);walls(Q,0,y,(),(2,));cap(Q,y,MA)
     for x in(-4.72,-3.1,-1.72,1.72,3.1,4.72): lathe([(.33,.55),(.26,6.6),(.42,7.22)],4,MA,.5,(x,0,11.62))
-    walls(PO,PH0,PH,(),(2,));belt(PO,PH-.3,PH+.1,.25,GO);cap(PO,PH,GR);add([(-5.25,PH0,9),(5.25,PH0,9),(5.25,PH0,12.1),(-5.25,PH0,12.1)],[(0,1,2,3)],MA)
+    walls(PO,PH0,PH,(),(2,));belt(PO,PH-.3,PH+.1,.25,GO);cap(offs(PO,-.1),PH+.1,GR);add([(-5.25,PH0,9),(5.25,PH0,9),(5.25,PH0,12.1),(-5.25,PH0,12.1)],[(0,1,2,3)],MA)
     with fr((0,0,11.75)): prism(shp([(-3.9,PH),(-3.9,PH+.6),(0,PH+1.9),(3.9,PH+.6),(3.9,PH)]),-.3,0,GO,.5,back=True)
     for s in(-1,1):
         c=(s*TC[0],TC[1]);P=octo(*c,TR);walls(P,0,TH,lambda k:[(0,.42,17.7,19.7)]+([(0,.26,4.5,5.5),(0,.26,11.4,12.4)] if k==0 else []))
         for a_,b_,z,m in((15.8,16.25,.3,GO),(TH-.4,TH+.55,.34,GO)): belt(P,a_,b_,z,m)
-        cone(c,[(1.75,TH-.03),(1.15,TH+1.6),(.55,TH+3.9),(.10,TH+6.4)],GF);cap(P,TH,GR);lathe([(0,TH+6.1),(.24,TH+6.7),(.12,TH+7.1),(0,TH+8.1)],5,PE,.5,(c[0],0,c[1]))
-    walls(DR,DH0,DH,lambda k:[(0,.62,18.1,20.3)]);belt(DR,DH-.3,DH+.55,.34,GO);cap(DR,DH,GR)
+        cone(c,[(1.75,TH-.03),(1.15,TH+1.6),(.55,TH+3.9),(.10,TH+6.4)],GF);cap(offs(P,-.1),TH+0.55,GR);lathe([(0,TH+6.1),(.24,TH+6.7),(.12,TH+7.1),(0,TH+8.1)],5,PE,.5,(c[0],0,c[1]))
+    walls(DR,DH0,DH,lambda k:[(0,.62,18.1,20.3)]);belt(DR,DH-.3,DH+.55,.34,GO);cap(offs(DR,-.1),DH+0.55,GR)
     pass
     for k in range(8):
         with at(CO,k) as w: flat(rect(-w,w,DH-.02,CH+.1),0,AM)
-    Q=octo(0,LZ,2.95);[lathe([(.24,DH-.02),(.28,CH+.03)],4,PE,.5,(x*.99,0,LZ+(z-LZ)*.99)) for x,z in Q]
-    walls(Q,CH,CH+.9);cap(Q,CH+.9,GO);add([(p[0],CH,p[1]) for p in Q],[tuple(range(8))[::-1]],MA);V3=np.array(ck.V[-8:]);f=ck.F[-1];n=np.cross(V3[1]-V3[0],V3[2]-V3[0])[1];ck.F[-1]=f if (n<0)==(f[0]<f[1]) else f[::-1]
+    Q=octo(0,LZ,2.95);[lathe([(.24,DH-.02),(.28,CH+.03)],4,PE,.5,(x*.90,0,LZ+(z-LZ)*.90)) for x,z in Q]
+    walls(Q,CH,CH+.9);cap(offs(Q,-.1),CH+.95,GO);add([(p[0],CH,p[1]) for p in Q],[tuple(range(8))[::-1]],MA);V3=np.array(ck.V[-8:]);f=ck.F[-1];n=np.cross(V3[1]-V3[0],V3[2]-V3[0])[1];ck.F[-1]=f if (n<0)==(f[0]<f[1]) else f[::-1]
     belt(Q,CH+.3,CH+.95,.28,GO);cone((0,LZ),[(2.9,CH+.9),(.5,CH+2.1),(0,CH+2.1)],AM)
     for k in range(8):
         t=(k-.5)*pi/4;d=np.array([sin(t),0,cos(t)]);U=(0,.3,.65,1);sweep([np.array([0,0,LZ])+d*(3.13*cos(u*pi/2)**.75*(1+.1*sin(pi*u))+.05)+np.array([0,CH+.85+4.1*sin(u*pi/2)**1.15,0]) for u in U],[d*cos(u*pi/2)+np.array([0,sin(u*pi/2)+.05,0]) for u in U],.30,.24,GO)

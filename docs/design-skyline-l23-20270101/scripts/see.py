@@ -12,13 +12,13 @@ HAIR=[];MISS=[]
 def most(V,P,room):                                # the wall met most often, for the control
     T=[(p[0],p[i],p[i+1]) for p in P for i in range(1,len(p)-1)];own=[k for k,p in enumerate(P) for i in range(1,len(p)-1)];b=BVHTree.FromPolygons([tuple(map(float,v)) for v in V],T,epsilon=0.);rng=np.random.default_rng(3);C={}
     for _ in range(6000):
-        d=rng.normal(size=3);d/=np.linalg.norm(d);e=np.array([.3,1.7,4.6]) if room else np.array([34*d[0]/np.hypot(d[0],d[2]),14,34*d[2]/np.hypot(d[0],d[2])]);d=d if room else (np.array([0,14+14*(rng.random()-.5),0])-e);h=b.ray_cast(Vector(e),Vector(d))
+        d=rng.normal(size=3);d/=np.linalg.norm(d);e=np.array([.3,1.7,6.2]) if room else np.array([34*d[0]/np.hypot(d[0],d[2]),14,34*d[2]/np.hypot(d[0],d[2])]);d=d if room else (np.array([0,14+14*(rng.random()-.5),0])-e);h=b.ray_cast(Vector(e),Vector(d))
         if h[2] is not None: C[own[h[2]]]=C.get(own[h[2]],0)+1
     return sorted(C,key=C.get)[-3:]
 def run(V,P,room,n=None,seed=1):
     T=[(p[0],p[i],p[i+1]) for p in P for i in range(1,len(p)-1)];b=BVHTree.FromPolygons([tuple(map(float,v)) for v in V],T,epsilon=0.);rng=np.random.default_rng(seed);rng2=np.random.default_rng(9);HAIR.clear();bad=[];hit=miss=0;c=V.mean(0);lo,hi=V.min(0),V.max(0);V=np.asarray(V,float)
     if room:
-        E=[e for x in np.linspace(-7.3,7.3,14) for z in np.linspace(-5.3,5.3,9) for y in(1.1,1.7,3.2) for e in[(x,y,z)]];E=[e for e in E if (lambda h:h[0] is None or h[3]>.12)(b.find_nearest(Vector(e)))];R=rays(E,n or 900,rng,1)
+        E=[e for x in np.linspace(-8.3,8.3,13) for z in np.linspace(-9.6,7.6,14) for y in(1.1,1.7,2.6) if (abs(x)<3.7 or -8.6<z<5.4) for e in[(x,y,z)]];E=[e for e in E if (lambda h:h[0] is None or h[3]>.12)(b.find_nearest(Vector(e)))];R=rays(E,n or 900,rng,1)
     else:
         R=[]
         for _ in range(n or 330000):

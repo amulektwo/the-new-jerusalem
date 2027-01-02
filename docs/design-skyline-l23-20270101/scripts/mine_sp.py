@@ -24,7 +24,7 @@ from mathutils import Vector
 INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone']
 EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof']
 # standing places for rooms (model x, y, z): the eye positions of the design pictures, used only as seeds for the air fill
-SEEDS = {'court_room':[(.25,1.65,5.2),(0,3,0),(6,2,0),(-6,2,0),(0,8.5,0)],'arcade_room': [(.30,1.62,5.3),(1.5,1.3,2.9),(-2.3,1.66,3.1),(1.9,1.62,2.6)],
+SEEDS = {'sky23_room':[(0,1.7,6),(2.4,1.7,-3),(-2.4,1.7,-3),(6.7,1.7,2.9),(-6.7,1.7,2.9),(0,9,-2),(0,16,4.5),(0,19,-2)],'court_room':[(.25,1.65,5.2),(0,3,0),(6,2,0),(-6,2,0),(0,8.5,0)],'arcade_room': [(.30,1.62,5.3),(1.5,1.3,2.9),(-2.3,1.66,3.1),(1.9,1.62,2.6)],
          'sapphire_room': [(.9,2.05,24.6),(2.1,1.75,-8.6),(-1.5,2.3,-13.2),(8.2,1.72,21.5),(1.0,1.7,6),(8.8,1.75,9.6)]}
 
 def load(path):

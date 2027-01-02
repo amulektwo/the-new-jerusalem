@@ -36,7 +36,7 @@ def capital(x,y,z,r,h,mg=1,mm=0,seg=None):          # gold-leaf capital: bell, a
     for row in range(q(2,1)):
         for i in range(n):
             a=TAU*(i+.5*row)/n;d=np.array([sin(a),0,cos(a)])
-            with fr(np.array([x,y+h*(.12+.20*row),z])+d*r*(1.02+.06*row),U=(cos(a),0,-sin(a)),Y=(d[0]*.42,1,d[2]*.42)): leaf2(0,0,pi/2,h*.56,r*.78,r*.17,mg)
+            with fr(np.array([x,y+h*(.12+.20*row),z])+d*r*(q(1.02,.90)+.06*row),U=(cos(a),0,-sin(a)),Y=(d[0]*.42,1,d[2]*.42)): leaf2(0,0,pi/2,h*.56,r*.78,r*.17,mg)
     a=r*1.62;block(x-a,x+a,y+h*.885,y+h,z-a,z+a,mm,.5);hi() and block(x-a*1.05,x+a*1.05,y+h*.925,y+h*.965,z-a*1.05,z+a*1.05,mg,.5)
 def column(x,z,y0,y1,r,m=0,seg=None,ped=.5,caph=None,mg=1):
     seg=seg or q(12,7);h=caph or r*2.6;w=r*1.5;block(x-w,x+w,y0-.01,y0+ped,z-w,z+w,m,.45);hi() and block(x-w*1.1,x+w*1.1,y0+ped-.06,y0+ped+.02,z-w*1.1,z+w*1.1,mg,.5);b=y0+ped

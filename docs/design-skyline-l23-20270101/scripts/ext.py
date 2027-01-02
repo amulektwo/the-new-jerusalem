@@ -5,13 +5,17 @@ def gems(x0,x1,n,off):
         for i in range(n): jewel(x0+w*(i+.5),y,w*.92,.38,gt(i*2+r*5+off),.10+.004*((i+r)%3))
 def _tilt(x,y,z,a):
     with fr((x,y,z+.012*a)): leaf2(0,-.04,pi/2+a*.75,.23,.085,.022,GO)
+def bandgap(pts,g,y0,y1,z,m,t=.5,z0=-.05):         # a band round a plan that stops each side of the front door
+    pr=[(z0,y0),(z,y0),(z,y1),(z0,y1)];W=[]
+    for o,y in pr: q_=offs(pts,o);zf=q_[0][1];W.append([(p[0],y,p[1]) for p in [(g,zf),q_[1],q_[2],q_[3],q_[0],(-g,zf)]])
+    Q=np.array([W[j][i] for i in range(6) for j in range(4)]);f=[(i*4+j,(i+1)*4+j,(i+1)*4+(j+1)%4,i*4+(j+1)%4) for i in range(5) for j in range(4)]+[(0,1,2,3),(23,22,21,20)];vol=sum(np.dot(Q[a[0]],np.cross(Q[a[i]],Q[a[i+1]])) for a in f for i in(1,2));add(Q,f if vol>0 else [a[::-1] for a in f],m,t)
 def crest(x0,x1,y,z,n):                             # palm cresting on a ledge, seen from both sides
-    n=max(3,int(n*q(.58,.52)))
+    n=max(3,int(n*q(.58,.47)))
     for i in range(n):
         x=x0+(x1-x0)*(i+.5)/n
         with fr((x,y,z)): leaf2(0,-.04,pi/2,.32,.14,.035,GO)
         if hi(): [leaf2(0,0,0,0,0,0,GO) if 0 else _tilt(x,y,z,a) for a in(-1,1)]
-        ball(x+(x1-x0)/n*.5,y+.03,z,.055,PE,.5,q(7,4),q(4,2)) if i<n-1 else None
+        ball(x+(x1-x0)/n*.5,y+.03,z,.055,PE,.5,q(6,4),q(3,2)) if i<n-1 else None
 def wall(pts,k,y0,y1,holes=()):
     with at(pts,k) as W:
         P=rect(-W,W,y0,y1)
@@ -19,7 +23,7 @@ def wall(pts,k,y0,y1,holes=()):
         skin(P,-.42,0,MA,.5)
 def lite(x,hw,s,sp,z=-.2):                         # small lit window: glass, gold frame, gold tracery
     o=(x,hw,s,sp);g=hole(o);flat(g.buffer(.02,join_style=2),z,AM,.5);prism(hole(o,0,.09)-hole(o,0,-.02),-.05,.08,GO,.5);L=[[(x,s-.05),(x,sp+hw)]]+([[(x-hw,sp),(x+hw,sp)]] if hi() or sp-s>1.5 else [])+([[(x-hw,(s+sp)/2),(x+hw,(s+sp)/2)]] if sp-s>.9 and hi() else []);bars(L,.05,z-.02,z+.07,GO,clip=g.buffer(.01,join_style=2))
-def wave(W,y,n,z=.07,h=.13):                       # running vine of gold with pearl-hearted roses
+def wave(W,y,n,z=0.,h=.13):                       # running vine of gold with pearl-hearted roses
     bar([(-W+2*W*u,y+h*sin(u*n*pi)) for u in np.linspace(.01,.99,q(n*5,n*2)+1)],.04,z-.02,z+.035,GO)
     with fr((0,0,z)):
         for i in range(n): x=-W+2*W*(i+.5)/n;s=1 if i%2 else -1;rose(x,y-s*.02,.15,.03,.05,6,GO,PE)
@@ -44,8 +48,8 @@ def hall():
                     x0,x1=sorted((s*4.75,s*W)) if k==2 else sorted((s*8.0,s*W));gems(x0,x1,q(8,4) if k==2 else 2,k+s)
                     if k==2:
                         with fr(((x0+x1)/2,0,0)): wave(2.2,6.35,5)
-                        shaft(s*5.5,1.25,5.95,.24);shaft(s*8.75,1.25,5.95,.24)
-                    else: shaft(s*8.72,1.25,5.95,.24)
+                        shaft(s*5.5,1.25,5.95,.24);shaft(s*8.75,1.235,5.95,.24)
+                    else: shaft(s*8.72,1.235,5.95,.24)
     band(AI,0,.14,.28,GR);band(AI,.11,.18,.21,GO);band(AI,1.0,1.09,.16,GO);band(AI,1.08,1.26,.24,MA,.4);band(AI,5.90,6.0,.40,GO);band(AI,6.66,6.75,.17,GO);cornice(AI,AH,(1,2,3));cap(AI,AH-.02,GR,-.01);parapet(AI,AH,(0,1,2,3))
     for k in range(4):
         w=A2_SIDE if k%2 else []
@@ -53,7 +57,7 @@ def hall():
         with at(A2,k) as W:
             [lite(*o) for o in w]
             if k%2: [jewel(x,8.95,.36,.62,4.5/16,.10) for x in(-3.6,-1.2,1.2,3.6)]
-    band(A2,AH+.0,AH+.35,.15,MA,.4);band(A2,8.10,8.18,.11,GO);cornice(A2,A2H,(1,3),.8);cap(A2,A2H-.02,GR,-.01);parapet(A2,A2H,(0,1,2,3))
+    band(A2,AH+.0,AH+.35,.15,MA,.4);band(A2,8.10,8.18,.11,GO);cornice(A2,A2H,(1,3),.8);cap(A2,A2H-.02,GR,-.01);parapet(A2,A2H-.035,(0,1,2,3))
 def nave():
     rs=Polygon([(ROSE[2]*sin(t),ROSE[1]+ROSE[2]*cos(t)) for t in np.linspace(0,TAU,q(33,17))[:-1]])
     for k in range(4):
@@ -68,7 +72,7 @@ def nave():
                 wave(W,14.72,q(15,11),.0);[shaft(sg*x,A2H+.05,14.25,.17) for x in(-3.67,-1.22,1.22,3.67,6.12)];gems(*sorted((sg*7.9,sg*W)),q(5,3),k);[shaft(sg*x,1.25,14.25,.24) for x in(7.95,10.4)]
             elif k==2: gems(-W,W,q(15,9),5);wave(W,14.72,q(9,7),.0);[shaft(x,1.25,14.25,.26) for x in(-4.1,-1.62,1.62,4.1)]
             else: wave(W,14.72,q(9,7),.0);front(rs)
-    band(NA,0,.16,.30,GR);band(NA,.13,.20,.23,GO);band(NA,1.02,1.11,.16,GO);band(NA,1.10,1.285,.25,MA,.4,-.045);band(NA,14.24,14.34,.38,GO);band(NA,15.02,15.10,.15,GO);cornice(NA,NH,(0,1,2,3));cap(NA,NH-.02,GR,-.01);parapet(NA,NH,(0,1,2,3))
+    band(NA,0,.16,.30,GR);band(NA,.13,.20,.23,GO);bandgap(NA,1.97,1.02,1.11,.16,GO);bandgap(NA,1.955,1.10,1.285,.25,MA,.4,-.045);band(NA,14.24,14.34,.38,GO);band(NA,15.02,15.10,.15,GO);cornice(NA,NH,(0,1,2,3));cap(NA,NH-.02,GR,-.01);parapet(NA,NH,(0,1,2,3))
     for k in range(4):
         W=(3.1,9.4)[k%2];xs=[x for x in N2_SIDE if abs(x-(0 if k%2==0 else 0))>3.9] if k%2 else [-1.7,0,1.7]
         wall(N2,k,NH-.1,N2H,[hole((x,.44,16.45,17.35)) for x in xs])
@@ -102,14 +106,14 @@ def front(rs):
 def porch():
     for y0,y1,o in((-.01,.20,1.02),(.02,.385,.70),(.04,.57,.38)):
         Q=box4(5.25+o*.5,8.3,12.1+o);band(Q,y0,y1,0,MA,.5,-.45);cap(Q,y1,MA,-.45,.45);band(Q,y1-.07,y1-.03,.02,GO)
-    for x in(-4.72,-3.1,-1.72,1.72,3.1,4.72): column(x,11.62,.56,PH0+.02,.27,MA,q(16,8),.5,.72)
+    for x in(-4.72,-3.1,-1.72,1.72,3.1,4.72): column(x,11.62,.56,PH0+.02,.27,MA,q(16,12),.5,.72)
     loop(PO,[(-.72,PH0),(.06,PH0),(.06,PH0+.30),(-.72,PH0+.30)],MA,.6);band(PO,PH0+.29,PH0+.37,.11,GO);band(PO,PH0+.36,PH-.2,.02,MA,.7);cornice(PO,PH,(0,1,3),.8);cap(PO,PH-.02,GR,-.01);P=[(-5.2,PH0+.05),(5.2,PH0+.05)]
     add([(-4.7,PH0+.08,8.6),(4.7,PH0+.08,8.6),(4.7,PH0+.08,11.5),(-4.7,PH0+.08,11.5)],[(0,1,2,3)],MA,.5)
     with fr((0,0,12.12)): wave(5.1,PH0+.68,q(9,7),.0,.09)
     for s in(-1,1):
         finial(s*4.95,PH+.22,11.8,1.1)
     # stepped gold-edged gable with a topaz sunburst
-    G=unary_union([rect(-w,w,PH+.1,PH+h) for w,h in((3.9,.62),(2.9,1.05),(1.9,1.46),(.95,1.85))])
+    G=unary_union([rect(-w,w,PH-.06,PH+h) for w,h in((3.9,.62),(2.9,1.05),(1.9,1.46),(.95,1.85))])
     with fr((0,0,11.75)): prism(G,-.30,0,MA,.5,back=True);prism(G.buffer(.06,join_style=2)-G.buffer(-.07,join_style=2),-.34,.05,GO,.5,back=True);flat(shp([(-.8,PH+.3)]+[(-.8*cos(t),PH+.3+.8*sin(t)) for t in np.linspace(0,pi,q(13,7))[1:-1]]+[(.8,PH+.3)]),.03,AM,.5);palm(0,PH+.32,.9,.05,9 if hi() else 5,sp=1.35);[rose(s*x,PH+.45,.17,.0,.05,6,GO,PE) for s in(-1,1) for x in(1.35,2.3,3.3)]
     finial(0,PH+1.88,11.6,1.0)
 def tower(s):
