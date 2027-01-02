@@ -157,13 +157,13 @@
    "purpose": "room of l28, desktop"
   },
   {
-   "path": "src/kept-rooms.34fa0a2c.js",
-   "bytes": 65178,
-   "sha256": "34fa0a2c491659308e5c6a3dba362e8706767b87eaa8d43c197f5212ea95a8e0",
+   "path": "src/kept-rooms.85c05479.js",
+   "bytes": 65634,
+   "sha256": "85c05479326324f0d2f392301f05a6c2ba1295069ea70a9407e6f23680f2091d",
    "purpose": "loader: doors, floors, walls, picture"
   }
  ],
- "indexLine": "<script type=\"module\" src=\"src/kept-rooms.34fa0a2c.js\"></script>",
+ "indexLine": "<script type=\"module\" src=\"src/kept-rooms.85c05479.js\"></script>",
  "rooms": [
   "l23",
   "l22",

@@ -130,18 +130,26 @@ function start({ scene, camera, renderer, controls, quality }) {
   }
   function enter(r) { if (here === r) return; if (here) walls(here, false); here = r; st.inside = r?.key ?? null; if (r) { walls(r, true); r.lamps.forEach((l, i) => u.uLamp.value[i].set(...l)); for (let i = r.lamps.length; i < 6; i++) u.uLamp.value[i].set(...r.lamps[0]); } }
 
+  // ---- where you are. One passage at a time: a door that has been used is not used again until you have arrived, however slow the device
+  let last = 0, moving = null; const dir = new THREE.Vector3();
+  function settle() {
+    if (moving && performance.now() - last > 6000) moving = null;
+    if (here) { const at = here.model && here.holds(camera.position); if (at && moving === 'in') moving = null; else if (!at && moving !== 'in') { enter(null); moving = null; } }
+    else { const r = rooms.find((q) => q.model && q.holds(camera.position)); if (r) enter(r); }
+    return here && here.model && here.holds(camera.position) ? here : null;
+  }
+
   // ---- the doors
-  let last = 0; const dir = new THREE.Vector3();
   const go = (r, z, lookZ, lookY, key) => { last = performance.now(); st[key]++; const [X, Z] = r.world(0, z), [LX, LZ] = r.world(0, lookZ); controls.teleportWithVeil([X, r.Y + EYE, Z], [LX, r.Y + lookY, LZ]); };
   function doors(now) {
-    if (now - last < 1600 || !controls?.teleportWithVeil || !controls.state?.started || controls.state.freeFly || controls.state.flightMode !== 'none') return;
+    settle(); if (moving || now - last < 1600 || !controls?.teleportWithVeil || !controls.state?.started || controls.state.freeFly || controls.state.flightMode !== 'none') return;
     camera.getWorldDirection(dir);
     for (const r of here ? [here] : rooms) {
       if (!r.model) continue;
       const [x, z] = r.local(camera.position.x, camera.position.z), y = camera.position.y - r.Y, out = dir.x * r.s + dir.z * r.c;
       if (Math.abs(x) > 1.35 || y > 3.0 || y < 0.3) continue;
-      if (!here && z > r.out && z < r.out + 2.0 && out < -0.45) { last = now; enter(r); go(r, r.arrive, r.box[2], 2.6, 'entered'); return; }
-      if (here && z > r.in - 1.3 && out > 0.45) { go(r, r.out + 3.1, r.out + 40, 1.9, 'left'); return; }
+      if (!here && z > r.out && z < r.out + 2.0 && out < -0.45) { enter(r); moving = 'in'; go(r, r.arrive, r.box[2], 2.6, 'entered'); return; }
+      if (here && z > r.in - 1.3 && out > 0.45) { moving = 'out'; go(r, r.out + 3.1, r.out + 40, 1.9, 'left'); return; }
     }
   }
 
@@ -150,8 +158,7 @@ function start({ scene, camera, renderer, controls, quality }) {
   const visit = (o) => { if (o === root) return; if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.layers.mask) { hidden.push(o, o.layers.mask); o.layers.mask = 0; } for (const c of o.children) visit(c); };
   renderer.render = function keptRoomsRender(s, c) {
     if (s !== scene || c !== camera) return inner.call(renderer, s, c);
-    const r = here?.model && here.holds(camera.position) ? here : rooms.find((q) => q.model && q.holds(camera.position)) || null;
-    if (r !== here && !(here && performance.now() - last < 1200)) enter(r);
+    const r = settle();
     if (!r) return inner.call(renderer, s, c);
     const [x, z] = r.local(camera.position.x, camera.position.z); u.uEye.value.set(x, camera.position.y - r.Y, z); u.uTime.value = (performance.now() * 0.001) % 3600;
     u.uDay.value = 1 - Math.min(1, Math.max(0, window.__STAGE12_CELESTIAL?.getAudit?.()?.modeMix ?? 0));

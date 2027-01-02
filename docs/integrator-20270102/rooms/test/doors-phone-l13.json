@@ -1,0 +1,76 @@
+{
+ "l13": {
+  "loaded": true,
+  "porch": {
+   "x": 0,
+   "z": 8.18,
+   "feet": 0.9,
+   "inside": null,
+   "entered": 0,
+   "left": 0,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 66
+  },
+  "wentIn": true,
+  "in": {
+   "x": 0,
+   "z": 1.82,
+   "feet": 1.05,
+   "inside": "l13",
+   "entered": 1,
+   "left": 0,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 1
+  },
+  "ahead": {
+   "x": 0,
+   "z": -3.65,
+   "feet": 1.05,
+   "inside": "l13",
+   "entered": 1,
+   "left": 0,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 1
+  },
+  "left": {
+   "x": -4.53,
+   "z": 0.2,
+   "feet": 1.05,
+   "inside": "l13",
+   "entered": 1,
+   "left": 0,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 1
+  },
+  "right": {
+   "x": 4.57,
+   "z": 0.04,
+   "feet": 1.05,
+   "inside": "l13",
+   "entered": 1,
+   "left": 0,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 1
+  },
+  "wentOut": true,
+  "out": {
+   "x": 0,
+   "z": 6.68,
+   "feet": 1.05,
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "room": "ready",
+   "roomErrors": 0,
+   "calls": 45
+  },
+  "porchWanted": 1.05,
+  "ok": true,
+  "errors": []
+ }
+}
