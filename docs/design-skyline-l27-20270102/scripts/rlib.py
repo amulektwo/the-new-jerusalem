@@ -4,7 +4,7 @@
 import bpy, math, numpy as np, os
 T = lambda p: (p[0], -p[2], p[1])
 # deep, clear stones: emerald, sapphire, beryl, emerald, topaz, green, chrysolite, teal, jacinth, peridot, sapphire, amethyst. None red, none pale.
-STONES = [(.0,.115,.032),(.003,.016,.20),(.0,.085,.095),(.0,.085,.022),(.50,.20,.008),(.006,.070,.030),(.20,.17,.004),(.0,.075,.085),(.46,.115,.004),(.070,.150,.006),(.006,.008,.17),(.075,.006,.17)]
+STONES = [(.0,.115,.032),(.003,.016,.20),(.0,.085,.095),(.0,.085,.022),(.27,.085,.0015),(.006,.070,.030),(.13,.105,.002),(.0,.075,.085),(.25,.040,.001),(.070,.150,.006),(.006,.008,.17),(.075,.006,.17)]
 FRUITS = [(.72,.30,.03),(.80,.24,.02),(.78,.56,.05),(.42,.46,.06),(.10,.025,.13),(.14,.035,.20),(.16,.20,.04),(.82,.36,.07),(.17,.05,.17),(.66,.46,.07),(.24,.10,.035),(.74,.62,.22)]
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True); _M.clear()
@@ -34,7 +34,7 @@ def glass(name, c, glow, es):                       # lit stained glass: lighter
     m, nt, b, N, L = _mat(name); b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Roughness'].default_value = .08; tc = N.new('ShaderNodeTexCoord'); v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 2.6; L.new(tc.outputs['Object'], v.inputs['Vector'])
     r = N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*glow, 1); r.color_ramp.elements[0].position = .10; r.color_ramp.elements[1].color = (*c, 1); r.color_ramp.elements[1].position = .55; L.new(v.outputs['Distance'], r.inputs['Fac']); L.new(r.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = es; return m
 BOOKC = [(.20,.11,.05),(.10,.055,.03),(.32,.20,.09),(.045,.09,.06),(.03,.045,.12),(.42,.33,.20),(.13,.07,.035),(.06,.035,.075),(.26,.15,.06),(.05,.11,.085),(.36,.26,.13),(.16,.09,.045)]
-def gems(name, STONES=STONES, es=.10, ro=.03, co=1, cut=True):   # cut stones: dark and clear, with an inner fire that moves with the eye
+def gems(name, STONES=STONES, es=.045, ro=.03, co=1, cut=True):   # cut stones: dark and clear, with an inner fire that moves with the eye
     m, nt, b, N, L = _mat(name); a = N.new('ShaderNodeAttribute'); a.attribute_name = 'tone'; r = N.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; e = r.color_ramp.elements
     for i, c in enumerate(STONES):
         q = e[i] if i < 2 else e.new(i/16); q.position = i/16; q.color = (*c, 1)

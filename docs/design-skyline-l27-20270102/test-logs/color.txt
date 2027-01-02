@@ -1,0 +1,8 @@
+room_in.png blue/violet 200-310: 0.3% warm 15-60: 72.4% green 60-170: 11.6% red (hue 345-10, strong): 0.00%
+room_up.png blue/violet 200-310: 0.5% warm 15-60: 77.5% green 60-170: 7.5% red (hue 345-10, strong): 0.01%
+room_verse.png blue/violet 200-310: 0.4% warm 15-60: 66.5% green 60-170: 15.1% red (hue 345-10, strong): 0.01%
+room_wing.png blue/violet 200-310: 0.0% warm 15-60: 91.3% green 60-170: 5.0% red (hue 345-10, strong): 0.01%
+room_rest.png blue/violet 200-310: 0.0% warm 15-60: 91.5% green 60-170: 2.8% red (hue 345-10, strong): 0.10%
+room_water.png blue/violet 200-310: 0.1% warm 15-60: 52.4% green 60-170: 21.1% red (hue 345-10, strong): 0.00%
+room_tree.png blue/violet 200-310: 0.1% warm 15-60: 49.5% green 60-170: 28.2% red (hue 345-10, strong): 0.00%
+room_in_pav_room_tablet.png blue/violet 200-310: 0.3% warm 15-60: 74.3% green 60-170: 12.4% red (hue 345-10, strong): 0.01%
