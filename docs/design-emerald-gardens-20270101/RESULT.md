@@ -1,11 +1,11 @@
 # RESULT: NJ-EMERALD-GARDENS-20270101
-Status: KEEP, by Jason, Seat 0. Design only, branch only. Full-size pictures made 2027-01-02 from the kept models, which did not change by one byte.
+Status: KEEP, by Jason, Seat 0. Design only, branch only. Full-size pictures made 2027-01-02 from the kept models, which did not change by one byte. The far version changed later, at the front door only; see below.
 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
 | emerald_ext_desktop | 118,454 | 120,000 | 0 | 0 | 0 of 229,341 sight lines | PASS |
 | emerald_ext_tablet | 44,989 | 45,000 | 0 | 0 | 0 of 225,983 sight lines | PASS |
-| emerald_ext_far | 2,486 | 2,500 | 0 | 0 | 0 of 229,584 sight lines | PASS |
+| emerald_ext_far | 2,500 | 2,500 | 0 | 0 | 0 of 229,584 sight lines | PASS |
 | emerald_room_desktop | 197,871 | 300,000 | 0 | 0 | 0 of 366,300 sight lines | PASS |
 | emerald_room_tablet | 78,277 | 100,000 | 0 | 0 | 0 of 369,900 sight lines | PASS |
 
@@ -27,3 +27,6 @@ All five models through same-plane, floating and see-through tests. 15 of 15 pic
 
 ## HYGIENE
 No install, live, main, merge, spend, delete, GPU or removal. No secrets or addresses. No statues, figures, faces or animals. Beryl and the Library were not touched.
+
+## Far front door, fixed 2027-01-02
+On Jason's order, the base band of the far version now stops at the front door. Far version only; the look is the same. Tests and pictures: docs/door-fix-20270102/RESULT.md. The design page still shows the earlier far picture.

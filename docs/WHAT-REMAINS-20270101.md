@@ -5,8 +5,9 @@ Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 - The House of Wisdom (site L28), recorded tradeoff: it stands in the plaza in front of the Hall of the Sapphire Pavement. 16.4 m stays open between them, but L28 would fill part of the view from those doors. Jason kept the design knowing this. Design only, no install approved. Nothing is moved or removed.
 - Hall of the Beatitudes: two places would carry that name; a small porch in today's city has it already.
 - An install tap for anything Neon puts on staging.
-- Doors: six kept families have a band or rail across the front door in the small far version (Spire, Courtyard, three Arcade fronts, Emerald, Beatitudes, House of the Lamp). Fix them, yes or no? The list is in docs/keep-queue-20270102/QUEUE.md.
-- Beryl Terrace: two different designs carry a KEEP. Which one?
+- Doors: fixed on Spire, Courtyard, the Arcade fronts and Emerald (docs/door-fix-20270102). The House of the Lamp and Beatitudes still have a band or rail at the far door; those are other seats' files.
+- L18: finished design, waiting for KEEP or FIX and a name (docs/design-skyline-l18-20270102).
+- Beryl Terrace: settled by Jason. The Harp Hall with Psalm 98:5 on claude/beautiful-galileo-1adcph is canonical. The Lily design is preserved and is never to be installed.
 - River entry, river rotunda, bell tower, East and West House of Prayer names, old #26, old #27.
 
 ## Design work left

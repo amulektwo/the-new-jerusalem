@@ -10,13 +10,15 @@ def rib(P,side_,out,w,m):                         # flat ribbon laid 5 cm proud,
     A,B,C=(Q[j] for j in F_[0])
     if np.dot(np.cross(B-A,C-A),out)<0: F_=[f[::-1] for f in F_]
     add(Q,F_,m,.5);add([v-np.array(out)*.001 for v in Q],[f[::-1] for f in F_],m,.5)
+def half(h,s):                                     # the base band on the entrance side stops inside the door frame
+    e=lambda z:h+z*T15;P=[(s*x,y,z) for x,y,z in((1.5,-.01,-.05),(e(-.05),-.01,-.05),(e(-.05),1.32,-.05),(1.5,1.32,-.05),(1.5,-.01,.18),(e(.18),-.01,.18),(e(.18),1.32,.18),(1.5,1.32,.18))];F_=[(4,5,6,7),(7,6,2,3)];add(P,F_ if s>0 else [f[::-1] for f in F_],JA,.4)
 def build(level=1):
     clear(1)
     for k in range(12):
         with side(RO,k):
             h=H1;flat(rect(-h,h,0,T1),0,MA,.5)
-            mband(h,-.01,1.32,.18,JA,.4,skip='b');mband(h,5.72,6.23,.40,GO,skip='');mband(h,6.20,6.95,.22,LE,.4,-.36);mback(h,6.20,6.95,-.36)
-            for i in range(2): flat(rect(-h+.5+i*(h-.1),-.4+i*(h-.1),.4,.95),.19,GEM,gt(k*2+i))
+            (mband(h,-.01,1.32,.18,JA,.4,skip='b') if k else [half(h,s) for s in(-1,1)]);mband(h,5.72,6.23,.40,GO,skip='');mband(h,6.20,6.95,.22,LE,.4,-.36);mback(h,6.20,6.95,-.36)
+            for i in range(2): flat((lambda g:g if k else g-rect(-1.6,1.6,0,2))(rect(-h+.5+i*(h-.1),-.4+i*(h-.1),.4,.95)),.19,GEM,gt(k*2+i))
             if k: flat(hole(WL,FL),.006,AM,.5)
         with side(UO,k):
             h=H2;flat(rect(-h,h,T1-.05,T2),0,MA,.5);flat(hole(WU,FL),.006,AM,.5);mband(h,9.32,9.74,.08,JA,.5);mband(h,9.80,10.17,.34,GO);mband(h,10.15,10.66,.18,LE,.4,-.28);mback(h,10.15,10.66,-.28)
@@ -43,7 +45,7 @@ def build(level=1):
         Q=[d*r_+np.array((0,y+h_,0))+s*w*e for r_,h_,w in K for e in(-1,1)];F_=[x for j in range(2) for x in((j*2,j*2+1,j*2+3),(j*2,j*2+3,j*2+2))];add(Q,F_,GO,.5);add([v-d*.001 for v in Q],[f[::-1] for f in F_],GO,.5)
     lathe([(.30,y+.15),(.20,y+.45),(.26,y+.72)],6,GO);ball(0,y+1.02,0,.50,PE,.5,6,3)
     with side(RO,0):                                # entrance: door, marble arbor with gold hoops and vines, steps
-        sp=DOOR[3]+FL;d=hole(DOOR,FL);prism(shp(arch(1.72,-.01,sp,5))-d,-.05,.20,MA,.45);prism(d&rect(-2,2,0,sp),-.05,.06,WD,.5);prism(d&rect(-2,2,sp,9),-.05,.06,AM,.5)
+        sp=DOOR[3]+FL;d=hole(DOOR,FL);prism(shp(arch(1.72,-.01,sp,5))-d-rect(-1.35,1.35,-.05,.43),-.05,.20,MA,.45);prism(d&rect(-2,2,0,sp),-.05,.06,WD,.5);prism(d&rect(-2,2,sp,9),-.05,.06,AM,.5)
         for s in(-1,1):
             for z in(.62,2.02): block(s*1.86-.17,s*1.86+.17,FL-.01,3.60,z-.17,z+.17,MA,.55,'y-')
             block(s*1.86-.23,s*1.86+.23,3.54,3.80,-.05,2.30,GO,.5,'z-')

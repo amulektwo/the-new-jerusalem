@@ -10,7 +10,9 @@ def build(level=1):
         sh=k%2;W,D=(WX,WZ) if not sh else (WZ,WX);T=(TX if not sh else TZ)+.05;wins=[FRONT,SHORT,LONG,SHORT][k];g=.01*sh
         with fr((D*sin(k*pi/2),0,D*cos(k*pi/2)),yaw=k*pi/2):
             flat(rect(-T,T,0,6.95),0,MA,.5)
-            for a,b,z,m in((0,1.1,.10,JA),(1.08,1.28,.18,GO),(5.95,6.5,.08,GO),(6.55,7.02,.32,MA)): block(-T,T,a,b,-.05,z,m,.5,'z-,x-,x+,y-' if a==0 else 'z-,x-,x+')
+            for a,b,z,m in((0,1.1,.10,JA),(1.08,1.28,.18,GO),(5.95,6.5,.08,GO),(6.55,7.02,.32,MA)):
+                if k==0 and b<2: e=1.49-(z-.10)*.25;block(-T,-e,a,b,-.05,z,m,.5,'z-,x-,y-' if a==0 else 'z-,x-');block(e,T,a,b,-.05,z,m,.5,'z-,x+,y-' if a==0 else 'z-,x+')       # the base band stops at the door
+                else: block(-T,T,a,b,-.05,z,m,.5,'z-,x-,x+,y-' if a==0 else 'z-,x-,x+')
             for o in wins: win(o,FL)
             if k==0:
                 A=[(r*cos(t),5.8+r*.62*sin(t)) for r in(2.95,) for t in np.linspace(0,pi,9)];B=Polygon(A)-Polygon([(1.72*cos(t),5.7+1.1*sin(t)) for t in np.linspace(0,pi,7)]+[(-1.72,5.7),(1.72,5.7)][:0]);prism(B,-.1,1.2,GF,.5,back=True)

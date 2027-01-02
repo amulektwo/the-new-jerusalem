@@ -1,5 +1,5 @@
 # RESULT: NJ-THREE-FRONTS-CHECKPOINT-20270101
-Status: NEEDS-APPROVAL (each front). Design only, branch only.
+Status: KEEP (the look of each front), by Jason, Seat 0. Design only, branch only.
 Rulings recorded: Courtyard House KEEP, Library KEEP, removal of old #0 held.
 
 ## Finished
@@ -10,13 +10,13 @@ Three new fronts for the kept Arcade House: peristyle (10 houses), vault (9), pa
 |---|---|---|---|---|---|---|---|
 | peristyle | desktop | 117,495 | 120,000 | 0 | 0 | 0 of 492,348 sight lines | PASS |
 | peristyle | tablet | 42,548 | 45,000 | 0 | 0 | 0 of 491,082 sight lines | PASS |
-| peristyle | far | 1,743 | 2,500 | 0 | 0 | 0 of 490,181 sight lines | PASS |
+| peristyle | far | 1,763 | 2,500 | 0 | 0 | 0 of 490,181 sight lines | PASS |
 | vault | desktop | 108,565 | 120,000 | 0 | 0 | 0 of 485,927 sight lines | PASS |
 | vault | tablet | 39,794 | 45,000 | 0 | 0 | 0 of 484,680 sight lines | PASS |
-| vault | far | 1,581 | 2,500 | 0 | 0 | 0 of 485,970 sight lines | PASS |
+| vault | far | 1,601 | 2,500 | 0 | 0 | 0 of 485,970 sight lines | PASS |
 | pavilion | desktop | 114,115 | 120,000 | 0 | 0 | 0 of 480,705 sight lines | PASS |
 | pavilion | tablet | 42,081 | 45,000 | 0 | 0 | 0 of 479,271 sight lines | PASS |
-| pavilion | far | 1,707 | 2,500 | 0 | 0 | 0 of 477,253 sight lines | PASS |
+| pavilion | far | 1,727 | 2,500 | 0 | 0 | 0 of 477,253 sight lines | PASS |
 
 ## Kept house body: an older fault, FAIL, reported and not fixed
 | Model | Sight lines that meet the kept body from behind |
@@ -58,7 +58,7 @@ No install, live, main, merge, spend, delete, GPU or removal. Old #0 stays. No s
 ```
 49e83db84cb80ce3a18e3b29e19dd16af158788e927da258e2fba4feb4f5d493  ./NJ-THREE-FRONTS-DESIGN.html
 8e379204814b6dbae8b5bd532817b0673e87f4c20b13c9dc46b71708a0d765b3  ./models/body/body_desktop.npz
-0a8f6b62db943580e6efa036440edd42f65f6b75cc2c4cc881f06607936f7b95  ./models/body/body_far.npz
+de832b97e23434f5ac2403e477fb5faa7b264778dc150a95b0cb078c55393e87  ./models/body/body_far.npz
 f77ee14dabbd3f192a9266795ef7dc508ba5232caf1f2cc97ed3fa0b84dc1e11  ./models/body/body_tablet.npz
 ef6eeb5cc9761fbf1e76c1fa2cfbcab7dc3ee3396c4e3b3837c91d62197f6e68  ./models/front-only/front_pavilion_desktop.npz
 81a85ba41ff95847d235b05b5eee499b72692760b0f22fbd753b956d04975343  ./models/front-only/front_pavilion_far.npz
@@ -70,13 +70,16 @@ e056eb81c947c71dc185199ddd04aa9bd9aa363c48b91a40e6fad525e642bb2e  ./models/front
 4e58574ca13f15e9eb5cb1cf2ef2d5a617c8f1d42ff09a966b1fb1fd3749bd9c  ./models/front-only/front_vault_far.npz
 47018a6c3d80a04011cf653190a7801e8e2ecd4d2be7d679a137abccfc69d78c  ./models/front-only/front_vault_tablet.npz
 a82d27ec2dc5d2f9706ad1b16e5f256d9e59fbd13e47092cc731f44c576ee906  ./models/house-and-front/front_pavilion_desktop.npz
-6f786d9a5d10f44534d645ddedf4714c766e2ec2237e86e8b407a1b234343340  ./models/house-and-front/front_pavilion_far.npz
+74d15ea19b247b5f7c283d72069981d5bd340c39fd03dbfed1e79455c3662d4d  ./models/house-and-front/front_pavilion_far.npz
 dc36bac46144ecb4d24d2f0b1474c41aa83d37750d21a3817f3f9de07bdf4561  ./models/house-and-front/front_pavilion_tablet.npz
 318d5d6fabca6f7b436b2115c01a1e008fa4f16f328e8bad513b4e84ff99bf9d  ./models/house-and-front/front_peristyle_desktop.npz
-e980d34f2e0d7a336194662344ac86bc9624abb917504af0d7305418168b2946  ./models/house-and-front/front_peristyle_far.npz
+713aa43640d4f0334d4c5114dcde626f2f5f8a2c742c66f00d013d4e958b20c0  ./models/house-and-front/front_peristyle_far.npz
 44dd245c6d2ba7d1b87f07411ff33b15d35cc65f401bc94e6f49fc4c919315cb  ./models/house-and-front/front_peristyle_tablet.npz
 699fc4845e40a56df06cd196de4cfde299da160f3b40773c9da880774829f659  ./models/house-and-front/front_vault_desktop.npz
-1e9d4c1205e70a0668c5cfb1f01c2e86791da5f52f5e54001f598fd023fbfc9e  ./models/house-and-front/front_vault_far.npz
+a568ebd2cd040842db3095fb9e76d731ada8f019f2451008f6a3b3daebad175f  ./models/house-and-front/front_vault_far.npz
 6bd5f46ff3b220a4c3c7ea6a0027bf334d61e9332a72d9b1d990886ecc138dc7  ./models/house-and-front/front_vault_tablet.npz
 ```
 Every other file: SHA256SUMS in docs/design-three-fronts-20270101/
+
+## Far front door, fixed 2027-01-02
+On Jason's order, the base band of the far version now stops at the front door. Far version only; the look is the same. Tests and pictures: docs/door-fix-20270102/RESULT.md. The design page still shows the earlier far picture.

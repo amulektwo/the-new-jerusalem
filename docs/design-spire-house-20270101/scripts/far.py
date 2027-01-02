@@ -8,7 +8,9 @@ def build(level=1):
     for k in range(4):
         with fr((HW*sin(k*pi/2),0,HW*cos(k*pi/2)),yaw=k*pi/2):
             prism(Polygon([(-5,0),(5,0),(5,9.6),(3,9.6),(0,14.2),(-3,9.6),(-5,9.6)]),-.4,0,MA,.5,back=True)
-            for a,b,z,m in((0,1.15,.12,JA),(1.13,1.30,.20,GO),(8.55,9.15,.10,JA),(9.13,9.62,.34,GO)): block(-5-z*.1,5+z*.1,a,b,-.05,z,m,.5,'z-')
+            for a,b,z,m in((0,1.15,.12,JA),(1.13,1.30,.20,GO),(8.55,9.15,.10,JA),(9.13,9.62,.34,GO)):
+                X=-5-z*.1,5+z*.1
+                for x0,x1 in(((X[0],-1.55),(1.55,X[1])) if k==0 and b<2 else (X,)): block(x0,x1,a,b,-.05,z,m,.5,'z-')       # the base band stops inside the door frame
             bar([(-3.04,9.6),(0,14.2),(3.04,9.6)],.24,-.45,.14,GO,back=True)
             if k:
                 for o in[MAIN]+SIDE: win(o,FL)

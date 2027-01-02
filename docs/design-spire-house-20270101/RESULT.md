@@ -1,5 +1,5 @@
 # RESULT: NJ-SPIRE-HOUSE-CHECKPOINT-20270101
-Status: NEEDS-APPROVAL (the look). Checkpoint 1 of 3: Spire House. Design only, branch only.
+Status: KEEP (the look), by Jason, Seat 0. Design only, branch only.
 
 ## Finished
 Spire House (28 houses): outside, room and far version, all from one plan file. Fourteen design pictures and a design page.
@@ -11,7 +11,7 @@ Spire House (28 houses): outside, room and far version, all from one plan file. 
 | spire_ext_tablet | 44,933 | 45,000 | 0 | 0 | 0 | PASS |
 | spire_room_desktop | 133,899 | 300,000 | 0 | 0 | 0 | PASS |
 | spire_room_tablet | 54,122 | 100,000 | 0 | 0 | 0 | PASS |
-| spire_ext_far | 2,368 | 2,500 | 0 | 0 | 0 | PASS |
+| spire_ext_far | 2,388 | 2,500 | 0 | 0 | 0 | PASS |
 
 - Controls: a wall turned the wrong way was caught on all five models. The same-plane and floating tool passed its self-test with planted faults.
 - Scripture: Proverbs 18:10 matches the KJV file letter for letter; a changed word was caught. The letters are built into both room models.
@@ -40,9 +40,12 @@ No live, main, merge, install, spend, delete or bake. No secrets or addresses in
 ```
 428aea00268eb4e4841d07e22b69a1fbafdbe2e1cff914dee378f0861452b808  ./NJ-SPIRE-HOUSE-DESIGN.html
 8b74b5271cd35fbbbfebeb4a41db208587a1c30dd7d0b091d4d9da13c43dbde2  ./models/spire_ext_desktop.npz
-9b46a0e3b2f1d8bc3ec9a7eeb4a8b7f532459872e92054ae6d07a84eb05b8bbe  ./models/spire_ext_far.npz
+3e52446a99e7976b48e3b090e9deab3ab670dc0c7891a1d8e78d71b1d7491a63  ./models/spire_ext_far.npz
 8aa4c8384c73f856d357731fdd46e52bfc38d85898f4453dc4c3fc1db5761239  ./models/spire_ext_tablet.npz
 e12c177bfa111d907c4575c0f5bd78d4efd94c01a641b170ac7a4a0732baf73c  ./models/spire_room_desktop.npz
 0b2d948ddcca96145fc7b6642b0be70c6a1613164035978e01664b25730e383a  ./models/spire_room_tablet.npz
 ```
 Every other file: SHA256SUMS in docs/design-spire-house-20270101/
+
+## Far front door, fixed 2027-01-02
+On Jason's order, the base band of the far version now stops at the front door. Far version only; the look is the same. Tests and pictures: docs/door-fix-20270102/RESULT.md. The design page still shows the earlier far picture.

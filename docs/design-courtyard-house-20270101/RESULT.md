@@ -12,7 +12,7 @@ Courtyard House (20 houses): outside, room and far version, all from one plan fi
 | court_ext_tablet | 44,917 | 45,000 | 0 | 0 | 0 | PASS |
 | court_room_desktop | 181,156 | 300,000 | 0 | 0 | 0 | PASS |
 | court_room_tablet | 76,169 | 100,000 | 0 | 0 | 0 | PASS |
-| court_ext_far | 2,424 | 2,500 | 0 | 0 | 0 | PASS |
+| court_ext_far | 2,442 | 2,500 | 0 | 0 | 0 | PASS |
 
 - Controls: walls turned the wrong way were caught on all five models.
 - Scripture: Psalm 92:13 matches the KJV file letter for letter; a changed word was caught. The letters are built into both room models.
@@ -42,9 +42,12 @@ No live, main, merge, install, spend, delete or bake. No secrets or addresses in
 ```
 00e1f94d93cdbebdbb0522185627235023f96c0fdbbe6503f7fbd0841714d7d0  ./NJ-COURTYARD-HOUSE-DESIGN.html
 6e10eeed0d9883dfbe85d3b65486d73f7e3e826b14c3aa222fd006267e6af22a  ./models/court_ext_desktop.npz
-8de65fb16f7cf7027be3c3c390c15a906bafe816c2136a46e6f7e84f79f52185  ./models/court_ext_far.npz
+1e4be161b99705308fe0acc4f3d15b7306fa7836f606281abca742121f31b0d3  ./models/court_ext_far.npz
 9b1ecbcd311fca92a9be6213536d155689118e4895aaa6c576a633ebe4d99750  ./models/court_ext_tablet.npz
 66850ca4ff52c128ba47028226c4ef3ffd2b6728f91d6ef3089b71641b21ef7c  ./models/court_room_desktop.npz
 15d64b5c21d46fca6224466ca3c8cf45bf9fb67e7204c9ed5303b9642216de11  ./models/court_room_tablet.npz
 ```
 Every other file: SHA256SUMS in docs/design-courtyard-house-20270101/
+
+## Far front door, fixed 2027-01-02
+On Jason's order, the base band of the far version now stops at the front door. Far version only; the look is the same. Tests and pictures: docs/door-fix-20270102/RESULT.md. The design page still shows the earlier far picture.
