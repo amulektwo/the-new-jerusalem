@@ -78,7 +78,8 @@ main 61993bb unchanged
 ## Coverage
 - Five models through the gates above.
 - Pictures of the new outside from the front, street, back, air, door and top, in day, dusk and night. Also the room, a far view, tablet and phone.
-- Two boards: before and after (only views that have both pictures), and desktop, tablet, phone.
+- The second room: six desktop views, tablet and phone, each looked at.
+- Three boards: the room before and after; the outside before and after (only views that have both pictures), and desktop, tablet, phone.
 
 ## Limitations
 - The stone veins in the city are drawn by code. They differ from the design pictures.
@@ -89,6 +90,10 @@ main 61993bb unchanged
 - From far the words over the door are a plain band and the trees show no fruit.
 - Places people can walk were blocked by 24 boxes; nobody has walked against them yet.
 - Designed and tested by the same seat with helpers. No blind inspection.
+
+- Room: the before and after pictures share a camera, but the lamps are a little whiter in the after.
+- Room: on tablet and phone the twelve stones have a simpler cut.
+- Room: designed and tested by the same seat. It is not baked or wired, and not on staging.
 
 ## NOT RUN
 Blind inspection.
