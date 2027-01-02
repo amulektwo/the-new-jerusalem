@@ -106,10 +106,18 @@ def crown():                                          # rings of gold round a gr
                 with fr(c,np.cross((0,1,0),c),(0,1,0)): star(0,0,.20,.0,.09,LA if i%2==0 else PE,both=True)
     ring(RR,(1,0,0),(0,.0,1),0);ring(RR+.02,(0,0,1),(1,0,0),1);t=radians(24);ring(RR+.04,(1,0,0),(0,cos(t),sin(t)),2);ring(RR+.06,(0,0,1),(sin(-t),cos(t),0),3)
     finial(0,YC+RR+.14,0,.95)
+def topiary(x,z,y0,seed):                             # a golden tree clipped round, with white star flowers
+    g=random.Random(seed);R_=.74;c=np.array([x,y0+2.35,z]);lathe([(.085,y0),(.055,y0+.5),(.05,c[1]-R_+.12),(0,c[1]-R_+.13)],q(8,5),WD,.5,(x,0,z));ball(*c,R_,GF,.4,q(16,9),q(10,6));n=q(150,64)
+    for i in range(n):
+        y=1-2*(i+.5)/n;a=i*2.39996+x;r=sqrt(1-y*y);d=np.array([r*cos(a),y,r*sin(a)]);t=np.cross(d,[g.gauss(0,1),g.gauss(.6,.6),g.gauss(0,1)]);t/=np.linalg.norm(t);w=t*.80+d*.60;u=np.cross(w,d);u/=np.linalg.norm(u)
+        with fr(c+d*(R_-q(.04,.15)),u,w): leaf2(0,0,pi/2,g.uniform(.26,.38)*(1 if hi() else 1.5),.15 if hi() else .24,.02,GF,g.uniform(.2,.9))
+    for i in range(q(20,9)):
+        y=1-2*(i+.5)/q(20,9);a=i*2.39996*1.7+z;r=sqrt(1-y*y);d=np.array([r*cos(a),y,r*sin(a)]);u=np.cross((0,1,.01),d);u/=np.linalg.norm(u)
+        with fr(c+d*(R_-.02),u,np.cross(d,u)): star(0,0,.13,.10,.05,BL,.8,both=True);block(-.02,.02,-.02,.02,q(-.02,-.14),.11,LE,.5,'z-,z+')
 def garden():
     for sx in(-1,1):
         for sz in(-1,1):
-            x,z=sx*8.55,sz*7.45;lathe([(0,0),(.58,0),(.60,.08),(.50,.14),(.56,.50),(.66,.58),(.66,.66),(.52,.66),(.50,.56),(0,.56)],q(20,10),MA if sz>0 else RS,.5,(x,0,z));lathe([(.5,.63),(.69,.64),(.69,.69),(.5,.70),(.5,.63)],q(20,10),GO,.5,(x,0,z));tree(x,z,.55,3.6,.95,int(x*7+z*3)+90,GF,WD,BL,.05,q(24,12),q(34,15))
+            x,z=sx*8.55,sz*7.45;lathe([(0,0),(.58,0),(.60,.08),(.50,.14),(.56,.50),(.66,.58),(.66,.66),(.52,.66),(.50,.56),(0,.56)],q(20,10),MA if sz>0 else RS,.5,(x,0,z));lathe([(.5,.63),(.69,.64),(.69,.69),(.5,.70),(.5,.63)],q(20,10),GO,.5,(x,0,z));topiary(x,z,.55,int(x*7+z*3)+90)
 def build(level):
     clear(level);podium();[wall(k) for k in range(12)];[arcade(k) for k in range(12)];walk();roof();crown();garden();return V,F,M,T
 if __name__=='__main__':

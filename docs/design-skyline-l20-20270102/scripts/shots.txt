@@ -1,0 +1,17 @@
+ext front tower_ext_desktop.npz dusk p/desktop-01-front.png 1280 800 20
+room in tower_room_desktop.npz x p/desktop-08-room.png 1280 800 22
+ext front tower_ext_desktop.npz day p/desktop-02-day.png 1280 800 18
+room up tower_room_desktop.npz x p/desktop-09-room-up.png 1280 800 20
+ext front tower_ext_desktop.npz night p/desktop-03-night.png 1280 800 24
+room side tower_room_desktop.npz x p/desktop-10-room-side.png 1280 800 20
+ext street tower_ext_desktop.npz dusk p/desktop-04-street.png 1280 800 18
+room words tower_room_desktop.npz x p/desktop-11-words.png 1280 800 20
+ext rear tower_ext_desktop.npz dusk p/desktop-05-rear.png 1280 800 18
+room high tower_room_desktop.npz x p/desktop-12-from-the-landing.png 1280 800 20
+ext air tower_ext_desktop.npz day p/desktop-06-air.png 1280 800 18
+ext front tower_ext_tablet.npz dusk p/tablet-1-outside.png 1180 820 18
+room in tower_room_tablet.npz x p/tablet-2-room.png 1180 820 20
+ext crown tower_ext_desktop.npz dusk p/desktop-07-crown.png 1280 800 18
+room phone tower_room_tablet.npz x p/phone-2-room.png 780 1400 20
+ext phone tower_ext_tablet.npz dusk p/phone-1-outside.png 780 1400 18
+ext far tower_ext_far.npz day p/far-across-the-city.png 1280 800 14

@@ -2,7 +2,8 @@
 import sys,os,json;from math import *;HERE=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,HERE)
 import rlib as R,bpy
 kind,view,src,sky,out,w,h,spp=sys.argv[1:9]
-R.DEFS['rosestone']=lambda:R.marble('rosestone',(.80,.52,.42),(.52,.30,.24),(.80,.55,.22),.16,.5);R.DEFS['palegold']=lambda:R.plain('palegold',(.93,.78,.50),.42,.25)
+R.DEFS['rosestone']=lambda:R.marble('rosestone',(.76,.47,.38),(.52,.30,.24),(.80,.55,.22),.16,.5);R.DEFS['palegold']=lambda:R.plain('palegold',(.93,.78,.50),.42,.25)
+R.DEFS['shaft']=lambda:R.marble('shaft',(.66,.40,.19),(.36,.18,.08),(.88,.64,.30),.13,.7);R.DEFS['lapis']=lambda:R.marble('lapis',(.022,.045,.26),(.035,.07,.33),(.05,.09,.36),.14,.8);R.DEFS['amber']=lambda:R.glass('amber',(.80,.34,.04),(1.0,.66,.16),.60);R.DEFS['plaza']=lambda:R.marble('plaza',(.56,.51,.48),(.44,.40,.40),(.55,.42,.22),.09,.18)
 R.EXT=list(R.EXT)+['shaft','rosestone'];R.INT=list(R.INT)+['rosestone','goldleaf','pearl','palegold','lamp']
 def street():
     M={};X0,Z0,RY=-69.8,-23.8,2.88;O=os.environ.get('OTHER',HERE+'../b/other/');A=os.path.dirname(os.path.realpath(HERE+'rlib.py'))+'/../../models/arcade/arcade_house_near_lite.npz'
@@ -12,7 +13,7 @@ def street():
         c,s=cos(RY),sin(RY);u,v=dx*c-dz*s,dx*s+dz*c;f={1:'dome',2:'spire'}.get(q['arch'],'arcade');new=f not in M
         if new: M[f]=R.add(*R.load(A if f=='arcade' else O+f+'.npz'),f,mats=R.EXT)
         o=M[f] if new else bpy.data.objects.new(f,M[f].data);new or bpy.context.scene.collection.objects.link(o);o.location=R.T((u,0,v));o.rotation_euler=(0,0,q['ry']-RY);o.scale=(q['sx'],q['sz'],q['sy'])
-EXT=dict(front=((-17.5,2.2,34),(0,11.9,0),52),street=((10.5,1.7,19.5),(-1.2,9.6,0),76),air=((-23,37,35),(0,11.0,0),46),rear=((22,9,-31),(0,11.4,0),50),walk=((4.9,9.35,6.0),(-3.2,9.3,4.6),84),porch=((-2.9,1.9,12.6),(.5,4.6,4.5),66),crown=((-9,23,13),(0,19.8,0),50),phone=((-9.5,1.9,37),(0,12.2,0),32),far=((-60,42,80),(0,9,0),22))
+EXT=dict(front=((-17.5,2.2,35),(0,11.2,0),55),street=((10.5,1.7,19.5),(-1.2,9.6,0),76),air=((-23,37,35),(0,11.0,0),46),rear=((22,9,-31),(0,11.4,0),50),walk=((4.9,9.35,6.0),(-3.2,9.3,4.6),84),porch=((-2.9,1.9,12.6),(.5,4.6,4.5),66),crown=((-9,23,13),(0,19.8,0),50),phone=((-9.5,1.9,37),(0,12.2,0),32),far=((-60,42,80),(0,9,0),22))
 ROOM={'in':((.5,1.75,4.35),(-.1,4.6,-3.5),94),'up':((1.5,1.5,1.8),(-.3,13,-1.1),96),'side':((-3.9,1.7,1.2),(3.4,4.6,-1.3),92),'words':((.0,2.45,-.85),(0,2.72,-4.7),76),'stair':((-2.9,1.75,-.9),(3.9,3.9,.9),92),'phone':((.3,1.7,4.3),(0,6.2,-3.6),58),'high':((3.9,8.75,-2.6),(-2.2,10.2,2.6),92)}
 R.reset()
 if kind=='ext':
