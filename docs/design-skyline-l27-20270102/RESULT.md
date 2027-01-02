@@ -1,5 +1,5 @@
 # RESULT: NJ-L27-PAVILION-OF-PEACE-20270102
-Status: NEEDS-APPROVAL. Design only, branch only. Working name.
+Status: FIX, by Jason, Seat 0, 2027-01-02. This first version is not approved. Taste law: living fruiting trees (Revelation 22:2), gleaming deep gemstones and no pastels, royal silk and nothing like a circus or fairground tent, water that reads as living. A second version is in work on this branch.
 
 Lane: Jason's order of 2027-01-02: record KEEP on L17, then the next unclaimed skyline landmark. L20, L24 and L25 are hands-off and were not touched. L28 was being started by the masterplan design seat. L27 was unclaimed: duplicate check PASS, claimed in ACK.md before any work.
 
