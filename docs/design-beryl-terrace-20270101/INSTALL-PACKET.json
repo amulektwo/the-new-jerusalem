@@ -1,0 +1,285 @@
+{
+ "name": "The Beryl Terrace of Harpers. Landmark L13.",
+ "site_id": "L13 (Option A spot)",
+ "keep_commit": "8c9f47b (approved build); KEEP recorded in commit dcac086",
+ "keep_record": {
+  "file": "docs/design-beryl-terrace-20270101/RESULT.md",
+  "lines": {
+   "2": "Status: KEEP. Jason, Seat 0, approved the look at the Option A spot, commit 8c9f47b. Design only, branch only. Nothing installed.",
+   "55": "Jason: KEEP, on the look only. Blind inspection, bake and loader, staging install, and the real-device walk each still need their own word from Jason."
+  }
+ },
+ "placement": {
+  "world_center_x": -227.8,
+  "world_center_z": -350.6,
+  "plot_m": "14 wide x 20 deep",
+  "turn_rad": -2.007,
+  "model_origin_world": {
+   "x": -227.8,
+   "y": 0.252,
+   "z": -350.6
+  },
+  "room_origin_world": {
+   "x": -227.8,
+   "y": 1.302,
+   "z": -350.6
+  },
+  "ground_height_m": 0.252,
+  "sources": {
+   "center and turn": "site_fit.json; RESULT.md Site fit; site-measured.json option_A; computed in scripts/site_fit.py from old L13 plot (-212.7, -354.6, turn 2.88) with OX=13.5, OZ=-7.8, YAW=80 deg",
+   "ground 0.252": "scripts/site_fit.py G=.252; site_fit.json ground_low/high; RESULT.md says 0.25",
+   "room floor +1.05": "scripts/beryl_plan.py FL=1.05",
+   "size": "scripts/beryl_plan.py HX=7, HZ=10"
+  }
+ },
+ "scripture": {
+  "reference": "Psalm 98:5 (KJV)",
+  "text": "Sing unto the LORD with the harp; with the harp, and the voice of a psalm.",
+  "source": "scripts/beryl_plan.py VERSE; RESULT.md says checked against data/sources/kjv.json"
+ },
+ "notes": [
+  "The sites file (docs/handoff-20270101/sheets/sites.json, id L13) still shows the old plot (-212.7, -354.6, 20 x 14, turn 2.88). Do not install from it.",
+  "Old structure #4 stays. Passage beside it 1.45 m at tightest.",
+  "The way in ends at the ring road raised gold edge, 31 cm high (RESULT.md).",
+  "The far model was not placed in the site-fit test."
+ ],
+ "design_folder": "docs/design-beryl-terrace-20270101/",
+ "status": "KEEP on the look only. Not installed. This packet installs nothing.",
+ "models": [
+  {
+   "file": "docs/design-beryl-terrace-20270101/models/beryl_ext_desktop.npz",
+   "bytes": 1000201,
+   "sha256": "e2c91444ce6da0c8ed6129588ca97eb45cd08c8e442a36b0d8d7d17039ee3bfd",
+   "in_SHA256SUMS": true,
+   "triangles": 97674,
+   "bbox_min": [
+    -6.995,
+    0.0,
+    -9.995
+   ],
+   "bbox_max": [
+    6.995,
+    21.378,
+    9.94
+   ],
+   "list": "EXT",
+   "materials": [
+    "marble",
+    "gold",
+    "gem",
+    "pearl",
+    "grey",
+    "plaza",
+    "leaf",
+    "bloom",
+    "goldleaf",
+    "tile",
+    "wood",
+    "amber",
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ],
+   "materials_not_in_city": [
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ]
+  },
+  {
+   "file": "docs/design-beryl-terrace-20270101/models/beryl_ext_tablet.npz",
+   "bytes": 277255,
+   "sha256": "5d123d94b00687adfaa15de8893d91a32d6da4d4d7b90d81a102e5d502677b68",
+   "in_SHA256SUMS": true,
+   "triangles": 35230,
+   "bbox_min": [
+    -6.99,
+    0.0,
+    -9.98
+   ],
+   "bbox_max": [
+    6.99,
+    21.378,
+    9.94
+   ],
+   "list": "EXT",
+   "materials": [
+    "marble",
+    "gold",
+    "gem",
+    "pearl",
+    "grey",
+    "plaza",
+    "leaf",
+    "bloom",
+    "goldleaf",
+    "tile",
+    "wood",
+    "amber",
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ],
+   "materials_not_in_city": [
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ]
+  },
+  {
+   "file": "docs/design-beryl-terrace-20270101/models/beryl_room_desktop.npz",
+   "bytes": 697350,
+   "sha256": "c2cc9000a395315a7155fa63318ada44191bb8ed02358b9adc65883ce633eb14",
+   "in_SHA256SUMS": true,
+   "triangles": 87886,
+   "bbox_min": [
+    -5.78,
+    -0.01,
+    -9.204
+   ],
+   "bbox_max": [
+    5.78,
+    15.75,
+    3.66
+   ],
+   "list": "INT",
+   "materials": [
+    "marble",
+    "gold",
+    "shaft",
+    "plaster",
+    "grey",
+    "flame",
+    "wood",
+    "amber",
+    "floor",
+    "crystal",
+    "leaf",
+    "gem",
+    "paper",
+    "cloth",
+    "oak",
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ],
+   "materials_not_in_city": [
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ]
+  },
+  {
+   "file": "docs/design-beryl-terrace-20270101/models/beryl_room_tablet.npz",
+   "bytes": 273138,
+   "sha256": "7f2f1341061b8e4761b4599bbffb35934cd586013f71509496fb081109cf0b7f",
+   "in_SHA256SUMS": true,
+   "triangles": 37708,
+   "bbox_min": [
+    -5.78,
+    -0.01,
+    -9.204
+   ],
+   "bbox_max": [
+    5.78,
+    15.75,
+    3.66
+   ],
+   "list": "INT",
+   "materials": [
+    "marble",
+    "gold",
+    "shaft",
+    "plaster",
+    "grey",
+    "flame",
+    "wood",
+    "amber",
+    "floor",
+    "crystal",
+    "leaf",
+    "gem",
+    "paper",
+    "cloth",
+    "oak",
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ],
+   "materials_not_in_city": [
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ]
+  },
+  {
+   "file": "docs/design-beryl-terrace-20270101/models/beryl_far.npz",
+   "bytes": 14988,
+   "sha256": "80cb5ab40c751de287c3823fd50cae4472952dc97381cc5e49823311a18096e3",
+   "in_SHA256SUMS": true,
+   "triangles": 2224,
+   "bbox_min": [
+    -6.97,
+    0.0,
+    -9.98
+   ],
+   "bbox_max": [
+    6.97,
+    21.35,
+    9.95
+   ],
+   "list": "EXT",
+   "materials": [
+    "marble",
+    "gold",
+    "gem",
+    "pearl",
+    "plaza",
+    "leaf",
+    "tile",
+    "wood",
+    "amber",
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ],
+   "materials_not_in_city": [
+    "beryl",
+    "berylglass",
+    "lightglass"
+   ]
+  }
+ ],
+ "materials_not_in_city": {
+  "EXT": [
+   "beryl",
+   "berylglass",
+   "lightglass"
+  ],
+  "INT": [
+   "beryl",
+   "berylglass",
+   "lightglass"
+  ]
+ },
+ "city_material_lists": "docs/handoff-20270101/scripts/fixed/rlib.py EXT (line 48) and INT (line 49)",
+ "still_needed": [
+  "Jason's own word for each of: blind inspection, bake and loader, staging install, real-device walk (RESULT.md, Ruling).",
+  "Bake vertex light (city format: day in RGB, lamplight in A, see tools/blender/exterior_bake.py header) and textures; remove hidden faces.",
+  "Merge into the one-mesh draw targets and stay inside the draw limit (HANDOFF.md section 4).",
+  "Convert .npz to .glb (Draco). No converter exists; one must be written.",
+  "Give the missing material names a city color or material: EXT: beryl, berylglass, lightglass; INT: beryl, berylglass, lightglass",
+  "Write a loader module on a branch (placement, desktop/tablet choice, far model switch), and wire it into a new main.*.js and index.html.",
+  "Build entry to the room: way in, walking collision, camera. No such city code exists for this building.",
+  "Browser test on desktop and tablet: errors, draw count, speed, site fit with real materials; pictures for Jason.",
+  "Neighbor checks again in the city after conversion."
+ ],
+ "format_gap": "The five files are .npz (numpy arrays V, F, M, T; written by save() in this design's scripts/nk.py). The city loads .glb through GLTFLoader + DRACOLoader: src/court-overlook-exterior.5867ace0.js line 16 (folder assets/exteriors/), line 152 (unpack to one shared mesh), lines 194 and 199 (load <name>_lite.glb and <name>.glb). That module is imported by src/main.4bf66072.js line 51; index.html line 429 loads main. Export settings for city .glb (Draco, vertex color) are in tools/blender/exterior_bake.py around lines 70-74.",
+ "npz_to_city_converter": "None found. No script reads a design .npz and writes .glb. tools/blender/exterior_bake.py exports .glb, but from its own builder data (exterior_kit), not from these .npz files.",
+ "staging": {
+  "staging_script": "none found",
+  "staging_address": "https://staging-nj2.thesphereoflight.org/ (docs/handoff-20270101/HANDOFF.md line 55; content-pack/theme/branding.json 'stagingCanonicalUrl')",
+  "staging_lock_file": "none found",
+  "other": ".github/workflows/pages.yml is a deploy workflow: it publishes on push to main (GitHub Pages). It is not a staging script. It copies assets, src, styles, content-pack, data; not docs."
+ }
+}

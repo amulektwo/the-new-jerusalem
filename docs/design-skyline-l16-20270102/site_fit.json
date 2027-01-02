@@ -1,0 +1,97 @@
+{
+ "desktop": {
+  "size": [
+   [
+    -13.25,
+    0.25,
+    -8.85
+   ],
+   [
+    4.45,
+    32.81,
+    9.89
+   ]
+  ],
+  "inside_plot_30x20": true,
+  "ground": [
+   0.252,
+   0.252,
+   0
+  ],
+  "touches": 0,
+  "nearest_m": 3.24,
+  "nearest_at": [
+   [
+    4.2,
+    0.4,
+    -1.2
+   ],
+   [
+    7.4,
+    0.0,
+    -1.2
+   ],
+   "SkyRebuild_Batch_MAT_AshlarTerrace_Unifi"
+  ],
+  "way_in_blocked": [
+   [
+    13.4,
+    0.56
+   ],
+   [
+    13.4,
+    0.56
+   ],
+   [
+    13.4,
+    0.56
+   ],
+   [
+    13.4,
+    0.56
+   ]
+  ],
+  "planted_6m_right": 3105,
+  "planted_6m_forward": 417,
+  "planted_12m_back": 4564
+ },
+ "tablet": {
+  "size": [
+   [
+    -13.16,
+    0.25,
+    -8.77
+   ],
+   [
+    4.37,
+    32.81,
+    9.89
+   ]
+  ],
+  "inside_plot_30x20": true,
+  "ground": [
+   0.251,
+   0.251,
+   0
+  ],
+  "touches": 0,
+  "nearest_m": 3.54,
+  "nearest_at": [
+   [
+    -7.3,
+    0.6,
+    9.9
+   ],
+   [
+    -7.3,
+    0.4,
+    13.4
+   ],
+   "Scene_RoyalGold_Unified"
+  ],
+  "way_in_blocked": [],
+  "planted_6m_right": 0,
+  "planted_6m_forward": 289,
+  "planted_12m_back": 3119
+ }
+}
