@@ -2,7 +2,7 @@
 Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 
 ## Waiting on Jason
-- The House of Wisdom (site L28): is the spot before the Hall of the Sapphire Pavement all right? Settle before any install.
+- The House of Wisdom (site L28), recorded tradeoff: it stands in the plaza in front of the Hall of the Sapphire Pavement. 16.4 m stays open between them, but L28 would fill part of the view from those doors. Jason kept the design knowing this. Design only, no install approved. Nothing is moved or removed.
 - Hall of the Beatitudes: two places would carry that name; a small porch in today's city has it already.
 - An install tap for anything Neon puts on staging.
 - River entry, river rotunda, bell tower, East and West House of Prayer names, old #26, old #27.

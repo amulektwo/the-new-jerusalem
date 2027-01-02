@@ -1,6 +1,6 @@
 # RESULT: NJ-LANDMARK-L28-DESIGN-20270102
 Status: KEEP, by Jason, Seat 0. Name: the House of Wisdom. The design is approved. Installing it is not; that needs his own word.
-Still open: Jason was asked whether the spot before the Hall of the Sapphire Pavement is all right, and has not answered that yet. Settle it before any install.
+Recorded tradeoff, by Jason's word: it stands in the plaza in front of the Hall of the Sapphire Pavement. 16.4 m stays open between them, but L28 would fill part of the view from those doors. Nothing is moved or removed.
 Design only, branch only.
 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
