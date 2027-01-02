@@ -132,7 +132,7 @@ def cascade():                                       # the river begins here: on
     nx=q(22,10);n=len(path);P=[];Q=[]
     for k,(y,z) in enumerate(path):
         i=min(N-1,max(0,(2.30-y)/.30));w=.50+.030*i
-        for j in range(nx+1): u=j/nx*2-1;r=(.010*sin(9*u+y*7)+.008*sin(21*u-y*11+1)+.006*sin(37*u+y*5))*(1-u*u*.5);P.append((u*(w+.006*sin(y*40)),y+r*.35,z+r));Q.append((u*(w+.006*sin(y*40)),y-.018,z-.020))
+        for j in range(nx+1): u=j/nx*2-1;r=(.010*sin(9*u+y*7)+.008*sin(21*u-y*11+1)+.006*sin(37*u+y*5))*(1-u*u*.5);P.append((u*(w+.006*sin(y*40)),y+r*.35,z+r));e_=q(0.,1.)*r;Q.append((u*(w+.006*sin(y*40)),y-.018+e_*.35,z-.020+e_))      # tablet: the back of the sheet follows its ripples
     W=nx+1;b=n*W;f=[]
     for k in range(n-1):
         for j in range(nx): a=(k*W+j,k*W+j+1,(k+1)*W+j+1,(k+1)*W+j);f+=[(a[0],a[1],a[2]),(a[0],a[2],a[3]),(b+a[2],b+a[1],b+a[0]),(b+a[3],b+a[2],b+a[0])]

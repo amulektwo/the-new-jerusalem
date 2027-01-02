@@ -1,0 +1,1 @@
+pav_ext_far.npz: tris 2496 mesh parts 128 | FLOATING groups 3 (in view 0, in view and longer than 5 cm 0) | 2.9 s

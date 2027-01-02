@@ -1,0 +1,1169 @@
+{
+ "landmark": "L27 Pavilion of Peace, second version",
+ "status": "Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.",
+ "models": [
+  {
+   "file": "pav_ext_desktop.npz",
+   "sha256": "f3b6a09772404ef57377d58a25b28496d8b6a7ea4437bb3cc1f3ede9a813683e",
+   "use": "Outside, desktop",
+   "triangles": 119575,
+   "triangle_limit": 120000,
+   "bounding_box": {
+    "min": [
+     -10.717,
+     -0.01,
+     -5.19
+    ],
+    "max": [
+     10.717,
+     21.735,
+     6.62
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 4480,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.6,
+     "tone_distinct_values": 4,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 41652,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 2,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 16362,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending). Values of 11/16 and up give the last color."
+    },
+    {
+     "id": 3,
+     "name": "pearl",
+     "label": "pearl",
+     "triangles": 2406,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "lamp",
+     "label": "warm glowing lamp",
+     "triangles": 918,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 6,
+     "name": "grey",
+     "label": "grey marble",
+     "triangles": 72,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.45,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 204,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 9,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 240,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 4178,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 14,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 30,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 247,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 20,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 8592,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 1.0,
+     "tone_distinct_values": 11,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 22,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 988,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 702,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 7840,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 757,
+     "tone_effect": "Tone blends from very dark green (0) through mid green (0.55) to yellow-green (1); the same color also glows faintly."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 16048,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks one of the 12 FRUITS colors, in steps of 1/16."
+    },
+    {
+     "id": 27,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 1056,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 28,
+     "name": "spray",
+     "label": "white water spray and drops",
+     "triangles": 6264,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 7296,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "pav_ext_tablet.npz",
+   "sha256": "5508fc65c1a6a6b656d263e4b9e56d4c61d06988002fc9ca21d0036cf097f417",
+   "use": "Outside, tablet",
+   "triangles": 43928,
+   "triangle_limit": 45000,
+   "bounding_box": {
+    "min": [
+     -10.704,
+     -0.01,
+     -5.17
+    ],
+    "max": [
+     10.704,
+     21.735,
+     6.62
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 2950,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.6,
+     "tone_distinct_values": 4,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 19776,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 2,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 3916,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending). Values of 11/16 and up give the last color."
+    },
+    {
+     "id": 3,
+     "name": "pearl",
+     "label": "pearl",
+     "triangles": 710,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "lamp",
+     "label": "warm glowing lamp",
+     "triangles": 297,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 6,
+     "name": "grey",
+     "label": "grey marble",
+     "triangles": 72,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.45,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 184,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 9,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 216,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 1042,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 14,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 30,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 133,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 20,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 3504,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 1.0,
+     "tone_distinct_values": 7,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 22,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 348,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 486,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 2664,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 454,
+     "tone_effect": "Tone blends from very dark green (0) through mid green (0.55) to yellow-green (1); the same color also glows faintly."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 2544,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks one of the 12 FRUITS colors, in steps of 1/16."
+    },
+    {
+     "id": 27,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 192,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 28,
+     "name": "spray",
+     "label": "white water spray and drops",
+     "triangles": 992,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 3872,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "pav_ext_far.npz",
+   "sha256": "63d38286b7072aff1f729c53874f05befc165ec57a7ca2041c6357c9db1e5c5d",
+   "use": "Outside, seen from far away",
+   "triangles": 2496,
+   "triangle_limit": 2500,
+   "bounding_box": {
+    "min": [
+     -10.696,
+     -0.01,
+     -5.16
+    ],
+    "max": [
+     10.696,
+     21.677,
+     6.65
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 140,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.6,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 861,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 20,
+     "tone_matters": false,
+     "tone_min": 0.4,
+     "tone_max": 0.4,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 10,
+     "name": "water",
+     "label": "plain dark water (simple far-view water)",
+     "triangles": 20,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 144,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 355,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 20,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 376,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 22,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 68,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 88,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 288,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.55,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone blends from very dark green (0) through mid green (0.55) to yellow-green (1); the same color also glows faintly."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 96,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.219,
+     "tone_distinct_values": 4,
+     "tone_effect": "Tone picks one of the 12 FRUITS colors, in steps of 1/16."
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 40,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "pav_room_desktop.npz",
+   "sha256": "42f32f9e2be67c5c96ba5e1924860ab2531abb56bb709b15e29c0d1a8b32e175",
+   "use": "Inside room, desktop",
+   "triangles": 192512,
+   "triangle_limit": 300000,
+   "bounding_box": {
+    "min": [
+     -10.24,
+     -0.22,
+     -4.64
+    ],
+    "max": [
+     10.24,
+     16.84,
+     4.66
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 1440,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.7,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 62155,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 2,
+     "name": "shaft",
+     "label": "honey-colored column marble",
+     "triangles": 128,
+     "tone_matters": true,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 5,
+     "name": "plaster",
+     "label": "warm cream plaster",
+     "triangles": 3038,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.8,
+     "tone_distinct_values": 3
+    },
+    {
+     "id": 7,
+     "name": "flame",
+     "label": "glowing flame",
+     "triangles": 1440,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 1546,
+     "tone_matters": false,
+     "tone_min": 0.2,
+     "tone_max": 0.6,
+     "tone_distinct_values": 5
+    },
+    {
+     "id": 9,
+     "name": "books",
+     "label": "books (bound covers)",
+     "triangles": 568,
+     "tone_matters": true,
+     "tone_min": 0.058,
+     "tone_max": 0.998,
+     "tone_distinct_values": 67,
+     "tone_effect": "Tone picks one of the 12 book cover colors (BOOKC), in steps of 1/16."
+    },
+    {
+     "id": 10,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 247,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 11,
+     "name": "floor",
+     "label": "polished floor marble",
+     "triangles": 74,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 13,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 484,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 14,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 2088,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 17,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 6244,
+     "tone_matters": true,
+     "tone_min": 0.094,
+     "tone_max": 0.719,
+     "tone_distinct_values": 5,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending). Values of 11/16 and up give the last color."
+    },
+    {
+     "id": 18,
+     "name": "paper",
+     "label": "paper",
+     "triangles": 176,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 21,
+     "name": "oak",
+     "label": "polished oak",
+     "triangles": 20,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 23,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 7644,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 1.0,
+     "tone_distinct_values": 17,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 24,
+     "name": "silkgold",
+     "label": "deep gold royal silk",
+     "triangles": 3548,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 25,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 6088,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 26,
+     "name": "lantern",
+     "label": "glowing jewel lantern stones",
+     "triangles": 96,
+     "tone_matters": true,
+     "tone_min": 0.281,
+     "tone_max": 0.281,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone picks the stone color from the same STONES list, shown glowing and not cut."
+    },
+    {
+     "id": 27,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 912,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 28,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 49920,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 840,
+     "tone_effect": "Tone blends from very dark green (0) through mid green (0.55) to yellow-green (1); the same color also glows faintly."
+    },
+    {
+     "id": 29,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 20020,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks one of the 12 FRUITS colors, in steps of 1/16."
+    },
+    {
+     "id": 30,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 8608,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 31,
+     "name": "spray",
+     "label": "white water spray and drops",
+     "triangles": 9276,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 32,
+     "name": "silkpurple",
+     "label": "deep purple royal silk",
+     "triangles": 1176,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 33,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 5576,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "pav_room_tablet.npz",
+   "sha256": "2a1b25f1d0cef450bc83a515ad80fbd856315e6d9a513e032a4b24587ce76239",
+   "use": "Inside room, tablet",
+   "triangles": 57313,
+   "triangle_limit": 100000,
+   "bounding_box": {
+    "min": [
+     -10.24,
+     -0.22,
+     -4.64
+    ],
+    "max": [
+     10.24,
+     16.84,
+     4.66
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 1002,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.7,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 31784,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 2,
+     "name": "shaft",
+     "label": "honey-colored column marble",
+     "triangles": 64,
+     "tone_matters": true,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 5,
+     "name": "plaster",
+     "label": "warm cream plaster",
+     "triangles": 1502,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.8,
+     "tone_distinct_values": 3
+    },
+    {
+     "id": 7,
+     "name": "flame",
+     "label": "glowing flame",
+     "triangles": 650,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 1450,
+     "tone_matters": false,
+     "tone_min": 0.2,
+     "tone_max": 0.6,
+     "tone_distinct_values": 5
+    },
+    {
+     "id": 9,
+     "name": "books",
+     "label": "books (bound covers)",
+     "triangles": 248,
+     "tone_matters": true,
+     "tone_min": 0.09,
+     "tone_max": 0.998,
+     "tone_distinct_values": 30,
+     "tone_effect": "Tone picks one of the 12 book cover colors (BOOKC), in steps of 1/16."
+    },
+    {
+     "id": 10,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 133,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 11,
+     "name": "floor",
+     "label": "polished floor marble",
+     "triangles": 74,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 13,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 244,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 14,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 736,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 17,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 1884,
+     "tone_matters": true,
+     "tone_min": 0.094,
+     "tone_max": 0.719,
+     "tone_distinct_values": 5,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending). Values of 11/16 and up give the last color."
+    },
+    {
+     "id": 18,
+     "name": "paper",
+     "label": "paper",
+     "triangles": 104,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 21,
+     "name": "oak",
+     "label": "polished oak",
+     "triangles": 20,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 23,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 2636,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 1.0,
+     "tone_distinct_values": 9,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 24,
+     "name": "silkgold",
+     "label": "deep gold royal silk",
+     "triangles": 532,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 25,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 1672,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 26,
+     "name": "lantern",
+     "label": "glowing jewel lantern stones",
+     "triangles": 72,
+     "tone_matters": true,
+     "tone_min": 0.281,
+     "tone_max": 0.281,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone picks the stone color from the same STONES list, shown glowing and not cut."
+    },
+    {
+     "id": 27,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 774,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 28,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 2192,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 355,
+     "tone_effect": "Tone blends from very dark green (0) through mid green (0.55) to yellow-green (1); the same color also glows faintly."
+    },
+    {
+     "id": 29,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 1696,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks one of the 12 FRUITS colors, in steps of 1/16."
+    },
+    {
+     "id": 30,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 2772,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 31,
+     "name": "spray",
+     "label": "white water spray and drops",
+     "triangles": 2368,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 32,
+     "name": "silkpurple",
+     "label": "deep purple royal silk",
+     "triangles": 384,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone runs across each width of cloth; the shader takes sine(tone x 7 folds) to blend two shades and to press soft gathers into the cloth. Where tone is one fixed value the shader gives no fold variation and the folds are only in the shape."
+    },
+    {
+     "id": 33,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 2320,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  }
+ ]
+}

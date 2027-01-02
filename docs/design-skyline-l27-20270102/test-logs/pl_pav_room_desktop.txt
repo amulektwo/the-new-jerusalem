@@ -1,0 +1,1 @@
+pav_room_desktop.npz: tris 192512  same-facing 212 pairs 6922 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 6922 | back-to-back 2933 pairs, seen from both sides 535 (8289 cm2) | 23.6 s

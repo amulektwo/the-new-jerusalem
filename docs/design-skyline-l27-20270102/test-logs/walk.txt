@@ -1,0 +1,10 @@
+door to the water 1.12 m
+door round the water to the left tree 0.72 m
+door round the water to the right tree 1.09 m
+door to the right resting place 1.37 m
+door to the left resting place 1.37 m
+to the right table, facing the Book 0.8 m
+to the end couch, right 0.8 m
+to the front couch, right 0.72 m
+to the back couch, left 0.72 m
+control, a wall across the room: 0.0 m | front door 2.3 m, wide arches 3.24 m

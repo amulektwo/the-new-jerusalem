@@ -1,0 +1,1 @@
+pav_room_tablet.npz: tris 57313  same-facing 74 pairs 6078 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 6078 | back-to-back 1786 pairs, seen from both sides 156 (8451 cm2) | 14.5 s
