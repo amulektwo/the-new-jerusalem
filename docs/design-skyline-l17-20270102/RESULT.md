@@ -1,5 +1,6 @@
 # RESULT: NJ-L17-HOUSE-OF-THE-LAMP-20270102
-Status: NEEDS-APPROVAL. Design only, branch only. Working name.
+Status: KEEP, by Jason, Seat 0, 2027-01-02. Design only, branch only. Nothing is installed.
+Name: the House of the Lamp, by Jason, Seat 0, 2027-01-02.
 
 Lane: Jason's order of 2027-01-02 was the KEEP checkpoint, then L23 if the duplicate check passed, else the next unstarted skyline site. L23 duplicate check: FAIL, another design seat was building it. L15 and L16 stand on old structures, so this is L17.
 
