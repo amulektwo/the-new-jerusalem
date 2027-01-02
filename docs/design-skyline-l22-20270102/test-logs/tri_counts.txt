@@ -1,0 +1,5 @@
+ext_desktop faces 74589 triangles 119961 limit 120000 OK | faces under 3 corners 0 | list ends cleanly True
+ext_tablet faces 24212 triangles 37599 limit 45000 OK | faces under 3 corners 0 | list ends cleanly True
+ext_far faces 1601 triangles 2500 limit 2500 OK | faces under 3 corners 0 | list ends cleanly True
+room_desktop faces 123941 triangles 168331 limit 300000 OK | faces under 3 corners 0 | list ends cleanly True
+room_tablet faces 29024 triangles 43658 limit 100000 OK | faces under 3 corners 0 | list ends cleanly True

@@ -1,0 +1,3 @@
+AssertionError: (['Therefore with joy', 'shall ye drew water', 'out of the wells', 'of salvation.'], 'Therefore with joy
+AssertionError: (['let him take', 'the waters of', 'life freely.'], 'And the Spirit and the bride say, Come. And let him
+exact Isaiah 12:3: True | the well carries the last words of Revelation 22:17: True

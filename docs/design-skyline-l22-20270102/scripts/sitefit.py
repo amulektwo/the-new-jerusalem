@@ -10,4 +10,5 @@ for nm in('desk','tab'):
         j=int((CZ-t-Z0)*q)
         if j<0 or h[j,int((CX-1.5-X0)*q):int((CX+1.5-X0)*q)].max()>.6: break
         r=t
-    print('   way in, 3 m wide, open for',round(r-7.0,1),'m | control, set 12 m south and 20 m west instead, cells hit',[rep(h,X0,Z0,q,CX+a,CZ+b,.6)[1] for a,b in((0,12),(-20,8))])
+    print('   way in, 3 m wide, open for',round(r-7.0,1),'m | control, set 12 m south, 20 m west, and 28 m west by 10 m south instead, cells hit',[rep(h,X0,Z0,q,CX+a,CZ+b,.6)[1] for a,b in((0,12),(-20,8),(-28,10))])
+h=np.load(S+'tab.npy');X0,Z0,q=np.load(S+'grid.npy');print('tablet control, on the survey that reaches further west: set 24 m west and 10 m south, onto the house there, cells hit',rep(h,X0,Z0,q,264.,-268.,.6)[1])

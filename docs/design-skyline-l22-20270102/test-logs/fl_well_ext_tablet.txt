@@ -1,0 +1,1 @@
+well_ext_tablet.npz: tris 37599 mesh parts 3345 | FLOATING groups 0 (in view 0, in view and longer than 5 cm 0) | 13.4 s

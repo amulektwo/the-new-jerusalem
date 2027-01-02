@@ -1,0 +1,3 @@
+room_tablet seed 101 sight lines 216450 see-through 0 hairline 0 open sky 0
+room_tablet seed 102 sight lines 216450 see-through 0 hairline 0 open sky 0
+room_tablet seed 103 sight lines 216450 see-through 0 hairline 0 open sky 0

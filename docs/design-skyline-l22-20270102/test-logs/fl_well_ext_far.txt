@@ -1,0 +1,1 @@
+well_ext_far.npz: tris 2500 mesh parts 135 | FLOATING groups 1 (in view 0, in view and longer than 5 cm 0) | 6.7 s

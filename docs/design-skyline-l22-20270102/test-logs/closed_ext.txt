@@ -1,0 +1,2 @@
+ext 2 all pieces closed and facing out
+ext 1 all pieces closed and facing out

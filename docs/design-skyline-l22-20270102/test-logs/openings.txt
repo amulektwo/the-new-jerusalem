@@ -1,0 +1,5 @@
+ext_desktop openings blocked: 0 of 15 [] | clearest view of the worst opening 100% | control, a wall across a window: [('window', 0.79, 0.0)]
+ext_tablet openings blocked: 0 of 15 [] | clearest view of the worst opening 100% | control, a wall across a window: [('window', 0.79, 0.0)]
+ext_far openings blocked: 0 of 15 [] | clearest view of the worst opening 100% | control, a wall across a window: [('window', 0.79, 0.0)]
+room_desktop openings blocked: 0 of 15 [] | clearest view of the worst opening 100% | control, a wall across a window: [('window', 0.79, 0.0)]
+room_tablet openings blocked: 0 of 15 [] | clearest view of the worst opening 100% | control, a wall across a window: [('window', 0.79, 0.0)]

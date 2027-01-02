@@ -1,0 +1,5 @@
+desk footprint 181 m2 | ground [0.25 0.25 0.25] | over 0.6 m inside 0 | smallest gap to anything tall 3.82 m at (282.4, -268.9, 0.6) | to any curb or paving edge 3.75 m at (282.9, -268.6, 0.4)
+   way in, 3 m wide, open for 29.1 m | control, set 12 m south, 20 m west, and 28 m west by 10 m south instead, cells hit [1131, 839, 350]
+tab footprint 181 m2 | ground [0.25 0.25 0.25] | over 0.6 m inside 0 | smallest gap to anything tall 17.65 m at (261.1, -272.4, 21.2) | to any curb or paving edge 10.68 m at (308.1, -273.4, 0.6)
+   way in, 3 m wide, open for 29.1 m | control, set 12 m south, 20 m west, and 28 m west by 10 m south instead, cells hit [0, 0, 0]
+tablet control, on the survey that reaches further west: set 24 m west and 10 m south, onto the house there, cells hit 834

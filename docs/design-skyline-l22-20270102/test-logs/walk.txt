@@ -1,0 +1,10 @@
+door to the well 1.08 m
+door round the left of the well to the river 1.6 m
+door round the right of the well to the river 1.6 m
+door to the left couch 0.96 m
+door to the right couch 0.96 m
+door to the left tree 0.79 m
+door to the right tree 1.13 m
+door to the open Book 0.68 m
+door to the pitcher and cups 1.02 m
+control, a wall across the room: 0.0 m | front door 2.1 m

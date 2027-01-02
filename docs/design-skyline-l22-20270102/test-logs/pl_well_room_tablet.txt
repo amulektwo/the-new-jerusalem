@@ -1,0 +1,1 @@
+well_room_tablet.npz: tris 43658  same-facing 72 pairs 5170 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 5170 | back-to-back 1590 pairs, seen from both sides 105 (2591 cm2) | 11.4 s

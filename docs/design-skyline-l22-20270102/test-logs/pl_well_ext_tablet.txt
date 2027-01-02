@@ -1,0 +1,1 @@
+well_ext_tablet.npz: tris 37599  same-facing 8 pairs 174 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 174 | back-to-back 1392 pairs, seen from both sides 991 (324155 cm2) | 12.8 s

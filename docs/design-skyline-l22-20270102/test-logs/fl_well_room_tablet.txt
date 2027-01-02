@@ -1,0 +1,1 @@
+well_room_tablet.npz: tris 43658 mesh parts 2847 | FLOATING groups 1 (in view 0, in view and longer than 5 cm 0) | 9.9 s

@@ -1,0 +1,1025 @@
+{
+ "landmark": "L22 House of the Wells (working name)",
+ "status": "Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.",
+ "models": [
+  {
+   "file": "well_ext_desktop.npz",
+   "sha256": "6aa906ae6ab6c8d91ac9266d42dc23228c2ba5ad1308a992135b924b007e39f4",
+   "use": "Outside, desktop",
+   "triangles": 119961,
+   "triangle_limit": 120000,
+   "bounding_box": {
+    "min": [
+     -9.905,
+     -0.01,
+     -6.55
+    ],
+    "max": [
+     9.625,
+     21.666,
+     6.935
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 3383,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 22070,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 2,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 15408,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending)."
+    },
+    {
+     "id": 3,
+     "name": "pearl",
+     "label": "pearl",
+     "triangles": 630,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "lamp",
+     "label": "warm glowing lamp",
+     "triangles": 16,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 244,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 9,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 240,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 8526,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 14,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 30,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 225,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 1069,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 6592,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 722,
+     "tone_effect": "Tone goes from very dark green to yellow-green."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 16152,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the fruit color in steps of 1/16 from the 12-color FRUITS list (no blending)."
+    },
+    {
+     "id": 27,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 11520,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 28,
+     "name": "spray",
+     "label": "white water threads and drops",
+     "triangles": 26560,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 7296,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "well_ext_tablet.npz",
+   "sha256": "aeb9fe71429a7b4d7eae016f99a0939ede4d9bd80afc12caa2a61f874e67a5af",
+   "use": "Outside, tablet",
+   "triangles": 37599,
+   "triangle_limit": 45000,
+   "bounding_box": {
+    "min": [
+     -9.603,
+     -0.01,
+     -6.55
+    ],
+    "max": [
+     9.619,
+     21.666,
+     6.935
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 2169,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 8062,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 2,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 3748,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending)."
+    },
+    {
+     "id": 3,
+     "name": "pearl",
+     "label": "pearl",
+     "triangles": 170,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "lamp",
+     "label": "warm glowing lamp",
+     "triangles": 16,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 204,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 9,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 200,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 2122,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 14,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 30,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 105,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 725,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 3536,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.975,
+     "tone_distinct_values": 537,
+     "tone_effect": "Tone goes from very dark green to yellow-green."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 3424,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the fruit color in steps of 1/16 from the 12-color FRUITS list (no blending)."
+    },
+    {
+     "id": 27,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 2880,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 28,
+     "name": "spray",
+     "label": "white water threads and drops",
+     "triangles": 5568,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 4640,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "well_ext_far.npz",
+   "sha256": "a918a047e6dd7edfd623caa6d7ea27edfa261bb105a2838d3c3e5e8961dbaa8c",
+   "use": "Outside, seen from far away",
+   "triangles": 2500,
+   "triangle_limit": 2500,
+   "bounding_box": {
+    "min": [
+     -9.049,
+     -0.01,
+     -6.45
+    ],
+    "max": [
+     9.003,
+     21.651,
+     6.91
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 236,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 3,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 717,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 5,
+     "name": "lamp",
+     "label": "warm glowing lamp",
+     "triangles": 16,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 20,
+     "tone_matters": false,
+     "tone_min": 0.4,
+     "tone_max": 0.4,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 10,
+     "name": "water",
+     "label": "plain dark water (simple far-view water)",
+     "triangles": 34,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 12,
+     "name": "goldleaf",
+     "label": "matte gold leaf",
+     "triangles": 164,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 16,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 333,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 24,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 492,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 25,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 144,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.45,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone goes from very dark green to yellow-green."
+    },
+    {
+     "id": 26,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 48,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.094,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone picks the fruit color in steps of 1/16 from the 12-color FRUITS list (no blending)."
+    },
+    {
+     "id": 27,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 192,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 28,
+     "name": "spray",
+     "label": "white water threads and drops",
+     "triangles": 64,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 30,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 40,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "well_room_desktop.npz",
+   "sha256": "c1edc038a5624a37f1c0b9f8bcfc9a2abca63629217179b384e162fde3af7af7",
+   "use": "Inside room, desktop",
+   "triangles": 168331,
+   "triangle_limit": 300000,
+   "bounding_box": {
+    "min": [
+     -4.96,
+     -0.22,
+     -4.667
+    ],
+    "max": [
+     4.96,
+     17.567,
+     4.98
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 1218,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.7,
+     "tone_distinct_values": 4,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 58328,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "plaster",
+     "label": "warm cream plaster",
+     "triangles": 2212,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.8,
+     "tone_distinct_values": 3
+    },
+    {
+     "id": 7,
+     "name": "flame",
+     "label": "glowing flame",
+     "triangles": 640,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 456,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.6,
+     "tone_distinct_values": 4
+    },
+    {
+     "id": 10,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 231,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 11,
+     "name": "floor",
+     "label": "polished floor marble",
+     "triangles": 47,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 13,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 408,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 14,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 1400,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 17,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 6932,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending)."
+    },
+    {
+     "id": 18,
+     "name": "paper",
+     "label": "paper",
+     "triangles": 88,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 23,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 1600,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 0.9,
+     "tone_distinct_values": 10,
+     "tone_effect": "Tone runs across the cloth and drives 7 soft folds."
+    },
+    {
+     "id": 24,
+     "name": "silkgold",
+     "label": "deep gold royal silk",
+     "triangles": 784,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 25,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 2792,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 27,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 1469,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 28,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 49536,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 835,
+     "tone_effect": "Tone goes from very dark green to yellow-green."
+    },
+    {
+     "id": 29,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 20108,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the fruit color in steps of 1/16 from the 12-color FRUITS list (no blending)."
+    },
+    {
+     "id": 30,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 7056,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 31,
+     "name": "spray",
+     "label": "white water threads and drops",
+     "triangles": 7058,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 32,
+     "name": "silkpurple",
+     "label": "deep purple royal silk",
+     "triangles": 392,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 33,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 5576,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  },
+  {
+   "file": "well_room_tablet.npz",
+   "sha256": "82476b4bc1d5f7ea484aa742cc8ce2c37691da43721dc0020245cddf2c1e47b3",
+   "use": "Inside room, tablet",
+   "triangles": 43658,
+   "triangle_limit": 100000,
+   "bounding_box": {
+    "min": [
+     -4.96,
+     -0.22,
+     -4.667
+    ],
+    "max": [
+     4.96,
+     17.567,
+     4.98
+    ],
+    "units": "metres, y up"
+   },
+   "materials": [
+    {
+     "id": 0,
+     "name": "marble",
+     "label": "veined cream marble",
+     "triangles": 858,
+     "tone_matters": true,
+     "tone_min": 0.45,
+     "tone_max": 0.7,
+     "tone_distinct_values": 4,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 1,
+     "name": "gold",
+     "label": "polished gold",
+     "triangles": 24803,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.8,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 5,
+     "name": "plaster",
+     "label": "warm cream plaster",
+     "triangles": 1092,
+     "tone_matters": false,
+     "tone_min": 0.45,
+     "tone_max": 0.8,
+     "tone_distinct_values": 3
+    },
+    {
+     "id": 7,
+     "name": "flame",
+     "label": "glowing flame",
+     "triangles": 200,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 8,
+     "name": "wood",
+     "label": "polished dark wood",
+     "triangles": 408,
+     "tone_matters": false,
+     "tone_min": 0.3,
+     "tone_max": 0.6,
+     "tone_distinct_values": 4
+    },
+    {
+     "id": 10,
+     "name": "amber",
+     "label": "lit amber glass",
+     "triangles": 111,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 11,
+     "name": "floor",
+     "label": "polished floor marble",
+     "triangles": 47,
+     "tone_matters": true,
+     "tone_min": 0.4,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 13,
+     "name": "leaf",
+     "label": "plain dark green leaf work",
+     "triangles": 208,
+     "tone_matters": false,
+     "tone_min": 0.1,
+     "tone_max": 0.5,
+     "tone_distinct_values": 2
+    },
+    {
+     "id": 14,
+     "name": "bloom",
+     "label": "white blossom",
+     "triangles": 560,
+     "tone_matters": false,
+     "tone_min": 0.8,
+     "tone_max": 0.8,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 17,
+     "name": "gem",
+     "label": "deep cut gemstones",
+     "triangles": 2108,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the stone color in steps of 1/16 from the 12-color STONES list (no blending)."
+    },
+    {
+     "id": 18,
+     "name": "paper",
+     "label": "paper",
+     "triangles": 52,
+     "tone_matters": false,
+     "tone_min": 0.6,
+     "tone_max": 0.6,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 23,
+     "name": "silkivory",
+     "label": "folded gold-ivory royal silk",
+     "triangles": 496,
+     "tone_matters": true,
+     "tone_min": 0.0,
+     "tone_max": 0.833,
+     "tone_distinct_values": 6,
+     "tone_effect": "Tone runs across the cloth and drives 7 soft folds."
+    },
+    {
+     "id": 24,
+     "name": "silkgold",
+     "label": "deep gold royal silk",
+     "triangles": 256,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 25,
+     "name": "silkemerald",
+     "label": "deep emerald royal silk",
+     "triangles": 824,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 27,
+     "name": "malachite",
+     "label": "deep green malachite",
+     "triangles": 1125,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    },
+    {
+     "id": 28,
+     "name": "leafy",
+     "label": "living leaves",
+     "triangles": 2040,
+     "tone_matters": true,
+     "tone_min": 0.02,
+     "tone_max": 0.98,
+     "tone_distinct_values": 369,
+     "tone_effect": "Tone goes from very dark green to yellow-green."
+    },
+    {
+     "id": 29,
+     "name": "fruit",
+     "label": "twelve fruits",
+     "triangles": 1728,
+     "tone_matters": true,
+     "tone_min": 0.031,
+     "tone_max": 0.719,
+     "tone_distinct_values": 12,
+     "tone_effect": "Tone picks the fruit color in steps of 1/16 from the 12-color FRUITS list (no blending)."
+    },
+    {
+     "id": 30,
+     "name": "livingwater",
+     "label": "clear living water",
+     "triangles": 2388,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 31,
+     "name": "spray",
+     "label": "white water threads and drops",
+     "triangles": 1906,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1
+    },
+    {
+     "id": 32,
+     "name": "silkpurple",
+     "label": "deep purple royal silk",
+     "triangles": 128,
+     "tone_matters": false,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "One fixed tone here, so the folds are only in the shape."
+    },
+    {
+     "id": 33,
+     "name": "bark",
+     "label": "tree bark",
+     "triangles": 2320,
+     "tone_matters": true,
+     "tone_min": 0.5,
+     "tone_max": 0.5,
+     "tone_distinct_values": 1,
+     "tone_effect": "Tone only shifts where the veins fall, so pieces do not look alike."
+    }
+   ]
+  }
+ ]
+}

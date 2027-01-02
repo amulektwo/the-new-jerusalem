@@ -1,0 +1,2 @@
+room 2 {'mixed flat>floor>build': 1, 'mixed flat>floor': 1}
+room 1 {'mixed flat>floor>build': 1, 'mixed flat>floor': 1}

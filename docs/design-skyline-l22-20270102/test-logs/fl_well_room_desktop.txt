@@ -1,0 +1,1 @@
+well_room_desktop.npz: tris 168331 mesh parts 9201 | FLOATING groups 1 (in view 0, in view and longer than 5 cm 0) | 27.1 s
