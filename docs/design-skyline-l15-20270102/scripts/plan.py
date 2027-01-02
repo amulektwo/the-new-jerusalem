@@ -6,7 +6,7 @@ FL=.42                                               # room floor above the grou
 YA=9.0;R0,DR_=8.40,.40;ZF,DZ,ZB=6.60,.34,4.0          # the bow: heart, outer radius, width of a colour, front, step back from colour to colour, back
 XO,XI,Z0,Z1=6.2,5.7,-6.2,4.2;ZI0,ZI1=-5.75,3.75       # hall: outer and inner half width, back and front walls outside, and inside
 RZ=[3.2-1.45*i for i in range(7)];WZ=[3.2-1.45*(i+.5) for i in range(6)]     # the seven ribs along the hall; the tall windows between them
-DOOR=(0,1.20,FL,3.45);FW=(3.75,.62,1.95,5.55);LW=(0,.34,2.25,7.45);FAN=3.90;BW=(0,10.05,1.25)      # door; windows beside it; tall side windows; great fan over the door; round back window (x, y, radius)
+DOOR=(0,1.20,FL,3.45);FW=(3.75,.62,1.95,5.55);LW=(0,.34,2.25,7.45);FAN=3.90;BW=(0,10.50,1.05)      # door; windows beside it; tall side windows; great fan over the door; round back window (x, y, radius)
 TX,TZ,TH,TY=9.38,5.0,.98,10.4                        # side towers: centre, half width, height
 KJ=next(b for b in json.load(open(os.environ.get('KJV',HERE+'../kjv/kjv.json'))) if b['name']=='Genesis')['chapters'][8][12]
 CUT=['I do set my bow in the cloud,','and it shall be for a token','of a covenant between me','and the earth.'];assert ' '.join(CUT)==KJ,KJ
