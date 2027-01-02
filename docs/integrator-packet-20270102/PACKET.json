@@ -130,21 +130,21 @@
    "note": "Other seat. Gold rail across the far front door; two tablet faults in its own result"
   },
   {
-   "family": "L18, no name yet",
-   "label": "NEEDS-APPROVAL",
+   "family": "House of Living Trees (L18)",
+   "label": "KEEP, WAITING",
    "branch": "claude/gallant-maxwell-hlbzk6",
    "folder": "docs/design-skyline-l18-20270102",
-   "commit": "9d70aa219ee2bc66fb827a712fa37dc1a486b796",
-   "tree": "d2b1b5d23151f3ae5c6538c354d39dfae0d58465",
-   "note": "All five models pass. x 240.5, z -334.75, turn 1.833"
+   "commit": "da9a7aadbc63b4b14656cca21d42d6d817a3b532",
+   "tree": "99a970d7cf37ab5c4619ffa354799a3b17191e7e",
+   "note": "Far version fruit shows only a little. All five models pass. x 240.5, z -334.75, turn 1.833"
   },
   {
    "family": "House of the Bow (L15)",
    "label": "NEEDS-APPROVAL",
    "branch": "claude/skyline-l15-20270102",
    "folder": "docs/design-skyline-l15-20270102",
-   "commit": "773fe1d7bb0a3a307a2f58adca02636b605d0e5b",
-   "tree": "f6379873f2f03087bacc103dc4423350c333d451",
+   "commit": "023aeb83ca5772bcac850b0c97b40134a57c1ebe",
+   "tree": "4314c00647cac8172293781fa2fb11e12e87f968",
    "note": "Other seat. Second version after a FIX. Its result says it is on the staging copy: KEEP or ROLL BACK"
   },
   {
