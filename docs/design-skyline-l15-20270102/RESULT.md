@@ -30,6 +30,9 @@ A gate is a pass or fail check. "Same-plane" means two faces lying on top of eac
 - Walking: 0.96 m or more everywhere. Before and after: `pictures/BOARD-room-before-after.jpg`.
 - The outside models did not change by one byte. Nothing of the room is on staging.
 
+## Room package for the integrator
+Ready in `stage-room/`, not installed. Start with `stage-room/INSTALL.md`. Seat 0's integrator installs it, not this seat.
+
 ## Package
 Exact sizes and hashes (file fingerprints) are in `stage/MANIFEST.json`. Each model draws in one call. Every triangle is kept.
 

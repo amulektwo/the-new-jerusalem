@@ -1,0 +1,78 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "bad": [
+  "blocked by this test: fonts.googleapis.com"
+ ],
+ "steps": {
+  "porch": {
+   "calls": 77,
+   "tris": 8801808,
+   "at": [
+    0,
+    1.75,
+    9.5
+   ],
+   "room": {
+    "status": "ready",
+    "inside": false,
+    "entered": 0,
+    "left": 0,
+    "culled": 0,
+    "errors": 0
+   }
+  },
+  "inside": {
+   "calls": 10,
+   "tris": 231378,
+   "at": [
+    0,
+    2.17,
+    2.1
+   ],
+   "room": {
+    "status": "ready",
+    "inside": true,
+    "entered": 2,
+    "left": 0,
+    "culled": 493,
+    "errors": 0
+   }
+  },
+  "walked-to-the-steps": {
+   "calls": 10,
+   "tris": 231378,
+   "at": [
+    0,
+    2.68,
+    -3.5
+   ],
+   "room": {
+    "status": "ready",
+    "inside": true,
+    "entered": 2,
+    "left": 0,
+    "culled": 506,
+    "errors": 0
+   }
+  },
+  "outside-again": {
+   "calls": 65,
+   "tris": 7827685,
+   "at": [
+    0,
+    2.17,
+    7
+   ],
+   "room": {
+    "status": "ready",
+    "inside": false,
+    "entered": 2,
+    "left": 1,
+    "culled": 522,
+    "errors": 0
+   }
+  }
+ }
+}

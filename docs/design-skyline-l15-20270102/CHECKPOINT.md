@@ -10,3 +10,4 @@
 - KEEP on the staged outside, by Jason, 2027-01-02. Room ordered to FIX: pearl and gold, branch only. Staging is not touched for the room.
 - Room redone in pearl and gold, every gate passed. Pictures, then KEEP or FIX. Staging not touched.
 - KEEP on the room, by Jason, 2027-01-02. Both looks are kept. Left, each on its own word: bake and wire the room for staging, the name, live.
+- Room package ready for the Seat 0 integrator in stage-room/: bake, loader, labels, install, rollback. Not installed. This seat stops here.
