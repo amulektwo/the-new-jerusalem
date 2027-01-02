@@ -1,1 +1,1 @@
-# CHECKPOINT: L16. Work finished, see RESULT.md. Waiting for Jason: KEEP or FIX. Not installed
+# CHECKPOINT: L16. CLOSED, work finished, see RESULT.md. KEEP, by Jason. Not installed

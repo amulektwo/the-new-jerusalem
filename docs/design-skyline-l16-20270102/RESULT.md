@@ -1,5 +1,5 @@
 # RESULT: NJ-L16-SKYLINE-20270102
-Status: NEEDS JASON, KEEP or FIX. Design only, branch only. Nothing installed, staged, merged or removed.
+Status: KEEP. Jason, Seat 0, approved the look, commit 00607fa. Design only, branch only. Nothing installed, staged, merged or removed.
 
 Working name: The House of the Tabernacle. Jason names it. Site L16, plot center (-182.8, -128.2), 30 x 20 m, turned 1.571. The house stands 4.4 m left of the plot middle, on clear ground beside the old round tower. The old tower stays.
 
@@ -46,4 +46,4 @@ Tested: five models, both screen sizes, the real city's shapes around the plot, 
 - The dream picture "Reuben Library interior" is still MISSING. See REFERENCES.md in the taste law folder.
 
 ## Ruling
-The exact decision: Jason looks at the before-after pairs and says KEEP or FIX on the look. His name for the house is welcome too. Bake, loader, staging and a real-device walk each need their own word.
+Jason, 2027-01-02: KEEP, on the look only. The name is still a working name. Blind inspection, bake and loader, staging install and the real-device walk each still need their own word from Jason.
