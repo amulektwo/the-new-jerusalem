@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/066766038085/scratchpad/emerald; P="../bl/v/bin/python -W ignore"; while pgrep -f "r_room.py in emerald_room_tablet" >/dev/null; do sleep 2; done
+for k in front air rear; do $P r_ext.py $k final; done; $P r_room.py side final; SKY=day $P r_ext.py front final; SKY=night $P r_ext.py front final; $P r_ext.py front emerald_ext_tablet.npz final; $P r_ext.py air emerald_ext_far.npz final; touch out/FIN
