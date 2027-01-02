@@ -1,5 +1,6 @@
 # RESULT: NJ-LANDMARK-L23-FINISH-20270101
-Status: NEEDS-APPROVAL. Design only, branch only.
+Status: KEEP, by Jason, Seat 0, 2027-01-01 (his evening). Name: the Banqueting House. The design is approved. Installing it is not; that needs his own word.
+Design only, branch only.
 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
@@ -60,7 +61,6 @@ All five models through same-plane, floating, see-through and blocked-opening te
 - Some same-plane pairs remain sealed inside the stone, where no visitor can see them.
 - The see-through test samples 218,000 to 388,000 sight lines per model; it does not check every possible angle. In the rooms it looks from standing height.
 - Lighting is the design studio's. Nothing was placed in the city: draw count, errors and speed there are NOT RUN (not installed).
-- The building has no name. L23 is a working number.
 - Real-device walk: NOT RUN
 
 ## HYGIENE
