@@ -2,7 +2,7 @@
 Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 
 ## Waiting on Jason
-- Landmark L28, a house on seven pillars: KEEP or FIX, and a name.
+- The House of Wisdom (site L28): is the spot before the Hall of the Sapphire Pavement all right? Settle before any install.
 - Hall of the Beatitudes: two places would carry that name; a small porch in today's city has it already.
 - An install tap for anything Neon puts on staging.
 - River entry, river rotunda, bell tower, East and West House of Prayer names, old #26, old #27.
@@ -11,12 +11,12 @@ Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 - Hall of the Beatitudes: KEEP by Jason, recorded on the other seat's branch claude/beatitudes-finish-20270102, which notes tablet faults. Not worked on here.
 - Emerald Gardens: ruled KEEP, full-size pictures done.
 - The Banqueting House (site L23): design KEEP by Jason, all five models pass, not installed. See its RESULT.md. Its CHECKPOINT.md is history.
-- L17: claimed by another session, by its own notice of 2027-01-02, on branch claude/skyline-l17-20270102. Not checked here. Do not start it here.
-- Landmark L28, a house on seven pillars: finished, all five models pass, NOT APPROVED. See its RESULT.md.
+- L17: KEEP, named the House of the Lamp, by that session's own notice. Branch claude/skyline-l17-20270102. Not checked here.
+- L27: claimed by the same session, by its own notice of 2027-01-02, on branch claude/skyline-l27-20270102. Do not start it here.
+- The House of Wisdom (site L28): design KEEP by Jason, all five models pass, not installed. See its RESULT.md.
 - The Hall of Music (site L25): design KEEP by Jason, not installed. See its RESULT.md.
 - Claimed by other seats, by their own branches, not checked here: L20, L24 (and L17 above). Do not start them here.
-- Not started, 12 skyline sites: L15, L16, L18, L19, L21, L22, L26, L27, L29, L30, L31, L32. Measured 2027-01-02 on tablet and desktop, flat street level, old structures loaded:
-  - Clear if moved about 1 m: L27 (0.75 m to spare).
+- Not started, 11 skyline sites: L15, L16, L18, L19, L21, L22, L26, L29, L30, L31, L32. Measured 2027-01-02 on tablet and desktop, flat street level, old structures loaded:
   - Clear only if moved and made smaller: L15, L16, L18, L31. L22 clears if moved about 9 m, 0.5 m to spare.
   - No clear spot within 7 m: L19, L21, L26, L29, L30, L32. Old structures stand there on desktop; these wait for Jason.
 - Not started, held for Jason's river rulings: river sites L01 to L10.
