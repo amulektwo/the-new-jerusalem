@@ -1,10 +1,10 @@
-# RESULT: NJ-SKYLINE-L15-20270102: OUTSIDE STAGED AND KEEP; ROOM NEEDS-APPROVAL
+# RESULT: NJ-SKYLINE-L15-20270102: DONE. OUTSIDE KEEP AND STAGED, ROOM KEEP
 
 ## Ruling
 - Jason said **FIX** on the first outside: the rainbow outside failed his eye.
 - A new outside is made, in pearl, gold and deep cut stones. The room was then redone to match, on Jason's word.
 - **KEEP**, by Jason, Seat 0, 2027-01-02, for the outside as it stands on the staging copy. KEEP is not a yes to live or main.
-- **Room: FIX**, by Jason, same message. Done in pearl and gold on this branch only. It waits for KEEP or FIX.
+- **Room: FIX**, by Jason, same message. Done in pearl and gold on this branch only. **KEEP**, by Jason, Seat 0, 2027-01-02, for the look. KEEP is not a yes to put the room on staging.
 - The name is not ruled yet.
 
 Start with `pictures/BOARD-before-after.jpg`.
@@ -68,7 +68,7 @@ Rollback was not rehearsed on the site.
 ## Labels
 Landmark L15
 Name: House of the Bow (working name, not ruled)
-Look: outside KEEP; room waits for KEEP or FIX
+Look: outside KEEP, room KEEP
 Lane: claude/skyline-l15-20270102
 Commit: 58617086a072a2c4038059dcd0e72954d6030e08 (package and install; this page was closed one commit later)
 Type: additive, outside only, room not wired
