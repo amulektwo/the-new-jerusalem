@@ -1,0 +1,233 @@
+{
+ "l12": {
+  "views": {
+   "in": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   },
+   "up": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   },
+   "side": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   },
+   "close": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   },
+   "verse": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   },
+   "water": {
+    "inside": "l12",
+    "calls": 1,
+    "tris": 274300
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 0,
+   "left": 0,
+   "z": 11.96,
+   "x": 0,
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l12",
+   "entered": 1,
+   "left": 0,
+   "z": 6.8,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 267
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 11.86,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ },
+ "l17": {
+  "views": {
+   "in": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   },
+   "up": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   },
+   "stair": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   },
+   "down": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   },
+   "walk": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   },
+   "verse": {
+    "inside": "l17",
+    "calls": 1,
+    "tris": 287967
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 10.66,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l17",
+   "entered": 2,
+   "left": 1,
+   "z": 5.55,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 224
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 2,
+   "left": 2,
+   "z": 10.56,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.39
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ },
+ "l14": {
+  "views": {
+   "in": {
+    "inside": "l14",
+    "calls": 1,
+    "tris": 218929
+   },
+   "up": {
+    "inside": "l14",
+    "calls": 1,
+    "tris": 218929
+   },
+   "side": {
+    "inside": "l14",
+    "calls": 1,
+    "tris": 218929
+   },
+   "close": {
+    "inside": "l14",
+    "calls": 1,
+    "tris": 218929
+   },
+   "verse": {
+    "inside": "l14",
+    "calls": 1,
+    "tris": 218929
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 2,
+   "left": 2,
+   "z": 9.16,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.39
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l14",
+   "entered": 3,
+   "left": 2,
+   "z": 4,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 157
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 3,
+   "left": 3,
+   "z": 9.06,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ }
+}

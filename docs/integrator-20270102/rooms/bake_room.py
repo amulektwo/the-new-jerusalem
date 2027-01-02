@@ -16,7 +16,7 @@ DEEP = [(.010,.105,.040),(.006,.022,.26),(.030,.065,.16),(.0,.125,.032),(.145,.0
 OLD_PALETTE = {'l23', 'l12', 'l13', 'l14', 'l17', 'l20', 'l24'}
 PLAIN, MARBLE, WATER, GEM, LEAF, SILK, PANE, LAMP, CRYSTAL, PEARL, GOLD, FOAM = range(12)
 KIND = dict(marble=MARBLE, floor=MARBLE, grey=MARBLE, jade=MARBLE, lapis=MARBLE, shaft=MARBLE, rosestone=MARBLE, malachite=MARBLE, beryl=MARBLE, bluestone=MARBLE, tile=MARBLE, sapstone=MARBLE,
-            gem=GEM, deepgem=GEM, gemdark=GEM, gemlight=GEM, leaf=LEAF, leafy=LEAF, lifeleaf=LEAF, bloom=LEAF, fruit=GEM, bark=PLAIN,
+            gem=GEM, deepgem=GEM, gemdark=GEM, gemlight=GEM, leaf=LEAF, leafy=LEAF, lifeleaf=LEAF, bloom=LEAF, fruit=PLAIN, bark=PLAIN,
             silkivory=SILK, silkemerald=SILK, silkgold=SILK, silkpurple=SILK, bluesilk=SILK, velvet=SILK, cloth=SILK,
             amber=PANE, glass=PANE, sapphire=PANE, berylglass=PANE, lightglass=PANE, dawnblue=PANE, flame=LAMP, lamp=LAMP, lantern=PANE, crystal=CRYSTAL, pearl=PEARL,
             gold=GOLD, goldleaf=GOLD, palegold=GOLD, water=WATER, livingwater=WATER, spray=FOAM, plaster=PLAIN, wood=PLAIN, oak=PLAIN, paper=PLAIN, books=PLAIN, shade=PLAIN)
@@ -43,21 +43,23 @@ tl = np.array([t.loops[:] for t in me.loop_triangles]); tp = np.array([t.polygon
 P = V[lv[tl]]; N = cn[tl].copy(); mid = np.array([int(M[FC[k][0]]) for k in tp]); ton = np.array([float(T[FC[k][0]]) for k in tp])
 kinds = np.array([KIND[mats[str(k)]] if str(k) in mats else -1 for k in range(max(used)+1)]); kd = kinds[mid]; flat = kd == GEM; N[flat] = fn[tp[flat]][:, None, :]
 area = lambda P: np.linalg.norm(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]), axis=1).sum()/2
-area0 = area(P); P0, N0, mid0, ton0 = P, N, mid, ton
+area0 = area(P); P0, N0, mid0, ton0, pid0 = P, N, mid, ton, tp
+parea = np.array([p.area for p in me.polygons])
 rough_ok = np.array([k in (GOLD, GEM, LEAF, PANE, LAMP, CRYSTAL, FOAM) for k in range(12)])
 def cut(LMAX):
-    P, N, mid, ton = P0, N0, mid0, ton0
+    P, N, mid, ton, pid = P0, N0, mid0, ton0, pid0
     while True:                                  # split the longest edge until none is too long; neighbours split the same edge at the same middle
         E = np.stack([np.linalg.norm(P[:, (k+1) % 3]-P[:, k], axis=1) for k in range(3)], 1); k = E.argmax(1); b = E.max(1) > LMAX*np.where(rough_ok[kinds[mid]], 5., 1.)
-        if not b.any(): return P, N, mid, ton
+        if not b.any(): return P, N, mid, ton, pid
         idx = np.where(b)[0]; kk = k[idx]; a, c, o = P[idx, kk], P[idx, (kk+1) % 3], P[idx, (kk+2) % 3]; na, nc, no = N[idx, kk], N[idx, (kk+1) % 3], N[idx, (kk+2) % 3]
         m = (a+c)/2; nm = na+nc; nm /= np.linalg.norm(nm, axis=1)[:, None]+1e-12
-        P = np.vstack([P[~b], np.stack([a, m, o], 1), np.stack([m, c, o], 1)]); N = np.vstack([N[~b], np.stack([na, nm, no], 1), np.stack([nm, nc, no], 1)]); mid = np.r_[mid[~b], mid[idx], mid[idx]]; ton = np.r_[ton[~b], ton[idx], ton[idx]]
+        P = np.vstack([P[~b], np.stack([a, m, o], 1), np.stack([m, c, o], 1)]); N = np.vstack([N[~b], np.stack([na, nm, no], 1), np.stack([nm, nc, no], 1)]); mid = np.r_[mid[~b], mid[idx], mid[idx]]; ton = np.r_[ton[~b], ton[idx], ton[idx]]; pid = np.r_[pid[~b], pid[idx], pid[idx]]
 CAP = {'desktop': max(300000, NT*1.25), 'tablet': max(110000, NT*1.25)}[level]
 for LMAX in ((.50, .58, .68, .80, .95, 1.15, 1.4, 1.8, 2.4) if level == 'desktop' else (.75, .85, 1.0, 1.2, 1.45, 1.8, 2.4)):
-    P, N, mid, ton = cut(LMAX)
+    P, N, mid, ton, pid = cut(LMAX)
     if len(P) <= CAP: break
 area1 = area(P); assert abs(area1/area0-1) < 1e-5; n = len(P); kd = kinds[mid]
+pool = (key == 'l18') & (kd == GEM) & (fn[pid][:, 1] > .9) & (parea[pid] > .25)      # L18 draws its water with the jewel material: in the city it is living water
 print(key, level, 'model', NT, 'cut', n, 'edge', LMAX, 'lamps', len(lamps), 'set up', round(time.time()-t0), 's', flush=True)
 
 # ---- one light per place and facing: corners that share both are traced once
@@ -90,9 +92,11 @@ for mm in np.unique(pm):
     big = KIND[mats[str(mm)]] in (MARBLE, PLAIN, PEARL); X = np.c_[pp[k_], pn[k_]*1.5]; kk = min(64 if big else 24, len(src_)); ds, ne = cKDTree(np.c_[pp[src_], pn[src_]*1.5]).query(X, k=kk, distance_upper_bound=3.2, workers=2); ok = ne < len(src_); ne = np.where(ok, ne, 0)
     ll = np.where(ok, lum[src_][ne], np.nan); ll[~ok.any(1), 0] = lum[k_][~ok.any(1)]; hi = np.nanpercentile(ll, 70, axis=1); low = (lum[k_] < .72*hi) & ok.any(1); good = (ll >= .8*hi[:, None]) & ok; w_ = good/ds.clip(.05, 9); w_[~ok] = 0
     av = (A[src_][ne]*w_[:, :, None]).sum(1)/(w_.sum(1)[:, None]+1e-9); U[k_[low]] = av[low]*np.where(seen[low], .80, .88)[:, None]
+    if big:                                                # grain of the tracing: even it out along the same flat or round surface
+        ds, ne = cKDTree(X).query(X, k=min(10, len(k_)), distance_upper_bound=.6, workers=2); ok = ne < len(k_); ne = np.where(ok, ne, 0); w_ = ok/(.15+np.where(ok, ds, 0)); G_ = U[k_]; U[k_] = .35*G_+.65*(G_[ne]*w_[:, :, None]).sum(1)/w_.sum(1)[:, None]
 Lr = U[inv].reshape(-1, 3, 3)
 # ---- colour: the building's own material colour times the light. Stones deep. Panes and lamps give their own light.
-h = np.round(fnn/.07).astype(int); cen = np.round(P.mean(1)/.16).astype(int); hv = ((h[:, 0]*73856093) ^ (h[:, 1]*19349663) ^ (h[:, 2]*83492791) ^ (cen[:, 0]*31+cen[:, 1]*17+cen[:, 2]*7)) % 997/997.
+h = np.round(fnn/.07).astype(int); pc = np.array([p.center[:] for p in me.polygons])[pid]; cen = np.round(pc/.16).astype(int); hv = ((h[:, 0]*73856093) ^ (h[:, 1]*19349663) ^ (h[:, 2]*83492791) ^ (cen[:, 0]*31+cen[:, 1]*17+cen[:, 2]*7)) % 997/997.; hv[(kd == GEM) & (parea[pid] > .12)] = .3      # a big sheet of stone is one colour, not a patchwork
 memo = {}; C = np.empty((n, 3, 3))
 def base(m, t):
     nm = mats[str(m)]; k = (nm, round(t, 3))
@@ -103,10 +107,12 @@ def base(m, t):
         elif kd_ in (WATER, FOAM): c = np.array(WATERC[nm])
         elif kd_ == GEM and nm == 'gem' and key in OLD_PALETTE: c = np.array(s['base'])**1.7*.62            # the approved stone, same hue, cut deep: no pastel
         elif nm in ('gold', 'goldleaf'): c = np.array((.90, .52, .15))
+        elif nm in ('wood', 'oak', 'bark'): c = c*np.array((.92, 1.20, 1.10))      # the city's picture turns brown toward red: lean it back
+        if nm == 'lantern': c = np.array((1.25, .72, .24))
         memo[k] = c
     return memo[k]
 own = np.array([base(m, t) for m, t in zip(mid.tolist(), ton.tolist())]); own[kd == GEM] *= (.5+1.6*hv[kd == GEM])[:, None]; own[kd == LEAF] *= (.75+.6*hv[kd == LEAF])[:, None]
-lit = np.isin(kd, (PANE, LAMP)); C = own[:, None, :]*np.where(lit[:, None, None], 1., Lr+np.where(kd == GEM, .45, 0.)[:, None, None])
+own[pool] = (.006, .105, .115); kd = np.where(pool, WATER, kd); lit = np.isin(kd, (PANE, LAMP)); C = own[:, None, :]*np.where(lit[:, None, None], 1., Lr+np.where(kd == GEM, .45, 0.)[:, None, None])
 SC = 4.0; c16 = np.round(np.clip(C/SC, 0, 1)*65535).astype(np.uint16).reshape(-1, 3); p = P.reshape(-1, 3).astype(np.float32); nn = N.reshape(-1, 3); nn = nn/(np.linalg.norm(nn, axis=1)[:, None]+1e-12); k3 = np.repeat(kd, 3)
 ky = np.c_[np.round(p*4000).astype(np.int64), np.round(nn*127).astype(np.int64), c16//24, k3]; _, first, ix = np.unique(ky, axis=0, return_index=True, return_inverse=True)
 np.savez(os.path.join(WORK, f'{key}_{level}.npz'), p=p[first], n=nn[first].astype(np.float32), c=c16[first], k=k3[first].astype(np.uint8), i=ix.ravel().astype(np.uint32))

@@ -1,0 +1,167 @@
+{
+ "l24": {
+  "views": {
+   "door": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "sun": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "up": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "side": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "verse": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "water": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "back": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "bay": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 0,
+   "left": 0,
+   "z": 6.33,
+   "x": 0,
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l24",
+   "entered": 1,
+   "left": 0,
+   "z": 1.47,
+   "x": 0,
+   "tp": {
+    "asked": 0.8519999999999999,
+    "ground": 0.852
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 154
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 6.23,
+   "x": 0,
+   "tp": {
+    "asked": 0.8519999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ },
+ "l25": {
+  "views": {
+   "in": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   },
+   "up": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   },
+   "side": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   },
+   "close": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   },
+   "verse": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   },
+   "back": {
+    "inside": "l25",
+    "calls": 1,
+    "tris": 107899
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 7.96,
+   "x": 0,
+   "tp": {
+    "asked": 0.8519999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l25",
+   "entered": 2,
+   "left": 1,
+   "z": 2.92,
+   "x": 0,
+   "tp": {
+    "asked": 0.7000000000000002,
+    "ground": 0.7
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 145
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 2,
+   "left": 2,
+   "z": 7.86,
+   "x": 0,
+   "tp": {
+    "asked": 0.7000000000000002
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ }
+}

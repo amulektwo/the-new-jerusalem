@@ -1,0 +1,183 @@
+{
+ "files": [
+  {
+   "path": "assets/interiors/kept/l23_room_lite.14890880.glb",
+   "bytes": 2348308,
+   "sha256": "1489088050df01aad64b46dbce7cbf4ca0cc74c295eb1c0196268f6028191a81",
+   "purpose": "room of l23, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l23_room.0ac2a947.glb",
+   "bytes": 6111652,
+   "sha256": "0ac2a947586366a7e8aff1ceec165367f1b983d6759d88a3837ede520382bd3a",
+   "purpose": "room of l23, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l22_room_lite.7a033774.glb",
+   "bytes": 1318552,
+   "sha256": "7a03377417a4e8072eba41674009af8cf883dcd9edd331f3bfc66403844d8ad4",
+   "purpose": "room of l22, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l22_room.ffba0bd3.glb",
+   "bytes": 4454116,
+   "sha256": "ffba0bd34719d65dab45221aebd4ffcb21d329bebc03dd8c1ef807f4485cf3bb",
+   "purpose": "room of l22, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l27_room_lite.d2d6a31d.glb",
+   "bytes": 1703788,
+   "sha256": "d2d6a31d8ca281157072cd10c7d81c6fb8ce4bcdbdf2399541f9d1ab49cfcbb4",
+   "purpose": "room of l27, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l27_room.b6ff4690.glb",
+   "bytes": 5338564,
+   "sha256": "b6ff4690d399f83eadeb00bf8df6136449cd7099c41e22819eefc666bad7734c",
+   "purpose": "room of l27, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l16_room_lite.1dfdfd64.glb",
+   "bytes": 2407556,
+   "sha256": "1dfdfd644172bf14c45061b95b60b07e52e84d9c90eb49069d2740a34f43c766",
+   "purpose": "room of l16, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l16_room.24f1518e.glb",
+   "bytes": 5977744,
+   "sha256": "24f1518eda18f4e257ec08be3fa279b4e32fe2a4eba4688d72a6117a792581ab",
+   "purpose": "room of l16, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l18_room_lite.f457981e.glb",
+   "bytes": 2232056,
+   "sha256": "f457981e4f13ee1853bf6c90741d0f8311c912e66345136a06c6d75a960a0e2d",
+   "purpose": "room of l18, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l18_room.99bba8e9.glb",
+   "bytes": 6198064,
+   "sha256": "99bba8e98bd0cf44127d23da0b9f5fac1310a08d264811cc17a35b1c7e8b01eb",
+   "purpose": "room of l18, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l12_room_lite.900c5ca4.glb",
+   "bytes": 2234612,
+   "sha256": "900c5ca41f2e901fba12079e15d3a9aba3608639bec78f69b68bdf35157aa54e",
+   "purpose": "room of l12, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l12_room.cd684872.glb",
+   "bytes": 5763956,
+   "sha256": "cd68487278e73f460ffd21449dcee02c9449b60a110a8747a115ad518daca96f",
+   "purpose": "room of l12, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l13_room_lite.c4152127.glb",
+   "bytes": 1187860,
+   "sha256": "c41521274d77f95376d75998d52abb231e84d900d75b8fa0aff3c59ff50ae859",
+   "purpose": "room of l13, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l13_room.93687e93.glb",
+   "bytes": 2931576,
+   "sha256": "93687e93fe94ddee8d5966b90b3918dadcca4260950edfe60b7e3d332c31964b",
+   "purpose": "room of l13, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l14_room_lite.2a4f0666.glb",
+   "bytes": 2029272,
+   "sha256": "2a4f06669aab188823c3f84ee4c198e81c06594c3862fe61b74afde5da438c7e",
+   "purpose": "room of l14, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l14_room.ad122d80.glb",
+   "bytes": 4142724,
+   "sha256": "ad122d80dbeafb308a2db132f1bf156165f1c61dec6811856e225c5df233c852",
+   "purpose": "room of l14, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l17_room_lite.8cf82491.glb",
+   "bytes": 2005820,
+   "sha256": "8cf82491153f04c3bd0f524d922dff4a81146bb3fe39ec979570e964d2b36712",
+   "purpose": "room of l17, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l17_room.f01059a3.glb",
+   "bytes": 5104620,
+   "sha256": "f01059a3136fa8984b139d2f4920859df4030ce301c1d43b69f5674a79001871",
+   "purpose": "room of l17, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l20_room_lite.7432308c.glb",
+   "bytes": 1680212,
+   "sha256": "7432308ca476de3937b0b620f9a41a6ee118907c2aa9ccf5c422ddcc2419a850",
+   "purpose": "room of l20, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l20_room.7879c9d6.glb",
+   "bytes": 3270876,
+   "sha256": "7879c9d6efe8aff7167a567bd9256bfcd4de5166ef24051c94bab1e4e8d117de",
+   "purpose": "room of l20, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l24_room_lite.25a13679.glb",
+   "bytes": 1277792,
+   "sha256": "25a136795ed61f6b31d2f7ee212ff6d5d7811c79777d544a7fe1bc431d0413d0",
+   "purpose": "room of l24, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l24_room.da644286.glb",
+   "bytes": 3151340,
+   "sha256": "da6442867558aad30975575abae912cf08523bac74335042f7a78a98ce5e9244",
+   "purpose": "room of l24, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l25_room_lite.c627c151.glb",
+   "bytes": 1891548,
+   "sha256": "c627c15185318e11c5ece93ad46311ee73ea30c007fdecc8435d6aa6ffc56e00",
+   "purpose": "room of l25, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l25_room.fcc655c9.glb",
+   "bytes": 3723392,
+   "sha256": "fcc655c9355dac18b65940873a1ca946309e85d9e3ea91fb1bf76f591b9091cf",
+   "purpose": "room of l25, desktop"
+  },
+  {
+   "path": "assets/interiors/kept/l28_room_lite.f678bd69.glb",
+   "bytes": 1971128,
+   "sha256": "f678bd695c52b44fb77f043726ecebc24333290e9b1b08702c3934af8e025d45",
+   "purpose": "room of l28, tablet and phone"
+  },
+  {
+   "path": "assets/interiors/kept/l28_room.8ead9400.glb",
+   "bytes": 5477656,
+   "sha256": "8ead9400c55c3b96e438bfdd766972cf50c25fbc5198e9d08d3fa53861dea7b3",
+   "purpose": "room of l28, desktop"
+  },
+  {
+   "path": "src/kept-rooms.34fa0a2c.js",
+   "bytes": 65178,
+   "sha256": "34fa0a2c491659308e5c6a3dba362e8706767b87eaa8d43c197f5212ea95a8e0",
+   "purpose": "loader: doors, floors, walls, picture"
+  }
+ ],
+ "indexLine": "<script type=\"module\" src=\"src/kept-rooms.34fa0a2c.js\"></script>",
+ "rooms": [
+  "l23",
+  "l22",
+  "l27",
+  "l16",
+  "l18",
+  "l12",
+  "l13",
+  "l14",
+  "l17",
+  "l20",
+  "l24",
+  "l25",
+  "l28"
+ ],
+ "needs": "src/kept-landmarks.*.js (the outsides)"
+}

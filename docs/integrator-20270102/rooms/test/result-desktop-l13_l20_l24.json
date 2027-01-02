@@ -1,0 +1,260 @@
+{
+ "l13": {
+  "views": {
+   "door": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "harps": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "up": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "side": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "verse": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "verse2": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   },
+   "back": {
+    "inside": "l13",
+    "calls": 1,
+    "tris": 66329
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 0,
+   "left": 0,
+   "z": 6.78,
+   "x": 0,
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l13",
+   "entered": 1,
+   "left": 0,
+   "z": 1.82,
+   "x": 0,
+   "tp": {
+    "asked": 1.302,
+    "ground": 1.302
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 122
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 6.68,
+   "x": 0,
+   "tp": {
+    "asked": 1.302,
+    "ground": 1.302
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ },
+ "l20": {
+  "views": {
+   "in": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "up": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "side": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "words": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "stair": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "phone": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   },
+   "high": {
+    "inside": "l20",
+    "calls": 1,
+    "tris": 89241
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 1,
+   "left": 1,
+   "z": 8.16,
+   "x": 0,
+   "tp": {
+    "asked": 1.302,
+    "ground": 1.302
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l20",
+   "entered": 2,
+   "left": 1,
+   "z": 3.15,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 114
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 2,
+   "left": 2,
+   "z": 8.06,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ },
+ "l24": {
+  "views": {
+   "door": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "sun": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "up": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "side": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "verse": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "water": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "back": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   },
+   "bay": {
+    "inside": "l24",
+    "calls": 1,
+    "tris": 75496
+   }
+  },
+  "before": {
+   "w": "before",
+   "inside": null,
+   "entered": 2,
+   "left": 2,
+   "z": 6.33,
+   "x": 0,
+   "tp": {
+    "asked": 0.6699999999999999,
+    "ground": 0.6699999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "in": {
+   "w": "in",
+   "inside": "l24",
+   "entered": 3,
+   "left": 2,
+   "z": 1.47,
+   "x": 0,
+   "tp": {
+    "asked": 0.8519999999999999,
+    "ground": 0.852
+   },
+   "calls": 1,
+   "outsideBlock": -1000000,
+   "ownWalls": 154
+  },
+  "out": {
+   "w": "out",
+   "inside": null,
+   "entered": 3,
+   "left": 3,
+   "z": 6.23,
+   "x": 0,
+   "tp": {
+    "asked": 0.8519999999999999
+   },
+   "calls": 1,
+   "outsideBlock": 12,
+   "ownWalls": 0
+  },
+  "doors": "PASS",
+  "errors": []
+ }
+}

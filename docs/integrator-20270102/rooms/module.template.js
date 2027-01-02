@@ -60,6 +60,7 @@ void main() {
     if (kind == 1 && fade > 0.01) {
       vec3 q = vP * 1.35 + 1.9 * vec3(noise(vP * 0.9), noise(vP * 0.9 + 7.3), noise(vP * 0.9 + 13.1)) + 0.42 * vec3(noise(vP * 5.3), noise(vP * 5.3 + 2.7), noise(vP * 5.3 + 9.1));
       float a = abs(noise(q * 1.5) - 0.5), b = abs(noise(q * 2.9 + 4.0) - 0.5);
+      fade *= smoothstep(0.30, 0.62, noise(vP * 0.8 + 21.0));           // veins come and go, they do not close into rings
       float deep = 1.0 - smoothstep(0.35, 0.75, vC.r / max(vC.g, max(vC.b, 1e-4)));   // green and blue stone carries gold veins
       c *= 1.0 - fade * (1.0 - 0.7 * deep) * (0.24 * (1.0 - smoothstep(0.0, 0.022, a)) + 0.07 * (1.0 - smoothstep(0.0, 0.12, a)));
       c = mix(c, vec3(max(c.r, max(c.g, c.b))) * mix(1.0, 2.1, deep) * vec3(1.0, 0.74, 0.40), fade * mix(0.45, 0.85, deep) * (1.0 - smoothstep(0.0, mix(0.016, 0.030, deep), b)));
@@ -70,11 +71,11 @@ void main() {
       float a = noise(q), b = noise(q * 2.3 + 5.0); n = normalize(n + vec3(a - 0.5, 0.0, b - 0.5) * (falls ? 0.7 : 0.45)); foam = falls ? smoothstep(0.58, 0.85, b) * 0.7 : pow(smoothstep(0.62, 0.95, a * 0.6 + b * 0.5), 2.0) * 0.6; c *= 0.7 + 0.7 * a;
     } else if (kind == 11) { float a = noise(vec3(vP.x * 9.0, vP.y * 4.0 + uTime * 4.0, vP.z * 9.0)); c *= 0.55 + 0.9 * a; }
     vec3 r = reflect(-v, n), e = around(r, polish); float l = clamp(dot(c, vec3(0.30, 0.45, 0.25)) * 2.0, 0.0, 1.4), f = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
-    if (kind == 10) c = c * 0.62 + vec3(0.90, 0.47, 0.10) * e * (0.20 + 0.42 * min(l, 1.0));
+    if (kind == 10) c = c * 0.55 + vec3(0.90, 0.47, 0.10) * e * sqrt(e) * (0.22 + 0.44 * min(l, 1.0));
     else if (kind == 8) c = c * 0.45 + vec3(0.50, 0.44, 0.34) * (0.4 + e);
     else if (kind == 2) c = c * 0.9 + e * (0.06 + 0.55 * f) + vec3(0.30, 0.52, 0.50) * foam;
     else if (kind == 5) { float s = pow(1.0 - abs(dot(n, v)), 2.0); c = c * (0.92 + 0.55 * s) + c * e * 0.20; }   // silk: the folds catch light at their edges
-    else c += e * polish * (0.035 + 0.55 * f) * (0.35 + 0.65 * min(l, 1.0)) * (kind == 3 ? 4.0 : 1.0);
+    else c += e * polish * (0.035 + 0.55 * f) * (0.35 + 0.65 * min(l, 1.0)) * (kind == 3 ? 2.6 : 1.0);
     gl_FragColor = vec4(c, 1.0);
   }
   gl_FragColor.rgb *= uGain * vec3(1.05, 0.97, 0.93);

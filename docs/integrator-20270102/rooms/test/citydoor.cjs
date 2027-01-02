@@ -1,0 +1,21 @@
+// node citydoor.cjs <device> <keys,> --pkg .. --pkg .. : in the real staging city (local copy, nothing written): walk with the W key through each front door, about the room, and out again
+const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '../..'); const [dev, keys] = process.argv.splice(2, 2), H = require(ROOT + '/qa/tools/city.cjs');
+const man = JSON.parse(fs.readFileSync(ROOT + '/rooms/dist/PACKAGE.json')), LIST = JSON.parse(fs.readFileSync(ROOT + '/rooms/dist/' + man.files.at(-1).path, 'utf8').match(/const LIST = (\[.*?\]), EYE/s)[1]);
+(async () => {
+  const h = await H.openCity(dev), g = h.g; await H.boot(h); const res = {}; console.log('ready', h.log.ready_s, 'errors at start', h.log.errors.length);
+  await g.waitForFunction(() => window.__KEPT_ROOMS?.status === 'ready', null, { timeout: 90000, polling: 500 });
+  const at = (r) => g.evaluate(([r]) => { const q = window.__ASTRA_QA, p = q.camera.position, c = Math.cos(r.yaw), s = Math.sin(r.yaw), dx = p.x - r.at[0], dz = p.z - r.at[2], k = window.__KEPT_ROOMS; return { x: +(dx * c - dz * s).toFixed(2), z: +(dx * s + dz * c).toFixed(2), feet: +(p.y - 1.75 - r.at[1]).toFixed(2), inside: k.inside, entered: k.entered, left: k.left, room: k.rooms[r.key], roomErrors: k.errors, calls: q.renderer.info.render.calls }; }, [{ key: r.key, yaw: r.yaw, at: r.at }]);
+  const face = (r, x, z, tx, tz) => g.evaluate(([r, x, z, tx, tz]) => { const q = window.__ASTRA_QA, c = Math.cos(r.yaw), s = Math.sin(r.yaw), w = (x, z) => [r.at[0] + x * c + z * s, r.at[1] + r.floor + 1.75, r.at[2] - x * s + z * c], cam = q.camera.clone(); cam.position.set(...w(x, z)); const t = w(tx, tz); cam.lookAt(...t); cam.rotation.reorder('YXZ'); q.controls.setFreeFly?.(false); q.controls.setPose(w(x, z), cam.rotation.y, cam.rotation.x); }, [{ yaw: r.yaw, at: r.at, floor: r.floor }, x, z, tx, tz]);
+  const walk = async (ms, until) => { await g.keyboard.down('KeyW'); const ok = until ? await g.waitForFunction(until[0], until[1], { timeout: ms, polling: 150 }).then(() => true, () => false) : (await g.waitForTimeout(ms), true); await g.keyboard.up('KeyW'); return ok; };
+  for (const k of keys.split(',')) {
+    const r = LIST.find((x) => x.key === k), o = res[k] = {}, e0 = h.log.errors.length, t0 = Date.now();
+    await face(r, 0, r.out + 4.6, 0, -20); o.loaded = await g.waitForFunction((k) => window.__KEPT_ROOMS.rooms[k] === 'ready', k, { timeout: 60000, polling: 300 }).then(() => true, () => false); await g.waitForTimeout(1200); o.porch = await at(r);
+    const n = o.porch.entered; o.wentIn = await walk(25000, [(n) => window.__KEPT_ROOMS.entered > n, n]); await g.waitForTimeout(3200); o.in = await at(r); await g.screenshot({ path: `${__dirname}/city/${k}-${dev}-in.jpg`, type: 'jpeg', quality: 86, timeout: 90000 }).catch(() => {});
+    await walk(5000); o.ahead = await at(r); await face(r, o.in.x, o.in.z, -40, o.in.z - 12); await walk(4000); o.left = await at(r); await face(r, o.in.x, o.in.z, 40, o.in.z - 12); await walk(4000); o.right = await at(r);
+    await face(r, 0, r.arrive, 0, 60); await g.waitForTimeout(400); const m = (await at(r)).left; o.wentOut = await walk(25000, [(m) => window.__KEPT_ROOMS.left > m, m]); await g.waitForTimeout(3200); o.out = await at(r); await g.screenshot({ path: `${__dirname}/city/${k}-${dev}-out.jpg`, type: 'jpeg', quality: 86, timeout: 90000 }).catch(() => {});
+    const inb = (p) => p.inside === k && p.x > r.box[0] && p.x < r.box[1] && p.z > r.box[2] && p.z < r.in && Math.abs(p.feet - r.floor) < .06, pi = Math.round((r.out + 3.1 - r.porch[0]) / r.porch[1]), porchY = pi < r.porch[2].length ? r.porch[2][pi] : 0; o.porchWanted = porchY;
+    o.ok = o.loaded && o.wentIn && inb(o.in) && o.in.calls === 1 && inb(o.ahead) && inb(o.left) && inb(o.right) && o.wentOut && !o.out.inside && Math.abs(o.out.feet - porchY) < .12 && o.out.calls <= 92 && h.log.errors.length === e0;
+    o.errors = h.log.errors.slice(e0); console.log(k, dev, o.ok ? 'PASS' : 'FAIL', Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(o.ok ? { in: o.in.calls, out: o.out.calls, feet: o.out.feet } : o)); fs.writeFileSync(`${__dirname}/city/doors-${dev}-${keys.replaceAll(',', '_')}.json`, JSON.stringify(res, null, 1));
+  }
+  await h.b.close();
+})().catch((e) => { console.log('FAIL', String(e).slice(0, 500)); process.exit(1); });
