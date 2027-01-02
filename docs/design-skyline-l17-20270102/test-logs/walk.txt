@@ -1,0 +1,8 @@
+door to the open Book, door side 1.6 m
+door to the far side of the Book 1.6 m
+door to the foot of the stair 1.36 m
+door to the back of the walk 1.6 m
+door to the right of the walk 1.6 m
+door to the left of the walk 1.6 m
+control, a wall across the door: 0.0 m
+on the stair: clear width 0.86 m at the narrowest, headroom 2.73 m at the lowest; each step rises 15.6 cm and runs 46 cm in the middle

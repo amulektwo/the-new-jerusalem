@@ -1,0 +1,1 @@
+lamp_ext_tablet.npz sight lines 201783 see-through 0 (0.00%) hairline 0  | control, one wall turned round: 72 caught 28.3 s

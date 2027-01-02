@@ -1,0 +1,1 @@
+lamp_room_desktop.npz: tris 152716 mesh parts 3248 | FLOATING groups 0 (in view 0, in view and longer than 5 cm 0) | 22.8 s

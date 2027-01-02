@@ -1,0 +1,5 @@
+ext_desktop openings blocked: 0 of 43 [] | clearest view of the worst opening 100% | control, a wall across hall window 3: [('hall window', 3, 0.0)]
+ext_tablet openings blocked: 0 of 43 [] | clearest view of the worst opening 100% | control, a wall across hall window 3: [('hall window', 3, 0.0)]
+ext_far openings blocked: 0 of 43 [] | clearest view of the worst opening 99% | control, a wall across hall window 3: [('hall window', 3, 0.0)]
+room_desktop openings blocked: 0 of 43 [] | clearest view of the worst opening 98% | control, a wall across hall window 3: [('hall window', 3, 0.0)]
+room_tablet openings blocked: 0 of 43 [] | clearest view of the worst opening 98% | control, a wall across hall window 3: [('hall window', 3, 0.0)]

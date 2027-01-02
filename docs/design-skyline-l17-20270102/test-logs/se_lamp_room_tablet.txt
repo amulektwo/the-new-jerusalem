@@ -1,0 +1,1 @@
+lamp_room_tablet.npz sight lines 221850 see-through 0 (0.00%) hairline 0 open sky 0 | control, one wall turned round: 329 caught 12.6 s

@@ -5,6 +5,8 @@ def row(m,lim,name):
     t=int(r(f'pl_{m}.txt',r'tris (\d+)')[1]);p=int(r(f'pl_{m}.txt',r'IN VIEW (\d+)')[1]);f=int(r(f'fl_{m}.txt',r'in view (\d+)')[1]);s=r(f'se_{m}.txt',r'sight lines (\d+) see-through (\d+)');b=int(s[2]);assert 'NOT CAUGHT' not in open(D+f'se_{m}.txt').read();assert all(os.path.getmtime(D+f'{q}_{m}.txt')>os.path.getmtime(m+'.npz') for q in('pl','fl','se')),m;return(name,m,t,lim,p,f,b,int(s[1]),'PASS' if t<=lim and not(p or f or b) else 'FAIL')
 ROWS=[row('lamp_ext_desktop',120000,'Outside, desktop'),row('lamp_ext_tablet',45000,'Outside, tablet'),row('lamp_ext_far',2500,'Far'),row('lamp_room_desktop',300000,'Room, desktop'),row('lamp_room_tablet',100000,'Room, tablet')]
 for x in ROWS: print(x)
+EX=0
+for m in [x[1] for x in ROWS]: q_=re.search(r'sight lines (\d+) see-through (\d+)',open(D+f's2_{m}.npz.txt').read());assert q_[2]=='0' and os.path.getmtime(D+f's2_{m}.npz.txt')>os.path.getmtime(m+'.npz');EX+=int(q_[1])
 COL=open(D+'color.txt').read().strip().splitlines()
 def img(f,c,w=1120):
     i=Image.open(D+f+'.png').convert('RGB');i.thumbnail((w,1400));b=io.BytesIO();i.save(b,'JPEG',quality=86);return f'<figure><img alt="{c}" src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"><figcaption>{c}</figcaption></figure>'
@@ -17,7 +19,7 @@ h=f'''<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport
 <h2>Outside</h2>{img('ext_front','Evening')}{img('ext_air','From the air')}{duo(('ext_lamp','The lamp room and the flame'),('ext_path','The path climbing the tower'))}{duo(('ext_porch','The entrance'),('ext_rear','The back'))}{duo(('ext_frontday','Day'),('ext_frontnight','Night'))}
 <h2>Inside</h2>{img('room_in','From the front door')}{img('room_up','Looking up from the open Book')}{img('room_verse','The verse on the stair')}{duo(('room_stair','Under the first turn'),('room_walk','The walk round the stair'))}{img('room_down','Looking down from the gallery')}
 <h2>Tablet and far versions</h2>{duo(('room_in_lamp_room_tablet','Room, tablet'),('ext_front_lamp_ext_tablet','Outside, tablet'))}{img('ext_air_lamp_ext_far','Far version, seen close. In the city it is only seen from a distance.')}
-<h2>Measurements</h2><div class=t><table><tr><th>Version<th>Triangles<th>Limit<th>Shared planes in view<th>Floating<th>See-through<th>Result</tr>{''.join(f"<tr><td>{n}<td>{t:,}<td>{l:,}<td>{p}<td>{f}<td>{b}<td><b>{k}</b></tr>" for n,m,t,l,p,f,b,s,k in ROWS)}</table></div>
+<h2>Where it stands</h2>{img('site_map','Green: the building and its door. Gold outline: the listed plot. Brown and gray: what stands there today. North is up (-z).')}<h2>Measurements</h2><div class=t><table><tr><th>Version<th>Triangles<th>Limit<th>Shared planes in view<th>Floating<th>See-through<th>Result</tr>{''.join(f"<tr><td>{n}<td>{t:,}<td>{l:,}<td>{p}<td>{f}<td>{b}<td><b>{k}</b></tr>" for n,m,t,l,p,f,b,s,k in ROWS)}</table></div>
 <ul><li><b>Place:</b> center x -152.8, z -445.3, door facing the round plaza. Nearest tall thing 3.0 m away on desktop and tablet.</li><li><b>Walking:</b> 1.6 m clear to the open Book. The stair is 0.86 m wide at its narrowest, with 2.73 m of headroom at its lowest.</li><li><b>Height:</b> 33.5 m.</li></ul>
 <h2>Not done</h2><ul><li>No door is drawn yet between the gallery and the outside path. For now that path is for the eye.</li><li>Nothing was placed in the city. Draw count, errors and speed there: NOT RUN.</li><li>The lighting is the design studio's, not the city's.</li><li><b>Real-device walk: NOT RUN</b></li></ul></body></html>'''
 open(D+'NJ-L17-HOUSE-OF-THE-LAMP-DESIGN.html','w').write(h)
@@ -29,6 +31,7 @@ Lane: Jason's order of 2027-01-02 was the KEEP checkpoint, then L23 if the dupli
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
 '''+''.join(f'| {m} | {t:,} | {l:,} | {p} | {f} | {b} of {s:,} sight lines | {k} |\n' for n,m,t,l,p,f,b,s,k in ROWS)+f'''
+- See-through, three more random draws on every model: {EX:,} further sight lines, 0 see-through.
 - See-through control: walls turned the wrong way were caught on all five.
 - Blocked openings: 0 of 43 on all five models. Control, a wall across one window: caught on all five.
 - Scripture: Psalm 119:105, letter for letter against data/sources/kjv.json. The plan will not build on a mismatch; a one-letter change was rejected. Built into both room models, three times along the stair.
@@ -44,12 +47,13 @@ The site list shows no old structure on L17. On desktop there is one: a tall str
 '''+'\n'.join('- '+c for c in COL)+f'''
 
 ## Coverage
-All five models through same-plane, floating, see-through and blocked-opening tests, run on the final files. Site measured on desktop and tablet. {len(PICS:=[f for f in os.listdir(D) if f.endswith('.png') and f[:4] in('ext_','room') ])} final pictures at full size, each looked at by eye.
+All five models through same-plane, floating, see-through and blocked-opening tests, run on the final files. Site measured on desktop and tablet. {len(PICS:=[f for f in os.listdir(D) if f.endswith('.png') and f[:4] in('ext_','room') ])} final full-size pictures, every one looked at by eye: the two main room views at full size, the rest on large review sheets. Six of those were also checked at full size on the build just before the last small fixes.
 
 ## Limitations
 - No door is drawn between the gallery and the outside path. The outside path is not walkable yet.
 - Some same-plane pairs remain sealed inside the stone, where no visitor can see them.
-- The see-through test samples about 200,000 sight lines per model, not every angle.
+- The see-through test samples a large set of sight lines per model (over 800,000 each), not every angle.
+- On the desktop outside, two gold window lines meet at a single point on each of the 11 hall windows. No test fails and nothing shows.
 - The survey used a local copy of this branch's city, loaded near the site. It was not taken from live.
 - Lighting in the pictures is the design studio's. Light baking, textures, one-mesh merging and city code are not done.
 - Nothing was placed in the city: draw count, errors and speed there are NOT RUN (not installed).

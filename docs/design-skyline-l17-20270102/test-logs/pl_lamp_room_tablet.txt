@@ -1,0 +1,1 @@
+lamp_room_tablet.npz: tris 69037  same-facing 92 pairs 14186 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 14186 | back-to-back 2271 pairs, seen from both sides 1 (216 cm2) | 16.9 s

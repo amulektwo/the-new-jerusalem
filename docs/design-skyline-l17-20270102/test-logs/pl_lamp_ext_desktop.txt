@@ -1,0 +1,1 @@
+lamp_ext_desktop.npz: tris 119048  same-facing 44 pairs 47080 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 47080 | back-to-back 7337 pairs, seen from both sides 3522 (201594 cm2) | 39.6 s

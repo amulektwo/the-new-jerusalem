@@ -163,5 +163,5 @@ def vine(P,N,leaf,wood,bloom,seed,step=None,size=.13,white=.14,stem=.022):   # a
         Q=[b,b+D*l*.45+w*l*.36+m*l*.05,b+D*l,b+D*l*.45-w*l*.36+m*l*.05];tn=g.uniform(.2,.95);add(Q,[(0,1,2,3)],leaf,tn);add([p-m*.0008 for p in Q],[(0,3,2,1)],leaf,tn)
         if g.random()<white and all(np.linalg.norm(b-o)>.12 for o in last[-6:]):
             last.append(b);r=g.uniform(.035,.05)*max(1.,size/.16);c0=b+n*.012;e1=c;e2=np.cross(n,c)
-            with fr(c0,e1,e2): add([(r*cos(TAU*i_/5),r*sin(TAU*i_/5),-.01) for i_ in range(5)]+[(0,0,r*.9)],[(i_,(i_+1)%5,5) for i_ in range(5)],bloom,.8)
+            with fr(c0,e1,e2): add([(r*cos(TAU*i_/5),r*sin(TAU*i_/5),-.01) for i_ in range(5)]+[(0,0,r*.9)],[(i_,(i_+1)%5,5) for i_ in range(5)]+[(4,3,2,1,0)],bloom,.8)
         u+=step*g.uniform(.7,1.3);k+=1

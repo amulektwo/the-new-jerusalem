@@ -1,0 +1,1 @@
+lamp_room_desktop.npz: tris 152716  same-facing 118 pairs 14200 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 14200 | back-to-back 4445 pairs, seen from both sides 2 (108 cm2) | 34.3 s

@@ -1,0 +1,4 @@
+tab footprint 228 m2 | ground [0.25 0.25 0.25 0.25 0.3 ] | unknown cells 0 | cells over 0.6 m inside 0 | smallest gap 3.01 m, to (np.float64(-144.2), np.float64(-437.7), 11.8)
+   way in, 3 m wide, open for 27.1 m | control, moved 12 m each way, cells hit [286, 0, 1267, 0]
+desk footprint 228 m2 | ground [0.25 0.25 0.25 0.25 0.3 ] | unknown cells 0 | cells over 0.6 m inside 0 | smallest gap 3.01 m, to (np.float64(-145.2), np.float64(-453.9), 13.0)
+   way in, 3 m wide, open for 27.1 m | control, moved 12 m each way, cells hit [476, 0, 1267, 757]

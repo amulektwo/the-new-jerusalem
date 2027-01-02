@@ -83,13 +83,13 @@ AH=(0,.80,0,3.95)
 def shaft(k):
     h=HT;front=k==0
     with side(TI,k,0,True):
-        P=rect(-h,h,AH[3]-.02,GY+4.4);A=shp(arch(.80,1,AH[3]));P=P-A;o=[(0,TWH,a-FL,b-FL) for t,a,b in TW[k] if t=='w']
+        P=rect(-h,h,AH[3]-.011,GY+4.4);A=shp(arch(.80,1,AH[3]));P=P-A;o=[(0,TWH,a-FL,b-FL) for t,a,b in TW[k] if t=='w']
         for w in o: P=P-hole(w)
         W=(0,.70,GY+.06,GY+2.75);P=P-hole(W);ho=P.buffer(0)
         for p in polys(ho):
             flat(p,0,MA,.55)
             for r in rings(p)[1:]: n=len(r);add(np.vstack([np.c_[r,np.full(n,-.34)],np.c_[r,np.zeros(n)]]),[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],MA,.5)
-        r=arch(.80,AH[3]-.02,AH[3])[1:-1] if 0 else arch(.80,AH[3]-.02,AH[3]);n=len(r);add([(*p,z) for z in(-.606,0) for p in r],[(i,i+1,i+1+n,i+n) for i in range(n-1)],MA,.5)     # under the arch
+        r=arch(.80,AH[3]-.011,AH[3]);n=len(r);add([(*p,z) for z in(-.606,0) for p in r],[(i,i+1,i+1+n,i+n) for i in range(n-1)],MA,.5)     # under the arch
         for s in(-1,1):                              # the underside of the wall, out to the corner over each column
             y_=AH[3]-.011;Q=[(s*.80,y_,0),(s*h,y_,0),(s*(TI+.60)*T_,y_,-.60),(s*.80,y_,-.60)];add(Q,[(0,3,2,1)] if s>0 else [(0,1,2,3)],MA,.5)
         rg=lambda a,b:(shp(arch(.80,AH[3]-.02,AH[3],off=b))-shp(arch(.80,AH[3]-.1,AH[3],off=a or .003)));prism(rg(0,.05),-.05,.05,GO);prism(rg(.05,.17),-.05,.035,PLS)
@@ -102,7 +102,7 @@ def shaft(k):
             if tp-5.25>.95: prism(rect(-.60,.60,5.25,tp),-.02,.02,JA,.5);bar([(-.60,5.25),(.60,5.25),(.60,tp),(-.60,tp)],.055,-.02,.065,GO,.5,True);flamep(0,5.42,min(1.55,(tp-5.25)*.74),.0,GO,GO,PLS);hi() and [petal(s*.16,5.50,pi/2-s*.75,min(.62,(tp-5.25)*.36),.15,.02,.04,GO,.5) for s in(-1,1)]
         for y0,y1,z,m in((4.98,5.06,.05,GO),(GY-.42,GY-.34,.06,GO),(GY+3.72,GY+3.80,.07,GO)): mband(h,y0,y1,z,m,.5,-.02,-1)
     with side(TI+.60,k):                             # the same wall seen from the walk
-        h=(TI+.60)*T_;P=rect(-h,h,AH[3]-.02,CE+.02)-shp(arch(.80,1,AH[3]));[flat(p,0,MA,.5) for p in polys(P)];rg=lambda a,b:(shp(arch(.80,AH[3]-.02,AH[3],off=b))-shp(arch(.80,AH[3]-.1,AH[3],off=a or .003)));prism(rg(0,.05),-.05,.07,GO);prism(rg(.05,.20),-.05,.10,PLS);mband(h,5.62,5.70,.10,GO);mprof(h,[(-.02,5.90),(.06,5.90),(.16,6.12),(.22,CE+.02),(-.02,CE+.02)],PLS);[palm(s*.86,5.10,.30,.0,5) for s in(-1,1)]
+        h=(TI+.60)*T_;P=rect(-h,h,AH[3]-.011,CE+.02)-shp(arch(.80,1,AH[3]));[flat(p,0,MA,.5) for p in polys(P)];rg=lambda a,b:(shp(arch(.80,AH[3]-.02,AH[3],off=b))-shp(arch(.80,AH[3]-.1,AH[3],off=a or .003)));prism(rg(0,.05),-.05,.07,GO);prism(rg(.05,.20),-.05,.10,PLS);mband(h,5.62,5.70,.10,GO);mprof(h,[(-.02,5.90),(.06,5.90),(.16,6.12),(.22,CE+.02),(-.02,CE+.02)],PLS);[palm(s*.86,5.10,.30,.0,5) for s in(-1,1)]
     a=k*DA+DA/2;r=(TI+.30)/CS
     with fr((r*sin(a),0,r*cos(a)),yaw=a):
         block(-.25,.25,-.01,.42,-.25,.25,MA,.45);block(-.275,.275,.41,.47,-.275,.275,GO);lathe([(0,.46),(.235,.46),(.245,.53),(.21,.59),(.185,.63),(.20,.71),(.165,.77),(.10,.775)],q(16,8),GO);lathe([(.165,.73),(.17,1.9),(.152,3.35)],q(16,8),SH,.6);lathe([(.10,2.02),(.195,2.05),(.195,2.11),(.10,2.14)],q(16,8),GO);(capital if hi() else lowcap)(*((0,3.33,0,.155,.48,GO,MA,12) if hi() else (0,3.33,0,.155,.48,GO,MA)));block(-.35,.35,3.80,3.975,-.35,.35,PLS,.6)
@@ -118,7 +118,7 @@ def stair():
     for j in range(int(I0+2),int(I1)):
         s=j+.0;a=3.56;p=pos(a,s,y(s)-.5+.33*.2025-.024);A=-round(s)*DA;n=np.array([sin(A),0,cos(A)]);u=np.array([-cos(A),0,sin(A)]);f=atan2(UP,2*a*T_)
         with fr(p,n,u*cos(f)+np.array([0,sin(f),0])): rose(0,0,.15,.0,.04,8 if hi() else 5,GO,PLS)
-    hel(box_(A1-.10,A1-.02,-.38,.20),I0-.02,11.62,y,WD,.5);hel(box_(A1-.12,A1-.00,.19,.25),I0-.04,11.64,y,GO)     # the outer board, where the stair passes the arches
+    hel(box_(A1-.10,A1+.014,-.40,.20),I0-.02,11.62,y,WD,.5);hel(box_(A1-.12,A1+.034,.19,.25),I0-.04,11.64,y,GO);hel(box_(A1-.07,A1+.030,-.455,-.395),I0-.03,11.63,y,GO)     # the outer board, where the stair passes the arches
     hel([(A0-.085,1.06),(A0+.035,1.06),(A0+.035,1.12),(A0-.00,1.16),(A0-.05,1.16),(A0-.085,1.12)],I0-.05,I1,y,WD,.5);hel(box_(A0-.055,A0+.005,1.015,1.07),I0-.03,I1,y,GO);hel([(A1-.13,1.06),(A1-.01,1.06),(A1-.01,1.12),(A1-.045,1.16),(A1-.095,1.16),(A1-.13,1.12)],I0-.05,7.5,y,WD,.5);hel(box_(A1-.10,A1-.04,1.015,1.07),I0-.03,7.485,y,GO)
     m=q(6,4);bal=q([(.018,.235),(.034,.42),(.016,.60),(.030,.80),(.016,1.03)],[(.022,.235),(.022,1.03)])
     for j in range(int((I1-I0)*m)):
@@ -166,7 +166,7 @@ def fall():                                         # light comes down the shaft
         u=(i+.5)/N_;y=GY+2.2-(GY+2.2-foot-1.7)*u;a=TAU*3.0*u;r=.45+1.05*u**.8;d=np.array([sin(a),0,cos(a)]);sweep([(0,y,0),d*r*.5+(0,y+.16,0),d*r+(0,y,0)],[(0,1,0)]*3,.022,.022,GO);p=d*r
         lathe([(0,y-.13),(.045,y-.10),(.06,y-.03),(.02,y+.03),(0,y+.031)],q(8,5),GO,.5,p);lathe([(0,y-.40),(.045,y-.28),(.055,y-.19),(.03,y-.11)],q(8,5),FL_ if i%3 else CR,.5,p)
     Y=foot-.9;lathe([(.05,foot+.02),(.07,foot-.10),(.03,foot-.2),(.03,Y+.42)][::-1],q(8,5),GO)          # the great lamp: a gold bowl, a pearl lip, a crown of flames
-    lathe([(0,Y-.62),(.05,Y-.60),(.10,Y-.50),(.05,Y-.42),(.16,Y-.34),(.55,Y-.14),(.80,Y+.10),(.84,Y+.20),(.76,Y+.22),(.5,Y+.05),(0,Y-.02)],q(32,16),GO);lathe([(.74,Y+.16),(.90,Y+.17),(.90,Y+.25),(.74,Y+.26)],q(32,16),PLS,.6);lathe([(.20,Y-.02),(.36,Y+.20),(.34,Y+.52),(.20,Y+.84),(0,Y+1.02)][:4]+[(.05,Y+.95)],q(20,10),FL_)
+    lathe([(0,Y-.62),(.05,Y-.60),(.10,Y-.50),(.05,Y-.42),(.16,Y-.34),(.55,Y-.14),(.80,Y+.10),(.84,Y+.20),(.76,Y+.22),(.5,Y+.05),(0,Y-.02)],q(32,16),GO);lathe([(.74,Y+.16),(.90,Y+.17),(.90,Y+.25),(.74,Y+.26),(.74,Y+.16)],q(32,16),PLS,.6);lathe([(.20,Y-.02),(.36,Y+.20),(.34,Y+.52),(.20,Y+.84),(0,Y+1.02)][:4]+[(.05,Y+.95)],q(20,10),FL_)
     for i in range(12): a=TAU*i/12;c=(.82*sin(a),0,.82*cos(a));lathe([(0,Y+.24),(.055,Y+.25),(.07,Y+.32),(0,Y+.325)],q(8,5),GO,.5,c);lathe([(.035,Y+.31),(.06,Y+.39),(.05,Y+.47),(0,Y+.62)],q(8,5),FL_,.5,c)
     for i in range(8):
         a=TAU*i/8+.2;sweep([(.80*sin(a),Y+.22,.80*cos(a)),(.62*sin(a),Y+.62,.62*cos(a)),(.02*sin(a),foot-.12,.02*cos(a))],[(sin(a),.3,cos(a))]*3,.03,.03,GO)

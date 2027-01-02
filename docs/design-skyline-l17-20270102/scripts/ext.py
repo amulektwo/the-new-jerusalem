@@ -45,7 +45,7 @@ def terrace():
             for i in range(n): x=-hh+2*hh*(i+.5)/n;lathe([(.05,YT+.14),(.085,YT+.30),(.045,YT+.52),(.075,YT+.82)] if hi() else [(.06,YT+.14),(.06,YT+.82)],q(6,4),MA if i%2 else PE,.5,(x,0,0))
             hi() and k%2 and vine([(-hh+2*hh*u,YT+.985+.03*sin(u*17+k),.0) for u in np.linspace(0,1,9)],(0,1,.1),LE,LE,BL,k*17+400,.12,.17,.30)
             for s in((-1,1) if k%2 and hi() else (0,)):        # vines fall over the garden wall
-                x=s*.9;L=(1.25,.8,1.5)[(k+s)%3];vine([(x,YT+.99,-.10),(x+.02,YT+1.0,.13),(x+.05,YT+.75,.17),(x-.04,YT+.2,.16),(x+.05,YT-.38,.42),(x,YT-.45-L*.4,.44),(x+.05,YT-.45-L,.40)],(0,.25,1),LE,LE,BL,k*7+s+90,q(.105,.40),.21,.34)
+                x=s*.9;L=(1.25,.8,1.5)[(k+s)%3];vine([(x,YT+.99,-.10),(x+.02,YT+1.0,.13),(x+.05,YT+.75,.17),(x-.04,YT+.2,.16),(x+.05,YT-.38,.42),(x,YT-.45-L*.4,.44),(x+.05,YT-.45-L,.40)],[(0,1,.05),(0,.8,.6),(0,.2,1),(0,.2,1),(0,.5,1),(0,.2,1),(0,.1,1)],LE,LE,BL,k*7+s+90,q(.105,.40),.21,.34)
         a=k*DA+DA/2;r=RO/CS-.05
         with fr((r*sin(a),0,r*cos(a)),yaw=a):
             w=.27;block(-w,w,-.01,1.30,-w,w,MA,.45);block(-w-.03,w+.03,.085,.19,-w-.03,w+.03,GO);block(-w-.03,w+.03,1.24,1.33,-w-.03,w+.03,GO)
@@ -160,7 +160,7 @@ def portal():
     for i in range(3): z=Z+.62-.30*0+.34*(2-i);y1=FL-.14*(2-i);block(-2.66-.16*(2-i),2.66+.16*(2-i),-.01,y1,-.80-.02*i,z,MA,.4+.05*i,'y-')
     block(-2.70,2.70,FL-.055,FL-.015,-.88,Z+.65,GO,.5)
     for s in(-1,1):
-        with fr((s*1.92,0,.62)): lathe([(0,FL-.01),(.30,FL),(.34,FL+.09),(.24,FL+.18),(.34,FL+.48),(.40,FL+.66),(.10,FL+.62),(0,FL+.62)],q(14,8),MA,.5);lathe([(.3,FL+.645),(.42,FL+.65),(.42,FL+.70),(.3,FL+.705)],q(14,8),GO)
+        with fr((s*1.92,0,.62)): lathe([(0,FL-.01),(.30,FL),(.34,FL+.09),(.24,FL+.18),(.34,FL+.48),(.40,FL+.66),(.10,FL+.62),(0,FL+.62)],q(14,8),MA,.5);lathe([(0,FL+.64),(.42,FL+.65),(.42,FL+.70),(0,FL+.705)],q(14,8),GO)
         tree(s*1.92,.62,FL+.61,1.55,.42,int(s*5+31),LE,WD,BL,.20,q(7,3),q(12,6))
 def build(level):
     clear(level);[hall(k) for k in range(NS)];terrace();[tower(k) for k in range(NS)];path();balcony();[lamproom(k) for k in range(NS)];flame();return V,F,M,T
