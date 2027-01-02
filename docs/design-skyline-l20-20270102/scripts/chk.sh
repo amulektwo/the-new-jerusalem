@@ -1,0 +1,2 @@
+m=$1;P="/tmp/claude-0/s/186564076199/scratchpad/bl/bin/python -W ignore";$P mine_sp.py plane out/pl_$m.json tower_$m.npz >out/pl_$m.txt 2>&1;$P mine_sp.py float out/fl_$m.json tower_$m.npz >out/fl_$m.txt 2>&1;$P see.py tower_$m.npz >out/se_$m.txt 2>&1
+echo "== $m"; grep "IN VIEW" out/pl_$m.txt | cut -c1-170; grep "cm2 at" out/pl_$m.txt | head -7 | cut -c1-150; grep "FLOATING" out/fl_$m.txt | cut -c1-140; grep "size \[" out/fl_$m.txt | head -5 | cut -c1-120; cut -c1-230 out/se_$m.txt | head -6
