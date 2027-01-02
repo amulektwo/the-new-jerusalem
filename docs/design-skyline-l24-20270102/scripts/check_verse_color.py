@@ -3,10 +3,10 @@ import os, sys, json, glob, numpy as np
 from PIL import Image
 import nk, sun_plan as P
 if 'color' not in sys.argv:
-    v = next(b for b in json.load(open(os.environ.get('NJ_KJV_JSON', '/home/user/the-new-jerusalem/data/sources/kjv.json'))) if b['name'] == 'Psalms')['chapters'][112][2]
+    v = next(b for b in json.load(open(os.environ.get('NJ_KJV_JSON', 'data/sources/kjv.json'))) if b['name'] == 'Psalms')['chapters'][112][2]
     print('KJV file :', v); print('hall text:', ' '.join(P.LINES)); assert ' '.join(P.LINES) == v == P.VERSE; print('letter for letter: PASS'); assert P.VERSE.replace('rising', 'rizing', 1) != v; print('planted one-letter error is caught: PASS'); bad = False
     for m, D in (('desktop', 2), ('tablet', 1)):
-        z = np.load(f'sun_room_{m}.npz'); V = z['V'].astype(float); gold = V[z['M'] == nk.INT.index('gold')]; S = {tuple(q) for q in np.round(gold / .002).astype(int).tolist()}
+        z = np.load(f'sun_room_{m}.npz'); V = z['V'].astype(float); gold = V[z['M'] == nk.INT.index('goldleaf')]; S = {tuple(q) for q in np.round(gold / .002).astype(int).tolist()}
         for t, yy in zip(P.LINES, (6.05 + .91, 6.05 + .29)):
             def count(text):
                 vs, fs, w = nk.text(text, .56, -P.IB + .086, .045, 2 if D == 2 else 1); got = tot = 0

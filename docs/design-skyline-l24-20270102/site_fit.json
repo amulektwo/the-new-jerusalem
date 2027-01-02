@@ -34,9 +34,9 @@
    "SkyRebuild_Batch_MAT_AshlarTerrace_Unifi"
   ],
   "way_in_blocked": [],
-  "planted_3m_back": 791,
+  "planted_3m_back": 797,
   "planted_3m_right": 0,
-  "planted_3m_forward": 1130
+  "planted_3m_forward": 1412
  },
  "tablet": {
   "size": [
@@ -75,6 +75,6 @@
   "way_in_blocked": [],
   "planted_3m_back": 0,
   "planted_3m_right": 0,
-  "planted_3m_forward": 752
+  "planted_3m_forward": 822
  }
 }

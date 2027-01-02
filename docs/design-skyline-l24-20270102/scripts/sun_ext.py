@@ -22,7 +22,7 @@ def order(a, b, z, cols, mitre=0):                  # columns, blue band with go
     for i in range(n): fan(a + (i + .5) * p, 6.80, z + .07, .31)
 def fan(x, y, z, r):                                # a little gold sunrise
     k = d(9, 5); loft([[(x - q * cos(pi * i / d(10, 6)), y + q * sin(pi * i / d(10, 6)), z + h) for i in range(d(10, 6) + 1)] for q, h in ((r * .36, -.01), (r * .33, .05), (.01, .085))], 'gold')
-    for i in range(k): t = pi * (i + .5) / k; o = np.array([-cos(t), sin(t), 0]); leafblade(np.array([x, y, z - .006]) + o * r * .44, o, (sin(t), cos(t), 0), (0, 0, 1), r * (1.50 if i % 2 == 0 else 1.1) * (.55 + .30 * sin(t)), r * .11, 'gold', .5, .05, 2)
+    for i in range(k): t = pi * (i + .5) / k; o = np.array([-cos(t), sin(t), 0]); leafblade(np.array([x, y, z - .006]) + o * r * .44, o, (sin(t), cos(t), 0), (0, 0, 1), r * (1.50 if i % 2 == 0 else 1.1) * (.55 + .30 * sin(t)), r * .11, 'gold', .5, 0., 2)
 def wallends(z, front):                             # one long face with its half round above
     n = d(44, 24); H = [(-x, y) for x, y in half(RO, CY, n)]; outer = [(-SX, 0), (SX, 0), (SX, EAVE - .30), (RO, EAVE - .30)] + H + [(-RO, EAVE - .30), (-SX, EAVE - .30)]
     holes = [hole(s * x, FW[0], FW[1] + FL, FW[2] + FL) for x in FX for s in (-1, 1)] + [[(-RS - .2, CY - .12)] + half(RS + .2, CY, n) + [(RS + .2, CY - .12)]]
@@ -47,7 +47,7 @@ def side():                                         # right-hand side; x runs to
 def corners():                                      # the four corners: stone piers that close every band
     for sx in (-1, 1):
         for zc in (ZF, -ZB):
-            sz = 1 if zc > 0 else -1; q = lambda a, y0, y1, m, t=.4, sk='': box(*sorted((sx * (SX - .30), sx * (SX + a))), y0, y1, *sorted((zc - sz * .30, zc + sz * a)), m, t, skip=sk + (' x-' if sx > 0 else ' x+') + (' z-' if sz > 0 else ' z+'))
+            sz = 1 if zc > 0 else -1; q = lambda a, y0, y1, m, t=.4, sk='': (lambda u: box(*sorted((sx * (SX - u), sx * (SX + a))), y0, y1, *sorted((zc - sz * u, zc + sz * a)), m, t, skip=sk))(.30 + .011 * (int(y0 * 7) % 5) + .004 * (m == 'gold'))
             q(.385, 0, .125, 'grey', .5, 'y-'); q(.355, .11, .215, 'gold', .5, 'y-'); q(.345, .20, 1.005, 'marble', .5, 'y- y+'); q(.365, 1.0, 1.125, 'gold'); q(.33, 1.11, 1.30, 'marble', .3); q(.16, 1.28, 6.60, 'marble', .55, 'y-'); q(.28, 6.59, 6.80, 'gold'); q(.13, 6.78, 7.43, 'bluestone', .35, 'y-'); q(.25, 7.41, 7.59, 'gold'); q(.40, 7.575, 7.94, 'marble', .3)
             for f in (0, 1):
                 yaw = (0 if sz > 0 else pi) if f == 0 else sx * pi / 2; cx = sx * (SX - .07) * (1 if sz > 0 else -1) if f == 0 else -zc * sx + sx * sz * .07; zz = (ZF if sz > 0 else ZB) if f == 0 else SX
@@ -57,7 +57,7 @@ def door(z):
     mould(0, w, y0, sp, [(.42, z), (.42, z + .12), (.34, z + .17), (.28, z + .10)], 'gold', n); mould(0, w, y0, sp, [(.28, z + .10), (.26, z - .06), (.20, z - .03), (.14, z - .06), (.14, z - .18)], 'marble', n, .6); mould(0, w, y0, sp, [(.14, z - .18), (.10, z - .13), (.06, z - .18)], 'gold', n); mould(0, w, y0, sp, [(.06, z - .18), (0, g)], 'marble', n, .6)
     fill([arch(w, sp, n)], g, 'amber', .4); tube(line((-w, sp, g), (w, sp, g)), BAR(.13, .10, .02), 'gold', up=(0, 0, 1)); rays_on(0, sp, g, .30, w * .985, d(11, 7)); loft([[(x, y, zz) for x, y in half(q, sp + .06, d(14, 8))] for q, zz in ((.34, g - .01), (.31, g + .08), (.01, g + .17))], 'gold')
     for q in (-1, 1):
-        x0, x1 = sorted((q * .012, q * (w - .005))); box(x0, x1, y0 - .01, sp - .05, g - .12, g - .02, 'wood', .5, skip='z-'); xm = (x0 + x1) / 2
+        x0, x1 = sorted((q * .004, q * (w + .04))); box(x0, x1, y0 - .01, sp - .0, g - .12, g - .02, 'wood', .5, skip='z-'); x0, x1 = sorted((q * .012, q * (w - .005))); xm = (x0 + x1) / 2
         for p0, p1 in ((y0 + .12, y0 + .80), (y0 + .95, sp - .16)): [fr(rect(x0 + e, x1 - e, p0 + e - .10, p1 - e + .10), g - .022, .035, hh) for e, hh in ((.10, .035), (.16, .022))]
         rosette(xm, y0 + .46, g - .02, .19, 12); place(lambda: fan(0, 0, 0, .27), (xm, y0 + 1.72, g - .016)); rosette(xm, y0 + 1.32, g - .02, .10, 12); rosette(xm, y0 + 2.36, g - .02, .12, 12)
         lathe(q * .09, y0 + 1.02, g + .035, [(0, -.06), (.045, -.03), (.045, .03), (0, .06)], 8, 'gold'); box(q * .09 - .016, q * .09 + .016, y0 + 1.0, y0 + 1.04, g - .03, g + .03, 'gold')

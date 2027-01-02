@@ -30,13 +30,13 @@ def longwall(z, front):                             # front or back wall seen fr
     if front: k = 7; [(place(lambda: E.fan(0, 0, 0, .46), (-5.1 + 10.2 * i / (k - 1), y + .42, z + .09)), ) for i in range(k)]; [fr(rect(-5.1 + 10.2 * (i + .5) / (k - 1) - .30, -5.1 + 10.2 * (i + .5) / (k - 1) + .30, y + .42, y + 1.35), z + .09, .04, .03) for i in range(k - 1)]; [diamond(-5.1 + 10.2 * (i + .5) / (k - 1), y + .885, z + .09, .13, .26, .06, 'gem', GEM((3, 5, 9)[i % 3])) for i in range(k - 1)]
     else:
         for t, yy, sz in zip(LINES, (y + .91, y + .29), (.56, .56)):
-            vs, fs, w = text(t, sz, z + .086, .045, d(2, 1)); add([(x, yy + q, zz) for x, q, zz in vs], fs, 'gold'); LET.append((t, round(w, 2)))
+            vs, fs, w = text(t, sz, z + .086, .045, d(2, 1)); add([(x, yy + q, zz) for x, q, zz in vs], fs, 'goldleaf'); LET.append((t, round(w, 2)))
             e = 5.55 - w / 2; m = int((e - .1) / .44)
             for s in (-1, 1): [(rosette(s * (w / 2 + .40 + i * .44), yy + .16, z + .09, .12, 12) if i % 2 == 0 else diamond(s * (w / 2 + .40 + i * .44), yy + .16, z + .09, .07, .13, .05, 'gem', GEM(5))) for i in range(m)]
 def indoor(z):                                      # the front door from inside
     c, w, a, sp = DOOR; n = N(); g = z - .30; mould(0, w, -.01, sp, [(.30, z - .02), (.30, z + .09), (.24, z + .13), (.20, z + .07)], 'gold', n); mould(0, w, -.01, sp, [(.20, z + .07), (.15, z + .10), (.11, z + .05), (.11, z - .05)], 'marble', n, .3); mould(0, w, -.01, sp, [(.11, z - .05), (.085, z), (.06, z - .05)], 'gold', n); mould(0, w, -.01, sp, [(.06, z - .05), (0, g)], 'marble', n, .6)
     add([(-w - .2, .002, z), (w + .2, .002, z), (w + .2, .002, g), (-w - .2, .002, g)], [(0, 1, 2, 3)], 'grey', .4); fill([arch(w, sp, n)], g, 'amber', .4); box(-w, w, sp - .07, sp + .07, g - .02, g + .11, 'gold'); rays_on(0, sp, g, .30, w * .985, d(11, 7)); loft([[(x, y, zz) for x, y in half(q, sp + .06, d(14, 8))] for q, zz in ((.34, g - .01), (.31, g + .08), (.01, g + .17))], 'gold')
-    for s in (-1, 1): x0, x1 = sorted((s * .010, s * (w - .004))); box(x0, x1, .006, sp - .06, g - .06, g + .03, 'wood', skip='z- y-'); [fr(rect(x0 + .11, x1 - .11, p, q), g + .03, .035, .022) for p, q in ((.15, .85), (1.0, sp - .2))]; xm = (x0 + x1) / 2; rosette(xm, .50, g + .03, .18, 12); place(lambda: E.fan(0, 0, 0, .27), (xm, 1.66, g + .034)); rosette(xm, 2.25, g + .03, .10, 12); lathe(s * .09, 1.02, g + .09, [(0, -.06), (.045, -.03), (.045, .03), (0, .06)], 8, 'gold'); box(s * .09 - .016, s * .09 + .016, 1.0, 1.04, g + .02, g + .09, 'gold')
+    for s in (-1, 1): x0, x1 = sorted((s * .004, s * (w + .03))); box(x0, x1, .006, sp - .06, g - .06, g + .03, 'wood', skip='z- y-'); x0, x1 = sorted((s * .010, s * (w - .004))); [fr(rect(x0 + .11, x1 - .11, p, q), g + .03, .035, .022) for p, q in ((.15, .85), (1.0, sp - .2))]; xm = (x0 + x1) / 2; rosette(xm, .50, g + .03, .18, 12); place(lambda: E.fan(0, 0, 0, .27), (xm, 1.66, g + .034)); rosette(xm, 2.25, g + .03, .10, 12); lathe(s * .09, 1.02, g + .09, [(0, -.06), (.045, -.03), (.045, .03), (0, .06)], 8, 'gold'); box(s * .09 - .016, s * .09 + .016, 1.0, 1.04, g + .02, g + .09, 'gold')
 def sides():                                        # right-hand side: free columns, beam, bay and its windows
     x0, x1, y0, y1 = BEAM; xm = (x0 + x1) / 2
     for z in PZ: pier(xm, z, y0 + .01)
@@ -46,14 +46,14 @@ def sides():                                        # right-hand side: free colu
         z = -x0; cornice(-IF - .0, IB + .0, y0 + .0, [(0, -.01), (.02, .07), (.09, .09), (.13, .04)], 'gold', zb=z) if False else None
     # upper wall from the beam to the spring of the vault
     facing([(RI, y1 - .02, -IB), (RI, y1 - .02, IF), (RI, C0 + .02, IF), (RI, C0 + .02, -IB)], [(0, 1, 2, 3)], 'marble', .45, to=(0, nan, nan)); add([(x0, y1, -IB), (x0, y1, IF), (RI, y1, IF), (RI, y1, -IB)], [(0, 1, 2, 3)], 'marble', .4)
-    place(lambda: wallband(), (0, 0, 0), -pi / 2)
+    add([(RI, C0 + .02, -IB), (RI, C0 + .02, IF), (RI + .06, C0 + .02, IF), (RI + .06, C0 + .02, -IB)], [(0, 1, 2, 3)], 'marble', .4); place(lambda: wallband(), (0, 0, 0), -pi / 2)
     def outer():                                     # the bay's side wall; x runs along the wall
         z = -IX; c = [q for q in SZ]; fill([[(-IF, 0), (IB, 0), (IB, BAYTOP), (-IF, BAYTOP)]] + [hole(-q, *FW) for q in c], z, 'marble', .45) if False else fill([[(-IB, 0), (IF, 0), (IF, BAYTOP), (-IB, BAYTOP)]] + [hole(q, *FW) for q in c], z, 'marble', .45)
         for q in c: window(q, *FW, z, hood=.28, under=False); rosette(q, 5.52, z, .17, 12); [palm(q + k * .42, 5.40, z, .40, 5) for k in (-1, 1)]; seat(q, z)
         cornice(-IB, IF, 6.28, [(0, 0), (.02, .14), (.08, .18), (.13, .12)], 'gold', zb=z); cornice(-IB, IF, 6.405, [(0, .10), (.20, .22), (.30, .22), (.34, .0)], 'marble', .3, zb=z); bookcase(MID, z)
     place(outer, yaw=-pi / 2)
     bayceiling(x1)
-def fr_under(x, z, a, b, y): loft([[(px, yy, pz) for px, pz in ((x - a + e, z - b + e), (x + a - e, z - b + e), (x + a - e, z + b - e), (x - a + e, z + b - e))] for e, yy in ((0, y + .005), (0, y - .022), (.04, y - .022), (.04, y + .005))], 'gold', closed=True)
+def fr_under(x, z, a, b, y): loft([[(px, yy, pz) for px, pz in ((x - a + e, z + b - e), (x + a - e, z + b - e), (x + a - e, z - b + e), (x - a + e, z - b + e))] for e, yy in ((0, y + .005), (0, y - .022), (.04, y - .022), (.04, y + .005))], 'gold', closed=True)
 def wallband():                                     # high wall of the hall between beam and vault: gold sunrises on walnut; local x = along z
     z = -RI; a, b = -IB, IF; cornice(a, b, 6.90, [(0, .0), (.0, .19), (.04, .24), (.10, .20), (.12, .08)], 'gold', zb=z); cornice(a, b, 7.02, [(0, .06), (1.02, .06)], 'wood', .5, zb=z); cornice(a, b, 8.03, [(0, .06), (.03, .17), (.09, .21), (.15, .13)], 'gold', zb=z); cornice(a, b, 8.175, [(0, .12), (.06, .22), (.16, .24), (.20, .0)], 'marble', .3, zb=z)
     n = 5; p = (b - a) / n
