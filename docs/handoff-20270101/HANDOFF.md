@@ -55,6 +55,8 @@ Same-plane faces in view, by the lane's own checker. Gate: 0.
 Staging only: https://staging-nj2.thesphereoflight.org/ . **Live, main and merge need a separate tap from Jason.**
 
 ### Part A: install now
+**ALREADY ON STAGING, checked 2027-01-02. Do not run Part A again.** Staging index.html is now 089a4a814dae1d2b9f23bfe78bdf3b08de51a4233be7fdc87ff849d7b7a72d1a, the payload file. Who installed it is not known here.
+
 1. Read staging `index.html`. Its SHA-256 must be `3ee0a4f28b49fa5a1827c6f1474c096db01b287cf48a60654a538fb4869a4ab1`. If not, STOP: staging moved. Rerun `scripts/fix_kjv_tour.py` on the new base with the KJV file `data/sources/kjv.json`.
 2. Snapshot. Download these four staging files and keep them with their hashes: `index.html`, `assets/homepage/slide4.webp`, `slide4-mobile.webp`, `slide4.mp4`. Expected old slide hashes start `23bcb104`, `59f691f4`, `2e2d8001`.
 3. Check every payload file against `FILES.txt`. Run `node --check` on both `.js` files, copied as `.mjs`. Run the city's purity check; it must pass.

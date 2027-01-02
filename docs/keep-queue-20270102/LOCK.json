@@ -1,0 +1,10 @@
+{
+ "family": "The Banqueting House (L23)",
+ "state": "LOCKED",
+ "locked_on": "2027-01-02 UTC",
+ "commit": "aa6275fc3b4cc449158759a359f4fd5be618c276",
+ "tree": "f47fbb2f4f98e268213ed3a587aaa99162fd0278",
+ "manifest_sha256": "878507e30f27d5e7f39548426c4237be8975f8c0e0e08a217039dee2dd0be877",
+ "rule": "No file in this family changes, and nothing is installed, without a new word from Jason, Seat 0.",
+ "unlock": "Only Jason, Seat 0."
+}

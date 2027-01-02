@@ -1,0 +1,259 @@
+{
+ "family": "The Banqueting House (L23)",
+ "folder": "docs/design-skyline-l23-20270101",
+ "commit": "aa6275fc3b4cc449158759a359f4fd5be618c276",
+ "tree": "f47fbb2f4f98e268213ed3a587aaa99162fd0278",
+ "files": [
+  {
+   "path": "CHECKPOINT.md",
+   "bytes": 1078,
+   "sha256": "fcec349cc423104aef6818823ee86a0a50e476419fed9667d1c8a3eb25a51184"
+  },
+  {
+   "path": "NJ-LANDMARK-L23-DESIGN.html",
+   "bytes": 1832532,
+   "sha256": "46ec18b33e08493cdd5b985d16681ddeccebb74714ef16b54a156934579fd71a"
+  },
+  {
+   "path": "RESULT.md",
+   "bytes": 5042,
+   "sha256": "037777ca8e7edaed93ec5d6cad6bb31a57a7980809ad53def8ab2f89f8a9c21e"
+  },
+  {
+   "path": "SHA256SUMS",
+   "bytes": 4395,
+   "sha256": "526171a2de923c473c7789ca9c177c37bebce48850490a2a57bb7ffc883ebbf6"
+  },
+  {
+   "path": "models/sky23_ext_desktop.npz",
+   "bytes": 791236,
+   "sha256": "8415bc0b68f29d7d8e2a502052538dfbc155786e859ee1809c1f13fdf1e50d8c"
+  },
+  {
+   "path": "models/sky23_ext_far.npz",
+   "bytes": 18488,
+   "sha256": "8fabac3305222a4241376d7df30814a52e7a5963dc796291dc13a52befaff626"
+  },
+  {
+   "path": "models/sky23_ext_tablet.npz",
+   "bytes": 310294,
+   "sha256": "a5b59cc99a9d00dfd22e7053c6aa21f55bd736de9ba26b2e6c5c525f583e18a6"
+  },
+  {
+   "path": "models/sky23_room_desktop.npz",
+   "bytes": 2041846,
+   "sha256": "0c1197da809cc684cf4835b2002d6d33c526739b2705788c6c41f411ed1e5e86"
+  },
+  {
+   "path": "models/sky23_room_tablet.npz",
+   "bytes": 754416,
+   "sha256": "7392cee9e21dc2af2b0167cfa58d6b910746806ffec9758b2349fe36a80f463d"
+  },
+  {
+   "path": "pictures/ext_air.png",
+   "bytes": 2309389,
+   "sha256": "784ba70d62668d079b0f1908e9a9db2766c625aa9f35d13f578e4949ad778076"
+  },
+  {
+   "path": "pictures/ext_air_sky23_ext_far.png",
+   "bytes": 2136553,
+   "sha256": "8d31e2ee4f2c28ec53375148cedd25dd9f5e19ce4947a2cdd639fcd81ae34098"
+  },
+  {
+   "path": "pictures/ext_distant_sky23_ext_far.png",
+   "bytes": 1595587,
+   "sha256": "2fa262be7090a220d4bdc0d8893e99a8dc75ad6e9532d6ed942875fa7257503b"
+  },
+  {
+   "path": "pictures/ext_front.png",
+   "bytes": 1858399,
+   "sha256": "cf6dbcdf186d5fe8451c53a6f33003d272aa01f5c840fdd0a858db74dedf50b4"
+  },
+  {
+   "path": "pictures/ext_front_sky23_ext_tablet.png",
+   "bytes": 1828923,
+   "sha256": "639f1569d14130b2cd29eaa316192ce00c1e2d122354d24806d71d80c83d52ba"
+  },
+  {
+   "path": "pictures/ext_frontday.png",
+   "bytes": 1772914,
+   "sha256": "f1a3239a94eaae9b3de07ac26e95bbebc996d7abc23719078875cf17df5576c5"
+  },
+  {
+   "path": "pictures/ext_frontnight.png",
+   "bytes": 1847535,
+   "sha256": "aa388ce02b4927279c01ac4d6be5624fb1f547b2e0d6416754f7223447efa310"
+  },
+  {
+   "path": "pictures/ext_porch.png",
+   "bytes": 2296935,
+   "sha256": "82aa72323de381ef4b8311aaec407f94364e4a4534288cfebd8e121b98e3be64"
+  },
+  {
+   "path": "pictures/ext_rear.png",
+   "bytes": 2135290,
+   "sha256": "84a25caff2edbcb57a4ea4d7d84516d73049724c31f822a496710cb273742b92"
+  },
+  {
+   "path": "pictures/room_close.png",
+   "bytes": 1324758,
+   "sha256": "227d325bf1b3c5a8f03362682d25b15ac7c35bb9056dbdde8de63b25c6af64b4"
+  },
+  {
+   "path": "pictures/room_in.png",
+   "bytes": 1583857,
+   "sha256": "31df7339a237d360ce310d4b883d028507b6f35a90194b880c84b6b72a253a17"
+  },
+  {
+   "path": "pictures/room_in_sky23_room_tablet.png",
+   "bytes": 1532416,
+   "sha256": "9f81718c995b6af86b09804044bb28a16fe41fdf8ee94e1996c1f83a073b26b7"
+  },
+  {
+   "path": "pictures/room_side.png",
+   "bytes": 1562246,
+   "sha256": "6d3a3277a6f20bd45bf8cc56e7ae80797fbf5d20ee746917e1c4a2a75eac7e78"
+  },
+  {
+   "path": "pictures/room_up.png",
+   "bytes": 1531211,
+   "sha256": "ce5ca53ab7ce67260444ba4dd1e1b70c5be5bf3117a43d7ad52fd1c28abfda12"
+  },
+  {
+   "path": "pictures/room_verse.png",
+   "bytes": 1326132,
+   "sha256": "b93378bfcb92a3bca3d86aa3810fe42ed74c0fa9119e6e10df74dfacce468387"
+  },
+  {
+   "path": "pictures/room_verse2.png",
+   "bytes": 1321527,
+   "sha256": "e6ba87eca02c6a7817ee61fb7ad1b4cc7e811e35cb25288ae36369229db3768e"
+  },
+  {
+   "path": "pictures/todays-city-same-place.png",
+   "bytes": 1035804,
+   "sha256": "60a0f1a8422613af8c42e962ed64a6047f3b72a2c57817c06a57a90057b8a472"
+  },
+  {
+   "path": "scripts/bestspot.py",
+   "bytes": 481,
+   "sha256": "a1fec775e089de7d573490fd09b2bceedb409a19dc8201e9648529373e563cb8"
+  },
+  {
+   "path": "scripts/check.py",
+   "bytes": 5439,
+   "sha256": "332e50edaa3d1235e85917f0dcb869a96f9b8c5a3c1a2ae7611f204d1769884a"
+  },
+  {
+   "path": "scripts/check_strict.py",
+   "bytes": 5573,
+   "sha256": "c60957233aad712044d4b3eacd517ec5a11495f57f2ac787076e3d10c10506bc"
+  },
+  {
+   "path": "scripts/ck.py",
+   "bytes": 13863,
+   "sha256": "4e36a0098cd3bb695364fe97cdfed6c452a47993947347af67b55a65efb8d7fd"
+  },
+  {
+   "path": "scripts/closed.py",
+   "bytes": 1212,
+   "sha256": "bcd31462062a4fe8c71c5162e3847bd3ac2d34a77de22e6494613218eb10e4d6"
+  },
+  {
+   "path": "scripts/cnt.py",
+   "bytes": 333,
+   "sha256": "7a0182e5d2e4734edb376e9076dafe16617a96f036111c5d83e856cc97c33aa7"
+  },
+  {
+   "path": "scripts/ext.py",
+   "bytes": 15036,
+   "sha256": "7d8574df98f1daab9e7b11d862155cb5d111a83a50e6338ec40428bf8fc8d36a"
+  },
+  {
+   "path": "scripts/far.py",
+   "bytes": 5018,
+   "sha256": "44e7b07716ad9538c0c85efa1664d17d68b9472a3e7c62b0d4daf7b9428accdc"
+  },
+  {
+   "path": "scripts/fin.sh",
+   "bytes": 425,
+   "sha256": "65a25e8a1b6863fe1ddccdfcf6506261785a0b220abc272c61e151fa71405b52"
+  },
+  {
+   "path": "scripts/fx.py",
+   "bytes": 165,
+   "sha256": "312d7fd5b3bf0009c0080950571bb006eb0044640f2b39ec84b1a38c610165a6"
+  },
+  {
+   "path": "scripts/grow.py",
+   "bytes": 2920,
+   "sha256": "9f1e8e6cf728f6c27f7d6cf5dce448877ef0db77eb2864eed5aec43782af7822"
+  },
+  {
+   "path": "scripts/make_page.py",
+   "bytes": 7112,
+   "sha256": "dae42abec8c8ab64a8e18e22f66ca609d42ce013ff5cbfd8fa4cb69a2a16220f"
+  },
+  {
+   "path": "scripts/mine_sp.py",
+   "bytes": 37162,
+   "sha256": "9e7b0049639934559a6932f8aa6a01d83a1e95ca0425854ee896fdc0d9a1e1f0"
+  },
+  {
+   "path": "scripts/plan.py",
+   "bytes": 5445,
+   "sha256": "70927bc642c11f110834962fa8b1813b7b1f6554604bc20fc7e839d614497151"
+  },
+  {
+   "path": "scripts/r_ext.py",
+   "bytes": 723,
+   "sha256": "1dd0ae120a30531243256aef27b8b55438c9c3590706cdb9051f5e9fe96e378e"
+  },
+  {
+   "path": "scripts/r_room.py",
+   "bytes": 1137,
+   "sha256": "0fa9000669a78e67dc6450b6dc1792871cc47991af2e47a43d87fe78f851821d"
+  },
+  {
+   "path": "scripts/room.py",
+   "bytes": 31743,
+   "sha256": "907cd8e04dd2482488a12274a0666b8cc5297b9b169eb82e730c39011ae5aefd"
+  },
+  {
+   "path": "scripts/see.py",
+   "bytes": 4533,
+   "sha256": "eca1992a780239211c23a29e7bdeca7b80131f2c27d82def74b2c63cdc5059fb"
+  },
+  {
+   "path": "scripts/site.py",
+   "bytes": 708,
+   "sha256": "7c491d9bf2240114aa6439939270f0c1bf863aa9ea8fd21394c313c70cf75c44"
+  },
+  {
+   "path": "scripts/site2.py",
+   "bytes": 1237,
+   "sha256": "1fc427e0c561e597af0da072ba70e37258ee442914d934e1cc0b8df452edc11c"
+  },
+  {
+   "path": "scripts/sitefit.py",
+   "bytes": 1702,
+   "sha256": "78e7a7fe0076634e4fd64acb50145b3ecd72e0c995a115553f5fdcfa2b58adc8"
+  },
+  {
+   "path": "scripts/sumr.py",
+   "bytes": 589,
+   "sha256": "a061f96d0e5d6f49024596996fc6255978df865eb9574ae2127994420adef852"
+  },
+  {
+   "path": "scripts/t.sh",
+   "bytes": 284,
+   "sha256": "ed2c3e3ff698c62dc66d8f6e250298a9516754a6cc223e87ad1cf0ce7717931e"
+  },
+  {
+   "path": "scripts/t2.sh",
+   "bytes": 284,
+   "sha256": "29c6414892856de60b072a1ce36b4e69d74087c823e421e824a0283cee13a9ac"
+  }
+ ],
+ "total_bytes": 34901927
+}
