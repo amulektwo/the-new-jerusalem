@@ -21,7 +21,7 @@ import bpy
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 
-INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','rosestone','goldleaf','pearl','palegold','lamp','panel']
+INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','rosestone','goldleaf','pearl','palegold','lamp','panel','royal','jewel','leafb']
 EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','shaft','rosestone','panel','jewel','leafb','royal']
 # standing places for rooms (model x, y, z): the eye positions of the design pictures, used only as seeds for the air fill
 SEEDS = {'bow_room':[(.3,1.7,2.9),(0,2,0),(4.6,2,.5),(-4.6,2,.5),(0,2.4,-3.6),(2,6,1),(0,11,-1)],'beatitudes_room':[(.3,1.7,3.6),(3.4,2,0),(-3.4,2,0),(0,2,-3.2),(2,6,1),(0,10,.5)],'arcade_room': [(.30,1.62,5.3),(1.5,1.3,2.9),(-2.3,1.66,3.1),(1.9,1.62,2.6)],

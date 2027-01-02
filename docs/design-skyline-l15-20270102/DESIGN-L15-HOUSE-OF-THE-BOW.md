@@ -19,3 +19,6 @@ Working name, not ruled. The outside below is the new one, made after Jason's FI
 - The nearest old structure in the city models is 2.0 m away.
 
 Start with `pictures/BOARD-before-after.jpg`, then `pictures/BOARD-devices.jpg`.
+
+## Room, second version, 2027-01-02
+Pearl and gold, after Jason's FIX. Gold columns, pearl vault with gold coffers, crystal chandeliers, the round window as a golden sun, one row of the twelve stones of Revelation 21:19-20 under the words. This replaces every earlier line on this page that says the room is unchanged or keeps its colored glass.

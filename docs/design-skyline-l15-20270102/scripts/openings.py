@@ -1,6 +1,6 @@
 # is any window or door blocked by a wall? 11 x 11 sight lines go square at every opening; the first thing met must be its own glass, lead or door
 import sys,numpy as np,bpy;from see import *;from plan import *;import rlib
-EXT=list(rlib.EXT)+['shaft','rosestone','panel','jewel','leafb','royal'];INT=list(rlib.INT)+['rosestone','goldleaf','pearl','palegold','lamp','panel'];OK={'gem','gold','jade','amber','glass','wood','leaf','bloom','pearl','goldleaf'}
+EXT=list(rlib.EXT)+['shaft','rosestone','panel','jewel','leafb','royal'];INT=list(rlib.INT)+['rosestone','goldleaf','pearl','palegold','lamp','panel','royal','jewel','leafb'];OK={'royal','jewel','leafb','gem','gold','jade','amber','glass','wood','leaf','bloom','pearl','goldleaf'}
 def ops(room):
     O=[];F=(0,0,1);p=lambda nm,c,n,hw,y0,sp:O.append((nm,np.array(c,float),np.array(n,float),hw,y0,sp));s_=-1 if room else 1
     zf=ZI1 if room else Z1;zb=ZI0 if room else Z0;xs=XI if room else XO

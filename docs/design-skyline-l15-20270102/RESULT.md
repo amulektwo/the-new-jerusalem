@@ -1,10 +1,10 @@
-# RESULT: NJ-SKYLINE-L15-20270102: STAGED, KEEP
+# RESULT: NJ-SKYLINE-L15-20270102: OUTSIDE STAGED AND KEEP; ROOM NEEDS-APPROVAL
 
 ## Ruling
 - Jason said **FIX** on the first outside: the rainbow outside failed his eye.
-- A new outside is made, in pearl, gold and deep cut stones. The room is not changed.
+- A new outside is made, in pearl, gold and deep cut stones. The room was then redone to match, on Jason's word.
 - **KEEP**, by Jason, Seat 0, 2027-01-02, for the outside as it stands on the staging copy. KEEP is not a yes to live or main.
-- **Room: FIX**, by Jason, same message. It is being redone in pearl and gold on this branch only.
+- **Room: FIX**, by Jason, same message. Done in pearl and gold on this branch only. It waits for KEEP or FIX.
 - The name is not ruled yet.
 
 Start with `pictures/BOARD-before-after.jpg`.
@@ -17,11 +17,18 @@ A gate is a pass or fail check. "Same-plane" means two faces lying on top of eac
 | Outside, desktop | 110,655 | 120,000 | 0 | 0 | 0 | 0 of 17 | PASS |
 | Outside, tablet and phone | 43,678 | 45,000 | 0 | 0 | 0 | 0 of 17 | PASS |
 | Far | 2,455 | 2,500 | 0 | 0 | 0 | 0 of 17 | PASS |
-| Room, desktop | 86,842 | 300,000 | 0 | 0 | 0 | 0 of 17 | PASS |
-| Room, tablet and phone | 42,788 | 100,000 | 0 | 0 | 0 | 0 of 17 | PASS |
+| Room, desktop | 104,656 | 300,000 | 0 | 0 | 0 | 0 of 17 | PASS |
+| Room, tablet and phone | 53,572 | 100,000 | 0 | 0 | 0 | 0 of 17 | PASS |
 
 - Words: Genesis 9:13, letter for letter. A wrong letter planted on purpose was caught.
 - Purity (the banned word): 0 matches.
+
+## The room, second version
+- Out: the rainbow ribs, wall, floor, doors and fan window, the cloud lamps and the flower balls.
+- In: fourteen gold columns, a pearl vault with gold coffers, three crystal chandeliers, a round window drawn as a golden sun, one row of the twelve cut stones under the words, green marble with gold branches, and white flowers in pearl urns.
+- Kept: the words, doors, benches, steps, open Bible, and every window and door in its place.
+- Walking: 0.96 m or more everywhere. Before and after: `pictures/BOARD-room-before-after.jpg`.
+- The outside models did not change by one byte. Nothing of the room is on staging.
 
 ## Package
 Exact sizes and hashes (file fingerprints) are in `stage/MANIFEST.json`. Each model draws in one call. Every triangle is kept.
@@ -61,7 +68,7 @@ Rollback was not rehearsed on the site.
 ## Labels
 Landmark L15
 Name: House of the Bow (working name, not ruled)
-Look: outside KEEP; room in FIX
+Look: outside KEEP; room waits for KEEP or FIX
 Lane: claude/skyline-l15-20270102
 Commit: 58617086a072a2c4038059dcd0e72954d6030e08 (package and install; this page was closed one commit later)
 Type: additive, outside only, room not wired
@@ -77,9 +84,6 @@ main 61993bb unchanged
 - The stone veins in the city are drawn by code. They differ from the design pictures.
 - The neighbor houses in the design pictures are the new kept designs. Those are not on staging.
 - The red stone, sardius, is made brown because of the no-red rule.
-- The fan window keeps its colored glass inside the room.
-- The room was kept as it was. Its ceiling and arches still have rainbow-colored bands, and the room pictures show them. Only the outside was redesigned.
-- Inside and outside no longer match: the same fan window and doors are pearl, gold and blue outside, rainbow inside.
 - On staging the room cannot be entered. The door is shut.
 - On the phone the amber window glass looks darker than on desktop.
 - From far the words over the door are a plain band and the trees show no fruit.
