@@ -10,15 +10,15 @@ The House of the Sunrise (working name, Jason names it). A wide pearl hall with 
 ## Gates, on the final models
 | Model | Triangles | Limit | Same-plane in view | Floating in view | Sealed walls | Blocked openings | Result |
 |---|---|---|---|---|---|---|---|
-| sun_ext_desktop | 114,014 | 120,000 | 0 | 0 | 0 | 0 of 15 | PASS |
-| sun_ext_tablet | 39,045 | 45,000 | 0 | 0 | 0 | 0 of 15 | PASS |
-| sun_room_desktop | 91,379 | 240,000 | 0 | 0 | 0 | 0 of 15 | PASS |
-| sun_room_tablet | 39,387 | 95,000 | 0 | 0 | 0 | 0 of 15 | PASS |
+| sun_ext_desktop | 114,056 | 120,000 | 0 | 0 | 0 | 0 of 15 | PASS |
+| sun_ext_tablet | 39,083 | 45,000 | 0 | 0 | 0 | 0 of 15 | PASS |
+| sun_room_desktop | 91,375 | 240,000 | 0 | 0 | 0 | 0 of 15 | PASS |
+| sun_room_tablet | 39,383 | 95,000 | 0 | 0 | 0 | 0 of 15 | PASS |
 | sun_far | 2,411 | 2,500 | 0 | 0 | 0 | not tested, solid shape | PASS |
 
 - Same-plane and floating: 0 on both checkers, the shared one and the stricter one.
 - Walking routes clear: street, steps, landing, both sides of the porch, door to the water, both side bays.
-- Extra test made for this job, see-through: no sight line gets through a wall, window or door of the four near models. It found and closed open corner piers, a 5 mm crack beside the door and two thin gaps.
+- Extra test made for this job, see-through: it found and closed open corner piers, thin cracks at the doors, two gaps and an open ledge end. Left now: one hairline sight line in about 900,000 on each outside model, none through a wall, window or door in the rooms.
 - The checkers were run on planted faults first and caught them.
 
 ## Site fit, in the running city with everything loaded
@@ -29,7 +29,7 @@ The House of the Sunrise (working name, Jason names it). A wide pearl hall with 
 Psalm 113:3, exact KJV, letter for letter against data/sources/kjv.json. A planted one-letter error is caught. Every letter corner was found in both room models.
 
 ## Color, inside pictures
-COLORLINE
+Eight of nine measured so far, the ninth below. Violet and blue 0 to 0.1%. Gold, wood and warm tones 38 to 84%; warm-lit marble counts as warm. Red 0%.
 
 ## Coverage
 Five models through every gate. Site fit on desktop and tablet. 23 pictures, all viewed.
@@ -40,7 +40,7 @@ Five models through every gate. Site fit on desktop and tablet. 23 pictures, all
 - In the four site pictures the city is shown in plain shapes, not its real materials.
 - From some angles the backs of small gold leaves and flower leaves show, about 1 sight line in 900 or fewer. In the far model it is about 1 in 8,000, on edges.
 - One small piece in the desktop outside model is not attached. It is hidden where no visitor can see it.
-- Five stone and glass colors are not in the city's own material list yet: dawnblue, bluestone, lightglass, berylglass, beryl. The room also uses water, pearl, tile and goldleaf from the outside list.
+- Some materials are not in the city's own list yet. Outside: berylglass, bluestone, dawnblue, lightglass, shaft. Room: berylglass, bluestone, dawnblue, lightglass, goldleaf, water.
 - The light is the design studio's, not the city's.
 
 ## NOT RUN

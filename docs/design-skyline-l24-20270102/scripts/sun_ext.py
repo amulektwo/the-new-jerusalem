@@ -13,11 +13,12 @@ def jewels(x0, x1, y0, z, rows=2, pitch=.40, off=0, size=.52):
         for i in range(n + (r % 2)): a, b = max(x0, x0 + (i - sh) * p), min(x1, x0 + (i + 1 - sh) * p); frustum(a + .035, b - .035, y0 + r * pitch + .035, y0 + (r + 1) * pitch - .035, z + .045, z + .11, .065, 'gem', gt(i * 5 + r * 7 + off))
 def plinth(a, b, z, off=0):                         # the jewelled foundation
     a, b = max(a, -SX + .05), min(b, SX - .05)
-    box(a, b, 0, .12, z - .1, z + .36, 'grey', skip='y- z-'); box(a, b, .12, .21, z - .1, z + .33, 'gold', skip='y- z-'); jewels(a, b, .2105, z + .22, off=off); box(a, b, 1.01, 1.12, z - .1, z + .34, 'gold', skip='z-'); cornice(a, b, 1.115, [(0, .29), (.12, .29), (.22, .18), (.30, -.01)], 'marble', .3, zb=z)
+    box(a, b, 0, .12, z - .1, z + .36, 'grey', skip='y- z-'); box(a, b, .12, .21, z - .1, z + .33, 'gold', skip='y- z-'); jewels(a, b, .2105, z + .22, off=off); box(a, b, 1.01, 1.12, z - .1, z + .34, 'gold', skip='z-'); cornice(a, b, 1.115, [(0, .29), (.12, .29), (.22, .18), (.30, -.01)], 'marble', .3, zb=z); ledge_ends(a, b, 1.115, [(0, .29), (.12, .29), (.22, .18), (.30, -.01)], z)
+def ledge_ends(a, b, y, prof, z): [add([(x, y + max(h, .0052), z + o) for h, o in prof] + [(x, y + .0052, z - .01)], [(0, 1, 2, 3, 4) if x == a else (4, 3, 2, 1, 0)], 'marble', .3) for x in (a, b)]
 def order(a, b, z, cols, mitre=0):                  # columns, blue band with gold rays, pearl cornice
     for x in cols: box(x - .30, x + .30, 1.35, 6.62, z - .03, z + .08, 'marble', .7, skip='z- y- y+'); column(x, z + .17, 1.40, 6.64, .165, .52, d(14, 6), 'shaft', rings=(3.9,))
     cornice(a, b, 6.62, [(0, 0), (.02, .20), (.09, .24), (.15, .12)], 'gold', zb=z, mitre=-mitre); cornice(a, b, 6.765, [(0, .07), (.66, .07)], 'bluestone', .35, zb=z, mitre=-mitre); cornice(a, b, 7.42, [(0, .07), (.03, .18), (.10, .22), (.15, .12)], 'gold', zb=z, mitre=-mitre)
-    cornice(a, b, 7.565, [(0, .11), (.10, .18), (.13, .30), (.30, .36), (.36, .36), (.36, -.12)], 'marble', .3, zb=z, mitre=-mitre)
+    cornice(a, b, 7.565, [(0, .03), (0, .11), (.10, .18), (.13, .30), (.30, .36), (.36, .36), (.36, -.12)], 'marble', .3, zb=z, mitre=-mitre)
     n = round((b - a) / d(.84, 1.15)); p = (b - a) / n
     for i in range(n): fan(a + (i + .5) * p, 6.80, z + .07, .31)
 def fan(x, y, z, r):                                # a little gold sunrise
@@ -36,7 +37,7 @@ def wallends(z, front):                             # one long face with its hal
     for i in range(d(25, 13)): t = pi * (i + .5) / d(25, 13); rosette(-(RO - .55) * cos(t) * 1.0, CY + (RO - .55) * sin(t), z, .115, 12)
 def front():
     z = ZF; wallends(z, True); order(-SX, SX, z, [s * x for x in COL for s in (-1, 1)]); door(z)
-    for s in (-1, 1): a, b = sorted((s * 5.45, s * SX)); plinth(a, b, z, 3 + s); a, b = sorted((s * 1.99, s * 5.46)); box(a, b, .1, 1.0, z - .1, z + .17, 'marble', .6, skip='y- z- y+'); box(a, b, 1.0, 1.10, z - .1, z + .23, 'gold', skip='z- ' + ('x+' if s > 0 else 'x-')); cornice(a, b, 1.095, [(0, .18), (.12, .18), (.22, .12), (.30, -.01)], 'marble', .3, zb=z); [(fr(rect(c - .39, c + .39, .70, .94), z + .17, .03, .025), diamond(c, .82, z + .17, .16, .07, .05, 'gem', gt(j + 2))) for j, c in enumerate((a + .87, (a + b) / 2, b - .87) if nk.D == 2 else ((a + b) / 2,))]
+    for s in (-1, 1): a, b = sorted((s * 5.45, s * SX)); plinth(a, b, z, 3 + s); a, b = sorted((s * 1.99, s * 5.46)); box(a, b, .1, 1.0, z - .1, z + .17, 'marble', .6, skip='y- z- y+'); box(a, b, 1.0, 1.10, z - .1, z + .23, 'gold', skip='z- ' + ('x+' if s > 0 else 'x-')); cornice(a, b, 1.095, [(0, .18), (.12, .18), (.22, .12), (.30, -.01)], 'marble', .3, zb=z); ledge_ends(a, b, 1.095, [(0, .18), (.12, .18), (.22, .12), (.30, -.01)], z); [(fr(rect(c - .39, c + .39, .70, .94), z + .17, .03, .025), diamond(c, .82, z + .17, .16, .07, .05, 'gem', gt(j + 2))) for j, c in enumerate((a + .87, (a + b) / 2, b - .87) if nk.D == 2 else ((a + b) / 2,))]
 def back():
     z = ZB; wallends(z, False); order(-SX, SX, z, [s * x for x in COL for s in (-1, 1)]); plinth(-SX, SX, z, 9)
     O = lambda e: [(-1.15 - e, 1.9 - e)] + list(arch(1.15, 4.4, N() + 2, e)) + [(1.15 + e, 1.9 - e)]; fill([O(0)], z + .006, 'bluestone', .3); loft([[(a, b, zz) for a, b in O(e)] for e, zz in ((.20, z - .01), (.18, z + .08), (.06, z + .11), (0, z + .002))], 'gold', closed=True)   # a blind arch with a gold sunrise
@@ -57,7 +58,7 @@ def door(z):
     mould(0, w, y0, sp, [(.42, z), (.42, z + .12), (.34, z + .17), (.28, z + .10)], 'gold', n); mould(0, w, y0, sp, [(.28, z + .10), (.26, z - .06), (.20, z - .03), (.14, z - .06), (.14, z - .18)], 'marble', n, .6); mould(0, w, y0, sp, [(.14, z - .18), (.10, z - .13), (.06, z - .18)], 'gold', n); mould(0, w, y0, sp, [(.06, z - .18), (0, g)], 'marble', n, .6)
     fill([arch(w, sp, n)], g, 'amber', .4); tube(line((-w, sp, g), (w, sp, g)), BAR(.13, .10, .02), 'gold', up=(0, 0, 1)); rays_on(0, sp, g, .30, w * .985, d(11, 7)); loft([[(x, y, zz) for x, y in half(q, sp + .06, d(14, 8))] for q, zz in ((.34, g - .01), (.31, g + .08), (.01, g + .17))], 'gold')
     for q in (-1, 1):
-        x0, x1 = sorted((q * .004, q * (w + .04))); box(x0, x1, y0 - .01, sp - .0, g - .12, g - .02, 'wood', .5, skip='z-'); x0, x1 = sorted((q * .012, q * (w - .005))); xm = (x0 + x1) / 2
+        x0, x1 = sorted((0., q * (w + .04))); box(x0, x1, y0 - .01, sp - .0, g - .12, g - .02, 'wood', .5, skip='z-'); x0, x1 = sorted((q * .012, q * (w - .005))); xm = (x0 + x1) / 2
         for p0, p1 in ((y0 + .12, y0 + .80), (y0 + .95, sp - .16)): [fr(rect(x0 + e, x1 - e, p0 + e - .10, p1 - e + .10), g - .022, .035, hh) for e, hh in ((.10, .035), (.16, .022))]
         rosette(xm, y0 + .46, g - .02, .19, 12); place(lambda: fan(0, 0, 0, .27), (xm, y0 + 1.72, g - .016)); rosette(xm, y0 + 1.32, g - .02, .10, 12); rosette(xm, y0 + 2.36, g - .02, .12, 12)
         lathe(q * .09, y0 + 1.02, g + .035, [(0, -.06), (.045, -.03), (.045, .03), (0, .06)], 8, 'gold'); box(q * .09 - .016, q * .09 + .016, y0 + 1.0, y0 + 1.04, g - .03, g + .03, 'gold')
