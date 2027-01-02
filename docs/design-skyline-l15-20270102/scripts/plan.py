@@ -7,7 +7,7 @@ YA=9.0;R0,DR_=8.40,.40;ZF,DZ,ZB=6.60,.34,4.0          # the bow: heart, outer ra
 XO,XI,Z0,Z1=6.2,5.7,-6.2,4.2;ZI0,ZI1=-5.75,3.75       # hall: outer and inner half width, back and front walls outside, and inside
 RZ=[3.2-1.45*i for i in range(7)];WZ=[3.2-1.45*(i+.5) for i in range(6)]     # the seven ribs along the hall; the tall windows between them
 DOOR=(0,1.20,FL,3.45);FW=(3.75,.62,1.95,5.55);LW=(0,.34,2.25,7.45);FAN=3.90;BW=(0,10.50,1.05)      # door; windows beside it; tall side windows; great fan over the door; round back window (x, y, radius)
-TX,TZ,TH,TY=9.38,5.0,.98,10.4                        # side towers: centre, half width, height
+TX,TZ,TH,TY=9.38,4.0,.98,10.4                        # side towers: centre, half width, height
 KJ=next(b for b in json.load(open(os.environ.get('KJV',HERE+'../kjv/kjv.json'))) if b['name']=='Genesis')['chapters'][8][12]
 CUT=['I do set my bow in the cloud,','and it shall be for a token','of a covenant between me','and the earth.'];assert ' '.join(CUT)==KJ,KJ
 tone=lambda i:(i+.5)/16
@@ -28,8 +28,9 @@ def place(z,f):
     with fr((0,0,z)): f()
 def star(x,y,r,z,h,m,t=.5,n=8,k=.46,ph=0.,both=False):    # a raised star of eight points; both: closed behind, for stars that stand free
     P=[(x+(r if i%2==0 else r*k)*sin(ph+pi*i/n),y+(r if i%2==0 else r*k)*cos(ph+pi*i/n),z) for i in range(2*n)]+[(x,y,z+h)];f=[((i+1)%(2*n),i,2*n) for i in range(2*n)];both and (P.append((x,y,z-h)),f.extend([(i,(i+1)%(2*n),2*n+1) for i in range(2*n)]));add(P,f,m,t)
+LEAN=[]                                               # the outside asks for fewer leads in the tall windows on the tablet
 def window(o,u,core,ct,edge,et,gold,marble,z=-.28,trim=True,s=8):       # sea of amber with a coloured border, gold lead and a star at the heart
-    c,hw,a,sp=o;a+=u;sp+=u;g=hole(o,u);b=g.buffer(-hw*.20,join_style=2);flat(g.buffer(.03,join_style=2)-b,z,edge,et);flat(b,z,core,ct);n=max(2,round((sp-a)/(hw*1.15)));st=(sp-a)/n;cy=a+st*(n-.5) if n<3 else a+st*(n-1)
+    c,hw,a,sp=o;a+=u;sp+=u;g=hole(o,u);b=g.buffer(-hw*.20,join_style=2);flat(g.buffer(.03,join_style=2)-b,z,edge,et);flat(b,z,core,ct);n=max(2,round((sp-a)/(hw*1.15)));n=n if hi() or not LEAN else min(n,4);st=(sp-a)/n;cy=a+st*(n-.5) if n<3 else a+st*(n-1)
     L=[[(c-2,a+i*st),(c+2,a+i*st)] for i in range(1,n+1)]+[[(c,a-1),(c,sp+2)]]+([[(c,sp),(c+3*cos(t),sp+3*sin(t))] for t in(pi/4,3*pi/4)] if hi() else [])+([[(c-hw*.8,cy),(c,cy+st*.9),(c+hw*.8,cy),(c,cy-st*.9),(c-hw*.8,cy)]] if hi() else [])
     w=.045;G=unary_union([LineString(p).buffer(w/2,cap_style=2,join_style=2) for p in L]+[b.exterior.buffer(w/2,join_style=2)])&g.buffer(.02,join_style=2);prism(G.simplify(.004),z-.02,z+.06,gold,.5);place(z+.058,lambda:star(c,cy,.24,0,.07,gold))
     if trim:
