@@ -1,0 +1,17 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "missing": [
+  "assets/homepage/slide1.mp4",
+  "assets/exteriors/house_of_the_bow_exterior_far.767a8a34.glb",
+  "assets/homepage/slide2.mp4",
+  "assets/homepage/slide3.mp4"
+ ],
+ "views": {},
+ "fatal": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation."
+}

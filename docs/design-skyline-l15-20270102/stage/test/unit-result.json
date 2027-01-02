@@ -1,0 +1,102 @@
+{
+ "far": {
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "state": {
+   "bow": {
+    "status": "ready",
+    "level": "far",
+    "errors": 0,
+    "colliders": 24,
+    "night": 0,
+    "visible": true
+   },
+   "info": {
+    "calls": 2,
+    "tris": 2457
+   },
+   "colliders": 24
+  }
+ },
+ "desktop": {
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "state": {
+   "bow": {
+    "status": "ready",
+    "level": "full",
+    "errors": 0,
+    "colliders": 24,
+    "night": 0,
+    "visible": true
+   },
+   "info": {
+    "calls": 2,
+    "tris": 110657
+   },
+   "colliders": 24
+  }
+ },
+ "lite": {
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "state": {
+   "bow": {
+    "status": "ready",
+    "level": "lite",
+    "errors": 0,
+    "colliders": 24,
+    "night": 0,
+    "visible": true
+   },
+   "info": {
+    "calls": 2,
+    "tris": 43680
+   },
+   "colliders": 24
+  }
+ },
+ "desktop_close": {
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "state": {
+   "bow": {
+    "status": "ready",
+    "level": "full",
+    "errors": 0,
+    "colliders": 24,
+    "night": 0,
+    "visible": true
+   },
+   "info": {
+    "calls": 2,
+    "tris": 110657
+   },
+   "colliders": 24
+  }
+ },
+ "desktop_night": {
+  "errors": [],
+  "warnings": [],
+  "missing": [],
+  "state": {
+   "bow": {
+    "status": "ready",
+    "level": "full",
+    "errors": 0,
+    "colliders": 24,
+    "night": 1,
+    "visible": true
+   },
+   "info": {
+    "calls": 2,
+    "tris": 110657
+   },
+   "colliders": 24
+  }
+ }
+}

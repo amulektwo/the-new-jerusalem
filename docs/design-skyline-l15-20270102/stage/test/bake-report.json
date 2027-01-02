@@ -1,0 +1,56 @@
+{
+ "house_of_the_bow_exterior.glb": {
+  "source": "bow_ext_desktop.npz",
+  "tris_in": 110655,
+  "tris_out": 110655,
+  "draws": 1,
+  "bytes": 2198396,
+  "bbox_min": [
+   -10.978922843933105,
+   0,
+   -6.670000076293945
+  ],
+  "bbox_max": [
+   10.944191932678223,
+   29.646419525146484,
+   7.964108467102051
+  ],
+  "bbox_max_error_m": 0.0008916854858398438
+ },
+ "house_of_the_bow_exterior_lite.glb": {
+  "source": "bow_ext_tablet.npz",
+  "tris_in": 43678,
+  "tris_out": 43678,
+  "draws": 1,
+  "bytes": 900392,
+  "bbox_min": [
+   -11.086836814880371,
+   0,
+   -6.670000076293945
+  ],
+  "bbox_max": [
+   11.042569160461426,
+   29.646419525146484,
+   7.964108467102051
+  ],
+  "bbox_max_error_m": 0.0008916854858398438
+ },
+ "house_of_the_bow_exterior_far.glb": {
+  "source": "bow_ext_far.npz",
+  "tris_in": 2455,
+  "tris_out": 2455,
+  "draws": 1,
+  "bytes": 45696,
+  "bbox_min": [
+   -10.847811698913574,
+   0,
+   -6.599999904632568
+  ],
+  "bbox_max": [
+   10.877060890197754,
+   29.649999618530273,
+   7.950814723968506
+  ],
+  "bbox_max_error_m": 0.0008149147033691406
+ }
+}

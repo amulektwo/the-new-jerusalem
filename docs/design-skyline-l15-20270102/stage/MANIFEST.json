@@ -1,0 +1,58 @@
+{
+ "landmark": "L15 House of the Bow (exterior only)",
+ "additive": true,
+ "targetRoot": "web root of the staging copy",
+ "files": [
+  {
+   "path": "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb",
+   "bytes": 45696,
+   "sha256": "9d0576920d33dea017ddeef633211265184656df2eae8dba4fc7f08d43cb4ce0",
+   "purpose": "far model, loaded first",
+   "target": "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb"
+  },
+  {
+   "path": "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb",
+   "bytes": 900392,
+   "sha256": "02b2ebbee70906366978f78915a241b51e908eb6d02d2ad4bd491508f232dd2c",
+   "purpose": "near model, tablet and phone",
+   "target": "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb"
+  },
+  {
+   "path": "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb",
+   "bytes": 2198396,
+   "sha256": "6de0764a929c74b58398c13fb86d4be93930448997d5e0f6824245087d985a99",
+   "purpose": "near model, desktop",
+   "target": "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb"
+  },
+  {
+   "path": "src/house-of-the-bow.a0a92ba3.js",
+   "bytes": 7281,
+   "sha256": "a0a92ba3674b18e75da0288d56285e049f0c28955a9ed1348892d67e021b2b7c",
+   "purpose": "module that adds the landmark",
+   "target": "src/house-of-the-bow.a0a92ba3.js"
+  }
+ ],
+ "indexEdit": {
+  "file": "index.html (not part of this package; made from the live staging copy)",
+  "position": "new line directly after the <script type=\"module\" src=\"src/main.HASH.js\"></script> line",
+  "add": "<script type=\"module\" src=\"src/house-of-the-bow.a0a92ba3.js\"></script>"
+ },
+ "uploadOrder": [
+  "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb",
+  "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb",
+  "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb",
+  "src/house-of-the-bow.a0a92ba3.js",
+  "index.html"
+ ],
+ "rollbackOrder": [
+  "index.html (restore the copy saved before the upload)",
+  "src/house-of-the-bow.a0a92ba3.js (remove; new file)",
+  "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb (remove; new file)",
+  "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb (remove; new file)",
+  "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb (remove; new file)"
+ ],
+ "notes": [
+  "None of the four files may overwrite an existing file; check that each target path is absent first.",
+  "The room of this landmark is not wired."
+ ]
+}

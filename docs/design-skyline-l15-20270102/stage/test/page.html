@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><base href="/"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), d = Number(q.get('d') || 55), mobile = q.get('mobile') === '1', night = Number(q.get('night') || 0);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(900, 900); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(night ? 0x0b1030 : 0x9fbbe8);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = night ? 0.15 : 0.6;
+const sun = new THREE.DirectionalLight(0xffedd0, night ? 0.3 : 2.4); sun.position.set(-20, 40, 30); scene.add(sun, new THREE.HemisphereLight(0xbfd0ff, 0x8a7a66, night ? 0.15 : 0.7));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xb8b0a8, roughness: 0.5 })); ground.position.set(261.2, 0.24, -184.1); scene.add(ground);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 2000); camera.position.set(261.2 - d * 0.25, 0.25 + 6 + d * 0.06, -184.1 + d); camera.lookAt(261.2, 13.5, -184.1);
+window.__CITY = { getLoadTiming: () => ({ fullLoadMs: 1 }) }; window.__STAGE12_CELESTIAL = { getAudit: () => ({ modeMix: night }) }; window.__WAVE3_BRIDGE_COLLIDERS = [];
+window.__ASTRA_QA = { scene, camera, quality: { mobileSafe: mobile } };
+r.setAnimationLoop(() => { r.render(scene, camera); window.__info = { calls: r.info.render.calls, tris: r.info.render.triangles }; });
+window.__STAGE17_CITY = {};
+await import('/' + q.get('module'));
+</script>
