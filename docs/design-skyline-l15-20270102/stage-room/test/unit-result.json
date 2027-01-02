@@ -1,0 +1,52 @@
+{
+ "desktop": {
+  "errors": 0,
+  "status": "ready",
+  "inside": true,
+  "entered": 1,
+  "left": 0,
+  "culled": 1,
+  "info": {
+   "calls": 1,
+   "tris": 231369
+  },
+  "block": -1000000,
+  "ground": [
+   0.6699999999999999,
+   1.18,
+   0.6699999999999999,
+   0.53,
+   null
+  ],
+  "after": {
+   "left": 1,
+   "block": 12,
+   "z": 7
+  }
+ },
+ "phone": {
+  "errors": 0,
+  "status": "ready",
+  "inside": true,
+  "entered": 1,
+  "left": 0,
+  "culled": 1,
+  "info": {
+   "calls": 1,
+   "tris": 95555
+  },
+  "block": -1000000,
+  "ground": [
+   0.6699999999999999,
+   1.18,
+   0.6699999999999999,
+   0.53,
+   null
+  ],
+  "after": {
+   "left": 1,
+   "block": 12,
+   "z": 7
+  }
+ }
+}

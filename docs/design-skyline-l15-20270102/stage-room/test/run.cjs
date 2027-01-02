@@ -1,0 +1,16 @@
+// THREE_DIR=<node_modules/three> node test/run.cjs : the room alone, doors included, then four pictures per device
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const stage = path.resolve(__dirname, '..'), TD = process.env.THREE_DIR, man = JSON.parse(fs.readFileSync(stage + '/MANIFEST.json')), mod = man.files.find((f) => f.path.startsWith('src/')).path, ty = { '.js': 'text/javascript', '.html': 'text/html', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary' };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), res = {};
+  for (const [name, vp, m] of [['desktop', { width: 1000, height: 625 }, 0], ['phone', { width: 390, height: 700 }, 1]]) {
+    const g = await b.newPage({ viewport: vp }), err = []; g.on('console', (x) => ['error', 'warning'].includes(x.type()) && !/GPU stall|GL Driver/.test(x.text()) && err.push(x.text().slice(0, 300))); g.on('pageerror', (e) => err.push('PAGE ' + e));
+    await g.route('**/*', (route) => { const u = new URL(route.request().url()), f = u.host === 'cdn.jsdelivr.net' ? path.join(TD, u.pathname.replace('/npm/three@0.169.0/', '')) : path.join(stage, u.pathname); return fs.existsSync(f) ? route.fulfill({ contentType: ty[path.extname(f)] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) }) : route.fulfill({ status: 404, body: '' }); });
+    await g.goto('http://site.test/test/page.html?module=' + mod + '&mobile=' + m); await g.waitForFunction(() => window.__HOUSE_OF_BOW_ROOM?.status === 'ready', null, { timeout: 60000 }).catch((e) => err.push(String(e).slice(0, 90)));
+    await g.waitForFunction(() => window.__HOUSE_OF_BOW_ROOM?.inside, null, { timeout: 20000 }).catch(() => err.push('did not get in')); await g.waitForTimeout(800); await g.screenshot({ path: stage + `/test/${name}-entered.png` });
+    const s = await g.evaluate(() => ({ ...window.__HOUSE_OF_BOW_ROOM, info: window.__info, block: window.__WAVE3_BRIDGE_COLLIDERS[0].maxY, ground: [[0, 2], [0, -4.8], [0, 5.5], [0, 7.5], [30, 0]].map(([x, z]) => window.__WAVE3_GROUND_AT(261.2 + x, -184.1 + z) ?? null) }));
+    for (const [v, e, t, f] of m ? [['room', [.4, 2.1, 3.2], [0, 8, -5], 58]] : [['in', [.5, 2.15, 3.25], [-.1, 6.3, -5], 92], ['hall', [.35, 2.0, 3.45], [-.05, 3.9, -5], 88], ['side', [-4.9, 2.1, 2.6], [4.2, 5.6, -3.6], 90], ['back', [-.6, 2.6, -4.3], [.1, 7, 4], 92]]) { await g.evaluate((a) => window.__look(...a), [e, t, f]); await g.waitForTimeout(900); await g.screenshot({ path: stage + `/test/${name}-${v}.png` }); }
+    await g.evaluate(() => { const c = window.__ASTRA_QA.camera; c.position.set(261.2, 2.42, -184.1 + 3.0); c.lookAt(261.2, 2.4, 0); }); await g.waitForFunction(() => window.__HOUSE_OF_BOW_ROOM.left > 0 && !window.__HOUSE_OF_BOW_ROOM.inside, null, { timeout: 15000 }).catch(() => err.push('did not get out'));
+    s.after = await g.evaluate(() => ({ left: window.__HOUSE_OF_BOW_ROOM.left, block: window.__WAVE3_BRIDGE_COLLIDERS[0].maxY, z: window.__ASTRA_QA.camera.position.z + 184.1 })); res[name] = { errors: err, ...s }; console.log(name, JSON.stringify(res[name]));
+  }
+  fs.writeFileSync(stage + '/test/unit-result.json', JSON.stringify(res, null, 1)); await b.close();
+})();

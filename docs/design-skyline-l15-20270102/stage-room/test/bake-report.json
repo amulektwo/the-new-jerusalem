@@ -1,0 +1,30 @@
+{
+ "desktop": {
+  "file": "house_of_the_bow_room.41619786.glb",
+  "bytes": 3615476,
+  "corners": 212400,
+  "tris_model": 104656,
+  "tris_baked": 231369,
+  "tris_out": 231369,
+  "surface_m2_before_after_cut": [
+   2514.454,
+   2514.454
+  ],
+  "draws": 1,
+  "size_error_m": 0.00041294097900390625
+ },
+ "tablet": {
+  "file": "house_of_the_bow_room_lite.abbffe1d.glb",
+  "bytes": 1618300,
+  "corners": 109752,
+  "tris_model": 53572,
+  "tris_baked": 95555,
+  "tris_out": 95555,
+  "surface_m2_before_after_cut": [
+   2335.02,
+   2335.02
+  ],
+  "draws": 1,
+  "size_error_m": 0.00041294097900390625
+ }
+}
