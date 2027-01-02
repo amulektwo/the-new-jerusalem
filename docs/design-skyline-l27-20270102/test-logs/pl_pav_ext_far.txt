@@ -1,1 +1,0 @@
-pav_ext_far.npz: tris 2120  same-facing 3 pairs 3220 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 3220 | back-to-back 10 pairs, seen from both sides 0 (0 cm2) | 1.5 s

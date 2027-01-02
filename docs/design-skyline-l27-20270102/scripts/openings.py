@@ -1,7 +1,7 @@
 # is any window, door or arch blocked? 11 x 11 level sight lines go square at every opening; the first thing met must be its own glass, lattice or door. The two wide arches must let the line pass. Control: a wall put across one.
 import sys,numpy as np,bpy;from see import *;from plan import *
-EXT=['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','silkivory','silkhoney','silkaqua','lantern','turq'];INT=['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','silkivory','silkhoney','silkaqua','lantern','turq','clearwater']
-OK={'gem','gold','turq','amber','wood','leaf','bloom','pearl','goldleaf','plaster'}
+EXT=['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','silkivory','silkgold','silkemerald','lantern','malachite','leafy','fruit','livingwater','spray','silkpurple','bark'];INT=['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','silkivory','silkgold','silkemerald','lantern','malachite','leafy','fruit','livingwater','spray','silkpurple','bark']
+OK={'gem','gold','malachite','leafy','fruit','bark','amber','wood','leaf','bloom','pearl','goldleaf','plaster'}
 def L(room):
     up=0 if room else FL;O=[];A,B,X,Z=(RA,RA,RW1,RB) if room else (CA,CA,WX,WB)
     def w(nm,o,a,d,cx=0.): O.append((nm,(o[0]+cx,o[1],o[2]+up,o[3]+up),a,d))       # a: which way the wall looks (outward), d: how far out it stands; cx: along the wall

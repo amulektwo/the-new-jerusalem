@@ -1,1 +1,0 @@
-pav_room_desktop.npz: tris 127780 mesh parts 2138 | FLOATING groups 0 (in view 0, in view and longer than 5 cm 0) | 20.3 s

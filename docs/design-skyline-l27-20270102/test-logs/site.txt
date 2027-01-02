@@ -1,4 +1,0 @@
-desk footprint 232 m2 | ground [0.25 0.25 0.25] | over 0.6 m inside 0 | smallest gap to anything tall 3.0 m at (176.3, -239.9, 16.0) | to any curb or paving edge 1.5 m at (169.3, -235.9, 0.6)
-   way in, 3 m wide, open for 10.8 m | control, moved 12 m each way, cells hit [0, 0, 564, 3129]
-tab footprint 232 m2 | ground [0.25 0.25 0.25] | over 0.6 m inside 0 | smallest gap to anything tall 5.75 m at (172.3, -221.2, 13.7) | to any curb or paving edge 1.5 m at (169.3, -235.9, 0.4)
-   way in, 3 m wide, open for 33.0 m | control, moved 12 m each way, cells hit [0, 0, 478, 0]

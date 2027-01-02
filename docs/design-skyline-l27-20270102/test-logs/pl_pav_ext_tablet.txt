@@ -1,1 +1,0 @@
-pav_ext_tablet.npz: tris 43093  same-facing 274 pairs 4772 cm2 | IN VIEW 0 pairs 0.0 cm2 (0 places, 0 over 100 cm2, two materials 0 cm2) | sealed 4772 | back-to-back 3296 pairs, seen from both sides 467 (28854 cm2) | 16.2 s

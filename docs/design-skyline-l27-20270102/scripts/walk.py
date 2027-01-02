@@ -20,5 +20,5 @@ def route(a,b,occ=occ):
                 if x>best[q]: best[q]=x;heapq.heappush(h,(-x,q))
     return 0.
 door=(0,3.5);o=occ.copy();o[:,ix(2.6):ix(2.7)]=True
-for nm,t in(('door to the water',(0,2.45)),('door round the water to the cascade',(0,-2.45)),('door to the right resting place',(5.9,0)),('door to the left resting place',(-5.9,0)),('to the right table, facing the Book',(6.55,0)),('to the end couch, right',(8.45,0)),('to the front couch, right',(7.45,1.95)),('to the back couch, left',(-7.45,-1.95))): print(nm,route(door,t),'m')
-print('control, a wall across the room:',route(door,(0,-2.45),o),'m | front door',2*DOOR[1],'m, wide arches',2*AR[1],'m')
+for nm,t in(('door to the water',(0,2.45)),('door round the water to the left tree',(-1.60,-1.85)),('door round the water to the right tree',(1.60,-1.85)),('door to the right resting place',(5.9,0)),('door to the left resting place',(-5.9,0)),('to the right table, facing the Book',(6.55,0)),('to the end couch, right',(8.45,0)),('to the front couch, right',(7.45,1.95)),('to the back couch, left',(-7.45,-1.95))): print(nm,route(door,t),'m')
+print('control, a wall across the room:',route(door,(-1.60,-1.85),o),'m | front door',2*DOOR[1],'m, wide arches',2*AR[1],'m')

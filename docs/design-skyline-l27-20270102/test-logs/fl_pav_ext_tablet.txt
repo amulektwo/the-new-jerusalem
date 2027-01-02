@@ -1,1 +1,0 @@
-pav_ext_tablet.npz: tris 43093 mesh parts 1428 | FLOATING groups 0 (in view 0, in view and longer than 5 cm 0) | 8.0 s

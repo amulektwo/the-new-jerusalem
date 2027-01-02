@@ -1,1 +1,0 @@
-pav_ext_tablet.npz sight lines 166929 see-through 0 (0.00%) hairline 0  | control, one wall turned round: 522 caught 20.1 s

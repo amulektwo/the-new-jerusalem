@@ -18,7 +18,7 @@ class fr:                                          # local frame: origin, across
     def __enter__(s): A,a=X[-1];X.append((A@s.m[0],A@s.m[1]+a))
     def __exit__(s,*a): X.pop()
 def add(P,fs,m,t=.5):
-    A,a=X[-1];b=len(V);V.extend(map(tuple,np.asarray(P,float)@A.T+a));M.extend([m]*len(P));T.extend([t]*len(P))
+    A,a=X[-1];b=len(V);V.extend(map(tuple,np.asarray(P,float)@A.T+a));M.extend([m]*len(P));T.extend(list(t) if hasattr(t,'__len__') else [t]*len(P))
     for f in fs:
         g=[x for i,x in enumerate(f) if x!=f[i-1]]
         if len(g)>2: F.append(tuple(int(i)+b for i in g))
@@ -109,7 +109,7 @@ def palm(x,y,h,z=.03,n=7,up=1,m=1,sp=1.15):
     for i in range(n): u=i/(n-1)*2-1;petal(x,y,up*(pi/2)+u*sp,h*(1-.38*abs(u)),h*.20,z+.005*(i%2)+.004*abs(i-n//2),.035,m)
     stud(x,y,h*.14,z+.07,m)
 def jewel(x,y,w,h,t,d=.10,m=2):
-    c=min(w,h)*.20;O=[(-w/2+c,-h/2),(w/2-c,-h/2),(w/2,-h/2+c),(w/2,h/2-c),(w/2-c,h/2),(-w/2+c,h/2),(-w/2,h/2-c),(-w/2,-h/2+c)] if hi() else [(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)];n=len(O);add([(x+a*k,y+b*k,z) for k,z in((1,-.02),(.74,d)) for a,b in O],[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]+[tuple(range(n,2*n))],m,t)
+    c=min(w,h)*.20;O=[(-w/2+c,-h/2),(w/2-c,-h/2),(w/2,-h/2+c),(w/2,h/2-c),(w/2-c,h/2),(-w/2+c,h/2),(-w/2,h/2-c),(-w/2,-h/2+c)] if hi() else [(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)];n=len(O);add([(x+a*k,y+b*k,z) for k,z in(((1,-.02),(.90,d*.55),(.60,d)) if hi() and w>.30 else ((1,-.02),(.66,d))) for a,b in O],[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(2 if hi() and w>.30 else 1) for i in range(n)]+[tuple(range((2 if hi() and w>.30 else 1)*n,(3 if hi() and w>.30 else 2)*n))],m,t)
 SEQ=[1,3,8,5,1,9,0,11,3,5,8,1,7,4,3,10,5,8,2,1,6,5,3]
 gt=lambda i:(SEQ[i%len(SEQ)]+.5)/16
 # ---- round pieces

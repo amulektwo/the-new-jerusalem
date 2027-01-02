@@ -21,8 +21,8 @@ import bpy
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 
-INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','silkivory','silkhoney','silkaqua','lantern','turq','clearwater']
-EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','silkivory','silkhoney','silkaqua','lantern','turq']
+INT = ['marble','gold','shaft','velvet','lapis','plaster','grey','flame','wood','books','amber','floor','crystal','leaf','bloom','jade','glass','gem','paper','sapphire','cloth','oak','sapstone','silkivory','silkgold','silkemerald','lantern','malachite','leafy','fruit','livingwater','spray','silkpurple','bark']
+EXT = ['marble','gold','gem','pearl','glass','lamp','grey','plaza','leaf','bloom','water','rock','goldleaf','tile','wood','jade','amber','sapphire','sapstone','roof','silkivory','silkgold','silkemerald','lantern','malachite','leafy','fruit','livingwater','spray','silkpurple','bark']
 # standing places for rooms (model x, y, z): the eye positions of the design pictures, used only as seeds for the air fill
 SEEDS = {'pav_room':[(0,1.6,3.6),(2.2,1.6,2.2),(-2.2,1.6,-1.5),(7.4,1.9,0),(-7.4,1.9,0),(0,8,2),(1.5,12,0),(7.4,5,0),(-7.4,5,0)],'lamp_room':[(.5,1.65,6.5),(1.9,1.6,1.0),(-5.9,1.65,1.6),(5.9,2,0),(0,2,-5.9),(1.6,8,1),(1.6,14,-1),(1.6,21,1),(0,25.4,.6)],'beatitudes_room':[(.3,1.7,3.6),(3.4,2,0),(-3.4,2,0),(0,2,-3.2),(2,6,1),(0,10,.5)],'arcade_room': [(.30,1.62,5.3),(1.5,1.3,2.9),(-2.3,1.66,3.1),(1.9,1.62,2.6)],
          'sapphire_room': [(.9,2.05,24.6),(2.1,1.75,-8.6),(-1.5,2.3,-13.2),(8.2,1.72,21.5),(1.0,1.7,6),(8.8,1.75,9.6)]}

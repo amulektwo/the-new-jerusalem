@@ -1,1 +1,0 @@
-pav_room_tablet.npz sight lines 153000 see-through 0 (0.00%) hairline 0 open sky 0 | control, one wall turned round: 306 caught 7.3 s
