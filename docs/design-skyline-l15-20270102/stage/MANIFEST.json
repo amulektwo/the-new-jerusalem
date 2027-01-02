@@ -25,28 +25,28 @@
    "target": "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb"
   },
   {
-   "path": "src/house-of-the-bow.a0a92ba3.js",
-   "bytes": 7281,
-   "sha256": "a0a92ba3674b18e75da0288d56285e049f0c28955a9ed1348892d67e021b2b7c",
+   "path": "src/house-of-the-bow.cdd16192.js",
+   "bytes": 7607,
+   "sha256": "cdd1619275ee8fd96e39c45c199106a1654131a7dc0f3390c5b0a94a4e892732",
    "purpose": "module that adds the landmark",
-   "target": "src/house-of-the-bow.a0a92ba3.js"
+   "target": "src/house-of-the-bow.cdd16192.js"
   }
  ],
  "indexEdit": {
   "file": "index.html (not part of this package; made from the live staging copy)",
   "position": "new line directly after the <script type=\"module\" src=\"src/main.HASH.js\"></script> line",
-  "add": "<script type=\"module\" src=\"src/house-of-the-bow.a0a92ba3.js\"></script>"
+  "add": "<script type=\"module\" src=\"src/house-of-the-bow.cdd16192.js\"></script>"
  },
  "uploadOrder": [
   "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb",
   "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb",
   "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb",
-  "src/house-of-the-bow.a0a92ba3.js",
+  "src/house-of-the-bow.cdd16192.js",
   "index.html"
  ],
  "rollbackOrder": [
   "index.html (restore the copy saved before the upload)",
-  "src/house-of-the-bow.a0a92ba3.js (remove; new file)",
+  "src/house-of-the-bow.cdd16192.js (remove; new file)",
   "assets/exteriors/house_of_the_bow_exterior.6de0764a.glb (remove; new file)",
   "assets/exteriors/house_of_the_bow_exterior_lite.02b2ebbe.glb (remove; new file)",
   "assets/exteriors/house_of_the_bow_exterior_far.9d057692.glb (remove; new file)"

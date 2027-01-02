@@ -6,3 +6,4 @@
 - Branch claude/skyline-l15-20270102, from 27ad94c.
 - Checkpoint 2: five models finished and pass every strict check; 0 contacts with the city models. Left: final pictures, board, RESULT, ping.
 - FIX order from Jason, 2027-01-02: the rainbow outside failed his eye. Outside redesigned in pearl, gold and deep cut stones; the room is unchanged. Models pass every strict check. Left: before/after pictures, board, RESULT, ping.
+- STAGED 2027-01-02 04:20 UTC on the staging copy only, read back twice. Waits for KEEP or ROLL BACK. See RESULT.md.

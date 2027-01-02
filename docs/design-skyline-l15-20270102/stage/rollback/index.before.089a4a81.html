@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="darkreader-lock" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>The New Jerusalem — Interactive 3D Scripture Sanctuary</title>
+  <link rel="icon" href="favicon.ico" />
+  <meta name="description" content="Walk the celestial city, explore the Tree of Life, and read all 66 books and 1,189 chapters of the Bible." />
+  <meta property="og:title" content="The New Jerusalem — 3D Bible Sanctuary" />
+  <meta property="og:description" content="Walk the celestial city, explore the Tree of Life, and read all 66 books and 1,189 chapters of the Bible." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://newjerusalem.thesphereoflight.org https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>try{var _m=localStorage.getItem('nj2_theme_mode');document.documentElement.dataset.theme=(_m==='dark'?'dark':'light');}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="stylesheet" href="styles/city.dae58c24.css" />
+  <link rel="stylesheet" href="styles/ariel.838c9af6.css" />
+  <link rel="preload" as="image" href="assets/homepage/slide1.webp" media="(min-width:641px)" />
+  <link rel="preload" as="image" href="assets/homepage/slide1-mobile.webp" media="(max-width:640px)" />
+  <link rel="stylesheet" href="assets/homepage/entrance.css" />
+  <style id="m4MobileLandingPolish">
+    @media (max-width: 640px) {
+      .ent-rail {
+        left: 12px !important;
+        right: 12px !important;
+        gap: 8px !important;
+        align-items: center !important;
+      }
+      .ent-thumbs {
+        display: grid !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        flex: 1 1 auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
+      }
+      .ent-thumb {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 28px !important;
+        border-radius: 6px !important;
+      }
+      .ent-count {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        letter-spacing: 0.08em !important;
+        padding-bottom: 0 !important;
+      }
+      .ent-count b {
+        font-size: 17px !important;
+      }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="cityCanvas" aria-label="The New Jerusalem 3D Sanctuary"></canvas>
+
+  <!-- Homepage Entrance Gallery (city streams behind) -->
+  <div id="loadingScreen" class="overlay-screen entrance" role="dialog" aria-modal="true" aria-label="Enter The New Jerusalem">
+    <div class="ent-slides">
+      <div class="ent-slide is-active" data-index="0">
+        <picture><source media="(max-width:640px)" srcset="assets/homepage/slide1-mobile.webp" /><img alt="" fetchpriority="high" decoding="async" src="assets/homepage/slide1.webp" /></picture>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/homepage/slide1.mp4"></video>
+      </div>
+    </div>
+    <div class="ent-shade" aria-hidden="true"></div>
+    <div class="ent-dust" aria-hidden="true"></div>
+    <header class="ent-top">
+      <a class="ent-brand" href="./" aria-label="The New Jerusalem home"><svg class="ent-crest" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="entGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#c9a13f"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="none" stroke="url(#entGold)" stroke-width="2"/><path d="M32 12 L40 30 L52 30 L43 39 L46 52 L32 44 L18 52 L21 39 L12 30 L24 30 Z" fill="url(#entGold)" opacity="0.92"/><circle cx="32" cy="33" r="4.5" fill="#f7efdc"/></svg><span><b>The New Jerusalem</b><small>Interactive 3D Scripture Sanctuary</small></span></a>
+      <nav class="ent-nav" aria-label="Entrance">
+        <button type="button" data-ent-nav="city">City View</button>
+        <button type="button" data-ent-nav="gates">Twelve Gates</button>
+        <button type="button" data-ent-nav="scripture">Scripture</button>
+      </nav>
+      <button id="welcomeThemeBtn" type="button" class="ent-icon ent-theme" aria-label="Toggle Light or Dark Mode" aria-pressed="false" title="Daylight Mode (Click for Starlight Dark Mode)">&#9728;</button>
+      <button type="button" class="ent-icon ent-sound" aria-label="Toggle soundtrack" aria-pressed="false" title="Soundtrack">&#9834;</button>
+      <button type="button" class="ent-icon ent-full" aria-label="Toggle fullscreen" title="Fullscreen">&#9974;</button>
+    </header>
+    <button type="button" class="ent-hotspot" style="left:62%;top:46%" aria-label="Next view: Sea of Glass">&#10022;<span>Sea of Glass</span></button>
+    <div class="ent-copy">
+      <p class="ent-eyebrow">Revelation 21:21</p>
+      <h1 class="ent-title">The Pearl Gate</h1>
+      <p class="ent-verse">&ldquo;every several gate was of one pearl&rdquo;</p>
+    </div>
+    <div class="ent-actions">
+      <button id="enterCityBtn" class="ent-cta-gold" disabled>Explore in 3D</button>
+      <button type="button" class="ent-cta-glass ent-read">Read Scripture</button>
+      <button id="startPilgrimageWelcomeBtn" class="ent-pilgrim" disabled>Begin Pilgrimage</button>
+    </div>
+    <div class="ent-progress" aria-live="polite">
+      <div class="ent-line"><div id="loadFill" style="width:8%"></div></div>
+      <div id="loadStatus" class="ent-status">Awakening the Sea of Glass &amp; Gate of Pearl&hellip;</div>
+    </div>
+    <div class="ent-arrows">
+      <button type="button" class="ent-prev" aria-label="Previous view">&#8249;</button>
+      <button type="button" class="ent-next" aria-label="Next view">&#8250;</button>
+    </div>
+    <div class="ent-rail">
+      <div class="ent-thumbs" aria-label="Views"></div>
+      <div class="ent-count"><b>01</b> / 07</div>
+    </div>
+    <div class="ent-veil" aria-hidden="true"><i></i><i></i></div>
+    <svg class="ent-seal" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="entGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#c9a13f"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="none" stroke="url(#entGold)" stroke-width="2"/><path d="M32 12 L40 30 L52 30 L43 39 L46 52 L32 44 L18 52 L21 39 L12 30 L24 30 Z" fill="url(#entGold)" opacity="0.92"/><circle cx="32" cy="33" r="4.5" fill="#f7efdc"/></svg>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pausemsg" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-label="City Paused">
+    <div class="pause-card">
+      <h2>Sanctuary Paused</h2>
+      <p>Click Resume to continue walking, or choose a voyage below.</p>
+      <div class="pause-actions">
+        <button id="resumeBtn" class="btn-gold">Resume</button>
+        <button id="pauseAtlasBtn" class="btn-ghost">City Atlas</button>
+        <button id="pauseGuideBtn" class="btn-ghost">City Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teleport Veil -->
+  <div id="teleportVeil" aria-hidden="true"></div>
+
+  <!-- Top-Left & Top-Right Minimal HUD -->
+  <header id="hud" class="hud hidden" aria-label="City Navigation">
+    <div class="hud-top-left">
+      <div class="area-block">
+        <div id="area" class="area-title">Grand Pearl Gate Approach</div>
+        <div id="compassReadout" class="compass-line">N 000° · Gate of Reuben · 40m</div>
+      </div>
+      <button id="gateWhisper" class="gate-whisper hidden" tabindex="0">
+        Gate of Reuben, foundation Jasper — Activate to read Genesis 1
+      </button>
+    </div>
+
+    <nav class="hud-top-right" aria-label="Primary Actions">
+      <button id="atlasBtn" class="hud-btn" title="City Atlas (B)" aria-label="City Atlas">Atlas</button>
+      <button id="tourBtn" class="hud-btn" title="Celestial Voyages (T)" aria-label="Tours">Voyages</button>
+      <button id="flyBtn" class="hud-btn" title="Free-Fly (F)" aria-label="Free-Fly">Fly</button>
+      <button id="hideUiBtn" class="hud-btn" title="Hide All UI (H)" aria-label="Hide All UI" aria-pressed="false">Hide UI</button>
+      <button id="hudThemeBtn" class="hud-btn hud-btn-theme" type="button" title="Switch to Starlight Dark Mode" aria-label="Switch to Starlight Dark Mode" aria-pressed="false"><span class="theme-btn-icon" aria-hidden="true">☀</span> <span class="theme-btn-label">Light</span></button>
+      <button id="hudMenuBtn" class="hud-btn hud-btn-menu" title="Sanctuary Menu" aria-label="Sanctuary Menu" aria-expanded="false" aria-controls="hudMenuPanel">Menu ☰</button>
+    </nav>
+
+    <!-- Collapsible Sanctuary Menu -->
+    <div id="hudMenuPanel" class="hud-menu-panel hidden" role="menu" aria-label="Sanctuary Menu">
+      <div class="hud-menu-header">
+        <span class="hud-menu-kicker">Sanctuary Menu</span>
+      </div>
+      <button id="aerialBtn" class="menu-row-btn" role="menuitem" title="Wings of Light (V)" aria-label="Wings of Light">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">✦</span>Wings of Light</span>
+        <span class="menu-row-kbd">V</span>
+      </button>
+      <button id="gateBtn" class="menu-row-btn" role="menuitem" title="Twelve Pearl Gates" aria-label="Twelve Gates">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">❖</span>Twelve Pearl Gates</span>
+        <span class="menu-row-kbd">12</span>
+      </button>
+      <button id="sanctuaryMapBtn" class="menu-row-btn" role="menuitem" title="Sanctuary Compass (N)" aria-label="Sanctuary Compass">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">◎</span>Sanctuary Compass</span>
+        <span class="menu-row-kbd">N</span>
+      </button>
+      <button id="skyRealmBtn" class="menu-row-btn" role="menuitem" title="Celestial Sky Realms" aria-label="Sky Realms">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">☀</span>Sky Realms</span>
+        <span class="menu-row-kbd">▸</span>
+      </button>
+      <button id="meteorShowerBtn" class="menu-row-btn" type="button" role="menuitem" title="Trigger Celestial Meteor Shower" aria-label="Trigger Celestial Meteor Shower">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">☄</span>Meteor Shower</span>
+        <span class="menu-row-kbd">✦</span>
+      </button>
+      <div class="hud-menu-sep" role="separator"></div>
+      <button id="menuThemeBtn" class="menu-row-btn" type="button" role="menuitem" title="Toggle Daylight / Starlight Mode" aria-label="Toggle Daylight or Starlight Mode" aria-pressed="false">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">☀</span><span class="menu-theme-text">Daylight Mode (Light)</span></span>
+        <span class="menu-row-kbd">Light</span>
+      </button>
+      <button id="soundBtn" class="menu-row-btn active" role="menuitem" title="Sanctuary Sound" aria-label="Toggle Sanctuary Sound" aria-pressed="true">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">♪</span><span class="menu-sound-text">Sanctuary Sound: On</span></span>
+        <span class="menu-row-kbd">On</span>
+      </button>
+      <button id="postcardBtn" class="menu-row-btn" role="menuitem" title="Capture Postcard (P)" aria-label="Capture Postcard">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">📷</span>Capture Postcard</span>
+        <span class="menu-row-kbd">P</span>
+      </button>
+      <button id="guideBtn" class="menu-row-btn" role="menuitem" title="City Guide (?)" aria-label="City Guide">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">?</span>City Guide</span>
+        <span class="menu-row-kbd">?</span>
+      </button>
+      <button id="menuReturnHomeBtn" class="menu-row-btn menu-row-home hidden" role="menuitem" title="Return to The New Jerusalem" aria-label="Return Home">
+        <span class="menu-row-main"><span class="menu-row-icon" aria-hidden="true">⌂</span>Return to New Jerusalem</span>
+        <span class="menu-row-kbd">Home</span>
+      </button>
+    </div>
+
+    <!-- Sky Realm Dropdown -->
+    <div id="skyRealmMenu" class="dropdown-menu hidden" role="listbox" aria-label="Celestial Sky Realms"></div>
+
+    <!-- Flight Chips while aloft -->
+    <div id="flightCtl" class="flight-chips hidden" role="group" aria-label="Flight Controls">
+      <button id="flyTour" class="chip-btn">Ride Voyage</button>
+      <button id="flyOrbit" class="chip-btn">Orbit City</button>
+      <button id="flyReturn" class="chip-btn chip-primary">Land Safely</button>
+    </div>
+
+    <!-- Tour Caption & Controls Bar -->
+    <div id="tourCapBarWrap" class="tour-hud hidden" aria-live="polite">
+      <div id="tourCapTitle" class="tour-cap-title">Approach &amp; Gate of Pearl</div>
+      <div id="tourCapText" class="tour-cap-text">The twelve gates were twelve pearls; each gate was made of a single pearl.</div>
+      <div class="tour-cap-row">
+        <div id="tourCapCtl" class="tour-ctl-group">
+          <button id="tourPrev" class="hud-btn-sm" aria-label="Previous waypoint">‹ Prev</button>
+          <button id="tourPause" class="hud-btn-sm" aria-label="Pause tour">Pause</button>
+          <button id="tourNext" class="hud-btn-sm" aria-label="Next waypoint">Next ›</button>
+          <button id="tourStop" class="hud-btn-sm" aria-label="Exit tour">Exit</button>
+        </div>
+        <div id="tourCapBar" class="tour-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="tourCapFill" class="tour-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Mini Status & Fruit Hint -->
+    <div id="fruitHoverTip" class="fruit-tip hidden" aria-live="polite"></div>
+
+    <!-- Mobile Touch Flight Elevation Controls -->
+    <div id="flyTouchCtl" class="fly-touch-ctl hidden" aria-label="Flight Elevation Controls">
+      <button id="flyUpBtn" class="touch-action-btn" aria-label="Ascend">▲</button>
+      <div id="flyAltReadout" class="alt-readout">24m</div>
+      <button id="flyDownBtn" class="touch-action-btn" aria-label="Descend">▼</button>
+    </div>
+  </header>
+
+  <!-- Movement Joystick (parked outside #hud so it remains visible & active in Hide-All-UI Pure Vista mode) -->
+  <div id="ctlTouch" class="touch-ctl hidden" aria-label="Walk Joystick">
+    <div id="stick" class="touch-stick"><div id="knob" class="touch-knob"></div></div>
+  </div>
+
+  <!-- Whisper-subtle Show UI restore trigger (visible ONLY in Hide-All-UI Pure Vista mode) -->
+  <button id="showUiPill" class="show-ui-pill hidden" type="button" aria-label="Show UI (H)" title="Show UI (H)">
+    <span class="show-ui-dot" aria-hidden="true">✦</span> Show UI
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Tour Scroll Panel (T) -->
+  <aside id="tourPanel" class="side-panel hidden" role="dialog" aria-modal="false" aria-label="Celestial Voyages">
+    <div class="panel-header">
+      <h2>Celestial Voyages</h2>
+      <button class="panel-close" data-close="tourPanel" aria-label="Close">✕</button>
+    </div>
+    <div class="panel-body">
+      <button id="pilgrimageBtn" class="tour-card tour-card-featured">
+        <span class="tour-badge">6 Stops · 52s</span>
+        <strong>The Cinematic Pilgrimage</strong>
+        <span class="tour-desc">Guided passage from the Sea of Glass through the Gate of Pearl to the Tree of Life.</span>
+      </button>
+      <div id="tourList" class="tour-list"></div>
+      <div id="tourFoot" class="panel-foot">
+        <button id="ambientLoopBtn" class="btn-ghost-sm" aria-pressed="false">Ambient Auto-Loop: Off</button>
+        <span class="foot-hint">Any movement key or stick hands the wing back instantly.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Twelve Pearl Gates Panel -->
+  <aside id="gatePanel" class="side-panel hidden" role="dialog" aria-modal="false" aria-label="The Twelve Pearl Gates">
+    <div class="panel-header">
+      <h2>The Twelve Pearl Gates</h2>
+      <button class="panel-close" data-close="gatePanel" aria-label="Close">✕</button>
+    </div>
+    <div class="panel-body">
+      <p class="panel-lead">12 tribes · 12 foundation stones · 66 books · 1,189 chapters. Open any vault or glide to its gate.</p>
+      <div id="gateList" class="gate-list"></div>
+    </div>
+  </aside>
+
+  <!-- City Atlas & Sanctuary Compass Drawer (B / N) -->
+  <aside id="cityAtlas" class="atlas-modal hidden" role="dialog" aria-modal="true" aria-label="The City Atlas">
+    <div class="panel-header">
+      <h2>The City Atlas &amp; Sanctuary Compass</h2>
+      <div class="atlas-header-actions">
+        <button id="copyViewLinkBtn" class="btn-ghost-sm" title="Copy Viewpoint Deep Link (L)">Share Vista</button>
+        <button class="panel-close" data-close="cityAtlas" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="atlas-grid">
+      <div class="atlas-map-pane">
+        <svg id="atlasSvg" viewBox="-365 -660 730 830" role="img" aria-label="Interactive Map of The New Jerusalem">
+          <defs>
+            <radialGradient id="seaGrad" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#2c6b61" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#0b1d24" stop-opacity="0.92"/>
+            </radialGradient>
+          </defs>
+          <rect x="-260" y="-520" width="520" height="680" fill="url(#seaGrad)" rx="16"/>
+          <!-- Plateau outline -->
+          <polygon points="-195,25 195,25 225,-45 195,-310 -195,-310 -225,-45" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2"/>
+          <!-- Crown Sanctuary Terrace -->
+          <circle cx="0" cy="-425" r="78" fill="rgba(255,236,179,0.14)" stroke="#f5d982" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- River of Life -->
+          <polyline points="0,-425 0,-265 0,-110 0,35" fill="none" stroke="#64d2ff" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+          <!-- Causeway -->
+          <line x1="0" y1="35" x2="0" y2="145" stroke="#d4af37" stroke-width="6" opacity="0.5"/>
+          <!-- Dynamic Nodes Layer -->
+          <g id="atlasNodes"></g>
+          <!-- Live Player Marker -->
+          <g id="smPlayer" transform="translate(0, 78)">
+            <circle r="7" fill="#fff8dc" stroke="#d4af37" stroke-width="2.5"/>
+            <polygon id="smArrow" points="0,-14 5,-4 -5,-4" fill="#ffd86b"/>
+          </g>
+        </svg>
+        <div class="atlas-footer">1,189 chapters · 66 books · Tap any landmark or gate to glide there</div>
+      </div>
+      <div class="atlas-sidebar">
+        <h3>Landmarks</h3>
+        <div id="atlasLandmarks" class="atlas-list"></div>
+        <h3>The Twelve Gates</h3>
+        <div id="atlasGates" class="atlas-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Tree of Life Fruit Scripture Card -->
+  <div id="fruitCard" class="fruit-card hidden" role="dialog" aria-modal="false" aria-label="Tree of Life Scripture Fruit">
+    <div class="fruit-card-top">
+      <span id="fruitCardBadge" class="fruit-badge">Primary Fruit · 1 of 12</span>
+      <button class="panel-close" data-close="fruitCard" aria-label="Close">✕</button>
+    </div>
+    <h3 id="fruitCardRef">Genesis 1:1–5</h3>
+    <p id="fruitCardTheme" class="fruit-theme">Creation &amp; First Light</p>
+    <div id="fruitCardMeta" class="fruit-meta">Shell: Crown Apex · Translation: KJV</div>
+    <div class="fruit-card-actions">
+      <button id="fruitReadFullBtn" class="btn-gold">Read Full Chapter</button>
+      <button id="fruitDailyBtn" class="btn-ghost-sm">Daily Illumination</button>
+    </div>
+  </div>
+
+  <!-- Editorial Print Bible Passage Reader -->
+  <aside id="readerPanel" class="reader-modal hidden" role="dialog" aria-modal="true" aria-label="Scripture Reader">
+    <div class="reader-topbar">
+      <div class="reader-title-group">
+        <span id="readerVaultTag" class="reader-vault-tag">Gate of Reuben · Jasper</span>
+        <h2 id="readerHeading">Genesis 1</h2>
+      </div>
+      <div class="reader-controls">
+        <select id="readerTransSelect" class="reader-select" aria-label="Bible Translation">
+          <option value="kjv">KJV</option>
+          <option value="web">WEB</option>
+          <option value="bsb">BSB</option>
+          <option value="bbe">BBE</option>
+        </select>
+        <button id="readerJumpBtn" class="reader-btn" title="Instant Jump">Jump</button>
+        <button id="readerFontDown" class="reader-btn" title="Smaller text">A−</button>
+        <button id="readerFontUp" class="reader-btn" title="Larger text">A+</button>
+        <button id="readerModeBtn" class="reader-btn reader-mode-btn" type="button" title="Switch to Starlight Dark Mode" aria-pressed="false">☀ Light</button>
+        <button id="readerThemeBtn" class="reader-btn" title="Ivory / Candlelight (C)">☾</button>
+        <button id="readerFocusBtn" class="reader-btn" title="Focus Reading">Focus</button>
+        <button id="readerListen" class="reader-btn" title="Listen Aloud">🔊</button>
+        <button id="readerRateBtn" class="reader-btn" title="Speech Rate">1.0×</button>
+        <button id="readerBookmark" class="reader-btn" title="Bookmark Chapter">☆</button>
+        <button id="readerNoteBtn" class="reader-btn" title="Chapter Notes">✎</button>
+        <button id="readerCopy" class="reader-btn" title="Copy Passage">Copy</button>
+        <button id="readerShareBtn" class="reader-btn" title="Share Chapter Link">Link</button>
+        <button class="panel-close" data-close="readerPanel" aria-label="Close Reader">✕</button>
+      </div>
+    </div>
+
+    <!-- Instant Jump Drawer -->
+    <div id="readerJumpPanel" class="reader-subpanel hidden">
+      <input id="readerJumpInput" type="text" placeholder="Type book &amp; chapter (e.g., Psalms 23, John 3, Revelation 21)…" autocomplete="off" />
+      <div id="readerJumpResults" class="jump-results"></div>
+    </div>
+
+    <!-- Chapter Notes Drawer -->
+    <div id="readerNotePanel" class="reader-subpanel hidden">
+      <textarea id="readerNoteInput" rows="3" placeholder="Write personal reflections for this chapter (saved locally)…"></textarea>
+      <div class="note-actions">
+        <span id="readerNoteStatus" class="note-status">Saved locally</span>
+        <button id="readerNoteExport" class="btn-ghost-sm">Export Study Journal</button>
+        <button id="readerNoteClear" class="btn-ghost-sm">Clear</button>
+      </div>
+    </div>
+
+    <!-- Bookmarks Shelf -->
+    <div id="readerBmShelf" class="reader-bm-shelf hidden"></div>
+
+    <!-- Chapter Content -->
+    <article id="readerBody" class="reader-body" tabindex="0">
+      <p class="reader-loading">Loading scripture…</p>
+    </article>
+
+    <div class="reader-footer">
+      <button id="readerPrev" class="btn-ghost-sm">‹ Previous</button>
+      <div class="reader-footer-mid">
+        <button id="readerMark" class="btn-ghost-sm">Mark Read</button>
+        <button id="readerSavedBtn" class="btn-ghost-sm">Bookmarks</button>
+        <span id="readerJourney" class="journey-stat">0 / 1,189 read</span>
+      </div>
+      <button id="readerNext" class="btn-ghost-sm">Next ›</button>
+    </div>
+  </aside>
+
+  <!-- City Guide Modal (?) -->
+  <aside id="guideModal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-label="The City Guide">
+    <div class="panel-header">
+      <h2 id="guideTitle">Welcome to The New Jerusalem</h2>
+      <button class="panel-close" data-close="guideModal" aria-label="Close">✕</button>
+    </div>
+    <div id="guideBody" class="guide-body"></div>
+    <div class="guide-footer">
+      <button id="guidePrevBtn" class="btn-ghost-sm">‹ Prev</button>
+      <span id="guideStepCount" class="guide-step">1 / 7</span>
+      <div class="guide-right-actions">
+        <button id="guideTryBtn" class="btn-gold-sm">Try Now</button>
+        <button id="guideNextBtn" class="btn-ghost-sm">Next ›</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/homepage/entrance.js?v=33527b66" defer></script>
+  <script type="module" src="src/main.76eeb3b2.js"></script>
+  <script type="module" src="src/ariel/ariel.032cb101.js"></script>
+</body>
+</html>

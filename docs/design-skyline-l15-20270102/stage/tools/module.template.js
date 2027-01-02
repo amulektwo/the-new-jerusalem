@@ -23,10 +23,10 @@ function load(key) {
   return own.loadAsync(url);
 }
 
-const uNight = { value: 0 };
+const uNight = { value: 0 }, uLift = { value: 0.5 };   // uLift: how much of its own light the pearl and gold give back by day, to sit with the white houses beside it
 const VERT_HEAD = 'attribute vec4 _pbr;\nvarying vec4 vPbr;\nvarying vec3 vAt;\n';
 // grey and gold veins for the marble, drawn from the place on the stone itself; they fade out before they could shimmer
-const FRAG_HEAD = `uniform float uNight;
+const FRAG_HEAD = `uniform float uNight, uLift;
 varying vec4 vPbr;
 varying vec3 vAt;
 float bowHash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.11, 0.17, 0.13)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -42,7 +42,7 @@ function patched() {
   // one material for the whole landmark: colour from the vertex colour, roughness, metalness and glow from _pbr
   const m = material = new THREE.MeshStandardMaterial({ name: 'MAT_HouseOfTheBow', vertexColors: true, roughness: 1, metalness: 1 });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uNight = uNight;
+    s.uniforms.uNight = uNight; s.uniforms.uLift = uLift;
     s.vertexShader = VERT_HEAD + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = _pbr; vAt = position;');
     s.fragmentShader = FRAG_HEAD + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -57,7 +57,7 @@ if (vPbr.y < 0.02 && vPbr.z < 0.02 && abs(vPbr.x - 0.28) < 0.02 && diffuseColor.
 }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vPbr.x;')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = vPbr.y;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = vColor.rgb * vPbr.z * (1.0 + uNight * (0.9 + 1.5 * vPbr.w));');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = vColor.rgb * vPbr.z * (1.0 + uNight * (0.9 + 1.5 * vPbr.w));\nif (vPbr.z < 0.02) totalEmissiveRadiance += vColor.rgb * mix(uLift, 0.08, uNight) * (vPbr.y > 0.5 ? 0.55 : 1.0);');
   };
   m.customProgramCacheKey = () => 'house-of-the-bow';
   return m;
@@ -69,7 +69,8 @@ function prepare(gltf) {
 }
 
 function start({ scene, camera, quality }) {
-  const lite = Boolean(quality?.mobileSafe), nearKey = lite ? 'lite' : 'full', nearM = lite ? 70 : 110, hideM = lite ? 200 : 260;
+  const lite = Boolean(quality?.mobileSafe); uLift.value = lite ? 0.85 : 0.5;
+  const nearKey = lite ? 'lite' : 'full', nearM = lite ? 70 : 110, hideM = lite ? 200 : 260;
   const root = new THREE.Group(); root.name = 'Landmark_L15_HouseOfTheBow'; root.position.set(...POS); scene.add(root);
   const levels = {}; let wanted = false;
   const show = (k) => { if (st.level === k || !levels[k]) return; for (const n in levels) levels[n].visible = n === k; st.level = k; };

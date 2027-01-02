@@ -1,17 +1,256 @@
 {
- "errors": [
-  "Failed to load resource: net::ERR_FAILED",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)"
- ],
- "missing": [
-  "assets/homepage/slide1.mp4",
-  "assets/exteriors/house_of_the_bow_exterior_far.767a8a34.glb",
-  "assets/homepage/slide2.mp4",
-  "assets/homepage/slide3.mp4"
- ],
- "views": {},
- "fatal": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation."
+ "note": "whole staging city in a test browser without a graphics card; the one error is the Google font this test blocks, it also shows without the landmark",
+ "without": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 31.365,
+  "views": {
+   "arrival": {
+    "calls": 124,
+    "tris": 4322111,
+    "camera": [
+     0,
+     0.5,
+     78
+    ],
+    "level": null,
+    "visible": null
+   },
+   "site": {
+    "calls": 77,
+    "tris": 8003793,
+    "camera": [
+     252,
+     9,
+     -122
+    ],
+    "level": null,
+    "visible": null
+   },
+   "street": {
+    "calls": 82,
+    "tris": 8936450,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": null,
+    "visible": null
+   },
+   "distance": {
+    "calls": 78,
+    "tris": 9399169,
+    "camera": [
+     240,
+     40,
+     20
+    ],
+    "level": null,
+    "visible": null
+   }
+  }
+ },
+ "with_first_color_step": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 101.22,
+  "views": {
+   "arrival": {
+    "calls": 88,
+    "tris": 8928899,
+    "camera": [
+     0,
+     0.5,
+     78
+    ],
+    "level": "far",
+    "visible": false
+   },
+   "site": {
+    "calls": 77,
+    "tris": 8768150,
+    "camera": [
+     252,
+     9,
+     -122
+    ],
+    "level": "far",
+    "visible": true
+   },
+   "street": {
+    "calls": 82,
+    "tris": 9316410,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "full",
+    "visible": true
+   },
+   "distance": {
+    "calls": 79,
+    "tris": 9401624,
+    "camera": [
+     240,
+     40,
+     20
+    ],
+    "level": "far",
+    "visible": true
+   }
+  }
+ },
+ "with_phone_second_step": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 70.371,
+  "views": {
+   "site": {
+    "calls": 51,
+    "tris": 4299942,
+    "camera": [
+     252,
+     9,
+     -122
+    ],
+    "level": "far",
+    "visible": true
+   },
+   "street": {
+    "calls": 62,
+    "tris": 5106575,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "lite",
+    "visible": true
+   },
+   "arrival": {
+    "calls": 83,
+    "tris": 5351478,
+    "camera": [
+     0,
+     3,
+     78
+    ],
+    "level": "far",
+    "visible": false
+   }
+  }
+ },
+ "with_final": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 93.972,
+  "views": {
+   "street": {
+    "calls": 83,
+    "tris": 8169961,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "far",
+    "visible": true
+   },
+   "site": {
+    "calls": 77,
+    "tris": 8883954,
+    "camera": [
+     252,
+     9,
+     -122
+    ],
+    "level": "full",
+    "visible": true
+   }
+  }
+ },
+ "installed_desktop": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 89.012,
+  "views": {
+   "street": {
+    "calls": 83,
+    "tris": 8169961,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "far",
+    "visible": true
+   },
+   "night": {
+    "calls": 82,
+    "tris": 9054222,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "full",
+    "visible": true
+   }
+  }
+ },
+ "installed_phone": {
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "bad": [
+   "outside fonts.googleapis.com"
+  ],
+  "ready_s": 81.565,
+  "views": {
+   "street": {
+    "calls": 62,
+    "tris": 5050652,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "far",
+    "visible": true
+   },
+   "night": {
+    "calls": 63,
+    "tris": 5419947,
+    "camera": [
+     275,
+     3,
+     -150
+    ],
+    "level": "lite",
+    "visible": true
+   }
+  }
+ }
 }
