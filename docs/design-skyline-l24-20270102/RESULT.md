@@ -1,5 +1,5 @@
 # RESULT: NJ-L24-SKYLINE-LANDMARK-20270102
-Status: NEEDS-APPROVAL. Waiting for Jason, KEEP or FIX. Design only, branch only. Nothing installed.
+Status: KEEP. Jason, Seat 0, approved the look, commit 8fd56cf. Design only, branch only. Nothing installed.
 
 The House of the Sunrise (working name, Jason names it). A wide pearl hall with the sun rising out of it. A half-sun of glass shines on both long faces, and three rows of rays climb to 28.9 m: pearl, glowing glass and gold flame. Inside, the glass sun stands over Psalm 113:3, the ceiling carries its rays from one window to the other, and water falls into a still pool.
 
@@ -55,4 +55,5 @@ Design page: NJ-L24-HOUSE-OF-THE-SUNRISE.html. Hashes: SHA256SUMS.
 ## HYGIENE
 No install, staging, live, main, merge, spend, deletion, removal or GPU. L17, L20 and every other seat's work untouched. Old structures stay. No people, statues, figures, faces, animals or angels. No red material.
 
-Jason: KEEP or FIX?
+## Ruling
+Jason, 2027-01-02: KEEP, on the look only. The name is still a working name. Blind inspection, bake and loader, staging install and the real-device walk each still need their own word from Jason.
