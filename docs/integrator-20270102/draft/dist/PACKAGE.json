@@ -1,0 +1,182 @@
+{
+ "files": [
+  {
+   "path": "assets/exteriors/kept/kept_l23.88003895.glb",
+   "bytes": 2552556,
+   "sha256": "8800389529139e4e66e698cfe199d77eadf0e591d0426ff82927000d9414d6df",
+   "purpose": "Banqueting House: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l23_lite.84b16cea.glb",
+   "bytes": 1032628,
+   "sha256": "84b16cea9754b5940058e48534c44437fade73041f6daf08374935f3a5ac9f84",
+   "purpose": "Banqueting House: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l22.83f8795d.glb",
+   "bytes": 2592992,
+   "sha256": "83f8795d16de813962cc6e093b8e64bef2a942bb52b23e262146ef2535a4cbbc",
+   "purpose": "House of the Wells: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l22_lite.ce8766bc.glb",
+   "bytes": 788820,
+   "sha256": "ce8766bc7b51ab58f76ee19d02575484a71d55d247a99f9bcff103d1a817ef0a",
+   "purpose": "House of the Wells: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l27.03aabc3d.glb",
+   "bytes": 2652612,
+   "sha256": "03aabc3dbeedc682cdada3c1b00a278e159d855033c38a2388efd3054104903d",
+   "purpose": "Pavilion of Peace (v2): near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l27_lite.525e87cd.glb",
+   "bytes": 969696,
+   "sha256": "525e87cd99ad3b3218d0b5aeb50504f2d76d1777364ab7c62c9f789fa9bf19b3",
+   "purpose": "Pavilion of Peace (v2): near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l16.58e9f84f.glb",
+   "bytes": 2598504,
+   "sha256": "58e9f84fb343484082495c354afa1cdf19455a6afee8cce2b10795780c92c297",
+   "purpose": "House of the Tabernacle (working name): near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l16_lite.721d7a1e.glb",
+   "bytes": 1050940,
+   "sha256": "721d7a1ee4ad7af71bceec77248266e2164b9b4f91f6dad39bf42cc9265c1f1b",
+   "purpose": "House of the Tabernacle (working name): near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l18.bd6fabb6.glb",
+   "bytes": 2773256,
+   "sha256": "bd6fabb61fc371a59d5ee9d5d810331fe9367c9ccb7bba0bc8a914f27499bd92",
+   "purpose": "House of Living Trees: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l18_lite.ba81a340.glb",
+   "bytes": 1088684,
+   "sha256": "ba81a340da8436c632b7691aef1732dfcb5bc7db0ec9c4c55656d32a2856c617",
+   "purpose": "House of Living Trees: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l12.a949b617.glb",
+   "bytes": 2722616,
+   "sha256": "a949b617592ca83c87f23315661170915913b094c477b3dd6768a34e63d76693",
+   "purpose": "Emerald Gardens: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l12_lite.903289d9.glb",
+   "bytes": 1064616,
+   "sha256": "903289d9b7da8ba8a9d0384f80ac0a7657a2140686aa3d8e5e0db7c106e25338",
+   "purpose": "Emerald Gardens: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l13.d725c58e.glb",
+   "bytes": 2084244,
+   "sha256": "d725c58e0e6056e10510a1af2345845762aa8795dbbeb863829e04c72f6999e4",
+   "purpose": "Beryl Terrace, Harp Hall: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l13_lite.217a1fa1.glb",
+   "bytes": 683240,
+   "sha256": "217a1fa192cfdb43b6ad0b094773b50fd6d422c0c086a48469280156ae80151e",
+   "purpose": "Beryl Terrace, Harp Hall: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l14.7460a8c2.glb",
+   "bytes": 1917632,
+   "sha256": "7460a8c267601c98366f217944c1961fd4b4b23ba6ac50724610e54da9056f81",
+   "purpose": "Hall of the Beatitudes: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l14_lite.0960d864.glb",
+   "bytes": 826272,
+   "sha256": "0960d86454344e85d829b829bec6b1279f090978acbdc676f1ebb05ea5a1202d",
+   "purpose": "Hall of the Beatitudes: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l17.d2dbcd5a.glb",
+   "bytes": 2570748,
+   "sha256": "d2dbcd5ad880865e7561e055bbf21696c8afe588d0fe92bb21985a4e0f4cae00",
+   "purpose": "House of the Lamp: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l17_lite.2ee9ad11.glb",
+   "bytes": 1000320,
+   "sha256": "2ee9ad116f7831215aa1ff115910b20155ecd364deaf996c10539e8b92584557",
+   "purpose": "House of the Lamp: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l20.12e6d85d.glb",
+   "bytes": 1859468,
+   "sha256": "12e6d85dbb1760e85621757284d0de827136d583cff3ce9b41b47fd061e51136",
+   "purpose": "Tower of the Stars of Light: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l20_lite.0cb01d8f.glb",
+   "bytes": 1037080,
+   "sha256": "0cb01d8fbe5e7b29b41ea2cbd22dbd630fc1feaac5c3d027f97ebed009b38b0b",
+   "purpose": "Tower of the Stars of Light: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l24.c0b551ea.glb",
+   "bytes": 2458940,
+   "sha256": "c0b551ea5f0e29125fc3ae0ac2ae31f92671b1e4e55e3ff398e58d2f0f3be043",
+   "purpose": "House of the Sunrise (working name): near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l24_lite.5685d3a2.glb",
+   "bytes": 747024,
+   "sha256": "5685d3a2c27ae52fbad8d8e9490d6cb5f34d8dc5c9783804144ae155bacf8fcd",
+   "purpose": "House of the Sunrise (working name): near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l25.5b150c19.glb",
+   "bytes": 1772740,
+   "sha256": "5b150c19c63997fcfdd44ec670263085f84507fc751c7328b56d6e8a6254616c",
+   "purpose": "Hall of Music: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l25_lite.5fcd94a1.glb",
+   "bytes": 650884,
+   "sha256": "5fcd94a1ac90f310e24dab8d428e9839e09c7e6f70ee2e00833927eb9f9dc9f1",
+   "purpose": "Hall of Music: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l28.453025a3.glb",
+   "bytes": 1510000,
+   "sha256": "453025a3f56beedb495706ec6707ec9e2fee5095384ff932851c3338a65edf04",
+   "purpose": "House of Wisdom: near model, desktop"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_l28_lite.281f7168.glb",
+   "bytes": 582580,
+   "sha256": "281f71682b53396766d6ca4ed83d063094f29ffb89fe3877c9fba778718d7c30",
+   "purpose": "House of Wisdom: near model, tablet and phone"
+  },
+  {
+   "path": "assets/exteriors/kept/kept_far.db2055bb.glb",
+   "bytes": 658684,
+   "sha256": "db2055bb531a18701708df46f1d94b3266213a8f4882645247b9f365d4af702d",
+   "purpose": "far model of all buildings, fused, loaded first"
+  },
+  {
+   "path": "src/kept-landmarks.c5f56706.js",
+   "bytes": 20704,
+   "sha256": "c5f567066d09e229c79f45e74d9b8860724172d79678938f6493d7c55183daf4",
+   "purpose": "module that adds the landmarks"
+  }
+ ],
+ "indexLine": "<script type=\"module\" src=\"src/kept-landmarks.c5f56706.js\"></script>",
+ "notes": [
+  "Additive only: new files, none may overwrite an existing file on the target.",
+  "The index line goes directly after: <script type=\"module\" src=\"src/house-of-the-bow.cdd16192.js\"></script>",
+  "Upload order: the GLB files, then the module, then index.html. Rollback: restore index.html first, then remove the new files.",
+  "Buildings in this package (registry order): l23, l22, l27, l16, l18, l12, l13, l14, l17, l20, l24, l25, l28.",
+  "Outsides only. No room, no floor function (steps are not climbed); the way to each front door is left open in the walking blocks.",
+  "Draco decoder and three.js come from the same places the city and the House of the Bow module already use.",
+  "Totals: desktop 30066308 bytes, lite 11522784 bytes, far 658684 bytes."
+ ]
+}

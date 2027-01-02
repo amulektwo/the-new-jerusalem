@@ -1,0 +1,171 @@
+{
+ "l23": {
+  "branch": "claude/gallant-maxwell-hlbzk6",
+  "folder": "docs/design-skyline-l23-20270101",
+  "commit": "c40a4e6b3fef4ce697b0d3eaf43a499b2f254da9",
+  "models": {
+   "sky23_ext_desktop.npz": "8415bc0b68f29d7d8e2a502052538dfbc155786e859ee1809c1f13fdf1e50d8c",
+   "sky23_ext_far.npz": "8fabac3305222a4241376d7df30814a52e7a5963dc796291dc13a52befaff626",
+   "sky23_ext_tablet.npz": "a5b59cc99a9d00dfd22e7053c6aa21f55bd736de9ba26b2e6c5c525f583e18a6",
+   "sky23_room_desktop.npz": "0c1197da809cc684cf4835b2002d6d33c526739b2705788c6c41f411ed1e5e86",
+   "sky23_room_tablet.npz": "7392cee9e21dc2af2b0167cfa58d6b910746806ffec9758b2349fe36a80f463d"
+  },
+  "not_in_sums": []
+ },
+ "l22": {
+  "branch": "claude/skyline-l22-20270102",
+  "folder": "docs/design-skyline-l22-20270102",
+  "commit": "91f3054ef1b8c99451847ecbe832237ae38f05b5",
+  "models": {
+   "well_ext_desktop.npz": "6aa906ae6ab6c8d91ac9266d42dc23228c2ba5ad1308a992135b924b007e39f4",
+   "well_ext_far.npz": "a918a047e6dd7edfd623caa6d7ea27edfa261bb105a2838d3c3e5e8961dbaa8c",
+   "well_ext_tablet.npz": "aeb9fe71429a7b4d7eae016f99a0939ede4d9bd80afc12caa2a61f874e67a5af",
+   "well_room_desktop.npz": "c1edc038a5624a37f1c0b9f8bcfc9a2abca63629217179b384e162fde3af7af7",
+   "well_room_tablet.npz": "82476b4bc1d5f7ea484aa742cc8ce2c37691da43721dc0020245cddf2c1e47b3"
+  },
+  "not_in_sums": []
+ },
+ "l27": {
+  "branch": "claude/skyline-l27-20270102",
+  "folder": "docs/design-skyline-l27-20270102",
+  "commit": "b1660965acc517c552aca56fc88dfd78eaf8dbfc",
+  "models": {
+   "pav_ext_desktop.npz": "f3b6a09772404ef57377d58a25b28496d8b6a7ea4437bb3cc1f3ede9a813683e",
+   "pav_ext_far.npz": "63d38286b7072aff1f729c53874f05befc165ec57a7ca2041c6357c9db1e5c5d",
+   "pav_ext_tablet.npz": "5508fc65c1a6a6b656d263e4b9e56d4c61d06988002fc9ca21d0036cf097f417",
+   "pav_room_desktop.npz": "42f32f9e2be67c5c96ba5e1924860ab2531abb56bb709b15e29c0d1a8b32e175",
+   "pav_room_tablet.npz": "2a1b25f1d0cef450bc83a515ad80fbd856315e6d9a513e032a4b24587ce76239"
+  },
+  "not_in_sums": []
+ },
+ "l16": {
+  "branch": "claude/beautiful-galileo-1adcph",
+  "folder": "docs/design-skyline-l16-20270102",
+  "commit": "e444eb22062200c8375a3efe1c49a811818e8c41",
+  "models": {
+   "tab_ext_desktop.npz": "d3ac28962688e6fb182175ed1c3efdd1cfdebb5848cc73e2e901f4e4210f96f1",
+   "tab_ext_tablet.npz": "5c28d61e10d967890e5bc784065c592b61e53494339e9e5821b8ce5d79001fd2",
+   "tab_far.npz": "199df547c16b4d6df4f56a0e8e13502a1e44ad6c903097474a797e8bc91c49ce",
+   "tab_room_desktop.npz": "913cf0145e52245cb6857c0c2fe83052672992211c00a1db5de8d998ed1b4592",
+   "tab_room_tablet.npz": "ef18064a5d661bd3d4500ccb066eaf9ff30f30d25f7cf220394f4215768c8471"
+  },
+  "not_in_sums": []
+ },
+ "l18": {
+  "branch": "claude/gallant-maxwell-hlbzk6",
+  "folder": "docs/design-skyline-l18-20270102",
+  "commit": "c40a4e6b3fef4ce697b0d3eaf43a499b2f254da9",
+  "models": {
+   "l18_ext_desktop.npz": "934923cba0059c4f9b9740d9b3dda20981a84faf68ffdbc1d4b523f3ae2e716c",
+   "l18_ext_far.npz": "e6044e0431d6174be962afd907b1a7f00bac750706728489ece200dbd9745cae",
+   "l18_ext_tablet.npz": "0e0474383ef8c701bc28bea1d719b4336f216cf8c61246c6f7f22a569ba8b9fe",
+   "l18_room_desktop.npz": "af4495c30b4e4d5f5a850279f810d12211d4c3b82f91f22d8f4363f946e509bc",
+   "l18_room_tablet.npz": "9192fc4a4e19a7d144dc34a7810d27a747c4df5fbe4076f288160dcf000b7055"
+  },
+  "not_in_sums": []
+ },
+ "l12": {
+  "branch": "claude/gallant-maxwell-hlbzk6",
+  "folder": "docs/design-emerald-gardens-20270101",
+  "commit": "c40a4e6b3fef4ce697b0d3eaf43a499b2f254da9",
+  "models": {
+   "emerald_ext_desktop.npz": "5234d926a157552509c76eea0a744a54c9271773d93cc9aaf9db65860c7150a3",
+   "emerald_ext_far.npz": "e2b20ec82b30cc90fe3837a3b8ba86b485e2db79e851995b24db97ad76649435",
+   "emerald_ext_tablet.npz": "f2de106b2078861bece66e3173f74e102a4f28a687690ee78c389354c2c2aad5",
+   "emerald_room_desktop.npz": "a5394dd9e1e321eb94a3f5627151fc89b0702247862b183846836ce68d6f3975",
+   "emerald_room_tablet.npz": "4f65039b1e5b32da23af3b5ef4aa0a1dced5e9adf6d00e8b7abcddbe5febd279"
+  },
+  "not_in_sums": []
+ },
+ "l13": {
+  "branch": "claude/beautiful-galileo-1adcph",
+  "folder": "docs/design-beryl-terrace-20270101",
+  "commit": "e444eb22062200c8375a3efe1c49a811818e8c41",
+  "models": {
+   "beryl_ext_desktop.npz": "e2c91444ce6da0c8ed6129588ca97eb45cd08c8e442a36b0d8d7d17039ee3bfd",
+   "beryl_ext_tablet.npz": "5d123d94b00687adfaa15de8893d91a32d6da4d4d7b90d81a102e5d502677b68",
+   "beryl_far.npz": "80cb5ab40c751de287c3823fd50cae4472952dc97381cc5e49823311a18096e3",
+   "beryl_room_desktop.npz": "c2cc9000a395315a7155fa63318ada44191bb8ed02358b9adc65883ce633eb14",
+   "beryl_room_tablet.npz": "7f2f1341061b8e4761b4599bbffb35934cd586013f71509496fb081109cf0b7f"
+  },
+  "not_in_sums": []
+ },
+ "l14": {
+  "branch": "claude/beatitudes-finish-20270102",
+  "folder": "docs/design-beatitudes-hall-20270101",
+  "commit": "139a7035162c52bb5eab8aaff1cbbc5c15e87eb0",
+  "models": {
+   "beatitudes_ext_desktop.npz": "0249f1577a6968fbf1368627124cb1f0f28f05fa553c51f45d4e445948445a0f",
+   "beatitudes_ext_far.npz": "31d91c5aebb5217207bf9ebe7bd60bf4d2d02cb61d20c3c0f012c3938976a908",
+   "beatitudes_ext_tablet.npz": "3c7bb1de80b2825b33c0535f5ab5c84939cf73fcc86c79b8b262ec568644d555",
+   "beatitudes_room_desktop.npz": "5a5fad513e400d05e51be30673181eb0c286f37ca05b5e8819196f7fa1d5d577",
+   "beatitudes_room_tablet.npz": "8117fedcb033778274f7f8bc3560a4e3e8b57a08a12e326d069841849de9953f"
+  },
+  "not_in_sums": []
+ },
+ "l17": {
+  "branch": "claude/skyline-l17-20270102",
+  "folder": "docs/design-skyline-l17-20270102",
+  "commit": "bf0aa790eff08e353ee4510e6f663dd3d3382a76",
+  "models": {
+   "lamp_ext_desktop.npz": "18aecbe722b460a5bf7b1c162aa185b4da8809718ed2e6a55aeab7a6d2dc7d42",
+   "lamp_ext_far.npz": "528e29efa2f47d00a64a1390f000563f4c612b4414659edba9db681575f8ae8a",
+   "lamp_ext_tablet.npz": "9b8c3468eeb839f6b1555766622b0636e7fe72e0c23d2c374ddaaca59251b85d",
+   "lamp_room_desktop.npz": "bf36495399eb9dcbc286f8abda7c867173e1e4a186465fb1a00086eaedb710da",
+   "lamp_room_tablet.npz": "397d6d38bd12830978d81b2037fa0f5fb76d70a4a498893c5c7c8bb12413f4f1"
+  },
+  "not_in_sums": []
+ },
+ "l20": {
+  "branch": "claude/skyline-l20-20270102",
+  "folder": "docs/design-skyline-l20-20270102",
+  "commit": "27ad94cbd430f4a79a23fdbb9bfdaa4f779f1976",
+  "models": {
+   "tower_ext_desktop.npz": "f10f2be3b276386bbf2c8421f690fcdd5bfe58558315df25064c16f5d394d30d",
+   "tower_ext_far.npz": "5303139ffd25ac28c05e2ba2d41706a2da06efb1499ad7828a633a776ecdad28",
+   "tower_ext_tablet.npz": "b8e15979de442e850155f9719acda799cb09fd9a568dcbb8d6e53aeaf7a9f45e",
+   "tower_room_desktop.npz": "920330a6bd5d81209e4596fb28c64049c794777d642a3e55ccac991ce7ab8bd5",
+   "tower_room_tablet.npz": "70ab07f4bc115240ced18676004592b9e188d6921166c034a221feba60318939"
+  },
+  "not_in_sums": []
+ },
+ "l24": {
+  "branch": "claude/beautiful-galileo-1adcph",
+  "folder": "docs/design-skyline-l24-20270102",
+  "commit": "e444eb22062200c8375a3efe1c49a811818e8c41",
+  "models": {
+   "sun_ext_desktop.npz": "b0039726719fdea7d551ca2002418e847f57f5572e6fce0d8db29dbda4fd2764",
+   "sun_ext_tablet.npz": "df1782cb44dbd036e27d0e209ffe4b73c162b9a2e5e1756de7ec355b98e7b050",
+   "sun_far.npz": "3467ee8c6d0a98840c195e4ac02ec9ff3e50952c0546372f3819b66a49b31509",
+   "sun_room_desktop.npz": "23f944e6882e6d6ab5c6249be4adfc6c6d3c5e25df5bb84a1747716f8fd32916",
+   "sun_room_tablet.npz": "71afde78d06ff4935afaf64584d140626e9f786f08f908434acac8c73e9d962f"
+  },
+  "not_in_sums": []
+ },
+ "l25": {
+  "branch": "claude/gallant-maxwell-hlbzk6",
+  "folder": "docs/design-skyline-l25-20270102",
+  "commit": "c40a4e6b3fef4ce697b0d3eaf43a499b2f254da9",
+  "models": {
+   "l25_ext_desktop.npz": "fef5732de4dd9e2c22f6b6816ce898d7cc8113fbe5ff6a905fa0ca3639ff53e7",
+   "l25_ext_far.npz": "a4a8745cface5025cd5c704538d3d44937adb85dc3d5a60307daa3d6488514c2",
+   "l25_ext_tablet.npz": "40a2ec330b299be0ba757357cf6ab0892c9cc3b630abe5f70aa638e4a0873e72",
+   "l25_room_desktop.npz": "39c5bc395010a7c650e7b1ab8bb996f17af6807a9dea9a7756ebeec09e0c1cd4",
+   "l25_room_tablet.npz": "0fe9104ff48b1fc75ad8839d8554810008a90239ecde1c056b4de782b21285b8"
+  },
+  "not_in_sums": []
+ },
+ "l28": {
+  "branch": "claude/gallant-maxwell-hlbzk6",
+  "folder": "docs/design-skyline-l28-20270102",
+  "commit": "c40a4e6b3fef4ce697b0d3eaf43a499b2f254da9",
+  "models": {
+   "l28_ext_desktop.npz": "fb530725881f00f89bb0858ba3b6bb93abe6cfac94b7ff932a580689076a8a55",
+   "l28_ext_far.npz": "b12eaea7653f75a66ee3dc00f13645a6627f4224862f7ff802b470ca189f57cc",
+   "l28_ext_tablet.npz": "eb056d4d5993d8ba45c92e1fe001885754115674ecd44f74866d6db9f4891d9b",
+   "l28_room_desktop.npz": "563e88ed55ac4c9e043f7771affadea4437b8837879cd12e9d58caae4034bd04",
+   "l28_room_tablet.npz": "d19c216558721650a8cee82af5f539a470c11ee7b2b9028be22a67a38cb0b5d9"
+  },
+  "not_in_sums": []
+ }
+}

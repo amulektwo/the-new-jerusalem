@@ -1,0 +1,155 @@
+{
+ "module": "src/kept-landmarks.aa62614e.js",
+ "runs": {
+  "desktop": {
+   "boot": {
+    "status": "ready",
+    "errors": 0,
+    "near": [],
+    "buildings": {
+     "l23": {
+      "level": "far"
+     },
+     "l22": {
+      "level": "far"
+     },
+     "l27": {
+      "level": "far"
+     },
+     "l16": {
+      "level": "far"
+     },
+     "l18": {
+      "level": "far"
+     },
+     "l12": {
+      "level": "far"
+     },
+     "l13": {
+      "level": "far"
+     },
+     "l14": {
+      "level": "far"
+     },
+     "l17": {
+      "level": "far"
+     },
+     "l20": {
+      "level": "far"
+     },
+     "l24": {
+      "level": "far"
+     },
+     "l25": {
+      "level": "far"
+     },
+     "l28": {
+      "level": "far"
+     }
+    }
+   },
+   "errors": [],
+   "warnings": [],
+   "missing": [],
+   "blocked": [],
+   "loaderErrors": 0,
+   "status": "ready",
+   "colliders": 304,
+   "colliderKinds": 13
+  },
+  "lite": {
+   "boot": {
+    "status": "ready",
+    "errors": 0,
+    "near": [],
+    "buildings": {
+     "l23": {
+      "level": "far"
+     },
+     "l22": {
+      "level": "far"
+     },
+     "l27": {
+      "level": "far"
+     },
+     "l16": {
+      "level": "far"
+     },
+     "l18": {
+      "level": "far"
+     },
+     "l12": {
+      "level": "far"
+     },
+     "l13": {
+      "level": "far"
+     },
+     "l14": {
+      "level": "far"
+     },
+     "l17": {
+      "level": "far"
+     },
+     "l20": {
+      "level": "far"
+     },
+     "l24": {
+      "level": "far"
+     },
+     "l25": {
+      "level": "far"
+     },
+     "l28": {
+      "level": "far"
+     }
+    }
+   },
+   "errors": [],
+   "warnings": [],
+   "missing": [],
+   "blocked": [],
+   "loaderErrors": 0,
+   "status": "ready",
+   "colliders": 304,
+   "colliderKinds": 13
+  }
+ },
+ "buildings": {
+  "l23": {
+   "desktop_near": {
+    "level": "near",
+    "near": [
+     "l23"
+    ],
+    "calls": 3,
+    "tris": 149720
+   },
+   "desktop_door": {
+    "level": "near"
+   },
+   "desktop_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   },
+   "lite_near": {
+    "level": "near",
+    "near": [
+     "l23"
+    ],
+    "calls": 3,
+    "tris": 76630
+   },
+   "lite_door": {
+    "level": "near"
+   },
+   "lite_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   }
+  }
+ }
+}

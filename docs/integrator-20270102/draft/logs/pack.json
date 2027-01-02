@@ -1,0 +1,742 @@
+{
+ "buildings": {
+  "l23": {
+   "desktop": {
+    "source": "src/l23/models/sky23_ext_desktop.npz",
+    "file": "kept_l23.88003895.glb",
+    "tris_in": 117988,
+    "tris_out": 117988,
+    "limit": 120000,
+    "verts": 180278,
+    "bytes": 2552556,
+    "box_error_m": 0.00053
+   },
+   "tablet": {
+    "source": "src/l23/models/sky23_ext_tablet.npz",
+    "file": "kept_l23_lite.84b16cea.glb",
+    "tris_in": 44898,
+    "tris_out": 44898,
+    "limit": 45000,
+    "verts": 77274,
+    "bytes": 1032628,
+    "box_error_m": 0.00039
+   },
+   "far": {
+    "source": "src/l23/models/sky23_ext_far.npz",
+    "tris_in": 2490,
+    "tris_out": 2490,
+    "limit": 2500,
+    "box_error_m": 0.00103,
+    "world_min": [
+     126.62,
+     0.25,
+     -32.54
+    ],
+    "world_max": [
+     152.901,
+     35.451,
+     -13.06
+    ]
+   }
+  },
+  "l22": {
+   "desktop": {
+    "source": "src/l22/models/well_ext_desktop.npz",
+    "file": "kept_l22.83f8795d.glb",
+    "tris_in": 119961,
+    "tris_out": 119961,
+    "limit": 120000,
+    "verts": 189561,
+    "bytes": 2592992,
+    "box_error_m": 0.00006
+   },
+   "tablet": {
+    "source": "src/l22/models/well_ext_tablet.npz",
+    "file": "kept_l22_lite.ce8766bc.glb",
+    "tris_in": 37599,
+    "tris_out": 37599,
+    "limit": 45000,
+    "verts": 64735,
+    "bytes": 788820,
+    "box_error_m": 0.00015
+   },
+   "far": {
+    "source": "src/l22/models/well_ext_far.npz",
+    "tris_in": 2500,
+    "tris_out": 2500,
+    "limit": 2500,
+    "box_error_m": 0.00083,
+    "world_min": [
+     278.998,
+     0.24,
+     -284.909
+    ],
+    "world_max": [
+     297.049,
+     21.901,
+     -271.55
+    ]
+   }
+  },
+  "l27": {
+   "desktop": {
+    "source": "src/l27/models/pav_ext_desktop.npz",
+    "file": "kept_l27.03aabc3d.glb",
+    "tris_in": 119575,
+    "tris_out": 119575,
+    "limit": 120000,
+    "verts": 196596,
+    "bytes": 2652612,
+    "box_error_m": 0.0001
+   },
+   "tablet": {
+    "source": "src/l27/models/pav_ext_tablet.npz",
+    "file": "kept_l27_lite.525e87cd.glb",
+    "tris_in": 43928,
+    "tris_out": 43928,
+    "limit": 45000,
+    "verts": 71966,
+    "bytes": 969696,
+    "box_error_m": 0.00014
+   },
+   "far": {
+    "source": "src/l27/models/pav_ext_far.npz",
+    "tris_in": 2496,
+    "tris_out": 2496,
+    "limit": 2500,
+    "box_error_m": 0.00097,
+    "world_min": [
+     171.105,
+     0.24,
+     -236.76
+    ],
+    "world_max": [
+     192.496,
+     21.927,
+     -224.95
+    ]
+   }
+  },
+  "l16": {
+   "desktop": {
+    "source": "src/l16/models/tab_ext_desktop.npz",
+    "file": "kept_l16.58e9f84f.glb",
+    "tris_in": 117363,
+    "tris_out": 117363,
+    "limit": 120000,
+    "verts": 182029,
+    "bytes": 2598504,
+    "box_error_m": 0.00022
+   },
+   "tablet": {
+    "source": "src/l16/models/tab_ext_tablet.npz",
+    "file": "kept_l16_lite.721d7a1e.glb",
+    "tris_in": 44873,
+    "tris_out": 44873,
+    "limit": 45000,
+    "verts": 77612,
+    "bytes": 1050940,
+    "box_error_m": 0.00046
+   },
+   "far": {
+    "source": "src/l16/models/tab_far.npz",
+    "tris_in": 2479,
+    "tris_out": 2479,
+    "limit": 2500,
+    "box_error_m": 0.00095,
+    "world_min": [
+     -191.431,
+     0.253,
+     -132.429
+    ],
+    "world_max": [
+     -173.061,
+     32.806,
+     -115.169
+    ]
+   }
+  },
+  "l18": {
+   "desktop": {
+    "source": "src/l18/models/l18_ext_desktop.npz",
+    "file": "kept_l18.bd6fabb6.glb",
+    "tris_in": 119171,
+    "tris_out": 119171,
+    "limit": 120000,
+    "verts": 199335,
+    "bytes": 2773256,
+    "box_error_m": 0.00028
+   },
+   "tablet": {
+    "source": "src/l18/models/l18_ext_tablet.npz",
+    "file": "kept_l18_lite.ba81a340.glb",
+    "tris_in": 44376,
+    "tris_out": 44376,
+    "limit": 45000,
+    "verts": 81859,
+    "bytes": 1088684,
+    "box_error_m": 0.00039
+   },
+   "far": {
+    "source": "src/l18/models/l18_ext_far.npz",
+    "tris_in": 2394,
+    "tris_out": 2394,
+    "limit": 2500,
+    "box_error_m": 0.00094,
+    "world_min": [
+     231.141,
+     0.25,
+     -344.11
+    ],
+    "world_max": [
+     250.527,
+     28.401,
+     -325.391
+    ]
+   }
+  },
+  "l12": {
+   "desktop": {
+    "source": "src/l12/models/emerald_ext_desktop.npz",
+    "file": "kept_l12.a949b617.glb",
+    "tris_in": 118454,
+    "tris_out": 118454,
+    "limit": 120000,
+    "verts": 184215,
+    "bytes": 2722616,
+    "box_error_m": 0.0002
+   },
+   "tablet": {
+    "source": "src/l12/models/emerald_ext_tablet.npz",
+    "file": "kept_l12_lite.903289d9.glb",
+    "tris_in": 44989,
+    "tris_out": 44989,
+    "limit": 45000,
+    "verts": 75126,
+    "bytes": 1064616,
+    "box_error_m": 0.00015
+   },
+   "far": {
+    "source": "src/l12/models/emerald_ext_far.npz",
+    "tris_in": 2500,
+    "tris_out": 2500,
+    "limit": 2500,
+    "box_error_m": 0.00091,
+    "world_min": [
+     -151.416,
+     0.24,
+     -246.48
+    ],
+    "world_max": [
+     -132.584,
+     20.57,
+     -225.583
+    ]
+   }
+  },
+  "l13": {
+   "desktop": {
+    "source": "src/l13/models/beryl_ext_desktop.npz",
+    "file": "kept_l13.d725c58e.glb",
+    "tris_in": 97674,
+    "tris_out": 97674,
+    "limit": 120000,
+    "verts": 142065,
+    "bytes": 2084244,
+    "box_error_m": 0.00022
+   },
+   "tablet": {
+    "source": "src/l13/models/beryl_ext_tablet.npz",
+    "file": "kept_l13_lite.217a1fa1.glb",
+    "tris_in": 35230,
+    "tris_out": 35230,
+    "limit": 45000,
+    "verts": 53499,
+    "bytes": 683240,
+    "box_error_m": 0.00017
+   },
+   "far": {
+    "source": "src/l13/models/beryl_far.npz",
+    "tris_in": 2224,
+    "tris_out": 2224,
+    "limit": 2500,
+    "box_error_m": 0.00093,
+    "world_min": [
+     -239.699,
+     0.253,
+     -361.054
+    ],
+    "world_max": [
+     -216.068,
+     21.602,
+     -340.253
+    ]
+   }
+  },
+  "l14": {
+   "desktop": {
+    "source": "src/l14/models/beatitudes_ext_desktop.npz",
+    "file": "kept_l14.7460a8c2.glb",
+    "tris_in": 90969,
+    "tris_out": 90969,
+    "limit": 120000,
+    "verts": 125062,
+    "bytes": 1917632,
+    "box_error_m": 0.00008
+   },
+   "tablet": {
+    "source": "src/l14/models/beatitudes_ext_tablet.npz",
+    "file": "kept_l14_lite.0960d864.glb",
+    "tris_in": 40000,
+    "tris_out": 40000,
+    "limit": 45000,
+    "verts": 63823,
+    "bytes": 826272,
+    "box_error_m": 0.00021
+   },
+   "far": {
+    "source": "ext/fixed/beatitudes_ext_far.npz",
+    "tris_in": 2498,
+    "tris_out": 2498,
+    "limit": 2500,
+    "box_error_m": 0.00097,
+    "world_min": [
+     -56.521,
+     0.24,
+     -310.52
+    ],
+    "world_max": [
+     -43.051,
+     18.49,
+     -297.481
+    ]
+   }
+  },
+  "l17": {
+   "desktop": {
+    "source": "src/l17/models/lamp_ext_desktop.npz",
+    "file": "kept_l17.d2dbcd5a.glb",
+    "tris_in": 119048,
+    "tris_out": 119048,
+    "limit": 120000,
+    "verts": 174412,
+    "bytes": 2570748,
+    "box_error_m": 0.00042
+   },
+   "tablet": {
+    "source": "src/l17/models/lamp_ext_tablet.npz",
+    "file": "kept_l17_lite.2ee9ad11.glb",
+    "tris_in": 44443,
+    "tris_out": 44443,
+    "limit": 45000,
+    "verts": 71494,
+    "bytes": 1000320,
+    "box_error_m": 0.00041
+   },
+   "far": {
+    "source": "ext/fixed/lamp_ext_far.npz",
+    "tris_in": 2496,
+    "tris_out": 2496,
+    "limit": 2500,
+    "box_error_m": 0.00105,
+    "world_min": [
+     -163.142,
+     0.24,
+     -453.458
+    ],
+    "world_max": [
+     -144.643,
+     33.751,
+     -437.142
+    ]
+   }
+  },
+  "l20": {
+   "desktop": {
+    "source": "src/l20/models/tower_ext_desktop.npz",
+    "file": "kept_l20.12e6d85d.glb",
+    "tris_in": 85981,
+    "tris_out": 85981,
+    "limit": 120000,
+    "verts": 122112,
+    "bytes": 1859468,
+    "box_error_m": 0.00026
+   },
+   "tablet": {
+    "source": "src/l20/models/tower_ext_tablet.npz",
+    "file": "kept_l20_lite.0cb01d8f.glb",
+    "tris_in": 43817,
+    "tris_out": 43817,
+    "limit": 45000,
+    "verts": 73720,
+    "bytes": 1037080,
+    "box_error_m": 0.0003
+   },
+   "far": {
+    "source": "src/l20/models/tower_ext_far.npz",
+    "tris_in": 2466,
+    "tris_out": 2466,
+    "limit": 2500,
+    "box_error_m": 0.00051,
+    "world_min": [
+     -80.699,
+     0.25,
+     -34.028
+    ],
+    "world_max": [
+     -58.765,
+     25.25,
+     -13.598
+    ]
+   }
+  },
+  "l24": {
+   "desktop": {
+    "source": "src/l24/models/sun_ext_desktop.npz",
+    "file": "kept_l24.c0b551ea.glb",
+    "tris_in": 114056,
+    "tris_out": 114056,
+    "limit": 120000,
+    "verts": 173209,
+    "bytes": 2458940,
+    "box_error_m": 0.0002
+   },
+   "tablet": {
+    "source": "src/l24/models/sun_ext_tablet.npz",
+    "file": "kept_l24_lite.5685d3a2.glb",
+    "tris_in": 39083,
+    "tris_out": 39083,
+    "limit": 45000,
+    "verts": 58134,
+    "bytes": 747024,
+    "box_error_m": 0.00044
+   },
+   "far": {
+    "source": "src/l24/models/sun_far.npz",
+    "tris_in": 2411,
+    "tris_out": 2411,
+    "limit": 2500,
+    "box_error_m": 0.00096,
+    "world_min": [
+     -250.06,
+     0.253,
+     -234.109
+    ],
+    "world_max": [
+     -229.54,
+     28.692,
+     -223.459
+    ]
+   }
+  },
+  "l25": {
+   "desktop": {
+    "source": "src/l25/models/l25_ext_desktop.npz",
+    "file": "kept_l25.5b150c19.glb",
+    "tris_in": 91877,
+    "tris_out": 91877,
+    "limit": 120000,
+    "verts": 119820,
+    "bytes": 1772740,
+    "box_error_m": 0.00018
+   },
+   "tablet": {
+    "source": "src/l25/models/l25_ext_tablet.npz",
+    "file": "kept_l25_lite.5fcd94a1.glb",
+    "tris_in": 35278,
+    "tris_out": 35278,
+    "limit": 45000,
+    "verts": 53526,
+    "bytes": 650884,
+    "box_error_m": 0.00045
+   },
+   "far": {
+    "source": "src/l25/models/l25_ext_far.npz",
+    "tris_in": 2292,
+    "tris_out": 2292,
+    "limit": 2500,
+    "box_error_m": 0.00096,
+    "world_min": [
+     -251.852,
+     0.25,
+     -313.949
+    ],
+    "world_max": [
+     -239.281,
+     30.911,
+     -296.599
+    ]
+   }
+  },
+  "l28": {
+   "desktop": {
+    "source": "src/l28/models/l28_ext_desktop.npz",
+    "file": "kept_l28.453025a3.glb",
+    "tris_in": 73812,
+    "tris_out": 73812,
+    "limit": 120000,
+    "verts": 96625,
+    "bytes": 1510000,
+    "box_error_m": 0.00039
+   },
+   "tablet": {
+    "source": "src/l28/models/l28_ext_tablet.npz",
+    "file": "kept_l28_lite.281f7168.glb",
+    "tris_in": 29669,
+    "tris_out": 29669,
+    "limit": 45000,
+    "verts": 43898,
+    "bytes": 582580,
+    "box_error_m": 0.00039
+   },
+   "far": {
+    "source": "src/l28/models/l28_ext_far.npz",
+    "tris_in": 2484,
+    "tris_out": 2484,
+    "limit": 2500,
+    "box_error_m": 0.00098,
+    "world_min": [
+     -135.683,
+     0.25,
+     -65.1
+    ],
+    "world_max": [
+     -120.318,
+     32.551,
+     -50.12
+    ]
+   }
+  }
+ },
+ "far": {
+  "file": "kept_far.db2055bb.glb",
+  "bytes": 658684,
+  "draws": 1,
+  "tris": 31730,
+  "verts": 52539,
+  "buildings": {
+   "l23": {
+    "source": "src/l23/models/sky23_ext_far.npz",
+    "tris_in": 2490,
+    "tris_out": 2490,
+    "limit": 2500,
+    "box_error_m": 0.00103,
+    "world_min": [
+     126.62,
+     0.25,
+     -32.54
+    ],
+    "world_max": [
+     152.901,
+     35.451,
+     -13.06
+    ]
+   },
+   "l22": {
+    "source": "src/l22/models/well_ext_far.npz",
+    "tris_in": 2500,
+    "tris_out": 2500,
+    "limit": 2500,
+    "box_error_m": 0.00083,
+    "world_min": [
+     278.998,
+     0.24,
+     -284.909
+    ],
+    "world_max": [
+     297.049,
+     21.901,
+     -271.55
+    ]
+   },
+   "l27": {
+    "source": "src/l27/models/pav_ext_far.npz",
+    "tris_in": 2496,
+    "tris_out": 2496,
+    "limit": 2500,
+    "box_error_m": 0.00097,
+    "world_min": [
+     171.105,
+     0.24,
+     -236.76
+    ],
+    "world_max": [
+     192.496,
+     21.927,
+     -224.95
+    ]
+   },
+   "l16": {
+    "source": "src/l16/models/tab_far.npz",
+    "tris_in": 2479,
+    "tris_out": 2479,
+    "limit": 2500,
+    "box_error_m": 0.00095,
+    "world_min": [
+     -191.431,
+     0.253,
+     -132.429
+    ],
+    "world_max": [
+     -173.061,
+     32.806,
+     -115.169
+    ]
+   },
+   "l18": {
+    "source": "src/l18/models/l18_ext_far.npz",
+    "tris_in": 2394,
+    "tris_out": 2394,
+    "limit": 2500,
+    "box_error_m": 0.00094,
+    "world_min": [
+     231.141,
+     0.25,
+     -344.11
+    ],
+    "world_max": [
+     250.527,
+     28.401,
+     -325.391
+    ]
+   },
+   "l12": {
+    "source": "src/l12/models/emerald_ext_far.npz",
+    "tris_in": 2500,
+    "tris_out": 2500,
+    "limit": 2500,
+    "box_error_m": 0.00091,
+    "world_min": [
+     -151.416,
+     0.24,
+     -246.48
+    ],
+    "world_max": [
+     -132.584,
+     20.57,
+     -225.583
+    ]
+   },
+   "l13": {
+    "source": "src/l13/models/beryl_far.npz",
+    "tris_in": 2224,
+    "tris_out": 2224,
+    "limit": 2500,
+    "box_error_m": 0.00093,
+    "world_min": [
+     -239.699,
+     0.253,
+     -361.054
+    ],
+    "world_max": [
+     -216.068,
+     21.602,
+     -340.253
+    ]
+   },
+   "l14": {
+    "source": "ext/fixed/beatitudes_ext_far.npz",
+    "tris_in": 2498,
+    "tris_out": 2498,
+    "limit": 2500,
+    "box_error_m": 0.00097,
+    "world_min": [
+     -56.521,
+     0.24,
+     -310.52
+    ],
+    "world_max": [
+     -43.051,
+     18.49,
+     -297.481
+    ]
+   },
+   "l17": {
+    "source": "ext/fixed/lamp_ext_far.npz",
+    "tris_in": 2496,
+    "tris_out": 2496,
+    "limit": 2500,
+    "box_error_m": 0.00105,
+    "world_min": [
+     -163.142,
+     0.24,
+     -453.458
+    ],
+    "world_max": [
+     -144.643,
+     33.751,
+     -437.142
+    ]
+   },
+   "l20": {
+    "source": "src/l20/models/tower_ext_far.npz",
+    "tris_in": 2466,
+    "tris_out": 2466,
+    "limit": 2500,
+    "box_error_m": 0.00051,
+    "world_min": [
+     -80.699,
+     0.25,
+     -34.028
+    ],
+    "world_max": [
+     -58.765,
+     25.25,
+     -13.598
+    ]
+   },
+   "l24": {
+    "source": "src/l24/models/sun_far.npz",
+    "tris_in": 2411,
+    "tris_out": 2411,
+    "limit": 2500,
+    "box_error_m": 0.00096,
+    "world_min": [
+     -250.06,
+     0.253,
+     -234.109
+    ],
+    "world_max": [
+     -229.54,
+     28.692,
+     -223.459
+    ]
+   },
+   "l25": {
+    "source": "src/l25/models/l25_ext_far.npz",
+    "tris_in": 2292,
+    "tris_out": 2292,
+    "limit": 2500,
+    "box_error_m": 0.00096,
+    "world_min": [
+     -251.852,
+     0.25,
+     -313.949
+    ],
+    "world_max": [
+     -239.281,
+     30.911,
+     -296.599
+    ]
+   },
+   "l28": {
+    "source": "src/l28/models/l28_ext_far.npz",
+    "tris_in": 2484,
+    "tris_out": 2484,
+    "limit": 2500,
+    "box_error_m": 0.00098,
+    "world_min": [
+     -135.683,
+     0.25,
+     -65.1
+    ],
+    "world_max": [
+     -120.318,
+     32.551,
+     -50.12
+    ]
+   }
+  }
+ },
+ "farFile": "kept_far.db2055bb.glb"
+}

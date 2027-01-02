@@ -1,0 +1,269 @@
+{
+ "module": "src/kept-landmarks.c5f56706.js",
+ "runs": {
+  "desktop": {
+   "boot": {
+    "status": "ready",
+    "errors": 0,
+    "near": [],
+    "buildings": {
+     "l23": {
+      "level": "far"
+     },
+     "l22": {
+      "level": "far"
+     },
+     "l27": {
+      "level": "far"
+     },
+     "l16": {
+      "level": "far"
+     },
+     "l18": {
+      "level": "far"
+     },
+     "l12": {
+      "level": "far"
+     },
+     "l13": {
+      "level": "far"
+     },
+     "l14": {
+      "level": "far"
+     },
+     "l17": {
+      "level": "far"
+     },
+     "l20": {
+      "level": "far"
+     },
+     "l24": {
+      "level": "far"
+     },
+     "l25": {
+      "level": "far"
+     },
+     "l28": {
+      "level": "far"
+     }
+    }
+   },
+   "errors": [],
+   "warnings": [],
+   "missing": [],
+   "blocked": [],
+   "loaderErrors": 0,
+   "status": "ready",
+   "colliders": 304,
+   "colliderKinds": 13
+  },
+  "lite": {
+   "boot": {
+    "status": "ready",
+    "errors": 0,
+    "near": [],
+    "buildings": {
+     "l23": {
+      "level": "far"
+     },
+     "l22": {
+      "level": "far"
+     },
+     "l27": {
+      "level": "far"
+     },
+     "l16": {
+      "level": "far"
+     },
+     "l18": {
+      "level": "far"
+     },
+     "l12": {
+      "level": "far"
+     },
+     "l13": {
+      "level": "far"
+     },
+     "l14": {
+      "level": "far"
+     },
+     "l17": {
+      "level": "far"
+     },
+     "l20": {
+      "level": "far"
+     },
+     "l24": {
+      "level": "far"
+     },
+     "l25": {
+      "level": "far"
+     },
+     "l28": {
+      "level": "far"
+     }
+    }
+   },
+   "errors": [],
+   "warnings": [],
+   "missing": [],
+   "blocked": [],
+   "loaderErrors": 0,
+   "status": "ready",
+   "colliders": 304,
+   "colliderKinds": 13
+  }
+ },
+ "buildings": {
+  "l18": {
+   "desktop_near": {
+    "level": "near",
+    "near": [
+     "l18",
+     "l22"
+    ],
+    "calls": 3,
+    "tris": 150903
+   },
+   "desktop_door": {
+    "level": "near"
+   },
+   "desktop_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   },
+   "lite_near": {
+    "level": "near",
+    "near": [
+     "l18"
+    ],
+    "calls": 3,
+    "tris": 76108
+   },
+   "lite_door": {
+    "level": "near"
+   },
+   "lite_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   }
+  },
+  "l12": {
+   "desktop_near": {
+    "level": "near",
+    "near": [
+     "l12",
+     "l24"
+    ],
+    "calls": 3,
+    "tris": 150186
+   },
+   "desktop_door": {
+    "level": "near"
+   },
+   "desktop_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   },
+   "lite_near": {
+    "level": "near",
+    "near": [
+     "l12"
+    ],
+    "calls": 3,
+    "tris": 76721
+   },
+   "lite_door": {
+    "level": "near"
+   },
+   "lite_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   }
+  },
+  "l13": {
+   "desktop_near": {
+    "level": "near",
+    "near": [
+     "l13",
+     "l25"
+    ],
+    "calls": 3,
+    "tris": 129406
+   },
+   "desktop_door": {
+    "level": "near"
+   },
+   "desktop_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   },
+   "lite_near": {
+    "level": "near",
+    "near": [
+     "l13",
+     "l25"
+    ],
+    "calls": 3,
+    "tris": 66962
+   },
+   "lite_door": {
+    "level": "near"
+   },
+   "lite_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   }
+  },
+  "l14": {
+   "desktop_near": {
+    "level": "near",
+    "near": [
+     "l14"
+    ],
+    "calls": 3,
+    "tris": 122701
+   },
+   "desktop_door": {
+    "level": "near"
+   },
+   "desktop_far": {
+    "level": "far",
+    "near": [
+     "l18"
+    ],
+    "calls": 2,
+    "tris": 31732
+   },
+   "lite_near": {
+    "level": "near",
+    "near": [
+     "l14"
+    ],
+    "calls": 3,
+    "tris": 71732
+   },
+   "lite_door": {
+    "level": "near"
+   },
+   "lite_far": {
+    "level": "far",
+    "near": [],
+    "calls": 2,
+    "tris": 31732
+   }
+  }
+ }
+}

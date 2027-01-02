@@ -1,0 +1,210 @@
+// The thirteen kept landmarks, outsides only. Additive: adds one group to the city scene, changes nothing else.
+// One fused far mesh (all buildings, one draw) loads first. At most two near models are shown at once, nearest first,
+// and the far mesh hides that building in the shader while its near model stands there. One material for everything.
+// Attaches through window.__ASTRA_QA (scene, camera, quality), set by the main entry after the scene is built.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const DIR = 'assets/exteriors/kept/';
+const FAR = /*FAR*/null;
+const LIST = /*BUILDINGS*/[];
+const MAX_NEAR = 2, HYSTERESIS = 8, PRELOAD = 30;
+
+const st = { status: 'waiting', errors: 0, near: [], buildings: {} };
+for (const b of LIST) st.buildings[b.key] = { level: 'none' };
+window.__KEPT_LANDMARKS = st;
+const warn = (what, e) => { st.errors++; console.warn('Kept landmarks: ' + what, e?.message || e || ''); };
+
+let own = null;
+function load(file) {
+  const url = DIR + file, shared = window.__SHARED_GLB_LOADER__;
+  if (shared?.loadGLB) return shared.loadGLB(url);
+  if (!own) {
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/'); draco.setWorkerLimit(1);
+    own = new GLTFLoader(); own.setDRACOLoader(draco);
+  }
+  return own.loadAsync(url);
+}
+
+// uLift: how much of its own light the stone and gold give back by day, as the House of the Bow module does
+const uni = { uNight: { value: 0 }, uLift: { value: 0.5 }, uTime: { value: 0 }, uHideA: { value: -1 }, uHideB: { value: -1 } };
+
+const VERT_HEAD = `attribute vec4 _pbr;
+attribute float _bidx;
+uniform float uHideA, uHideB;
+varying vec4 vPbr;
+varying vec3 vAt, vObj, vWN;
+`;
+const FRAG_HEAD = `uniform float uNight, uLift, uTime;
+varying vec4 vPbr;
+varying vec3 vAt, vObj, vWN;
+float keptHash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.11, 0.17, 0.13)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float keptNoise(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(keptHash(i), keptHash(i + vec3(1, 0, 0)), f.x), mix(keptHash(i + vec3(0, 1, 0)), keptHash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(keptHash(i + vec3(0, 0, 1)), keptHash(i + vec3(1, 0, 1)), f.x), mix(keptHash(i + vec3(0, 1, 1)), keptHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+`;
+// kinds: 0 plain, 1 marble, 2 green or blue veined stone, 3 gold, 4 gem, 5 lit glass, 6 lamp, 7 leaf, 8 fruit, 9 silk,
+//        10 water, 11 pearl, 12 violet-leaded amber glass, 13 falling spray
+const FRAG_SURFACE = `#include <color_fragment>
+float kind = floor(vPbr.w * 255.0 / 16.0 + 0.5);
+float keptFade = 1.0 - smoothstep(0.10, 0.45, length(fwidth(vAt)));
+float keptFoam = 0.0;
+if ((kind == 1.0 || kind == 2.0) && keptFade > 0.01) {
+  vec3 q = vAt * 0.62 + 1.7 * vec3(keptNoise(vAt * 0.45), keptNoise(vAt * 0.45 + 7.3), keptNoise(vAt * 0.45 + 13.1));
+  float a = abs(keptNoise(q * 1.5) - 0.5), b = abs(keptNoise(q * 2.9 + 4.0) - 0.5);
+  if (kind == 1.0) {
+    diffuseColor.rgb *= 1.0 - keptFade * (0.24 * (1.0 - smoothstep(0.0, 0.020, a)) + 0.06 * (1.0 - smoothstep(0.0, 0.11, a)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.r * vec3(0.95, 0.74, 0.44), keptFade * 0.55 * (1.0 - smoothstep(0.0, 0.016, b)));
+  } else {
+    float w = 0.75 * (1.0 - smoothstep(0.0, 0.035, a)) + 0.35 * (1.0 - smoothstep(0.0, 0.15, a));
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 2.6 + vec3(0.012, 0.030, 0.026), keptFade * w * 0.7);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.36, 0.09), keptFade * 0.7 * (1.0 - smoothstep(0.0, 0.014, b)));
+  }
+} else if (kind == 7.0) {
+  diffuseColor.rgb *= 1.0 + keptFade * (keptNoise(vAt * 6.0) - 0.5) * 0.7;
+} else if (kind == 9.0) {
+  float fold = 0.5 + 0.5 * sin((vAt.x + vAt.z) * 12.0 + 3.0 * keptNoise(vAt * 0.9));
+  diffuseColor.rgb *= mix(1.0, 0.68 + 0.56 * fold, keptFade);
+} else if (kind == 5.0 || kind == 12.0) {
+  float cell = abs(keptNoise(vAt * 2.6) - 0.5) * 2.0;
+  float lead = smoothstep(0.08, 0.55, cell) * keptFade;
+  if (kind == 12.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.045, 0.52), lead * 0.85);
+  else diffuseColor.rgb *= mix(vec3(1.0), vec3(0.80, 0.60, 0.42), lead);
+} else if (kind == 10.0 || kind == 13.0) {
+  vec3 n = normalize(vWN);
+  if (kind == 13.0 || abs(n.y) < 0.6) {          // falling water: streaks running down
+    float s = keptNoise(vec3(vAt.x * 9.0, vAt.y * 1.4 + uTime * 2.6, vAt.z * 9.0));
+    float s2 = keptNoise(vec3(vAt.x * 21.0 + 5.0, vAt.y * 3.3 + uTime * 5.2, vAt.z * 21.0));
+    float s3 = s * 0.65 + s2 * 0.35;
+    keptFoam = smoothstep(0.52, 0.80, s3);
+    diffuseColor.rgb *= 0.55 + 0.9 * s3;
+  } else {                                       // pools and channels: rings moving outward, with a slow ripple across them
+    float warp = keptNoise(vec3(vAt.xz * 1.6, uTime * 0.35));
+    float ring = 0.5 + 0.5 * sin(length(vObj.xz) * 7.5 - uTime * 2.4 + warp * 5.0);
+    float chop = keptNoise(vec3(vAt.xz * 4.5 + uTime * vec2(0.35, -0.22), uTime * 0.5));
+    keptFoam = pow(ring, 5.0) * smoothstep(0.35, 0.75, chop) * 0.85;
+    diffuseColor.rgb *= 0.65 + 0.8 * chop;
+  }
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.80, 0.78), keptFoam * (kind == 13.0 ? 0.55 : 0.75));
+}
+`;
+const FRAG_LIGHT = `#include <emissivemap_fragment>
+{
+  float boost = kind == 5.0 ? 2.2 : kind == 12.0 ? 2.0 : kind == 6.0 ? 1.8 : kind == 4.0 ? 0.5 : kind == 8.0 ? 0.4 : kind == 10.0 ? 0.3 : 0.2;
+  totalEmissiveRadiance = diffuseColor.rgb * vPbr.z * (1.0 + uNight * boost);
+  float lift = mix(uLift, 0.08, uNight);
+  if (kind == 7.0 || kind == 8.0) totalEmissiveRadiance += diffuseColor.rgb * lift * 0.45;
+  else if (vPbr.z < 0.02) totalEmissiveRadiance += diffuseColor.rgb * lift * (vPbr.y > 0.5 ? 0.55 : 1.0);
+  if (kind == 4.0) {                              // cut stone: an inner fire seen face on, and facets that flash as you walk
+    vec3 vd = normalize(vViewPosition);
+    float facing = clamp(abs(dot(normal, vd)), 0.0, 1.0);
+    vec3 key = normalize((viewMatrix * vec4(0.35, 0.75, 0.55, 0.0)).xyz);
+    float glint = pow(max(dot(reflect(-vd, normal), key), 0.0), 16.0);
+    totalEmissiveRadiance *= 0.80 + 1.9 * facing * facing;
+    totalEmissiveRadiance += (diffuseColor.rgb * 2.2 + 0.05) * glint;
+  }
+  if (kind == 10.0 || kind == 13.0) totalEmissiveRadiance += diffuseColor.rgb * mix(0.22, 0.14, uNight) + vec3(0.10, 0.24, 0.24) * keptFoam * (1.0 - 0.6 * uNight);
+}
+`;
+
+let material = null;
+function patched() {
+  if (material) return material;
+  const m = material = new THREE.MeshStandardMaterial({ name: 'MAT_KeptLandmarks', vertexColors: true, roughness: 1, metalness: 1, side: /*SIDE*/THREE.FrontSide });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uni);
+    s.vertexShader = VERT_HEAD + s.vertexShader
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = _pbr; vObj = position; vAt = (modelMatrix * vec4(position, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;')
+      .replace('#include <fog_vertex>', '#include <fog_vertex>\nif (abs(_bidx - uHideA) < 0.5 || abs(_bidx - uHideB) < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
+    s.fragmentShader = FRAG_HEAD + s.fragmentShader
+      .replace('#include <color_fragment>', FRAG_SURFACE)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vPbr.x;')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = vPbr.y;')
+      .replace('#include <emissivemap_fragment>', FRAG_LIGHT);
+  };
+  m.customProgramCacheKey = () => 'kept-landmarks';
+  return m;
+}
+const tick0 = () => { uni.uTime.value = (performance.now() * 0.001) % 3600; };
+function prepare(gltf, near) {
+  const meshes = []; gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  if (!meshes.length) throw new Error('no mesh in file');
+  for (const o of meshes) {
+    o.material = patched(); o.castShadow = o.receiveShadow = false; o.raycast = () => {}; o.onBeforeRender = tick0;
+    const g = o.geometry;
+    if (near && !g.attributes._bidx) g.setAttribute('_bidx', new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
+  }
+  return gltf.scene;
+}
+
+function start({ scene, camera, quality }) {
+  const lite = Boolean(quality?.mobileSafe); uni.uLift.value = lite ? 0.85 : 0.5;
+  const base = lite ? 70 : 110, keep = lite ? 3 : 4;            // near distance of the House of the Bow; models kept in memory
+  const root = new THREE.Group(); root.name = 'Landmarks_Kept'; scene.add(root);
+  let far = null, farDone = false;
+  const items = LIST.map((b, i) => ({
+    ...b, idx: i + 1, model: null, loading: false, failed: false, shown: false, solid: false,
+    near: base * Math.max(1, b.height / 25),
+    centre: new THREE.Vector3(b.pos[0], b.pos[1] + 10, b.pos[2]),
+    colliders: b.boxes.map(([x, z, hx, hz]) => {
+      const c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+      return { kind: 'kept_' + b.key, cx: b.pos[0] + x * c + z * s, cz: b.pos[2] - x * s + z * c, hx, hz, cos: c, sin: s, minY: -0.2, maxY: b.pos[1] + 12 };
+    }),
+  }));
+
+  load(FAR).then((g) => {
+    far = prepare(g, false); root.add(far); far.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); far.updateMatrixWorld(true);
+  }).catch((e) => warn(FAR + ' did not load', e)).finally(() => { farDone = true; st.status = far ? 'ready' : 'error'; tick(); });
+
+  function fetchNear(it) {
+    it.loading = true;
+    load(lite ? it.lite : it.near_file).then((g) => {
+      const s = prepare(g, true); s.position.set(...it.pos); s.rotation.y = it.yaw; s.visible = false; root.add(s); s.updateMatrixWorld(true); it.model = s;
+    }).catch((e) => { it.failed = true; warn('the near model of ' + it.key + ' did not load', e); }).finally(() => { it.loading = false; tick(); });
+  }
+  function drop(it) {
+    root.remove(it.model); it.model.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); it.model = null;
+  }
+
+  function tick() {
+    try {
+      if (!farDone) return;
+      for (const it of items) it.d = camera.position.distanceTo(it.centre);
+      const rank = (it) => it.d - (it.shown ? HYSTERESIS : 0);
+      const wanted = items.filter((it) => !it.failed && rank(it) < it.near + PRELOAD).sort((a, b) => rank(a) - rank(b));
+      // ask only for the nearest two, so no more than two near models are ever on the way
+      let busy = items.filter((it) => it.loading).length;
+      for (const it of wanted.slice(0, MAX_NEAR)) if (!it.model && !it.loading && busy < MAX_NEAR) { fetchNear(it); busy++; }
+      const show = wanted.filter((it) => it.model && rank(it) < it.near).slice(0, MAX_NEAR);
+      for (const it of items) { it.shown = show.includes(it); if (it.model) it.model.visible = it.shown; }
+      uni.uHideA.value = show[0] ? show[0].idx : -1; uni.uHideB.value = show[1] ? show[1].idx : -1;
+      // free the farthest models that are no longer shown
+      const held = items.filter((it) => it.model).sort((a, b) => a.d - b.d);
+      for (let i = held.length - 1; i >= 0 && held.length > keep; i--) if (!held[i].shown) { drop(held[i]); held.splice(i, 1); }
+      // walking blocks, through the list the walking controls already read; only for buildings that are drawn
+      const list = (window.__WAVE3_BRIDGE_COLLIDERS ||= []);
+      for (const it of items) {
+        st.buildings[it.key].level = it.shown ? 'near' : far ? 'far' : 'none';
+        if (!it.solid && (far || it.shown)) { it.solid = true; if (!list.some((c) => c.kind === 'kept_' + it.key)) list.push(...it.colliders); }
+      }
+      st.near = show.map((it) => it.key);
+      const mix = window.__STAGE12_CELESTIAL?.getAudit?.()?.modeMix ?? (document.documentElement.dataset.theme === 'dark' ? 1 : 0);
+      uni.uNight.value = Math.min(1, Math.max(0, mix));
+    } catch (e) { warn('update failed', e); }
+  }
+  setInterval(tick, 500);
+}
+
+// never blocks the boot: waits for the scene, then for the city's own loading to finish
+const t0 = performance.now();
+const wait = setInterval(() => {
+  try {
+    const city = window.__ASTRA_QA, age = performance.now() - t0;
+    if (city?.scene && city.camera && window.__STAGE17_CITY) { clearInterval(wait); st.status = 'loading'; start(city); }
+    else if (age > 180000) { clearInterval(wait); st.status = 'no-scene'; }
+  } catch (e) { clearInterval(wait); st.status = 'error'; warn('could not attach', e); }
+}, 250);

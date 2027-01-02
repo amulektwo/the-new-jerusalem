@@ -1,0 +1,345 @@
+{
+ "l23 desktop": {
+  "seen": 115464,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l23 tablet": {
+  "seen": 115334,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l23 far": {
+  "seen": 115079,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l22 desktop": {
+  "seen": 83371,
+  "back": 76,
+  "percent": 0.091,
+  "by_material": {
+   "leafy": 69,
+   "goldleaf": 6,
+   "bark": 1
+  }
+ },
+ "l22 tablet": {
+  "seen": 84251,
+  "back": 58,
+  "percent": 0.069,
+  "by_material": {
+   "leafy": 55,
+   "goldleaf": 2,
+   "bloom": 1
+  }
+ },
+ "l22 far": {
+  "seen": 89226,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l27 desktop": {
+  "seen": 88141,
+  "back": 544,
+  "percent": 0.617,
+  "by_material": {
+   "leafy": 29,
+   "silkivory": 509,
+   "goldleaf": 1,
+   "gold": 5
+  }
+ },
+ "l27 tablet": {
+  "seen": 88161,
+  "back": 22,
+  "percent": 0.025,
+  "by_material": {
+   "goldleaf": 1,
+   "leafy": 20,
+   "silkemerald": 1
+  }
+ },
+ "l27 far": {
+  "seen": 89536,
+  "back": 1,
+  "percent": 0.001,
+  "by_material": {
+   "silkivory": 1
+  }
+ },
+ "l16 desktop": {
+  "seen": 100065,
+  "back": 542,
+  "percent": 0.542,
+  "by_material": {
+   "lifeleaf": 450,
+   "goldleaf": 26,
+   "pearl": 12,
+   "gold": 50,
+   "marble": 4
+  }
+ },
+ "l16 tablet": {
+  "seen": 99926,
+  "back": 518,
+  "percent": 0.518,
+  "by_material": {
+   "lifeleaf": 363,
+   "pearl": 12,
+   "gold": 107,
+   "goldleaf": 20,
+   "marble": 14,
+   "bloom": 1,
+   "bluesilk": 1
+  }
+ },
+ "l16 far": {
+  "seen": 97971,
+  "back": 23,
+  "percent": 0.023,
+  "by_material": {
+   "gold": 8,
+   "goldleaf": 9,
+   "pearl": 2,
+   "deepgem": 4
+  }
+ },
+ "l18 desktop": {
+  "seen": 115680,
+  "back": 173,
+  "percent": 0.15,
+  "by_material": {
+   "gold": 12,
+   "marble": 102,
+   "leaf": 56,
+   "pearl": 3
+  }
+ },
+ "l18 tablet": {
+  "seen": 115248,
+  "back": 57,
+  "percent": 0.049,
+  "by_material": {
+   "leaf": 32,
+   "gold": 24,
+   "gem": 1
+  }
+ },
+ "l18 far": {
+  "seen": 115641,
+  "back": 30,
+  "percent": 0.026,
+  "by_material": {
+   "gem": 12,
+   "gold": 7,
+   "pearl": 11
+  }
+ },
+ "l12 desktop": {
+  "seen": 123231,
+  "back": 6683,
+  "percent": 5.423,
+  "by_material": {
+   "leaf": 6683
+  }
+ },
+ "l12 tablet": {
+  "seen": 121771,
+  "back": 2924,
+  "percent": 2.401,
+  "by_material": {
+   "leaf": 2923,
+   "gold": 1
+  }
+ },
+ "l12 far": {
+  "seen": 121420,
+  "back": 86,
+  "percent": 0.071,
+  "by_material": {
+   "jade": 86
+  }
+ },
+ "l13 desktop": {
+  "seen": 120894,
+  "back": 174,
+  "percent": 0.144,
+  "by_material": {
+   "leaf": 94,
+   "gold": 52,
+   "marble": 9,
+   "gem": 1,
+   "beryl": 15,
+   "wood": 2,
+   "tile": 1
+  }
+ },
+ "l13 tablet": {
+  "seen": 120630,
+  "back": 116,
+  "percent": 0.096,
+  "by_material": {
+   "gold": 12,
+   "marble": 10,
+   "leaf": 78,
+   "gem": 1,
+   "beryl": 10,
+   "tile": 4,
+   "wood": 1
+  }
+ },
+ "l13 far": {
+  "seen": 119726,
+  "back": 770,
+  "percent": 0.643,
+  "by_material": {
+   "marble": 442,
+   "gold": 163,
+   "tile": 138,
+   "gem": 2,
+   "lightglass": 8,
+   "berylglass": 14,
+   "beryl": 3
+  }
+ },
+ "l14 desktop": {
+  "seen": 151554,
+  "back": 129,
+  "percent": 0.085,
+  "by_material": {
+   "leaf": 129
+  }
+ },
+ "l14 tablet": {
+  "seen": 151248,
+  "back": 153,
+  "percent": 0.101,
+  "by_material": {
+   "leaf": 153
+  }
+ },
+ "l14 far": {
+  "seen": 149839,
+  "back": 2,
+  "percent": 0.001,
+  "by_material": {
+   "gold": 2
+  }
+ },
+ "l17 desktop": {
+  "seen": 95711,
+  "back": 900,
+  "percent": 0.94,
+  "by_material": {
+   "leaf": 900
+  }
+ },
+ "l17 tablet": {
+  "seen": 95354,
+  "back": 361,
+  "percent": 0.379,
+  "by_material": {
+   "leaf": 361
+  }
+ },
+ "l17 far": {
+  "seen": 100195,
+  "back": 2,
+  "percent": 0.002,
+  "by_material": {
+   "amber": 2
+  }
+ },
+ "l20 desktop": {
+  "seen": 79086,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l20 tablet": {
+  "seen": 78589,
+  "back": 12,
+  "percent": 0.015,
+  "by_material": {
+   "gold": 12
+  }
+ },
+ "l20 far": {
+  "seen": 79103,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l24 desktop": {
+  "seen": 94025,
+  "back": 50,
+  "percent": 0.053,
+  "by_material": {
+   "goldleaf": 10,
+   "leaf": 8,
+   "gold": 32
+  }
+ },
+ "l24 tablet": {
+  "seen": 93760,
+  "back": 28,
+  "percent": 0.03,
+  "by_material": {
+   "goldleaf": 4,
+   "leaf": 4,
+   "gold": 20
+  }
+ },
+ "l24 far": {
+  "seen": 94172,
+  "back": 30,
+  "percent": 0.032,
+  "by_material": {
+   "marble": 8,
+   "gold": 3,
+   "pearl": 2,
+   "bluestone": 17
+  }
+ },
+ "l25 desktop": {
+  "seen": 108642,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l25 tablet": {
+  "seen": 108280,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l25 far": {
+  "seen": 107783,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l28 desktop": {
+  "seen": 125509,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l28 tablet": {
+  "seen": 125223,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ },
+ "l28 far": {
+  "seen": 125980,
+  "back": 0,
+  "percent": 0.0,
+  "by_material": {}
+ }
+}
