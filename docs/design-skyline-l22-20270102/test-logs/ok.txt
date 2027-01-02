@@ -1,0 +1,17 @@
+ext_air
+ext_air_well_ext_far
+ext_dome
+ext_fall
+ext_front
+ext_front_well_ext_tablet
+ext_frontday
+ext_frontnight
+ext_porch
+ext_rear
+ext_trees
+room_in
+room_tree
+room_up
+room_verse
+room_water
+room_well

@@ -1,4 +1,4 @@
-# ACK AND CLAIM: LANDMARK L22, skyline quarter 4. In work
+# ACK AND CLAIM: LANDMARK L22, skyline quarter 4. Design finished, waiting for Jason, KEEP or FIX
 - Order: Jason, Seat 0, 2027-01-02: L22, wells of living water, Isaiah 12:3 exact KJV, doors north, the old 46 m structure is not removed.
 - Duplicate check at 04:34 UTC: L11 to L18, L20, L23, L24, L25, L27 and L28 are designed or in work. No branch, ping, session or folder claims L22: PASS. No other seat uses Isaiah 12:3 or Revelation 22:17: PASS.
 - Listed site: center x 274.2, z -270.8. On desktop old structure 22 stands on half of it.

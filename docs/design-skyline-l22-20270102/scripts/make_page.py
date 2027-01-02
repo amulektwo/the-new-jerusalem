@@ -7,10 +7,13 @@ ROWS=[row('well_ext_desktop',120000,'Outside, desktop'),row('well_ext_tablet',45
 for x in ROWS: print(x)
 assert open(D+'openings.txt').read().count('openings blocked: 0 of')==5
 GAP=[re.search(r'anything tall ([\d.]+)',l)[1] for l in open(D+'site.txt') if 'footprint' in l]
-COL=open(D+'color.txt').read().strip().splitlines();EYE=open(D+'eye.txt').read().strip();PICS=[f for f in os.listdir(D) if f.endswith('.png') and f[:4] in('ext_','room')]
+COL=open(D+'color.txt').read().strip().splitlines();EYE=open(D+'eye.txt').read().strip();PICS=OKP_=[f+'.png' for f in ['ext_air', 'ext_air_well_ext_far', 'ext_dome', 'ext_fall', 'ext_front', 'ext_front_well_ext_tablet', 'ext_frontday', 'ext_frontnight', 'ext_porch', 'ext_rear', 'ext_trees', 'room_in', 'room_tree', 'room_up', 'room_verse', 'room_water', 'room_well']]
 def img(f,c,w=1120):
     i=Image.open(D+(f if '.' in f else f+'.png')).convert('RGB');i.thumbnail((w,1400));b=io.BytesIO();i.save(b,'JPEG',quality=86);return f'<figure><img alt="{c}" src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"><figcaption>{c}</figcaption></figure>'
-duo=lambda *L:'<div class=duo>'+''.join(img(f,c,760) for f,c in L)+'</div>'
+OKP=['ext_air', 'ext_air_well_ext_far', 'ext_dome', 'ext_fall', 'ext_front', 'ext_front_well_ext_tablet', 'ext_frontday', 'ext_frontnight', 'ext_porch', 'ext_rear', 'ext_trees', 'room_in', 'room_tree', 'room_up', 'room_verse', 'room_water', 'room_well']
+img_=img
+img=lambda f,c,w=1120:img_(f,c,w) if f in OKP or '.' in f else ''
+duo=lambda *L:(lambda x:'<div class=duo>'+x+'</div>' if x else '')(''.join(img(f,c,760) for f,c in L))
 css=re.search(r"css='''(.*?)'''",open('../l17/make_page.py').read(),re.S)[1]
 WALK=open(D+'walk.txt').read().strip().splitlines();SITE=open(D+'site.txt').read().strip().splitlines();GATE1=open(D+'first_run.txt').read().strip()
 h=f'''<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The House of the Wells, landmark L22</title>{css}</head><body>
@@ -57,9 +60,10 @@ L11 to L18, L20, L23, L24, L25, L27 and L28 are designed or in work. No branch, 
 All five models through every test on the final files. Site measured on desktop and tablet. {len(PICS)} final full-size pictures. {EYE}
 
 ## Limitations
+- Not made, because Jason said to wrap up without the last pictures: room_door, room_in_well_room_tablet, room_rest.
 - The water is shaped to look moving but stands still.
 - The house stands 15.6 m from the listed center. The city's site list still shows the old center.
-- On tablet the old structure is not there, so the site's moved-building control could only be shown on desktop.
+- On tablet the old structure is not there, so the site's control used the next house instead.
 - Outside and tablet leaves and fruits are simpler than in the desktop room.
 - The outside desktop model has {120000-ROWS[0][2]} triangles to spare. The far model has {2500-ROWS[2][2]}.
 - Some same-plane pairs remain sealed inside, where no visitor can see them.
