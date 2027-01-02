@@ -1,0 +1,2 @@
+P="../bl/v/bin/python -W ignore"
+for m in peristyle_desktop vault_desktop pavilion_desktop peristyle_tablet vault_tablet pavilion_tablet peristyle_far vault_far pavilion_far; do (timeout 170 $P mine_sp.py plane out/pl_front_$m.json front_$m.npz >out/pl_front_$m.txt 2>&1;timeout 170 $P mine_sp.py float out/fl_front_$m.json front_$m.npz >out/fl_front_$m.txt 2>&1; timeout 170 $P own.py front_$m.npz > out/ow_$m.txt 2>&1) & [ $(jobs -r | wc -l) -ge 4 ] && wait -n; done 2>/dev/null; wait; touch out/ALL

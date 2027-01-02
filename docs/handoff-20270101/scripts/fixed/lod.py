@@ -7,19 +7,36 @@ _SCRIPTS = os.path.dirname(_HERE)
 sys.path[:0] = [_HERE, os.path.join(_SCRIPTS, 'check'), _SCRIPTS]
 import rlib as R, bpy, npzlib, clip, paths
 if sys.argv[1].startswith('arcade'): import arcade_polish
-SMALL=r'(^|<)chain:|(^|<)lantern:|chandelier'
-TAB=r'(^|<)window:|(^|<)harp:|furniture:(13[0-9]|14[0-9])|oct_:|flat_leaf|chandelier|top_of_step'
-ARC_NEAR=r'(^|<)lantern:|(bx|hmold):\d+<base:|<lambda>:\d+<_arch_window:|sweep:\d+<_lit:|hmold:\d+<(_arch_window|front_wall):|(^|<)finial:'
-ARC_LITE=r'(^|<)lantern:|(bx|hmold):\d+<base:|hmold:\d+<(_arch_window|front_wall):|(^|<)finial:'
+SMALL=r'(^|<)_?chain:|(^|<)_?lantern:|_?chandelier'
+TAB=r'(^|<)_?window:|(^|<)harp:|furniture:(13[0-9]|14[0-9])|oct_:|flat_leaf|_?chandelier|top_of_step'
+ARC_NEAR=r'(^|<)_?lantern:|(bx|hmold):\d+<_?base:|<lambda>:\d+<_arch_window:|sweep:\d+<_lit:|hmold:\d+<(_arch_window|front_wall):|(^|<)_?finial:'
+ARC_LITE=r'(^|<)_?lantern:|(bx|hmold):\d+<_?base:|hmold:\d+<(_arch_window|front_wall):|(^|<)_?finial:'
 ARC_RTAB=TAB+r'|(^|<)_(window|drum|lectern|book):'
-JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL+r'|(^|<)_?window:'),'arcade_room_tablet':('arcade_room_lite',R.INT,96000,100000,ARC_RTAB),
-      'arcade_house_near':('arcade_house_ext',R.EXT,120000,120000,ARC_NEAR),'arcade_house_near_lite':('arcade_house_ext',R.EXT,45000,45000,ARC_LITE),
+JOBS={'arcade_room_desktop':('arcade_room',R.INT,240000,300000,SMALL+r'|(^|<)_?window:'),'arcade_room_tablet':('arcade_room_lite',R.INT,94000,100000,ARC_RTAB),
+      'arcade_house_near':('arcade_house_ext',R.EXT,113500,120000,ARC_NEAR),'arcade_house_near_lite':('arcade_house_ext',R.EXT,43000,45000,ARC_LITE),
       'sapphire_room_desktop':('sapphire_room',R.INT,460000,500000,r'(^|<)harp:|flat_leaf|chandelier'),'sapphire_room_tablet':('sapphire_room_lite',R.INT,155000,160000,TAB),
       'sapphire_ext_desktop':('sapphire_ext',R.EXT,350000,350000,r'(^|<)chain:|(^|<)lantern:|tower:.*lathe|top_of_step'),'sapphire_ext_tablet':('sapphire_ext',R.EXT,120000,120000,r'(^|<)chain:|(^|<)lantern:|top_of_step')}
 dst=sys.argv[1]; src,mats,target,limit,pat=JOBS[dst]
 sub='arcade' if dst.startswith('arcade') else 'sapphire'
-src_npz=paths.find_input(src+'.npz', sub); src_tags=paths.find_input(src+'.tags.npz', sub)
 dst_npz=paths.out_path(dst+'.npz', sub); dst_tags=paths.out_path(dst+'.tags.npz', sub)
+if dst in ('arcade_house_near', 'arcade_house_near_lite', 'arcade_room_desktop', 'arcade_room_tablet'):
+    # Build Arcade LODs natively (never Blender-decimate watertight solids, which creates inverted faces)
+    lvl = 1 if dst in ('arcade_house_near', 'arcade_room_desktop') else 0
+    if dst.startswith('arcade_house'):
+        import arcade_house_build as _ab
+        V, FC, MID, TONE = _ab.build(level=lvl)
+    else:
+        import arcade_room_build as _ab
+        V, FC, MID, TONE, _ = _ab.build(level=lvl)
+    before = R.tris(FC)
+    R.save(dst_npz, V, FC, MID, TONE)
+    import tags as _tg
+    np.savez_compressed(dst_tags, pid=np.array(_tg.PID[:len(V)]), lab=np.array(_tg.LAB[:len(V)]), names=np.array(_tg.NAMES))
+    after = clip.run(dst_npz, quiet=True, passes=2)
+    after = arcade_polish.polish(dst_npz, prune_crumbs=False, quiet=True)
+    print(f'{dst}: native LVL={lvl} built {before}, after clip+polish {after}, limit {limit}', 'PASS' if after <= limit else 'FAIL')
+    sys.exit(0 if after <= limit else 1)
+src_npz=paths.find_input(src+'.npz', sub); src_tags=paths.find_input(src+'.tags.npz', sub)
 V0,faces,M0=npzlib.load(src_npz); g=np.load(src_tags); names=[str(x) for x in g['names']]; lab=g['lab']; T0=np.load(src_npz)['T']
 GL={k for k,q in enumerate(mats) if q in('glass','amber','violet','sapphire','sapstone','roof')}
 rx=re.compile(pat)
