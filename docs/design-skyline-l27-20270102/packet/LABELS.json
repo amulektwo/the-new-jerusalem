@@ -1,6 +1,6 @@
 {
  "landmark": "L27 Pavilion of Peace, second version",
- "status": "Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.",
+ "status": "Design: KEEP, by Jason, Seat 0, 2027-01-02. NOT INSTALLED. Staging, install, main and live each need a separate word from Jason.",
  "models": [
   {
    "file": "pav_ext_desktop.npz",

@@ -1,5 +1,8 @@
 # RESULT: NJ-L27-PAVILION-OF-PEACE-FIX-20270102
-Status: NEEDS-APPROVAL. Second version, after Jason's FIX of 2027-01-02. Design only, branch only. Working name.
+Status: KEEP, by Jason, Seat 0, 2027-01-02. Second version, after Jason's FIX of the same day. Design only, branch only. Nothing is installed.
+Name: the Pavilion of Peace, by Jason, Seat 0, 2027-01-02.
+Kept design: branch claude/skyline-l27-20270102, commit 8de017806a8b72a35c14f4b21788e49711487cfd. The KEEP record changed only words and checksums; models, pictures and test logs are the same files.
+Integrator packet: packet/INTEGRATOR-PACKET.md and packet/LABELS.json. Staging, install, main and live each still need Jason's separate word.
 
 ## What Jason ordered, and what was done
 - Living fruiting trees, Revelation 22:2: six trees with leaves on every twig and twelve kinds of fruit. Two stand inside on either side of the river, four outside behind running water. “which bare twelve manner of fruits,” is in gold on both inside beds.

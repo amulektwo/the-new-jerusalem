@@ -4,7 +4,9 @@
 
 A 3D building for the city: marble and gold halls under crowns of royal silk, gemstones, six fruiting trees and living water. Outside models (desktop, tablet, far) and inside room models (desktop, tablet).
 
-**Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.** Install, main and live each need a separate word from Jason. Test results are reported by the testing seat, not in this packet.
+**Design: KEEP, by Jason, Seat 0, 2027-01-02. NOT INSTALLED.** The KEEP covers the design only. Staging, install, main and live each need a separate word from Jason.
+
+Kept design: branch `claude/skyline-l27-20270102`, commit `8de017806a8b72a35c14f4b21788e49711487cfd`. Use the five models with the sha256 values below and no others. Test results are reported by the testing seat, not in this packet.
 
 ## Files
 
