@@ -1,4 +1,4 @@
-# ACK AND CLAIM: LANDMARK L25, skyline quarter 3. In progress, NOT APPROVED
+# ACK AND CLAIM: LANDMARK L25, skyline quarter 3. Finished. Design KEEP by Jason, named the Hall of Music
 - Exact site: center x -245.8, z -305.3, front facing west to the street (turn -1.658). Building no larger than 18 m wide and 12 m deep, steps included if they fit.
 - Measured on tablet and desktop with the old structures loaded: ground 0.25 m everywhere, nothing in the way, smallest gap 3.4 m. Nothing is removed.
 - Duplicate check, 2027-01-02: no branch holds or claims L25.

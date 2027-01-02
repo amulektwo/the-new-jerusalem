@@ -1,5 +1,6 @@
 # RESULT: NJ-LANDMARK-L25-DESIGN-20270102
-Status: NEEDS-APPROVAL. Design only, branch only.
+Status: KEEP, by Jason, Seat 0. Name: the Hall of Music. The design is approved. Installing it is not; that needs his own word.
+Design only, branch only.
 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
@@ -60,7 +61,6 @@ All five models through same-plane, floating, see-through and blocked-opening te
 - Some same-plane pairs remain sealed inside the stone, where no visitor can see them.
 - The see-through test samples 210,000 to 366,000 sight lines per model, not every angle. In the rooms it looks from standing height.
 - Lighting is the design studio's. Nothing was placed in the city: draw count, errors and speed there are NOT RUN (not installed).
-- The building has no name. L25 is a working number.
 - Real-device walk: NOT RUN
 
 ## HYGIENE
