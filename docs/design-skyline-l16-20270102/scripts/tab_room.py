@@ -7,7 +7,7 @@ W4 = (0, pi / 2, pi, -pi / 2); import os
 SEED = int(os.environ.get('SEED', '21')); LETTERS = []
 iw = lambda a: (IX + .02) / max(abs(sin(a)), abs(cos(a)))        # the square wall, seen from the middle
 def drape(r, a): return low(r, a) - FL - .52                     # the lower ceiling follows the great roof
-RI_ = 4.72; TOPW = 9.05                                          # walls end under the ceiling
+RI_ = 4.72; TOPW = 9.75                                          # walls end under the ceiling
 def up_(pts, y, m, t=.5): facing([(x, y, z) for x, z in pts], [tuple(range(len(pts)))], m, t, to=(nan, 99, nan))
 def wains(x0, x1, z, h=1.0):                        # walnut panelling under the windows
     box(x0, x1, 0, h, z - .02, z + .06, 'wood', .5, skip='y- z-'); box(x0 - .02, x1 + .02, h - .01, h + .06, z - .02, z + .10, 'gold', skip='z-'); box(x0 - .02, x1 + .02, 0, .13, z - .02, z + .09, 'wood', .4, skip='y- z-'); n = max(1, round((x1 - x0) / 1.05)); w = (x1 - x0) / n
@@ -55,7 +55,7 @@ def lathe_in(x, y, z, pr, n, mat): vs = [(x + r * sin(TAU * i / n), y + h, z + r
 def drum():
     w, y0, sp = DW[0], DW[1] - FL, DW[2] - FL; h = DI * tan(pi / 12) + .01; yb, yt = low(RI_, 0) - FL - .56, high(4.70) - FL - .50
     def f():
-        z = -DI; n = N(); fill([rect(-h, h, yb, yt), hole(0, w, y0, sp, .18)], z, 'marble', .45); mould(0, w, y0 - .02, sp, [(.18, z - .01), (.16, z + .07), (.09, z + .08), (.05, z - .05)], 'gold', n); mould(0, w, y0 - .02, sp, [(.05, z - .05), (0, z - .16)], 'marble', n, .6); pane(0, w, y0 - .01, sp, z - .16, n, 'lightglass'); box(-w - .20, w + .20, y0 - .12, y0, z - .18, z + .11, 'gold', skip='z-'); palm(0, sp - .02, z - .154, w * .62, 7); [tube([(0, y0 + .02, z - .16), (w * .96 * sin(t), sp - .1 + .3 * cos(t), z - .16)], BAR(.030, .024 + .0035 * j, .012), 'gold', up=(0, 0, 1), base=False) for j, t in enumerate(np.linspace(-.95, .95, d(5, 3)))]
+        z = -DI; n = N(); fill([rect(-h, h, yb, yt + .35), hole(0, w, y0, sp, .18)], z, 'marble', .45); mould(0, w, y0 - .02, sp, [(.18, z - .01), (.16, z + .07), (.09, z + .08), (.05, z - .05)], 'gold', n); mould(0, w, y0 - .02, sp, [(.05, z - .05), (0, z - .16)], 'marble', n, .6); pane(0, w, y0 - .01, sp, z - .16, n, 'lightglass'); box(-w - .20, w + .20, y0 - .12, y0, z - .18, z + .11, 'gold', skip='z-'); palm(0, sp - .02, z - .154, w * .62, 7); [tube([(0, y0 + .02, z - .16), (w * .96 * sin(t), sp - .1 + .3 * cos(t), z - .16)], BAR(.030, .024 + .0035 * j, .012), 'gold', up=(0, 0, 1), base=False) for j, t in enumerate(np.linspace(-.95, .95, d(5, 3)))]
     for i in range(12): place(f, yaw=TAU * i / 12)
     n = d(72, 36); R_ = lambda r, y: [(r * sin(TAU * i / n), y, r * cos(TAU * i / n)) for i in range(n)]; Q = lambda p, q, m, **k: facing(R_(*p) + R_(*q), [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m, .5, **k)     # a gold ring where the two ceilings meet
     b = yb + .10; Q((4.86, b - .02), (4.36, b - .02), 'gold', to=(nan, -99, nan)); Q((4.36, b - .02), (4.36, b + .16), 'gold', to=(0, nan, 0)); Q((4.36, b + .16), (4.80, b + .16), 'gold', to=(nan, 99, nan))
