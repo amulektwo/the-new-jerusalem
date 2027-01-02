@@ -61,7 +61,7 @@ Landmark L15
 Name: House of the Bow (working name, not ruled)
 Look: waits for KEEP or FIX
 Lane: claude/skyline-l15-20270102
-Commit: @@COMMIT@@
+Commit: 58617086a072a2c4038059dcd0e72954d6030e08 (package and install; this page was closed one commit later)
 Type: additive, outside only, room not wired
 Hands off: L17, L24, L25
 main 61993bb unchanged
