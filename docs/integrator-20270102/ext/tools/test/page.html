@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><base href="/"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+// A small stand-in for the city: renderer, sky light, sun, ground, and the few globals the loader reads.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), mobile = q.get('mobile') === '1';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.5, 3000);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffedd0, 2.4), hemi = new THREE.HemisphereLight(0xbfd0ff, 0x8a7a66, 0.7); scene.add(sun, sun.target, hemi);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xb8b0a8, roughness: 0.55 })); ground.position.y = 0.23; scene.add(ground);
+let night = 0;
+window.__pose = (eye, look, n = 0, fov = 40) => {
+  night = n; camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(...eye); camera.lookAt(...look);
+  scene.background = new THREE.Color(n ? 0x0b1030 : 0x9fbbe8); scene.environmentIntensity = n ? 0.15 : 0.6; sun.intensity = n ? 0.3 : 2.4; hemi.intensity = n ? 0.15 : 0.7;
+  // the sun stands to the front left of what is looked at
+  const d = new THREE.Vector3(eye[0] - look[0], 0, eye[2] - look[2]).normalize(), s = new THREE.Vector3(-d.z, 0, d.x);
+  sun.target.position.set(...look); sun.position.set(...look).addScaledVector(d, 30).addScaledVector(s, 22); sun.position.y += 38; sun.target.updateMatrixWorld();
+};
+window.__pose([0, 10, 60], [0, 5, 0]);
+window.__STAGE12_CELESTIAL = { getAudit: () => ({ modeMix: night }) }; window.__WAVE3_BRIDGE_COLLIDERS = [];
+window.__ASTRA_QA = { scene, camera, quality: { mobileSafe: mobile }, renderer: r };
+window.__frame = 0;
+r.setAnimationLoop(() => { r.render(scene, camera); window.__frame++; window.__info = { calls: r.info.render.calls, tris: r.info.render.triangles }; });
+window.__STAGE17_CITY = {};
+await import('/' + q.get('module'));
+</script>
