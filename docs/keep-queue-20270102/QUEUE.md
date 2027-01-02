@@ -19,9 +19,10 @@ PASS in the last column means: every file matches, all models are within limits 
 | 12 | House of the Sunrise (L24) | beautiful-galileo-1adcph, design-skyline-l24-20270102 | 61 of 61 | yes | clear | waiting; its own results say PASS, not retested here |
 | 13 | The Hall of Music (L25) | gallant-maxwell-hlbzk6, design-skyline-l25-20270102 | 45 of 45 | yes | clear | waiting |
 | 14 | The House of Wisdom (L28) | gallant-maxwell-hlbzk6, design-skyline-l28-20270102 | 47 of 47 | yes | clear | waiting; its view tradeoff is recorded in WHAT-REMAINS |
+| 15 | The House of Living Trees (L18) | gallant-maxwell-hlbzk6, design-skyline-l18-20270102 | 46 of 46 | yes | clear | PASS, waiting |
 
 The Lily design of Beryl (branch beryl-terrace-20270101) is the alternate: preserved, never install. By Jason, 2027-01-02.
 
-The Arcade House and the Sapphire Hall are with the Neon team and were not checked. L15, L16, L18 and L27 have no KEEP seen here.
+The Arcade House and the Sapphire Hall are with the Neon team and were not checked. L15, L16 and L27 have no KEEP seen here.
 
-The far version is the small model seen from across the city. In the families marked with a band, the fault was measured in that version only. Spire, Courtyard, the Arcade fronts and Emerald were then fixed on Jason's order, far version only. Beatitudes and the Lamp belong to other seats and were not touched. L18 is finished and waits for KEEP or FIX.
+The far version is the small model seen from across the city. In the families marked with a band, the fault was measured in that version only. Spire, Courtyard, the Arcade fronts and Emerald were then fixed on Jason's order, far version only. Beatitudes and the Lamp belong to other seats and were not touched. L18 is now kept; see row 15.

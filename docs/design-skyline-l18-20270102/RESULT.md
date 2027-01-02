@@ -1,5 +1,6 @@
 # RESULT: NJ-LANDMARK-L18-DESIGN-20270102
-Status: NEEDS-APPROVAL. Design only, branch only.
+Status: KEEP, by Jason, Seat 0. Name: the House of Living Trees. The design is approved. Installing it is not; that needs his own word.
+Design only, branch only.
 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
@@ -74,7 +75,6 @@ All five models through same-plane, floating, see-through and blocked-opening te
 - The deep jewel and living leaf colors are this design's own materials (mats.py). Whoever installs it must carry them over; the city's pale gem color would undo them.
 - The tablet base stones are longer and fewer than on desktop. The far trees are simple round shapes; their fruit shows only a little.
 - The water does not move in these pictures.
-- The building has no name. L18 is a working number.
 - Real-device walk: NOT RUN
 
 ## HYGIENE

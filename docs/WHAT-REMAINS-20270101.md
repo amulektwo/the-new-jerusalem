@@ -6,7 +6,6 @@ Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 - Hall of the Beatitudes: two places would carry that name; a small porch in today's city has it already.
 - An install tap for anything Neon puts on staging.
 - Doors: fixed on Spire, Courtyard, the Arcade fronts and Emerald (docs/door-fix-20270102). The House of the Lamp and Beatitudes still have a band or rail at the far door; those are other seats' files.
-- L18: finished design, waiting for KEEP or FIX and a name (docs/design-skyline-l18-20270102).
 - Beryl Terrace: settled by Jason. The Harp Hall with Psalm 98:5 on claude/beautiful-galileo-1adcph is canonical. The Lily design is preserved and is never to be installed.
 - River entry, river rotunda, bell tower, East and West House of Prayer names, old #26, old #27.
 
@@ -18,6 +17,7 @@ Branch claude/gallant-maxwell-hlbzk6. Nothing is installed. Main is unchanged.
 - L27: claimed by the same session, by its own notice of 2027-01-02, on branch claude/skyline-l27-20270102. Do not start it here.
 - The House of Wisdom (site L28): design KEEP by Jason, all five models pass, not installed. See its RESULT.md.
 - The Hall of Music (site L25): design KEEP by Jason, not installed. See its RESULT.md.
+- The House of Living Trees (site L18): design KEEP by Jason, all five models pass, not installed. See its RESULT.md.
 - Claimed by other seats, by their own branches, not checked here: L20, L24 (and L17 above). Do not start them here.
 - Not started here, 8 skyline sites: L19, L21, L22, L26, L29, L30, L31, L32. Measured 2027-01-02 on tablet and desktop, flat street level, old structures loaded:
   - Clear only if moved and made smaller: L31. L22 clears if moved about 9 m, 0.5 m to spare.
