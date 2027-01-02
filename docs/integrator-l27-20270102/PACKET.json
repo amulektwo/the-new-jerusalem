@@ -1,0 +1,245 @@
+{
+ "packet": "L27 integrator packet",
+ "date": "2027-01-02",
+ "labels": {
+  "site_id": "L27",
+  "working_name": "Pavilion of Peace",
+  "status": "FIX",
+  "status_line": "Status: FIX, by Jason, Seat 0, 2027-01-02. This first version is not approved. Taste law: living fruiting trees (Revelation 22:2), gleaming deep gemstones and no pastels, royal silk and nothing like a circus or fairground tent, water that reads as living. A second version is in work on this branch.",
+  "status_file": "docs/design-skyline-l27-20270102/RESULT.md",
+  "owner_branch": "claude/skyline-l27-20270102",
+  "branch_tip_checked": "5e2c7a2",
+  "claim_commit": "7301fcf",
+  "first_version_commit": "d0a9228",
+  "fix_record_commit": "5e2c7a2",
+  "install_state": "NOT INSTALLED, NOT STAGED",
+  "lock_state": "NOT LOCKED. No lock record found for L27. There is only the owner's claim in docs/design-skyline-l27-20270102/ACK.md.",
+  "second_version_models_pushed": false
+ },
+ "placement": {
+  "center_x": 181.8,
+  "center_z": -231.6,
+  "turn": 0.0,
+  "door_faces": "+z, toward the round plaza",
+  "ground_height": 0.25,
+  "gaps_desktop_m": {
+   "to_anything_tall": 3.0,
+   "to_curb_or_paving_edge": 1.5,
+   "way_in_open_length": 10.8
+  },
+  "gaps_tablet_m": {
+   "to_anything_tall": 5.75,
+   "to_curb_or_paving_edge": 1.5,
+   "way_in_open_length": 33.0
+  },
+  "way_in_width_m": 3,
+  "footprint_m2": 232,
+  "listed_plot": {
+   "x": 184.2,
+   "z": -231.8,
+   "W": 22,
+   "D": 16,
+   "ry": 0.0,
+   "source": "docs/handoff-20270101/sheets/sites.json"
+  },
+  "moved_from_listed_center_m": 2.4,
+  "sources": {
+   "center_and_door": "docs/design-skyline-l27-20270102/ACK.md and docs/design-skyline-l27-20270102/RESULT.md",
+   "turn": "sites.json ry 0.0; ACK.md door toward +z",
+   "ground_and_gaps": "docs/design-skyline-l27-20270102/test-logs/site.txt"
+  },
+  "note": "Survey of a local copy of the branch city, not of live."
+ },
+ "first_version_models": [
+  {
+   "path": "docs/design-skyline-l27-20270102/models/pav_ext_desktop.npz",
+   "label": "SUPERSEDED, DO NOT INSTALL",
+   "commit": "d0a9228",
+   "bytes": 759830,
+   "sha256": "01ddc623e67fea9b692a027c8ad253ac198e51f322490d24f1585e7e3ea076c0",
+   "triangles": 112223,
+   "limit": 120000,
+   "within_limits": true,
+   "bbox_min": [
+    -11.052000045776367,
+    -0.009999999776482582,
+    -5.447000026702881
+   ],
+   "bbox_max": [
+    11.052000045776367,
+    24.868000030517578,
+    6.619999885559082
+   ],
+   "material_list": "EXT",
+   "materials_not_in_city_list": {
+    "silkivory": 5548,
+    "silkhoney": 3404,
+    "silkaqua": 2808,
+    "turq": 336
+   }
+  },
+  {
+   "path": "docs/design-skyline-l27-20270102/models/pav_ext_far.npz",
+   "label": "SUPERSEDED, DO NOT INSTALL",
+   "commit": "d0a9228",
+   "bytes": 13975,
+   "sha256": "75994155f5621d400ca97d754f6ac40063b57a4ef5a50927f15bfd21a843c3e9",
+   "triangles": 2120,
+   "limit": 2500,
+   "within_limits": true,
+   "bbox_min": [
+    -11.020000457763672,
+    -0.009999999776482582,
+    -5.420000076293945
+   ],
+   "bbox_max": [
+    11.020000457763672,
+    24.847999572753906,
+    6.650000095367432
+   ],
+   "material_list": "EXT",
+   "materials_not_in_city_list": {
+    "silkivory": 112,
+    "silkhoney": 56,
+    "silkaqua": 120,
+    "turq": 36
+   }
+  },
+  {
+   "path": "docs/design-skyline-l27-20270102/models/pav_ext_tablet.npz",
+   "label": "SUPERSEDED, DO NOT INSTALL",
+   "commit": "d0a9228",
+   "bytes": 290158,
+   "sha256": "d7ecc9e164f011734f73ed48284d3bec90d0fe2464f3145cfa7665b298577004",
+   "triangles": 43093,
+   "limit": 45000,
+   "within_limits": true,
+   "bbox_min": [
+    -11.029999732971191,
+    -0.009999999776482582,
+    -5.443999767303467
+   ],
+   "bbox_max": [
+    11.029999732971191,
+    24.868000030517578,
+    6.619999885559082
+   ],
+   "material_list": "EXT",
+   "materials_not_in_city_list": {
+    "silkivory": 1800,
+    "silkhoney": 1248,
+    "silkaqua": 1528,
+    "turq": 216
+   }
+  },
+  {
+   "path": "docs/design-skyline-l27-20270102/models/pav_room_desktop.npz",
+   "label": "SUPERSEDED, DO NOT INSTALL",
+   "commit": "d0a9228",
+   "bytes": 805783,
+   "sha256": "66e7088cabd5767cddb6c64bc6901639c20da1d968bb08f02690f8c1a3600aa5",
+   "triangles": 127780,
+   "limit": 240000,
+   "result_md_limit": 300000,
+   "within_limits": true,
+   "bbox_min": [
+    -10.239999771118164,
+    -0.10000000149011612,
+    -4.639999866485596
+   ],
+   "bbox_max": [
+    10.239999771118164,
+    19.239999771118164,
+    4.659999847412109
+   ],
+   "material_list": "INT",
+   "materials_not_in_city_list": {
+    "silkivory": 3984,
+    "silkhoney": 10200,
+    "silkaqua": 6280,
+    "lantern": 1280,
+    "turq": 1227,
+    "clearwater": 1780
+   }
+  },
+  {
+   "path": "docs/design-skyline-l27-20270102/models/pav_room_tablet.npz",
+   "label": "SUPERSEDED, DO NOT INSTALL",
+   "commit": "d0a9228",
+   "bytes": 336185,
+   "sha256": "49518b4e05ace9c10961d5fa6a76dc15bca74f91929606e304c32ec6d58e9425",
+   "triangles": 51597,
+   "limit": 95000,
+   "result_md_limit": 100000,
+   "within_limits": true,
+   "bbox_min": [
+    -10.239999771118164,
+    -0.10000000149011612,
+    -4.639999866485596
+   ],
+   "bbox_max": [
+    10.239999771118164,
+    19.239999771118164,
+    4.659999847412109
+   ],
+   "material_list": "INT",
+   "materials_not_in_city_list": {
+    "silkivory": 1656,
+    "silkhoney": 4500,
+    "silkaqua": 2024,
+    "lantern": 504,
+    "turq": 891,
+    "clearwater": 790
+   }
+  }
+ ],
+ "taste_law": {
+  "file": "docs/NJ-TASTE-LAW-20270101/TASTE-LAW.md",
+  "file_branch": "claude/beautiful-galileo-1adcph",
+  "pictures_from": "first version, commit d0a9228",
+  "rules": [
+   {
+    "rule": 1,
+    "name": "Living trees only",
+    "verdict": "FAIL",
+    "pictures": "ext_front.png, ext_porch.png",
+    "seen": "Only small thin potted shrubs in two front planters. No full crown, no fruit you can see, no water or light feeding them. The room has white lilies in vases, not trees."
+   },
+   {
+    "rule": 2,
+    "name": "No Easter-egg colors",
+    "verdict": "FAIL",
+    "pictures": "ext_porch.png",
+    "seen": "The base stones are flat, bright, rounded blocks in blue, green, yellow and aqua. No deep color, no real facets in gold settings, no glimmer. They read as candy."
+   },
+   {
+    "rule": 3,
+    "name": "No circus tent",
+    "verdict": "FAIL",
+    "pictures": "ext_front.png, ext_air.png",
+    "seen": "Three tall pointed cone tents, banded gold over white, with teal scalloped edges and small tassels, plus a scalloped porch awning. It reads as a fairground tent."
+   },
+   {
+    "rule": 4,
+    "name": "Keep what is royal",
+    "verdict": "OK",
+    "pictures": "room_in.png, room_up.png",
+    "seen": "Verse ring (Isaiah 32:18, checked letter for letter against the KJV file by the build script), pearl and gold balance, gold-wound columns, doors and curtains are there and worth keeping. No record says which parts passed Jason's eye."
+   },
+   {
+    "rule": 5,
+    "name": "Quality bar",
+    "verdict": "FAIL",
+    "pictures": "ext_porch.png, ext_front.png, room_water.png",
+    "seen": "There is color variety and contrast, but the base jewels are toy-bright, which the rule forbids. Also the fountain jets are plain white sticks (room_water.png), which does not read as living water."
+   }
+  ]
+ },
+ "second_version_must_bring": [
+  "Same-view before and after pictures.",
+  "All gates again on the final files: same-plane, floating, see-through, blocked openings, closed solids, triangle limits, walking, site fit, verse letter check.",
+  "Jason's KEEP.",
+  "Then, in order: light bake; conversion from .npz to the .glb the city loads; loader; draw count in the real city; staging only on Jason's word; real-device walk."
+ ],
+ "materials_note": "The L27 design has no scripts/nk.py. Names come from its scripts/rlib.py, compared with docs/handoff-20270101/scripts/fixed/rlib.py."
+}

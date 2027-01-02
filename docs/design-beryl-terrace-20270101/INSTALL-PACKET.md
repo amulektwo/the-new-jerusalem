@@ -72,7 +72,7 @@ Converter from .npz: None found. No script reads a design .npz and writes .glb. 
 ## Staging
 - Script: none found
 - Address: https://staging-nj2.thesphereoflight.org/ (docs/handoff-20270101/HANDOFF.md line 55; content-pack/theme/branding.json 'stagingCanonicalUrl')
-- Lock file: none found
+- Lock file: none on this branch; see the gate check below
 - Note: .github/workflows/pages.yml is a deploy workflow: it publishes on push to main (GitHub Pages). It is not a staging script. It copies assets, src, styles, content-pack, data; not docs.
 
 ## Notes
@@ -84,6 +84,6 @@ Converter from .npz: None found. No script reads a design .npz and writes .glb. 
 ## Independent gate check, 2027-01-02, by a second worker
 - All gates PASS again on all five models: triangles, same-plane, floating, sealed walls, blocked openings, routes, file hashes, checker self-tests.
 - Site fit was not run again. The stored numbers stand: touches nothing on desktop or tablet.
-- **See-through test: OPEN.** This test did not exist when the Beryl Terrace was finished. The rooms are sound from walking height. The outside models show about 160 to 180 marble rays that meet the back of a face (around x 6.2, y 0.3 to 0.6, z 2.9 to 3.9), and the far model shows 1,788. Nobody has confirmed them by eye yet. They need a look, and likely a small repair, before any install.
+- **See-through test: OPEN.** This test did not exist when the Beryl Terrace was finished. The rooms are sound from walking height. The outside models show about 160 to 180 marble rays that meet the back of a face (around x 6.2, y 0.3 to 0.6, z 2.9 to 3.9), and the far model shows 1,788. Two outside spots were then looked at in close pictures and are real: a dark opening under the terrace railing behind the planting, and open ends on the cornice at the front corner. They are small, and they need a repair on Jason's word before any install. The far model was not looked at by eye.
 - **Taste law rule 2: OPEN.** The foundation stones use the old pale `gem` material (scripts/beryl_ext.py line 12, scripts/beryl_far.py lines 23 and 42). Jason's KEEP came before the taste law.
-- **Staging: NOT DONE.** No lock exists, no converter to the city's format exists, and the two open items need Jason's word.
+- **Staging: NOT DONE.** The staging queue lock belongs to the Banqueting House (L23), branch claude/gallant-maxwell-hlbzk6, commit 8ccfd6a, docs/keep-queue-20270102/. That queue has Beryl on HOLD until Jason picks a design. Jason has picked: this one, the harp hall, is canonical; the lily crown design is kept as the alternate. No converter to the city's format exists, and the two open items need Jason's word.

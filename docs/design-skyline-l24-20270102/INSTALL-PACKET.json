@@ -320,5 +320,15 @@
   "staging_address": "https://staging-nj2.thesphereoflight.org/ (docs/handoff-20270101/HANDOFF.md line 55; content-pack/theme/branding.json 'stagingCanonicalUrl')",
   "staging_lock_file": "none found",
   "other": ".github/workflows/pages.yml is a deploy workflow: it publishes on push to main (GitHub Pages). It is not a staging script. It copies assets, src, styles, content-pack, data; not docs."
+ },
+ "independent_gate_check": {
+  "date": "2027-01-02",
+  "gates": "PASS",
+  "site_fit": "not run again, stored numbers",
+  "staged": false,
+  "queue_lock": "held by L23, branch claude/gallant-maxwell-hlbzk6, commit 8ccfd6a",
+  "open": [
+   "taste law rule 2: old pale gem stones"
+  ]
  }
 }

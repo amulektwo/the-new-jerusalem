@@ -76,7 +76,7 @@ Converter from .npz: None found. No script reads a design .npz and writes .glb. 
 ## Staging
 - Script: none found
 - Address: https://staging-nj2.thesphereoflight.org/ (docs/handoff-20270101/HANDOFF.md line 55; content-pack/theme/branding.json 'stagingCanonicalUrl')
-- Lock file: none found
+- Lock file: none on this branch; see the gate check below
 - Note: .github/workflows/pages.yml is a deploy workflow: it publishes on push to main (GitHub Pages). It is not a staging script. It copies assets, src, styles, content-pack, data; not docs.
 
 ## Notes
@@ -88,4 +88,4 @@ Converter from .npz: None found. No script reads a design .npz and writes .glb. 
 - Site fit was not run again. The stored numbers stand: touches nothing on desktop or tablet.
 - See-through test: walls and glass in the near models are sound (1 marble ray in each outside model). The far model shows 85 wall-material rays of 125. It is only seen from far off.
 - **Taste law rule 2: OPEN.** The foundation stones use the old pale `gem` material (scripts/sun_ext.py line 13, scripts/sun_far.py lines 16 and 29). Jason's KEEP came before the taste law.
-- **Staging: NOT DONE.** No lock exists, no converter to the city's format exists, and the stones need Jason's word.
+- **Staging: NOT DONE.** The staging queue lock belongs to the Banqueting House (L23), branch claude/gallant-maxwell-hlbzk6, commit 8ccfd6a, docs/keep-queue-20270102/. L24 waits in that queue at number 12. No converter to the city's format exists, and the stones need Jason's word.
