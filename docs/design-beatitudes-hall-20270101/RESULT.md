@@ -1,43 +1,50 @@
-# RESULT: NJ-BEATITUDES-HALL-FINISH-20270101
-Status: CHECKPOINT, stopped by Jason, Seat 0. The models are finished and pass. The final pictures are not made. NOT APPROVED.
-Ownership: the other design seat owns the Hall of the Beatitudes from here. This seat will not work on it further.
+# RESULT: NJ-BEATITUDES-HALL-FINISH-20270102: NEEDS-APPROVAL
 
-## Models, tested on the saved files
-| Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
-|---|---|---|---|---|---|---|
-| ext_desktop | 90,969 | 120,000 | 0 | 0 | 0 of 245,808 sight lines | PASS |
-| ext_tablet | 40,000 | 45,000 | 0 | 0 | 0 of 244,689 sight lines | PASS |
-| ext_far | 2,500 | 2,500 | 0 | 0 | 0 of 243,892 sight lines | PASS |
-| room_desktop | 147,098 | 300,000 | 0 | 0 | 0 of 239,400 sight lines | PASS |
-| room_tablet | 71,232 | 100,000 | 0 | 0 | 0 of 239,400 sight lines | PASS |
+Hall of the Beatitudes, site L14. Design only, branch only. Nothing installed.
+Branch `claude/beatitudes-finish-20270102`, cut from de1ba9c. Start with `pictures/BOARD-devices.jpg`.
 
-- Blocked openings: 0 of 8 on all five models. Control, a wall across one window: caught on all five.
-- See-through control: walls turned the wrong way, caught on all five.
-- Scripture: Matthew 5:3-10, letter for letter against the KJV file; a one-letter change was caught. Built into both room models.
-- Site, tablet and desktop: center x -50, z -304, door facing east. Nothing over 0.6 m in the footprint. Smallest gap 4.07 m. Way in open for 13.2 m. Measured before the last small ornament change, which did not change the outer size. Nothing is removed.
-- Walking, on the built room: front door 2.60 m; to the bookcases 1.46 m; to the front of the lectern 0.96 m; behind it 0.88 m. Control, a wall across the hall: 0 m.
-- Height 18.2 m.
+By Jason's order: all five models already passed, so nothing was rebuilt. The model files are byte for byte those of de1ba9c. This seat measured them again and made the final pictures and the board.
 
-## Changed in this session
-Lantern gaps under the dome closed; roof pleats lifted off the roof; far gable edges turned outward (12,254 spots before, 0 now); finials closed; porch flowers raised; carved lilies fitted inside their panels, inside and out; gable edges changed from mirror gold to gold leaf, because they went black against the sky.
+## Gates, measured again on the saved files
+| Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Blocked openings | Result |
+|---|---|---|---|---|---|---|---|
+| Outside, desktop | 90,969 | 120,000 | 0 | 0 | 0 of 245,808 sight lines | 0 of 8 | PASS |
+| Outside, tablet and phone | 40,000 | 45,000 | 0 | 0 | 0 of 244,689 | 0 of 8 | PASS |
+| Far | 2,500 | 2,500 | 0 | 0 | 0 of 243,892 | 0 of 8 | PASS |
+| Room, desktop | 147,098 | 300,000 | 0 | 0 | 0 of 239,400 | 0 of 8 | PASS |
+| Room, tablet and phone | 71,232 | 100,000 | 0 | 0 | 0 of 239,400 | 0 of 8 | PASS |
 
-## What remains, in order
-1. Final pictures: NOT RUN on the final files, stopped by order. Command: bash fin.sh in scripts (14 pictures, about 12 minutes).
-2. Look at each one at full size, and measure color on the five room pictures. Color on the final files: NOT RUN. Before the last ornament change it was violet/blue 0 to 2%, gold/wood 63 to 68%, red 0.00%.
-3. Run make_page.py for the page and RESULT, then ping and stop for Jason's KEEP or FIX.
-
-pictures-before-last-fix holds the full-size set from before the lilies and gable edges were fixed. Use it only for reference. One working-size picture there shows the fixed front and blessings.
-
-## For Jason to know
-Today's city has a small porch named for the Beatitudes near x -48, z -255, about 50 m away. It is not touched. Two places would carry the name until Jason rules on the porch.
+- Controls: the plane and floating checker passed its own planted-fault test. A wall turned round and a wall across one window were caught on all five models.
+- Scripture: Matthew 5:3-10, eight blessings, one to a wall, letter for letter against `data/sources/kjv.json`. A planted wrong letter was caught.
+- Color, seven final room pictures: blue and violet 0 to 1.6%, limit 10%. Gold, wood and warm 73 to 90%, needs 25% or more. Red at most 0.01%. Outside pictures: red at most 0.10%, in shaded gold.
+- Walking in the room: front door 2.60 m, to the books 1.46 m, to the front of the lectern 0.96 m, behind it 0.88 m.
 
 ## Coverage
-Five models through same-plane, floating, see-through and blocked-opening tests, on the saved files.
+Five models through every gate. Sixteen pictures and one board: desktop 11, tablet 2, phone 2, far 1. Each is made from the model for that device. All were looked at one by one at full size. Front, air and rear were taken again because the first camera cut the building off.
 
 ## Limitations
-- No final pictures. Nothing was placed in the city: draw count, errors and speed there are NOT RUN.
-- The see-through test samples about 240,000 sight lines per model, not every angle.
-- Real-device walk: NOT RUN
+Seen by eye, not by the gates, and not changed because the order was no rebuild:
+1. Tablet and phone: the small carved flowers have five points and read as little stars. On desktop they have eight or more petals. None are six-pointed.
+2. Tablet and phone room: the gold leaves beside the lilies on the wall panels sit half buried and look dark. On desktop they are full and bright.
+3. The path behind the lectern is 0.88 m, just under 0.9 m.
+
+Also:
+- The pages of the open Bible are blank.
+- The far model is plain when seen close.
+- Site fit is the other seat's measurement, not run again here: smallest gap 4.07 m, way in open for 13.2 m, nothing to remove.
+- The pictures show the hall alone on a plain floor, not in the real street.
+- No blind inspection.
+
+## For Jason to know
+Today's city has a small porch named for the Beatitudes near x -48, z -255, about 50 m away. It is not touched. Two places would carry the name.
+
+## NOT RUN
+Bake, loader and city code, browser, draws, errors and speed in the city, staging, blind inspection.
+Real-device walk: NOT RUN
 
 ## HYGIENE
-No install, staging, live, main, merge, spend, delete, GPU or removal. No secrets or addresses. No statues, figures, faces or animals.
+No install, staging, live, main, merge, spend, delete, GPU or removal. No statues, figures, faces or animals. Beryl Terrace, Emerald Gardens and L23 were not touched.
+
+## Seat 0 must decide
+1. Hall of the Beatitudes: KEEP or FIX. FIX would mean rebuilding the two tablet models for points 1 and 2.
+2. The small old porch with the same name: keep both names, or rename one.
