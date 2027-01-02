@@ -23,6 +23,6 @@ PASS in the last column means: every file matches, all models are within limits 
 
 The Lily design of Beryl (branch beryl-terrace-20270101) is the alternate: preserved, never install. By Jason, 2027-01-02.
 
-The Arcade House and the Sapphire Hall are with the Neon team and were not checked. L15, L16 and L27 have no KEEP seen here.
+The Arcade House and the Sapphire Hall are with the Neon team and were not checked. L16 and L27 have no KEEP seen here. L15's outside is kept and its room is ordered to FIX, by its own seat's record.
 
 The far version is the small model seen from across the city. In the families marked with a band, the fault was measured in that version only. Spire, Courtyard, the Arcade fronts and Emerald were then fixed on Jason's order, far version only. Beatitudes and the Lamp belong to other seats and were not touched. L18 is now kept; see row 15.

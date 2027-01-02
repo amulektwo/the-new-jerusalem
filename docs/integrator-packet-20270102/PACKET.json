@@ -140,12 +140,12 @@
   },
   {
    "family": "House of the Bow (L15)",
-   "label": "NEEDS-APPROVAL",
+   "label": "KEEP (outside), ROOM: FIX",
    "branch": "claude/skyline-l15-20270102",
    "folder": "docs/design-skyline-l15-20270102",
    "commit": "023aeb83ca5772bcac850b0c97b40134a57c1ebe",
    "tree": "4314c00647cac8172293781fa2fb11e12e87f968",
-   "note": "Other seat. Second version after a FIX. Its result says it is on the staging copy: KEEP or ROLL BACK"
+   "note": "Other seat. Outside is on the staging copy and kept; the room is ordered to FIX"
   },
   {
    "family": "House of the Tabernacle (L16), working name",
