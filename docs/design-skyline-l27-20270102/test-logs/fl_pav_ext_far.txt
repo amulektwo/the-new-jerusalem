@@ -1,0 +1,1 @@
+pav_ext_far.npz: tris 2120 mesh parts 106 | FLOATING groups 0 (in view 0, in view and longer than 5 cm 0) | 0.8 s

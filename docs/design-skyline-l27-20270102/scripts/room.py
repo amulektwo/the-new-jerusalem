@@ -36,7 +36,7 @@ def cushion(x,y,z,w,h,d,m,a=0.):                      # a plump square cushion, 
 def divan(x0,x1,cs):                                  # a low couch against the wall z=0
     block(x0,x1,-.01,.10,.02,.86,WD,.5,'z-,y-');block(x0+.03,x1-.03,.09,.34,.02,.82,WD,.5,'z-');strip(x0-.01,x1+.01,.30,.36,.88,GO);block(x0+.04,x1-.04,.35,.50,.03,.85,SI,.5,'y-,z-')
     n=len(cs);w=(x1-x0-.10)/n
-    for i,m in enumerate(cs): cushion(x0+.05+w*(i+.5),.50,.17,w*.94,.56,.24,m,.20);hi() and i%2 and cushion(x0+.05+w*(i+.5)+.05,.50,.40,w*.62,.38,.17,SQ if m!=SQ else SH,.30)
+    for i,m in enumerate(cs): cushion(x0+.05+w*(i+.5),.495,.33,w*.93,.43,.24,m,.10);hi() and i%2 and cushion(x0+.05+w*(i+.5)+.05,.495,.56,w*.60,.30,.16,SQ if m!=SQ else SH,.22)
 def page(s,X_,Z_):
     n=len(X_);P=[(s*x,y,z) for y in(-.235,.26) for x,z in zip(X_,Z_)]+[(s*x,y,.004) for y in(-.235,.26) for x in X_];f=[]
     for i in range(n-1): f+=[(i,i+1,n+i+1,n+i),(2*n+i,2*n+i+1,i+1,i),(n+i,n+i+1,3*n+i+1,3*n+i)]
@@ -120,11 +120,11 @@ def cascade():                                       # water comes quietly down 
     for i in range(N):                               # seven steps, each with its lip of gold and its sheet of water
         y1=2.20-.27*i;z1=.34+.115*i;w=.60+.030*i;block(-w,w,-.01 if i==N-1 else y1-.30,y1,.0,z1,MA,.5,'z-,y-' if i==N-1 else 'z-');block(-w+.09,w-.09,y1-.01,y1+.022,.02,z1+.022,WA,.5,'z-,y-');(i<N-1) and block(-w+.09,w-.09,y1-.268,y1+.016,z1-.01,z1+.020,WA,.5,'z-,y-')
         for s in(-1,1): block(min(s*(w-.10),s*(w+.02)),max(s*(w-.10),s*(w+.02)),y1-.02,y1+.06,.0,z1+.03,GO,.5,'z-')
-    gs=random.Random(8)
-    for i_ in range(q(17,7)):                        # fine strands of falling water
-        P=[];n_=q(17,7);x=-.46+.92*(i_+.5+gs.uniform(-.3,.3))/n_;wd=gs.uniform(.006,.013)
-        for i in range(N): y1=2.20-.27*i;z1=.34+.115*i;P+=[(x*(1+.05*i),y1+.030,z1-.085 if i else .08),(x*(1+.05*i),y1+.030,z1+.012),(x*(1+.05*i),y1-.20,z1+.026)][:3 if i<N-1 else 2]
-        sweep(P,[(0,.7,.7)]*len(P),wd,.010,CR)
+    gs=random.Random(8)                              # the water: soft ridges down every fall, a bright line of foam at every lip
+    for i in range(N):
+        y1=2.20-.27*i;z1=.34+.115*i;w=.60+.030*i-.10;n_=q(15,6);sweep([(-w,y1+.022,z1+.020),(0,y1+.024,z1+.022),(w,y1+.022,z1+.020)],[(0,.7,.7)]*3,.020,.014,CR)
+        if i<N-1:
+            for k_ in range(n_): x=-w+2*w*(k_+.5+gs.uniform(-.3,.3))/n_;sweep([(x,y1+.006,z1+.020),(x+gs.uniform(-.008,.008),y1-.12,z1+.021),(x,y1-.262,z1+.020)],[(0,0,1)]*3,gs.uniform(.022,.040),.016,WA)
     with fr((0,2.42,.05)):                           # the shell it springs from
         for i in range(9): a=(i-4)*.33;petal(0,0,pi/2-a,.62-.02*abs(i-4),.20,.02+.006*(i%2),.06,PLS if i%2==0 else GO,.5)
         stud(0,.0,.12,.15,GO)
@@ -154,8 +154,8 @@ def rug(s):                                          # woven flowers laid in the
 # ---- silk overhead
 def silk():
     for T,nt,nu,k in((TC,q(6,3),q(16,8),1.),(TS[0],q(4,2),q(10,6),.7),(TS[1],q(4,2),q(10,6),.7)):
-        UG=.56;a=max(2,round(nu*.68));under(T,nt,a,0.,UG,SI);under(T,nt,nu-a,UG,1.,SH);T.ropes(GO,.06*k+.015,.055,nu,under=True)
-        T.band(UG,.10*k,.06,GO,nt,True);T.band(.24,.05,.04,GO,nt,True)
+        UG=.56;a=max(2,round(nu*.68));under(T,nt,a,0.,UG,SI);under(T,nt,nu-a,UG,1.,SH);T.ropes(SH,.06*k+.015,.055,nu,under=True)
+        T.band(UG,.10*k,.06,SH,nt,True);T.band(.24,.05,.04,SH,nt,True)
         for i in range(4*T.n):
             with T.on((i+.5)/T.n,.085,0,True): lilyflat((.92 if i%T.n==0 else 1.02 if i%T.n==T.n-1 else 1.25)*k)
             if hi():

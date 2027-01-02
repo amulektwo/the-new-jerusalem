@@ -48,7 +48,7 @@ On desktop a large old structure stands against the back edge of the listed plot
 All five models through same-plane, floating, see-through and blocked-opening tests, run on the final files. Site measured on desktop and tablet. {len(PICS)} final full-size pictures. {EYE}
 
 ## Limitations
-- The silk, the fountain and the falling water do not move.
+- The silk, the fountain and the falling water do not move. Up close the fountain jets are plain white arcs; they need moving water in the city.
 - Some same-plane pairs remain sealed inside, where no visitor can see them.
 - The see-through test samples over 600,000 sight lines per model, not every angle.
 - The survey used a local copy of this branch's city, loaded near the site. It was not taken from live.

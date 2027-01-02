@@ -53,7 +53,7 @@ def crown(T,k):                                      # the top of a mast: a gold
             with fr((x+r*.42*sin(a),y+.22,z+r*.42*cos(a)),(cos(a),0,-sin(a)),(sin(a)*sin(o),cos(o),cos(a)*sin(o))): leaf2(0,0,pi/2,l,l*.40,.05,PE if row==0 else GF)
     lathe([(.05,y+.40*k),(.16*k,y+.46*k)]+[(.50*k*sin(t),y+.95*k-.50*k*cos(t)) for t in np.linspace(.38,pi,q(8,5))],q(18,9),LA,.5,(x,0,z));finial(x,y+1.50*k,z,1.05*k,GO,PE)
 def door():
-    g=ogee(DOOR,FL);c,w,s,sp=DOOR;sp+=FL;g=g|rect(-w,w,-.02,1);prism(ringp(g,-.02,.07)&rect(-9,9,FL-.3,9),-.06,.13,GO);prism(ringp(g,.07,.30)&rect(-9,9,FL-.3,9),-.06,.20,MA,.45);prism(ringp(g,.30,.36)&rect(-9,9,FL-.3,9),-.06,.15,GO)
+    g=ogee(DOOR,FL);c,w,s,sp=DOOR;sp+=FL;g=g|rect(-w,w,-.02,1);prism(ringp(g,-.02,.07)&rect(-9,9,FL-.3,4.99),-.06,.13,GO);prism(ringp(g,.07,.30)&rect(-9,9,FL-.3,4.99),-.06,.20,MA,.45);prism(ringp(g,.30,.36)&rect(-9,9,FL-.3,4.99),-.06,.15,GO)
     T=ogee(DOOR,FL)&rect(-2,2,sp-.02,9);flat(off(T,.02),-.28,AM,.5);L=[[(0,sp),(3*cos(t),sp+3*sin(t))] for t in np.linspace(0,pi,q(11,7))[1:-1]];bars(L,.045,-.30,-.20,GO,clip=T);block(-w-.01,w+.01,sp-.07,sp+.07,-.34,-.04,GO);block(-.06,.06,FL,sp-.06,-.38,-.25,WD,.3,'z-')
     for s in(-1,1):
         x0,x1=sorted((s*.012,s*(w+.02)));block(x0,x1,FL-.01,sp-.05,-.34,-.22,WD,.5,'z-')
