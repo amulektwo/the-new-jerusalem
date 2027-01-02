@@ -1,4 +1,6 @@
-# RESULT: NJ-BEATITUDES-HALL-FINISH-20270102: NEEDS-APPROVAL
+# RESULT: NJ-BEATITUDES-HALL-FINISH-20270102: DONE, KEEP
+
+**Ruling: KEEP**, by Jason, Seat 0, 2027-01-02. The two tablet faults are noted and stand as listed under Limitations. The porch name is for later. KEEP is for the look only, not a yes to install.
 
 Hall of the Beatitudes, site L14. Design only, branch only. Nothing installed.
 Branch `claude/beatitudes-finish-20270102`, cut from de1ba9c. Start with `pictures/BOARD-devices.jpg`.
@@ -45,6 +47,5 @@ Real-device walk: NOT RUN
 ## HYGIENE
 No install, staging, live, main, merge, spend, delete, GPU or removal. No statues, figures, faces or animals. Beryl Terrace, Emerald Gardens and L23 were not touched.
 
-## Seat 0 must decide
-1. Hall of the Beatitudes: KEEP or FIX. FIX would mean rebuilding the two tablet models for points 1 and 2.
-2. The small old porch with the same name: keep both names, or rename one.
+## Still open
+The small old porch with the same name: keep both names, or rename one. Later, by Jason.
