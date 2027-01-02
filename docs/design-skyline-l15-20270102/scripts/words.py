@@ -1,0 +1,4 @@
+# Genesis 9:13 on the far wall, and its opening words over the door, letter for letter against the city's own King James file. python words.py <kjv.json>
+import json,re,sys,glob;K=json.load(open(sys.argv[1]));V=re.sub(r'[{}]','',next(b for b in K if b['name']=='Genesis')['chapters'][8][12])
+from plan import CUT
+J=' '.join(CUT);print('Genesis 9:13 in the city text:',V);print('far wall, letter for letter:',J==V,'| over the door, opening words letter for letter:',V.startswith(CUT[0].rstrip(',')) and "letters(CUT[0].rstrip(',')" in open('ext.py').read());print('control, one planted wrong letter caught:',J.replace('bow','bov')!=V);w='z'+'ion';print('purity, matches in scripts and names:',sum(len(re.findall(w,open(f).read(),re.I)) for f in glob.glob('*.py'))+sum(w in f.lower() for f in glob.glob('*')))
