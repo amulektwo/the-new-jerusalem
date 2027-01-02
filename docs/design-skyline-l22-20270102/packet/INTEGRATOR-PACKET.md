@@ -1,10 +1,10 @@
-# L22 House of the Wells (working name): integrator packet
+# L22 House of the Wells: integrator packet
 
 ## What this is and its status
 
 A 3D building for the city: an eight-sided well house with a deep green dome, water falling at all eight corners, a pool round it and fruiting trees on either hand. Inside are the well, the spring and river, and two trees. Outside models (desktop, tablet, far) and inside room models (desktop, tablet).
 
-**Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.** Staging, install, main and live each need a separate word from Jason. Test results are reported by the testing seat, not in this packet.
+**Design: KEEP, by Jason, Seat 0, 2027-01-02. NOT INSTALLED.** The KEEP covers the design only. Kept design: branch `claude/skyline-l22-20270102`, commit `73e6ef88c49533e25d2d76e5993713c5c8a5d01c`. Staging, install, main and live each need a separate word from Jason. Test results are reported by the testing seat, not in this packet.
 
 ## Files
 

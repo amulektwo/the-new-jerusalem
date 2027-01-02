@@ -1,6 +1,6 @@
 {
  "landmark": "L22 House of the Wells (working name)",
- "status": "Design only. NOT APPROVED until Jason says KEEP. NOT INSTALLED.",
+ "status": "Design: KEEP, by Jason, Seat 0, 2027-01-02. NOT INSTALLED. Staging, install, main and live each need a separate word from Jason.",
  "models": [
   {
    "file": "well_ext_desktop.npz",

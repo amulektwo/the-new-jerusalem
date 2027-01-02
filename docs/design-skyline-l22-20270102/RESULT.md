@@ -1,5 +1,8 @@
 # RESULT: NJ-L22-HOUSE-OF-THE-WELLS-20270102
-Status: NEEDS-APPROVAL. Waiting for Jason, KEEP or FIX. Design only, branch only. Working name.
+Status: KEEP, by Jason, Seat 0, 2027-01-02. Design only, branch only. Nothing is installed.
+Name: the House of the Wells, by Jason, Seat 0, 2027-01-02.
+Kept design: branch claude/skyline-l22-20270102, commit 73e6ef88c49533e25d2d76e5993713c5c8a5d01c. The KEEP record changed only words and checksums; models, pictures and test logs are the same files.
+Integrator packet: packet/INTEGRATOR-PACKET.md and packet/LABELS.json. Staging, install, main and live each still need Jason's separate word.
 
 ## What it is
 An eight-sided well house in marble, green stone and gold, 21.7 m high, doors north. Clear water falls at all eight corners in two stages, from the dome to a roof basin and from there to a pool. Inside, a well springs up under a golden canopy; a spring falls over seven gold lips and runs to it as a river; two living fruit trees stand on either side. Four more stand outside. Deep step-cut stones, no pastels, none red. Royal silk: folded ivory and gold overhead, emerald curtains.
