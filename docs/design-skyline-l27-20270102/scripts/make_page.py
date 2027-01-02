@@ -36,7 +36,8 @@ Status: NEEDS-APPROVAL. Second version, after Jason's FIX of 2027-01-02. Design 
 | Model | Triangles | Limit | Same-plane in view | Floating in view | See-through | Result |
 |---|---|---|---|---|---|---|
 '''+''.join(f'| {m} | {t:,} | {l:,} | {p} | {f} | {b} of {s:,} sight lines | {k} |\n' for n,m,t,l,p,f,b,s,k in ROWS)+f'''
-- Gates were run by a separate Sonnet seat, medium effort, on the frozen files (hashes in test-logs/models.sha). Its report: test-logs/GATES-SEAT.md.
+- Gates were run by a separate Sonnet seat, medium effort, on the frozen files (hashes in test-logs/models.sha). On its first run the tablet room FAILED: one see-through sight line in 441,450, at the back of the water sheet. That was fixed in the tablet room only, and the same seat passed it again with five more draws (735,750 sight lines, 0 faults). Its report: test-logs/GATES-SEAT.md.
+- The integrator packet and labels were written by a second Sonnet seat, medium effort: packet/INTEGRATOR-PACKET.md and packet/LABELS.json. Nothing in it is authorized for install.
 - See-through counts are four separate random draws on each model. Control: walls turned the wrong way were caught on all five.
 - Blocked openings: 0 on all five models. Control, a wall across one window: caught on all five.
 - Scripture, letter for letter against data/sources/kjv.json: Isaiah 32:18 whole, one line on each wall; and the words “which bare twelve manner of fruits,” from Revelation 22:2. The plan will not build on a mismatch; one changed word in each was rejected.
@@ -56,6 +57,8 @@ All five models through every test on the final files. Site measured on desktop 
 
 ## Limitations
 - The water is shaped to look moving but stands still. The silk does not move.
+- The ten outside pictures were made after the topaz and jacinth were given deeper colors in rlib.py. The eight room pictures were made just before that change, so their yellow and orange stones look a little lighter than they now are. The models are the same.
+- Up close, one outside trunk shows a small step in its bark.
 - Outside and tablet leaves are simpler than the leaves in the desktop room. On tablet the fruits are simpler too.
 - Some same-plane pairs remain sealed inside, where no visitor can see them.
 - The see-through test samples many sight lines, not every angle.
